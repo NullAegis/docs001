@@ -1,17 +1,1942 @@
 {
-  "observed_change": "2026-12-29",
-  "sha256": {
-    "https://learn.chatgpt.com/zh-Hans/docs/agent-configuration/agents-md": "6bc19989dc0812bc4e01e50b3d9e0f0be6320f3c3ce80cceb9432ab8fe472231",
-    "https://learn.chatgpt.com/zh-Hans/docs/agent-configuration/rules": "aeeb3bae1dce4b892e2d1884481b02c9c0e68d144cc1581e62cae09153f11804",
-    "https://learn.chatgpt.com/zh-Hans/docs/agent-configuration/subagents": "694d8d7f72a04b448a01c5d3a92153b734bb86d081938d01484546abb0a93503",
-    "https://learn.chatgpt.com/zh-Hans/docs/build-skills": "eea09508dd5d03b9dd03c5ee1e2c334d67331e20a1d890ae6b0af84453edff3b",
-    "https://learn.chatgpt.com/zh-Hans/docs/codex/cli": "892635f32f16bfe76be637240cfff16f80f608ec1f6405ebad907628b5d0290b",
-    "https://learn.chatgpt.com/zh-Hans/docs/config-file/config-basic": "d9e0d895841fd98ecdceac066245278b3701e1cf03946c962f0fe88d96053a2d",
-    "https://learn.chatgpt.com/zh-Hans/docs/extend/mcp": "0108355667ee7ca531af71450a846ddc837550865f1a9813aa332da9560219d9",
-    "https://learn.chatgpt.com/zh-Hans/docs/hooks": "50b43dcc62e38c95f2423058ae02d74c4fe1b196ca303a8723cd4f544c406141",
-    "https://learn.chatgpt.com/zh-Hans/docs/prompting": "fdd7dfd9cbc60e73bcc6cbe0206f28d82b8af88189f6cf42a91971f7adec92d2",
-    "https://learn.chatgpt.com/zh-Hans/docs/working-with-agents": "6f91f44d3f139f1d570e61eed09732be711e556783105c19f05be3fcfa4fd470",
-    "index": "d5487a6ad4e69442cdb1b3b5ad7ec6be926aaa610dca86ae2a261a51fac29883",
-    "llms-full.txt": "66504fcae054d433ae5a6b21f78c834ac153364243d177d15785f1bffab67aac"
+  "missing": {
+    "screenshot-review": "zh/md HTTP Error 404: Not Found / zh/html HTTP Error 404: Not Found / en/md HTTP Error 404: Not Found / en/html HTTP Error 404: Not Found"
+  },
+  "pages": {
+    "/": {
+      "files": [
+        "docs/_home.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "3190ec86b00d00a41d08ac76c6e306e337c4618c0b539057104e37f2960b27ff",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs"
+    },
+    "administration": {
+      "files": [
+        "docs/administration.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "3584ef1a6d387f8eab9d5d83395989440b08edb357d46ecfcaccc6bc47191736",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/administration"
+    },
+    "agent-approvals-security": {
+      "files": [
+        "docs/agent-approvals-security.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "68c6ed5f9d343ffa8d61448939a6dfc0ff89b9bce8ef60577293728c4f824137",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/agent-approvals-security"
+    },
+    "agent-configuration/agents-md": {
+      "files": [
+        "docs/agent-configuration/agents-md.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "ccb0599d2f26c730036f659f86883fa42c286fa06595268f9f095a420f43c690",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/agent-configuration/agents-md"
+    },
+    "agent-configuration/rules": {
+      "files": [
+        "docs/agent-configuration/rules.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "c6feda9017ceb5d633c17444292a1d479632c2204513a456869502488cee490b",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/agent-configuration/rules"
+    },
+    "agent-configuration/speed": {
+      "files": [
+        "docs/agent-configuration/speed.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "80020c4c7e226a22845c672f77fd6f4e29205d98d8c68426d22d4c03f83fee36",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/agent-configuration/speed"
+    },
+    "agent-configuration/subagents": {
+      "files": [
+        "docs/agent-configuration/subagents.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "17b9be580e95a5504ed9ddfbfcdc1e327d1bfa3ab236c1df2e7b8b393942418b",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/agent-configuration/subagents"
+    },
+    "amazon-bedrock": {
+      "files": [
+        "docs/amazon-bedrock.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "cfb1b00b53d1dc70230972732c10927f8eac96a8ceab366684e3d057a7964e51",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/amazon-bedrock"
+    },
+    "annotations-extensibility": {
+      "files": [
+        "docs/annotations-extensibility.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "2963c721c3dee82a142dfc747f977a66a67a683e409c2b5a252bf97c669b7d0c",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/annotations-extensibility"
+    },
+    "app": {
+      "files": [
+        "docs/app.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "edbf5aa5e97c638e557e88ec6ac04638f3238da15f9d17a86335610dbd4f9ae8",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/app"
+    },
+    "app-server": {
+      "files": [
+        "docs/app-server.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "ff1a1eb6a94b2b307b633895e06bbe692b0233855e8a2357e2db9811c13abd09",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/app-server"
+    },
+    "appshots": {
+      "files": [
+        "docs/appshots.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "51cbdeb61c72c0d1f1864c257f3f66de0e6aa72840f802229fdc7458a078e43b",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/appshots"
+    },
+    "artifacts-viewer": {
+      "files": [
+        "docs/artifacts-viewer.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "bce6d52587da19862f6b3e64e0513ff11003678f5c5cc24998949883c72bdc62",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/artifacts-viewer"
+    },
+    "auth": {
+      "files": [
+        "docs/auth.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "9cf1b0b25e6b8d57467a6c7acc8975aeae2a24b198f5882121435b2dd3a0531f",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/auth"
+    },
+    "automations": {
+      "files": [
+        "docs/automations.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "4958a37ffef5eca2c1a4e4d4968593885bdf892c7574c513f77cdcdfb3aa5e18",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/automations"
+    },
+    "browser": {
+      "files": [
+        "docs/browser.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "1a01d4d44c3d36030d35545ff0be4d712672c517d50dead611c5c4af4d62ac62",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/browser"
+    },
+    "build-plugins": {
+      "files": [
+        "docs/build-plugins.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "b8ac38ac7b9f8e428fc31b7163958e33d6c6b267a6238f372ce7edb4b0074cfe",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/build-plugins"
+    },
+    "build-skills": {
+      "files": [
+        "docs/build-skills.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "3a248b38cd72d438c0f0df9d49c9dffcf89366b87500f6665b19ddd05daca3d2",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/build-skills"
+    },
+    "changelog": {
+      "files": [
+        "docs/changelog.md",
+        "docs/changelog--part-2.md",
+        "docs/changelog--part-3.md",
+        "docs/changelog--part-4.md",
+        "docs/changelog--part-5.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "f99d2a9f22f8d0aa7132c0530abeb6e88494a473db88c476cf57846ae64f1b30",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/changelog"
+    },
+    "chrome-extension": {
+      "files": [
+        "docs/chrome-extension.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "2ed2df95da945f5d8e2b4e3d69cd725205ecc83bf471c5dff7160dcd98800847",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/chrome-extension"
+    },
+    "cli-customization": {
+      "files": [
+        "docs/cli-customization.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "75b0d5f3d008c2add965c7d7593e7a8bd0d6e6bf7be854de246a73eefb976f51",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/cli-customization"
+    },
+    "cloud": {
+      "files": [
+        "docs/cloud.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "f2c03bccb37b297e4987f31004fcf104c7aafd190319fcaa348dca7b454cc7ff",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/cloud"
+    },
+    "cloud/internet-access": {
+      "files": [
+        "docs/cloud/internet-access.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "f1233be1bec7d227032a460fac304bf44f9c5d310b771afe154b06f564905931",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/cloud/internet-access"
+    },
+    "code-review": {
+      "files": [
+        "docs/code-review.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "f362a78b7b613f311e906c8d5f28e3b28920e3c7b3a21835dd90cda4551adc92",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/code-review"
+    },
+    "codex-manual": {
+      "files": [
+        "docs/codex-manual.md",
+        "docs/codex-manual--part-2.md",
+        "docs/codex-manual--part-3.md",
+        "docs/codex-manual--part-4.md",
+        "docs/codex-manual--part-5.md",
+        "docs/codex-manual--part-6.md"
+      ],
+      "format": "md",
+      "language": "en",
+      "sha256": "b22f39d67603a58677f5a6b7d5eb3fb91bc60f8142fd9ae1801ccd05a0d17bae",
+      "source": "https://learn.chatgpt.com/docs/codex-manual.md"
+    },
+    "codex-sdk": {
+      "files": [
+        "docs/codex-sdk.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "106b39f6c23b4454412274155234c6dccb3143ce71fb7aac1a3681e7a6fbcb97",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/codex-sdk"
+    },
+    "codex/cli": {
+      "files": [
+        "docs/codex/cli.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "efe4707b24fe0bb248521465e18817234fa07c3f2ec487a47fc4f5afc34edf88",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/codex/cli"
+    },
+    "codex/ide": {
+      "files": [
+        "docs/codex/ide.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "5b95d596fe6e1c31fe9aca8aebd1eb0d1ec32fe8e5593cf7bfdd13dbf13106ff",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/codex/ide"
+    },
+    "computer-use": {
+      "files": [
+        "docs/computer-use.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "0237ec9a753cc841e60d8ae6b2528c56dbdc1a33a868a1314973307bb975e34d",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/computer-use"
+    },
+    "config-file/config-advanced": {
+      "files": [
+        "docs/config-file/config-advanced.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "d6405bc1e6d9ac03e11d1eecff0c63bbfd89611738d9dac1128c50d6bd3d5469",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/config-file/config-advanced"
+    },
+    "config-file/config-basic": {
+      "files": [
+        "docs/config-file/config-basic.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "f801a5954a823a328b41ea8c9d974275e8b50d0424e827c1653b505ca2986357",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/config-file/config-basic"
+    },
+    "config-file/config-reference": {
+      "files": [
+        "docs/config-file/config-reference.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "0cbab31b8c465353f5230b585850526dd95eb991e2f96b8ce9f2f964e5bd561c",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/config-file/config-reference"
+    },
+    "config-file/config-sample": {
+      "files": [
+        "docs/config-file/config-sample.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "542e18ecfb18d296217782906f0515ff5a6ed727df28218f143ae51dd151bdef",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/config-file/config-sample"
+    },
+    "config-file/environment-variables": {
+      "files": [
+        "docs/config-file/environment-variables.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "ce4b84e139ac44dac4b35afa956de580cd03c251b383b3fd9b4c8666e34fa918",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/config-file/environment-variables"
+    },
+    "configuration": {
+      "files": [
+        "docs/configuration.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "76f55aab99d6b24c808890b6fb7a3fe0529ae722f7f736498b7f46572ad46039",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/configuration"
+    },
+    "custom-prompts": {
+      "files": [
+        "docs/custom-prompts.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "e7c27b0909b9564a905d7c8f65e4ea18833071f46f98b934f716690d56490fa8",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/custom-prompts"
+    },
+    "customization/computer-history": {
+      "files": [
+        "docs/customization/computer-history.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "9b752463f749b5a175aff5d3a00d2495f5cce5df01fb8b45cb639c19e39f06ae",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/customization/computer-history"
+    },
+    "customization/memories": {
+      "files": [
+        "docs/customization/memories.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "752484f0f11f0321c5900be726621f44e8d4088a4f0cc2c7bdf365492021ff22",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/customization/memories"
+    },
+    "customization/overview": {
+      "files": [
+        "docs/customization/overview.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "ec1f3c3e3f63133492eec948ea25c5ec83648add3ae9185bfa78d2356792a69a",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/customization/overview"
+    },
+    "cyber-safety": {
+      "files": [
+        "docs/cyber-safety.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "020377d8103e02e7ba2b6b0d33f0de2ca275701a7b56efb5f31dbab1eb62aca1",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/cyber-safety"
+    },
+    "cyber-safety/recommended-configuration": {
+      "files": [
+        "docs/cyber-safety/recommended-configuration.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "ffbb78609162ace43238cade2f29774ed30c8379dd8cb6522d1271d9329a34b3",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/cyber-safety/recommended-configuration"
+    },
+    "developer-commands?surface=cli": {
+      "files": [
+        "docs/developer-commands--cli.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "79fb6387839bb7841814d707b4deecd1924286f8395fde4a53d06a872c35a124",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/developer-commands?surface=cli"
+    },
+    "developer-commands?surface=ide": {
+      "files": [
+        "docs/developer-commands--ide.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "db76bace4229ee2c6942fb78b3047a32f97a47539eacbf64ad9b1dccb97bff60",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/developer-commands?surface=ide"
+    },
+    "developer-settings": {
+      "files": [
+        "docs/developer-settings.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "42426f96e8635d3d6e2d2f2bd7aaa06745ecd6d5d8052ba05803a7e7ab92de91",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/developer-settings"
+    },
+    "developer-settings?surface=ide": {
+      "files": [
+        "docs/developer-settings--ide.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "2f263f898d1a183238ef8d250704c5cf6ccb7476f73f88f0d6e294e9bc7a6466",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/developer-settings?surface=ide"
+    },
+    "developers": {
+      "files": [
+        "docs/developers.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "0afec88cde75f082c8d48534664423d9564948dc55d31671df6f57d36316fee9",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/developers"
+    },
+    "dots": {
+      "files": [
+        "docs/dots.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "0e725d45fedfabc4b9f33c3b7ab3ca02fc6c12b05e6c825bdc36143cb73dcdfa",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/dots"
+    },
+    "dots/channels": {
+      "files": [
+        "docs/dots/channels.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "df001c05322331bbb28ec5b5f7644a63b952b7b0bf60ec631a08853b86749286",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/dots/channels"
+    },
+    "dots/computers-and-apps": {
+      "files": [
+        "docs/dots/computers-and-apps.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "5b63ae428c20b5d995977fdd3961e69db7a75cfc5dde48d33abd768358f1dc36",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/dots/computers-and-apps"
+    },
+    "dots/controls": {
+      "files": [
+        "docs/dots/controls.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "4d5c960acf06fc7481739debeac04f9e8563d2c2ad420768aaa2cebb020cd0e2",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/dots/controls"
+    },
+    "dots/getting-started": {
+      "files": [
+        "docs/dots/getting-started.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "697116fdb6fab2d884ae2e46bc93d15acda5de7c219a97d5571289b9787f11f4",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/dots/getting-started"
+    },
+    "dots/meetings": {
+      "files": [
+        "docs/dots/meetings.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "d14e8553551714876d1e24c7180f092781206a65e5b45c505d6341f642956e02",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/dots/meetings"
+    },
+    "dots/tasks-and-memory": {
+      "files": [
+        "docs/dots/tasks-and-memory.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "5b980ceb5a37db2bded78064d88278d88adc3d7c3fc8a9d5ccf1858f3e465d11",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/dots/tasks-and-memory"
+    },
+    "enterprise/access-tokens": {
+      "files": [
+        "docs/enterprise/access-tokens.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "4692b124396b65d35cb9cad67b27b157f425f6c83a3230a3d89f2e8dc7977ab9",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/access-tokens"
+    },
+    "enterprise/admin-plugin": {
+      "files": [
+        "docs/enterprise/admin-plugin.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "b935dbeff0d10c25832abe60d83505440de999473d7fbd7fd62db97e2645a209",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/admin-plugin"
+    },
+    "enterprise/admin-setup": {
+      "files": [
+        "docs/enterprise/admin-setup.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "0f5d16b3ce40e6c4d370818ad9e3cf153ec0e8ca6df986373ead5123eee98eb2",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/admin-setup"
+    },
+    "enterprise/agent-security": {
+      "files": [
+        "docs/enterprise/agent-security.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "aacc4cda20ab4710d959c555c2515624f68100f9b8cc3f2b74bbf51176b9cf44",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/agent-security"
+    },
+    "enterprise/analytics-api": {
+      "files": [
+        "docs/enterprise/analytics-api.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "bbaec5821849ba1fb1ca36156f32bc6de1c604a2952998732ab126e51fbd3328",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/analytics-api"
+    },
+    "enterprise/apps-and-connectors": {
+      "files": [
+        "docs/enterprise/apps-and-connectors.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "1d28dcf214913552978dd96b483356a8b38e8b641ebeaf6e21c1394f007e0ab9",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/apps-and-connectors"
+    },
+    "enterprise/chatgpt-slack-and-teams": {
+      "files": [
+        "docs/enterprise/chatgpt-slack-and-teams.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "10fa78251edbdb27460b79a612ca18b6d8602fa6e0b42fbc17ac7653ab1f3a0b",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/chatgpt-slack-and-teams"
+    },
+    "enterprise/chatgpt-space": {
+      "files": [
+        "docs/enterprise/chatgpt-space.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "a58ca05e9cef60cd14025c274e74c1417778b53f651a79c0484a7e308023aa92",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/chatgpt-space"
+    },
+    "enterprise/chatgpt-work-cloud-security": {
+      "files": [
+        "docs/enterprise/chatgpt-work-cloud-security.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "38cb655b4ead96f0170378070086d298492bb68af8d76b5ab1648ea0a67b3ced",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/chatgpt-work-cloud-security"
+    },
+    "enterprise/chatgpt-work-local-security": {
+      "files": [
+        "docs/enterprise/chatgpt-work-local-security.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "5b4e2d29f1537e0f9e7edd6a2663acd0fb3677672cea836f8d38543c70052c5c",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/chatgpt-work-local-security"
+    },
+    "enterprise/chatgpt-work-overview": {
+      "files": [
+        "docs/enterprise/chatgpt-work-overview.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "56b09e098d61b85a4440b5e0e264fd4329ea1c5f706752fe22b5ad4756643d6b",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/chatgpt-work-overview"
+    },
+    "enterprise/chatgpt-work-usage-and-cost": {
+      "files": [
+        "docs/enterprise/chatgpt-work-usage-and-cost.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "3b135cada773375652b69bdd2ecb39d5efa6f3f9818097a640862c283f72a66a",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/chatgpt-work-usage-and-cost"
+    },
+    "enterprise/cloud-local-access": {
+      "files": [
+        "docs/enterprise/cloud-local-access.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "7742b9de4d1100d9e143c51f7ba2e384cd1e71f659297bc848222c876a8b8936",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/cloud-local-access"
+    },
+    "enterprise/compliance-api": {
+      "files": [
+        "docs/enterprise/compliance-api.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "5adde01fa22ed8a58d90cdab645b68063581e540323de0242d622cbf0a296a94",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/compliance-api"
+    },
+    "enterprise/configuration-server": {
+      "files": [
+        "docs/enterprise/configuration-server.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "ff2f465f7d3ba2d1022249d507d62106972b2a319845e49021dd443807812097",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/configuration-server"
+    },
+    "enterprise/connect-to-a-gateway": {
+      "files": [
+        "docs/enterprise/connect-to-a-gateway.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "6da45426dd863458eb43f6c331bd7350e2ea5d14fed5d709c541dcaac69bc536",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/connect-to-a-gateway"
+    },
+    "enterprise/connect-to-vertex-ai": {
+      "files": [
+        "docs/enterprise/connect-to-vertex-ai.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "df236dfe93a282359ccb7feaa2cac2f0f30ac9d98711f9d70936ddc8e5ade47f",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/connect-to-vertex-ai"
+    },
+    "enterprise/desktop-browser-policies": {
+      "files": [
+        "docs/enterprise/desktop-browser-policies.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "da73d61be1d36d27d33f572ad2e9d0846e9fe1807ecb2a54d1c6325bf09a6b88",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/desktop-browser-policies"
+    },
+    "enterprise/dots-admin-guide": {
+      "files": [
+        "docs/enterprise/dots-admin-guide.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "19c187810c7422ff765417136cbb33f865acb4187ababa6ca16d8de6014852b4",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/dots-admin-guide"
+    },
+    "enterprise/dots-security": {
+      "files": [
+        "docs/enterprise/dots-security.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "e00389dcb36da8f93167a66205fd5a0fa07357c296fd76bfdf7a1eb87b2e67b4",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/dots-security"
+    },
+    "enterprise/dynamic-groups": {
+      "files": [
+        "docs/enterprise/dynamic-groups.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "3b38a65c9c0f8f62e28458c420972253491217285315c6674f9aa5e204e39af3",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/dynamic-groups"
+    },
+    "enterprise/education-plans": {
+      "files": [
+        "docs/enterprise/education-plans.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "ae4378e1a39a7f599eebd160467fc279098ad08dc04b3817edeec30c8076b047",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/education-plans"
+    },
+    "enterprise/gateway-compatibility": {
+      "files": [
+        "docs/enterprise/gateway-compatibility.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "278297f37047fadbc90fcae2b5f9f14e682452cf988dbe605e556810c987ebce",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/gateway-compatibility"
+    },
+    "enterprise/governance": {
+      "files": [
+        "docs/enterprise/governance.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "2cb445ff7a05f8259f564070359dc517ceb7191d4ff453c4e7f1dc852dd87763",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/governance"
+    },
+    "enterprise/gpts-and-sharing": {
+      "files": [
+        "docs/enterprise/gpts-and-sharing.md"
+      ],
+      "format": "html",
+      "language": "en",
+      "sha256": "435f8e4721fe4cd8964bf4c1af8bfb15c689e8d2b472d53f8c25daa88809bc92",
+      "source": "https://learn.chatgpt.com/docs/enterprise/gpts-and-sharing"
+    },
+    "enterprise/groups-and-provisioning": {
+      "files": [
+        "docs/enterprise/groups-and-provisioning.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "1ef92d0f467cdcbf3271dcf9fb8731ab3a7b130fe93f890fc7b1d8de849ba02f",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/groups-and-provisioning"
+    },
+    "enterprise/higher-education-roles-and-permissions": {
+      "files": [
+        "docs/enterprise/higher-education-roles-and-permissions.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "1b359ac0b0a4778b2bd75fbd2cc3b02763a268b73d1b9979c01d59577594024b",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/higher-education-roles-and-permissions"
+    },
+    "enterprise/manage-app-updates": {
+      "files": [
+        "docs/enterprise/manage-app-updates.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "dbaf612808b2ddba5848cbfe8a38305a3d31eb55c1cc55c3d1cbd953b109752b",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/manage-app-updates"
+    },
+    "enterprise/managed-configuration": {
+      "files": [
+        "docs/enterprise/managed-configuration.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "ca9c54b91f38792cfca3d5f28a2b291c59cba40a8ac06a58681481d83c869b39",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/managed-configuration"
+    },
+    "enterprise/plugin-management": {
+      "files": [
+        "docs/enterprise/plugin-management.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "9feee125cacc086893e52afb90c02e95c503350e2e29073d53cc25c46d150c20",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/plugin-management"
+    },
+    "enterprise/prisma-airs": {
+      "files": [
+        "docs/enterprise/prisma-airs.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "3119689eb678437a31641292f4c8e516683c7ed6ccf2642b4cd5775bc26fd2d7",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/prisma-airs"
+    },
+    "enterprise/roles-and-workspace-permissions": {
+      "files": [
+        "docs/enterprise/roles-and-workspace-permissions.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "518af2030ea925ff84b02b0ff6c8ab06bcbebf5927d40bd226d2d979f81de91c",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/roles-and-workspace-permissions"
+    },
+    "enterprise/roll-out-a-gateway": {
+      "files": [
+        "docs/enterprise/roll-out-a-gateway.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "b7946da32f031c1bcd7d575366acbd91fa4bab0f341e35fdd862b670b90ff128",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/roll-out-a-gateway"
+    },
+    "enterprise/security-cookbook": {
+      "files": [
+        "docs/enterprise/security-cookbook.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "f84acd6c377515dbd0f5e7035e20bdc31717dc0fc59a24aff682b2d58bf00c2a",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/security-cookbook"
+    },
+    "enterprise/self-managed-overview": {
+      "files": [
+        "docs/enterprise/self-managed-overview.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "1a7e3266546956e3ca4d8c9d004cce8d1eeaca4279692cb8a9f9d25d04d95a2b",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/self-managed-overview"
+    },
+    "enterprise/service-accounts": {
+      "files": [
+        "docs/enterprise/service-accounts.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "9ba13becd9a1f48da088831c43577b6e2dd6e3400755500743cf17148b04b2be",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/service-accounts"
+    },
+    "enterprise/shared-connections": {
+      "files": [
+        "docs/enterprise/shared-connections.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "72afe1613b4752ff01298d30158b66b24456af67a820d21ae0cc9d25fa89982e",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/shared-connections"
+    },
+    "enterprise/sites": {
+      "files": [
+        "docs/enterprise/sites.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "08d94628d030c20fabf1304cd8652040ee7375d01f84cb8b0291137c4afc7550",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/sites"
+    },
+    "enterprise/skills": {
+      "files": [
+        "docs/enterprise/skills.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "30413b32b66f48f9c1ea2e96c7c9dc7c13babd6279bfe247d4023eeb210dc863",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/skills"
+    },
+    "enterprise/teams": {
+      "files": [
+        "docs/enterprise/teams.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "f115a95f84e042cc2c0155fce96ab86cb6ee23303cf1d13791fb8a71b61da9bd",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/teams"
+    },
+    "enterprise/usage-insights": {
+      "files": [
+        "docs/enterprise/usage-insights.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "17a0b93e0bc6e523098cdbc5432940335e3ad134efa19959f7714bcdb2183e1f",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/usage-insights"
+    },
+    "enterprise/usage-limits": {
+      "files": [
+        "docs/enterprise/usage-limits.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "0f913da02fc4d6843bf92f21adca26d615e85526264b25393ab41c00eb9b2aed",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/usage-limits"
+    },
+    "enterprise/user-lifecycle": {
+      "files": [
+        "docs/enterprise/user-lifecycle.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "17565b331c4e804ccba5c86ef7b6d60beb955760875528932b1099d0ebdf1831",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/user-lifecycle"
+    },
+    "enterprise/windows-deployment": {
+      "files": [
+        "docs/enterprise/windows-deployment.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "e4e3630a85f57c5e5b8952a809331e382454ef08fe6d9aa758eb4f0af00c7df3",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/windows-deployment"
+    },
+    "enterprise/work-admin-faq": {
+      "files": [
+        "docs/enterprise/work-admin-faq.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "c7d9d2e93cc78a0216785da2b54778b5e9c01744b7b3960857662bf9fbcf5508",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/work-admin-faq"
+    },
+    "enterprise/workspace-analytics": {
+      "files": [
+        "docs/enterprise/workspace-analytics.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "9cb6ff63baaa39720a96875a0caeaa33b65b8453cd51651dd6b84e027d1a393e",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/workspace-analytics"
+    },
+    "enterprise/workspace-model-availability": {
+      "files": [
+        "docs/enterprise/workspace-model-availability.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "63edbbe74038aff809405e91b8af870129495df6668cf350c1f215f3eeb4fe15",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/workspace-model-availability"
+    },
+    "environments/cloud-environment": {
+      "files": [
+        "docs/environments/cloud-environment.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "dd0741f11be1dbf666b0eb9ccd3ca54a904fbea3ea97cb330fb97e8332426c9a",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/environments/cloud-environment"
+    },
+    "environments/cloud-environments": {
+      "files": [
+        "docs/environments/cloud-environments.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "43428ccf3480f2b13601910a3f9451632dcca24739b4d938afc9e1cbb2f87131",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/environments/cloud-environments"
+    },
+    "environments/dev-box": {
+      "files": [
+        "docs/environments/dev-box.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "b832aa123b8e8300f336ff7aa3ab6959c7164ba4461571b26a963c3b6aa2c1b5",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/environments/dev-box"
+    },
+    "environments/git-worktrees": {
+      "files": [
+        "docs/environments/git-worktrees.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "1ba7773156ee1bd1bdb6145a0a858175cc316830866b62494f67326243fbbd3e",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/environments/git-worktrees"
+    },
+    "environments/local-environment": {
+      "files": [
+        "docs/environments/local-environment.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "d5251031213dc9c1b812d892b4b27587ed97aa45ecb71426975e80db1a2e5c24",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/environments/local-environment"
+    },
+    "environments/modes": {
+      "files": [
+        "docs/environments/modes.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "bdb249cad13a9eba6e5abe26a4b8832a3dd7fb6c31c93f9dc09ebc87c80bd1fe",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/environments/modes"
+    },
+    "environments/network-file-systems": {
+      "files": [
+        "docs/environments/network-file-systems.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "35f67de58bb9962de2784ede0bdf3d1b0056479b83b4977edd5716835214b581",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/environments/network-file-systems"
+    },
+    "extend/mcp": {
+      "files": [
+        "docs/extend/mcp.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "7b9ef9034cff2b73ead91f14eb5dc80622aabfe022c2b65e7b7d230994ab7f4c",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/extend/mcp"
+    },
+    "extend/record-and-replay": {
+      "files": [
+        "docs/extend/record-and-replay.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "c2798ba6b117abc28583786ae42c7a62a5da542d496e98e73e5d43ad2ec0ad0c",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/extend/record-and-replay"
+    },
+    "feature-maturity": {
+      "files": [
+        "docs/feature-maturity.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "d08fcdc661cc0a5466f484a67ace1481315d06cb7e9715e5e216d77dbb17efd7",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/feature-maturity"
+    },
+    "features": {
+      "files": [
+        "docs/features.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "94309f76b9e7b4524936b444c57580ce2f33a052234296d51e3a6739e54dab97",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/features"
+    },
+    "features/codex-micro": {
+      "files": [
+        "docs/features/codex-micro.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "f1eed2bd038c79c05a296489c975c6eb205f69e074e99547ed52ea009936028b",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/features/codex-micro"
+    },
+    "features/composer-predictions": {
+      "files": [
+        "docs/features/composer-predictions.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "8faa2325aa703a73874a57acd83ce122b0b7d7fe010896ed5985abf1f0bf461d",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/features/composer-predictions"
+    },
+    "features/skydive": {
+      "files": [
+        "docs/features/skydive.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "d21a5e1334136af5ba5e8332154ba8965fca3d573fbee6413125357b8447ac6a",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/features/skydive"
+    },
+    "features/voice": {
+      "files": [
+        "docs/features/voice.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "5e38a46d2b47552d109418f9b5e5833cdf1ef862d5fee385e424ac6e28ff02e1",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/features/voice"
+    },
+    "get-started-with-chatgpt": {
+      "files": [
+        "docs/get-started-with-chatgpt.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "19f3ed27838f9941c09c1d1707afaa1bef4ac1740faabcc726bd24a98b9d8c4a",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/get-started-with-chatgpt"
+    },
+    "github-action": {
+      "files": [
+        "docs/github-action.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "f4a0fa348b66a0589c282f7f16c7e6b87c18612cfc9a597d94829d52f4adb6bb",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/github-action"
+    },
+    "glossary": {
+      "files": [
+        "docs/glossary.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "6b0fe5c0390caccca1fe85f44f371486fafe76916a15564936d7166485cc138f",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/glossary"
+    },
+    "hooks": {
+      "files": [
+        "docs/hooks.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "026f6a8bd640b3ea1e684cfbe2a17a411d3b55b5f3588ac2ea79469501542b43",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/hooks"
+    },
+    "image-generation": {
+      "files": [
+        "docs/image-generation.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "83da71bf61d944b751dacc1575611f1d4803025edb9ddd91003c8ba5520d57a1",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/image-generation"
+    },
+    "image-inputs": {
+      "files": [
+        "docs/image-inputs.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "bf70b1444d7ffed1375ac4aeee306e30f2de6545b7328b6f37c52399c0c5a2eb",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/image-inputs"
+    },
+    "import": {
+      "files": [
+        "docs/import.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "5a4b6da36b872da92471e67919bfe6934b60117903a7f3e22fdbf54b9d71dc3b",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/import"
+    },
+    "integrated-terminal": {
+      "files": [
+        "docs/integrated-terminal.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "d1e6d15c9d952bd2b4dbec66c204959f94990da41489a5eecf7731096abca51b",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/integrated-terminal"
+    },
+    "linux/linux-app": {
+      "files": [
+        "docs/linux/linux-app.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "e4ecdd6d429b76dbb89e5de791a0b1e8837bf522994c1e00bb848f589acb6f5e",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/linux/linux-app"
+    },
+    "long-running-work": {
+      "files": [
+        "docs/long-running-work.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "d61ac62f3522262e55e90a1b422e4dc339816dd0c4c4053a1f024ae018d0f354",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/long-running-work"
+    },
+    "mcp-server": {
+      "files": [
+        "docs/mcp-server.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "cc35b18e67dfd09279bf662749cbe27f0d497c2fafdef7df7eb0605104f1d5ae",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/mcp-server"
+    },
+    "migrate-custom-gpts": {
+      "files": [
+        "docs/migrate-custom-gpts.md"
+      ],
+      "format": "html",
+      "language": "en",
+      "sha256": "e534282233bb73413d391d0e333923cde721c5448def111a87136137f1f5b233",
+      "source": "https://learn.chatgpt.com/docs/migrate-custom-gpts"
+    },
+    "mobile": {
+      "files": [
+        "docs/mobile.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "5a1ed96bcb8bf619625d46f9f770d3545a132a520d42b71e37d665ecfa9099e0",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/mobile"
+    },
+    "model-selection": {
+      "files": [
+        "docs/model-selection.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "9e1cb09294553a201278075d50349bf7eb2fe4907de70e2756e872f9e76edef0",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/model-selection"
+    },
+    "models": {
+      "files": [
+        "docs/models.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "29e30db6dae30ddd10add62f07909c7e6c926babde9feeb93d9bd125b8a9e84b",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/models"
+    },
+    "non-interactive-mode": {
+      "files": [
+        "docs/non-interactive-mode.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "293da027b8033cdc7320544fbf16eec69ad6e202d2a8e019c016fee3a3baaeac",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/non-interactive-mode"
+    },
+    "notifications": {
+      "files": [
+        "docs/notifications.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "fde35d515a8b9064597f81bef57d8f0c286a1ccc479f34e1be651c00f21b834c",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/notifications"
+    },
+    "open-source": {
+      "files": [
+        "docs/open-source.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "6be2cdd49a3ee34df7ef98db6b73d94d2cb3747e33f607c9f7561e29fe430096",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/open-source"
+    },
+    "permission-modes": {
+      "files": [
+        "docs/permission-modes.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "c0b076f1aaccee636b21a9733bbc7b2d287e329ea6ff941625d3de8b7f7c6120",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/permission-modes"
+    },
+    "permissions": {
+      "files": [
+        "docs/permissions.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "2c3ec7f3ea05fe41711c0a99494b9d25a911e1d24507d284241f97555f6d9401",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/permissions"
+    },
+    "personalize": {
+      "files": [
+        "docs/personalize.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "c9bf5b49c06ba846ba01b4720b97babbe1faa33086014f24424bddc9b3995079",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/personalize"
+    },
+    "pets": {
+      "files": [
+        "docs/pets.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "b702ad2b897080280abb839b467de75b921cc66bb5e52adedfcce64edf8a78e8",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/pets"
+    },
+    "plugins": {
+      "files": [
+        "docs/plugins.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "f83c183ab759df8a88793aca45df54f1e5c8cb62408132d7c637283d07b799b5",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/plugins"
+    },
+    "pricing": {
+      "files": [
+        "docs/pricing.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "d02553d4e437ce78c8c74aa87d0627267ff8edfd838a83bf3214406635797939",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/pricing"
+    },
+    "projects": {
+      "files": [
+        "docs/projects.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "c5da7039f44bb725b47dba2de4176ca12dfd859189098324371cc6115ac3323c",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/projects"
+    },
+    "prompting": {
+      "files": [
+        "docs/prompting.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "8682b9d091b3ab47380d87be40b4457f5c50087f342eb181d93f28d019b24146",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/prompting"
+    },
+    "quickstart": {
+      "files": [
+        "docs/quickstart.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "1d19b47535d514693ed854f7e666ce04d53653467c6d077208a36609b5aa3f9c",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/quickstart"
+    },
+    "reference/commands": {
+      "files": [
+        "docs/reference/commands.md"
+      ],
+      "format": "md",
+      "language": "en",
+      "sha256": "53e3fd04ed655863ec151684bd402d2f08f70856059a01ef4d53be05c2233654",
+      "source": "https://learn.chatgpt.com/docs/reference/commands"
+    },
+    "reference/settings": {
+      "files": [
+        "docs/reference/settings.md"
+      ],
+      "format": "html",
+      "language": "en",
+      "sha256": "02e0ebcdda23e98754605c72674818f3782bf7de37e083ce0573a262c8acf0b5",
+      "source": "https://learn.chatgpt.com/docs/reference/settings"
+    },
+    "reference/troubleshooting": {
+      "files": [
+        "docs/reference/troubleshooting.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "5929d395ef7835266e44d827d01b55020396280619ee609dcbf93ab20b357f2c",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/reference/troubleshooting"
+    },
+    "remote-connections": {
+      "files": [
+        "docs/remote-connections.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "42f0b4ea0c849aa3641dc85956d162d6f6ee4b81775dc75a06a4a1dbc26a96fa",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/remote-connections"
+    },
+    "sandboxing": {
+      "files": [
+        "docs/sandboxing.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "2382f833d24c56532e12c74e633a6de2846ef130c6d26e7faf2647f9d3718119",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/sandboxing"
+    },
+    "sandboxing/auto-review": {
+      "files": [
+        "docs/sandboxing/auto-review.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "4b32df22db7e20e105bab52980d5512d23446a4f8d5846ac0e8bbf2730f5454f",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/sandboxing/auto-review"
+    },
+    "security": {
+      "files": [
+        "docs/security.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "7a000e932b04d8176f06c7f0496f65d28150f1cf06db6821dd74a94964c91800",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security"
+    },
+    "security-administration": {
+      "files": [
+        "docs/security-administration.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "c2effaa26f926611330c62ee394fb13520b9c7b262aefba615be052b4c492126",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security-administration"
+    },
+    "security/cli": {
+      "files": [
+        "docs/security/cli.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "37b13387fc257fd8853b4c2dbe398b092341b15f430eb16b803d94c970b057e3",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/cli"
+    },
+    "security/cli/bulk-scans": {
+      "files": [
+        "docs/security/cli/bulk-scans.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "2e90d3998387a6b663f838e8b2b274c83606154239840d2aef183de9581afa19",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/cli/bulk-scans"
+    },
+    "security/cli/ci": {
+      "files": [
+        "docs/security/cli/ci.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "277079dcfe78f47344c15b1e9977b031747022b091434d43cac37f1ddeeff90f",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/cli/ci"
+    },
+    "security/cli/ci/github": {
+      "files": [
+        "docs/security/cli/ci/github.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "d6b50c3e45467f649ac1a8741c84cd71eece2846ceb6f102d62132dcab4de675",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/cli/ci/github"
+    },
+    "security/cli/ci/gitlab": {
+      "files": [
+        "docs/security/cli/ci/gitlab.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "7c7295a9fc1b4dd38ce64aee64056fc06ea5778c4cbbd193b10b846882120e2c",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/cli/ci/gitlab"
+    },
+    "security/cli/faq": {
+      "files": [
+        "docs/security/cli/faq.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "15380e087351427072fc0023c85bc24eeb77e8ce0e8f23331708abe48726e383",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/cli/faq"
+    },
+    "security/cli/reference": {
+      "files": [
+        "docs/security/cli/reference.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "cb7898a115dadaf64de8d8c1f613144301edae95ec76353bbf0c33229d04f1f5",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/cli/reference"
+    },
+    "security/daybreak-red-team": {
+      "files": [
+        "docs/security/daybreak-red-team.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "4809716c5d2d43b2c40b785db5ac61c4dcb41247ea7a0040745796220a60cfd3",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/daybreak-red-team"
+    },
+    "security/faq": {
+      "files": [
+        "docs/security/faq.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "b86d5390759bd60cf1b628654d19f43292311d611fcef102dd3e75843a3375b7",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/faq"
+    },
+    "security/findings-and-fixes": {
+      "files": [
+        "docs/security/findings-and-fixes.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "28fa69d18f6300b59e968340fadb1c79916ca43c528f5f86cb1d1fdec9d7015f",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/findings-and-fixes"
+    },
+    "security/notifications": {
+      "files": [
+        "docs/security/notifications.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "4f70ef6ab1cd67626179931df83ef4ffcf94f87f684fe4c98e13ea567f595d31",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/notifications"
+    },
+    "security/plugin": {
+      "files": [
+        "docs/security/plugin.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "52a8b1344833ae553e71bd9947dfdb5cd40b0fce681bc59969ae6716b37f040c",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/plugin"
+    },
+    "security/plugin/changelog": {
+      "files": [
+        "docs/security/plugin/changelog.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "5badf684cc860969fcc554348800b0b86e65e92230f67831a8e85878c7a8dd21",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/plugin/changelog"
+    },
+    "security/plugin/code-changes": {
+      "files": [
+        "docs/security/plugin/code-changes.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "644357165174a1e90570ce37fab5927ae492d0988264c4f7d964759b06fd3e2c",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/plugin/code-changes"
+    },
+    "security/plugin/deep-scans": {
+      "files": [
+        "docs/security/plugin/deep-scans.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "0124cc60356cbf3d9f031d0c1ca7343b3a922846d12a163d7128b02801c3ecc5",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/plugin/deep-scans"
+    },
+    "security/plugin/export-findings": {
+      "files": [
+        "docs/security/plugin/export-findings.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "45a071bfd7e02e8dad8fc205dad36aff4458b35260b349fd0c79c25b96caaa6c",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/plugin/export-findings"
+    },
+    "security/plugin/fix-findings": {
+      "files": [
+        "docs/security/plugin/fix-findings.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "ba11b055dc08f4476c8b8220aaa59af05bede21c06006ae3c66025fb8f5ad497",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/plugin/fix-findings"
+    },
+    "security/plugin/scans": {
+      "files": [
+        "docs/security/plugin/scans.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "3c2d9d98b07ebefea953ed00bbb432988758f5ed414c7aec9590035195682b80",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/plugin/scans"
+    },
+    "security/plugin/security-hardening": {
+      "files": [
+        "docs/security/plugin/security-hardening.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "d1d004225eb450623b0874a3f886c0e3a1cf3af9cd42ea0fb59a06012af4a52d",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/plugin/security-hardening"
+    },
+    "security/plugin/triage-backlog": {
+      "files": [
+        "docs/security/plugin/triage-backlog.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "49e510b29a5423c7d658f3210a9f94c0aac25c7ba33e3038fb4bbbc05d76e647",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/plugin/triage-backlog"
+    },
+    "security/plugin/vulnerability-reports": {
+      "files": [
+        "docs/security/plugin/vulnerability-reports.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "1d0cc9ee50062a26316e2d7b6ac3f2d9faf81f8ba1154657a55331ce376ae173",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/plugin/vulnerability-reports"
+    },
+    "security/plugin/workbench": {
+      "files": [
+        "docs/security/plugin/workbench.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "3d499488edd0b977a6befa05b5b25428414d311d60856e173d16a4b340f129fb",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/plugin/workbench"
+    },
+    "security/scanner-imports": {
+      "files": [
+        "docs/security/scanner-imports.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "52eea0a9e59c116b55319681e4da2a8382ce1f001afac8df859d00daa9939ef6",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/scanner-imports"
+    },
+    "security/sdk": {
+      "files": [
+        "docs/security/sdk.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "fc83fd4c39e8d597c88b5ae4f7e64a3054bfd69ca3842c7a50cac130d6f0f74e",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/sdk"
+    },
+    "security/security-review": {
+      "files": [
+        "docs/security/security-review.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "898718e5b8d0155d0c024cbf7d63cf2a95d1bef8917d4c364e348103685d516c",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/security-review"
+    },
+    "security/setup": {
+      "files": [
+        "docs/security/setup.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "ed2e4f5e2b8d0ef97d34b2e7d40b5dbfa84d103f6c05e3da6c0e227551c31a14",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/setup"
+    },
+    "security/threat-model": {
+      "files": [
+        "docs/security/threat-model.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "5a518882c89e1a9c0fdd7b555273b4bef3ad4ea831135b5b55085c662937e795",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/security/threat-model"
+    },
+    "sign-in-with-chatgpt": {
+      "files": [
+        "docs/sign-in-with-chatgpt.md"
+      ],
+      "format": "md",
+      "language": "en",
+      "sha256": "79e83db13552bca14042a5634c70474a88eb9b3764b36ff986979508a5f3eace",
+      "source": "https://learn.chatgpt.com/docs/sign-in-with-chatgpt"
+    },
+    "sites": {
+      "files": [
+        "docs/sites.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "697e8c803c2eb9a212470acc99758d8107de48241ba45894f0367d9b3f84d6e2",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/sites"
+    },
+    "sites/creating-a-site": {
+      "files": [
+        "docs/sites/creating-a-site.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "3f4e406cda49f42bd575f562db998bec212e72289238fd4d63294896645aeadb",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/sites/creating-a-site"
+    },
+    "sites/data-and-connections": {
+      "files": [
+        "docs/sites/data-and-connections.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "a401ed77e3c7d4d72a1a5fcad3b5255176e39fa8a1bd0876783f0cf336b22ba9",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/sites/data-and-connections"
+    },
+    "sites/managing-a-site": {
+      "files": [
+        "docs/sites/managing-a-site.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "1b6c388ff609b49e5dcb55d4c4cfe41461a477a00bd2ea8734b11f0e25dd43db",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/sites/managing-a-site"
+    },
+    "sites/publishing-and-sharing": {
+      "files": [
+        "docs/sites/publishing-and-sharing.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "b025646dec1994d3af6eba096665ef418a71cc68f12d6a479058a5082383fbd3",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/sites/publishing-and-sharing"
+    },
+    "sites/usage-and-cost": {
+      "files": [
+        "docs/sites/usage-and-cost.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "d076d5b92768c1cbd859dcecdc7cf635c722a87765b2ba0f12ee55619e8ca5f1",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/sites/usage-and-cost"
+    },
+    "skills-and-plugins": {
+      "files": [
+        "docs/skills-and-plugins.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "6dac34f142614a43de17417fcb1154e72d02c5d76cbea0a078cad6f1ec8fe121",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/skills-and-plugins"
+    },
+    "space": {
+      "files": [
+        "docs/space.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "e8f97a1eda27833567d1b4d463d08f527b83b7bbac98532aad0ae7247482d3ce",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/space"
+    },
+    "space/agents": {
+      "files": [
+        "docs/space/agents.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "e071a9d3f6aaca6fca225a8f6823d0f1ecf5d4be3ef4b25cb59031db47c3575b",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/space/agents"
+    },
+    "space/collaboration": {
+      "files": [
+        "docs/space/collaboration.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "703d52d34ba6a9966aa893b106b6e4f5cdf9a39666c4365a2ad5c5891d68a81c",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/space/collaboration"
+    },
+    "space/getting-started": {
+      "files": [
+        "docs/space/getting-started.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "0cc94a8c88f16290b0fa81e57fd1d883e883dcf72a55bf5059b49627951cbe8c",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/space/getting-started"
+    },
+    "space/pages": {
+      "files": [
+        "docs/space/pages.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "e4a1d5dbb4062e64022b3544f9575faa15c4d40c40168a83ac915aad1970ef75",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/space/pages"
+    },
+    "third-party/github": {
+      "files": [
+        "docs/third-party/github.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "aa5a05df8d33b4ab1bb25e554ecf4df1ab0462ab84868d0d1a43e4af7baf4e91",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/third-party/github"
+    },
+    "third-party/gitlab": {
+      "files": [
+        "docs/third-party/gitlab.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "3f28598a3ed051131409d2779ee7bc930f6ff039cb5c9bdf3d42348c13612f4a",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/third-party/gitlab"
+    },
+    "third-party/linear": {
+      "files": [
+        "docs/third-party/linear.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "f711c38f6afa57ccb6a367fef22b388707cf1699e88b52aef7aa3721204a5246",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/third-party/linear"
+    },
+    "third-party/slack": {
+      "files": [
+        "docs/third-party/slack.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "3837b64672fbabf5ebeb808aa27730bab0b214ca5767f961da6dec4636faadea",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/third-party/slack"
+    },
+    "use-chatgpt-for-work": {
+      "files": [
+        "docs/use-chatgpt-for-work.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "42248e43375ce3f626f9aa709437051f22002095dcb4346d02e90621b0c42cd8",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/use-chatgpt-for-work"
+    },
+    "visualizations": {
+      "files": [
+        "docs/visualizations.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "8d45ca8744286316c00d568c7d815162634f5cdd44bca83c80937287b76ad095",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/visualizations"
+    },
+    "web": {
+      "files": [
+        "docs/web.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "8474ffb626ed63150ab4550dbdd45d64f9dc1e33b8306a43fb87e8ed8d9f50c6",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/web"
+    },
+    "web-search": {
+      "files": [
+        "docs/web-search.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "9f67fbd7c90534b28fe36f63ce10a5cee772b29046d77ea97bd3f73b301a2bb9",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/web-search"
+    },
+    "webmcp": {
+      "files": [
+        "docs/webmcp.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "70a35d2c1c0c0ee3ad0a7c7f77d3753696d89ce076401020eaa0e402fb53836a",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/webmcp"
+    },
+    "whats-new": {
+      "files": [
+        "docs/whats-new.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "1f25176d1ac80a84b6d1b985c7e6cb1225aa2a94cc781347031019b670fba1ba",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/whats-new"
+    },
+    "whats-new/chat-and-work": {
+      "files": [
+        "docs/whats-new/chat-and-work.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "0c532defdc10dbd4c882ed5a71823505c1a04b60e10991925883df14f2c2d16d",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/whats-new/chat-and-work"
+    },
+    "whats-new/devday-2026": {
+      "files": [
+        "docs/whats-new/devday-2026.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "72f833f775185b5459f4ac05bc4c2df7eec9d3f3165e90a726c99eda79902737",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/whats-new/devday-2026"
+    },
+    "whats-new/dots-october-28-2026": {
+      "files": [
+        "docs/whats-new/dots-october-28-2026.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "8d7f9c1f7c698f8dc48c6857788bad95afd6fc45d9d71a8eb440996dc91479a6",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/whats-new/dots-october-28-2026"
+    },
+    "whats-new/dots-october-9-2026": {
+      "files": [
+        "docs/whats-new/dots-october-9-2026.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "265b42d1787037666523f7209bc66473822cfa889e655b2a7d475e625241e67c",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/whats-new/dots-october-9-2026"
+    },
+    "whats-new/gpt-62-astra-sol": {
+      "files": [
+        "docs/whats-new/gpt-62-astra-sol.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "d938c4243da931fc8fc5d0756c40f65c691cbb7114508591ec427013c16a5c83",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/whats-new/gpt-62-astra-sol"
+    },
+    "whats-new/gpt-63-astra": {
+      "files": [
+        "docs/whats-new/gpt-63-astra.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "cd1e61ddd1a49afd4a14532b25f8171ee0b7a26b2bcbf258eb800fcf94ed21dc",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/whats-new/gpt-63-astra"
+    },
+    "whats-new/november-2-6-2026": {
+      "files": [
+        "docs/whats-new/november-2-6-2026.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "50bbe20c8625af2e770d86a2a7dcb810160efba2a24ba062b6a271b9a53138a3",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/whats-new/november-2-6-2026"
+    },
+    "whats-new/october-26-30-2026": {
+      "files": [
+        "docs/whats-new/october-26-30-2026.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "affa51d8a260bbd73540abc2be97c980f9cdb2417ad027bfddfdd1a4c668a0f9",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/whats-new/october-26-30-2026"
+    },
+    "whats-new/october-5-9-2026": {
+      "files": [
+        "docs/whats-new/october-5-9-2026.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "6d4232ab4c8f1bc86c436814ab66f463e895b7d17c5b18a8f2f982c87b576fc0",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/whats-new/october-5-9-2026"
+    },
+    "whats-new/september-28-october-2-2026": {
+      "files": [
+        "docs/whats-new/september-28-october-2-2026.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "7aeea51b38cd656a334ff2f710cc4ee7dd5ac898da14be3417b5a05682e9d2d2",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/whats-new/september-28-october-2-2026"
+    },
+    "windows/windows-app": {
+      "files": [
+        "docs/windows/windows-app.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "c8c1bcc27b407c7a2a77e6b764919a95cce8db8f07efd55db8b348f7981ccad7",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/windows/windows-app"
+    },
+    "windows/windows-sandbox": {
+      "files": [
+        "docs/windows/windows-sandbox.md"
+      ],
+      "format": "html",
+      "language": "zh",
+      "sha256": "6d0b41d12cc25bc4bdf5a657b8d104f02993cb749a813e633df17f4fba8f74ff",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/windows/windows-sandbox"
+    },
+    "windows/wsl": {
+      "files": [
+        "docs/windows/wsl.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "ad2c4c4a902c3a9908b2ade2ea4bbaf32321ba07571b636f25bfbcecfc25f4f5",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/windows/wsl"
+    },
+    "working-with-agents": {
+      "files": [
+        "docs/working-with-agents.md"
+      ],
+      "format": "md",
+      "language": "zh",
+      "sha256": "85000bfa0c364c901718da603b11c681d9a2d58eff2fb134f9b053ac70db2feb",
+      "source": "https://learn.chatgpt.com/zh-Hans/docs/working-with-agents"
+    }
   }
 }
