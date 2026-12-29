@@ -242,7 +242,7 @@ def index_headings(parts, names):
         for label in re.findall(r'<a (?:id|name)="([-\w]+)"', part):
             anchors.setdefault(label, (name, label))
         def heading(match):
-            label = match[2].strip()
+            label = LINK.sub(r"\2", match[2].strip()).replace("[", "【").replace("]", "】")
             token = re.sub(r"[^\w -]", "", label.lower()).replace(" ", "-")
             anchor = "section-" + str(len(anchors) + 1)
             if token in anchors:
@@ -269,7 +269,12 @@ def rewrite(s, current, source, files, anchors, pictures):
         if key == "developer-commands" and key not in files:
             key = "developer-commands?surface=cli"
         if key not in files:
-            return f"[{label}]({url})" if not urlsplit(href).scheme else m[0]
+            if key and key.endswith("/index") and key[:-6] in files:
+                key = key[:-6]
+            elif key and key.endswith((".json", ".yml", ".yaml")) and (ROOT / "docs" / key).is_file():
+                return f"[{label}]({relative(current, 'docs/' + key)})"
+            else:
+                return f"[{label}]({url})" if not urlsplit(href).scheme else m[0]
         target = files[key][0]
         fragment = unquote(urlsplit(url).fragment)
         address = anchors.get(key, {}).get(fragment)
@@ -300,27 +305,64 @@ def build():
     texts, meta, files, anchors, outlines, missing, stale = {}, {}, {}, {}, {}, {}, []
     urls = set()
     with ThreadPoolExecutor(max_workers=POOL) as pool:
-        for key, (body, record) in zip(keys, pool.map(download, keys)):
-            if not body:
-                old = previous.get(key)
-                if old and all((ROOT / f).exists() for f in old["files"]):
-                    files[key] = old["files"]
-                    meta[key] = old
-                    stale.append(key)
-                else:
-                    missing[key] = record["error"]
-                continue
-            parts = chunks(body)
-            first = filename(key)
-            names = [first] + [first[:-3] + f"--part-{n}.md" for n in range(2, len(parts)+1)]
-            texts[key], anchors[key], outlines[key] = index_headings(parts, names)
-            files[key] = names
-            meta[key] = dict(record, files=names, sha256=sha256(body.encode()).hexdigest())
-            for m in LINK.finditer(body):
-                if m[1]:
-                    url = image_url(m[3], record["source"])
-                    if url:
-                        urls.add(url)
+        batch = keys.copy()
+        extras = set()
+        downloads = set()
+        while batch:
+            found = {}
+            for key, (body, record) in zip(batch, pool.map(download, batch)):
+                if not body:
+                    old = previous.get(key)
+                    if old and all((ROOT / f).exists() for f in old["files"]):
+                        files[key] = old["files"]
+                        meta[key] = old
+                        stale.append(key)
+                    else:
+                        missing[key] = record["error"]
+                    continue
+                parts = chunks(body)
+                first = filename(key)
+                names = [first] + [first[:-3] + f"--part-{n}.md" for n in range(2, len(parts)+1)]
+                texts[key], anchors[key], outlines[key] = index_headings(parts, names)
+                files[key] = names
+                meta[key] = dict(record, files=names, sha256=sha256(body.encode()).hexdigest())
+                for m in LINK.finditer(body):
+                    if m[1]:
+                        url = image_url(m[3], record["source"])
+                        if url:
+                            urls.add(url)
+                for block in FENCES.split(body)[::2]:
+                    for image, label, href in LINK.findall(block):
+                        if image:
+                            continue
+                        other = normalize(urljoin(record["source"], href))
+                        if not other or other in titles:
+                            continue
+                        other = other.partition("?")[0]
+                        if other in titles or other in {"developer-commands", "llms.txt", "llms-full.txt"}:
+                            continue
+                        if other.endswith((".json", ".yaml", ".yml")):
+                            downloads.add(other)
+                        elif re.fullmatch(r"[-\w/]+", other):
+                            found.setdefault(other, label.strip() or other)
+            batch = sorted(found)
+            for other in batch:
+                titles[other] = found[other].replace("[", "【").replace("]", "】")
+                groups.setdefault("站内补充", {}).setdefault("从正文链接发现", []).append(other)
+            extras.update(batch)
+            if len(extras) > 150:
+                raise ValueError("Unexpectedly many new references")
+            keys.extend(batch)
+        for key in sorted(downloads):
+            try:
+                data = fetch(DOCS + "/" + key)
+                if key.endswith(".json"):
+                    json.loads(data)
+                elif data.lstrip().startswith("<"):
+                    raise ValueError("Expected a YAML file")
+                save("docs/" + key, data)
+            except Exception as exc:
+                print(f"Supplemental file unavailable: {key} {str(exc)[:120]}")
         if len(texts) < len(keys) * 0.8:
             raise RuntimeError("Too many incomplete pages. Keeping previous edition.")
         print(f"Collected {len(texts)} articles. Downloading {len(urls)} illustrations.", flush=True)
@@ -399,7 +441,7 @@ def build():
              "本手册为非官方整理。正文与配图来自 OpenAI，各篇末尾保留原始出处。交互控件转为静态内容，外部服务与视频需联网使用。"]
     save("README.md", "\n\n".join(parts))
     report = ["# 同步报告", "[首页](README.md) · [全书目录](CATALOG.md) · [逐篇来源和文件清单](state.json)",
-              stats, f"清单发现 {len(official)} 个地址，尝试 {len(keys)} 个，成功获取 {len(texts)} 篇，保留旧版 {len(stale)} 篇，未收录 {len(missing)} 个。",
+              stats, f"清单发现 {len(official)} 个地址，正文补充发现 {len(extras)} 个地址。尝试 {len(keys)} 个，成功获取 {len(texts)} 篇，保留旧版 {len(stale)} 篇，未收录 {len(missing)} 个。",
               "## 未收录", "\n".join(f"- {k} — {v}" for k, v in missing.items()) or "无",
               "## 保留旧版", "\n".join(f"- {k}" for k in stale) or "无",
               "## 英文版", "\n".join(f"- [{titles[k]}]({files[k][0]})" for k in order if meta[k]["language"] == "en") or "无",
