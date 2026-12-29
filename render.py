@@ -27,6 +27,11 @@ class Article(HTMLParser):
         if tag in {"script", "style", "nav", "noscript", "button", "svg", "footer", "template"}:
             self.skip = [tag, 1]
             return
+        if tag in {"span", "section", "h2", "h3", "h4", "h5", "h6"} and not self.link:
+            ident = a.get("id", "")
+            if re.fullmatch(r"[-\w]+", ident) and not self.pre and self.row is None:
+                if tag != "span" or not self.output or not self.output[-1].endswith("# "):
+                    self.emit(f'\n\n<a name="{ident}"></a>\n\n')
         if tag in ("p", "blockquote", "section", "details", "summary", "article"):
             self.emit("\n\n")
         elif re.fullmatch(r"h[1-6]", tag):
@@ -41,9 +46,8 @@ class Article(HTMLParser):
             self.inline = True
             self.emit("`")
         elif tag == "a":
-            self.link.append(a.get("href"))
-            if self.link[-1]:
-                self.emit("[")
+            buf = self.row if self.row is not None else self.output
+            self.link.append((a.get("href"), buf, len(buf)))
         elif tag == "img":
             src = a.get("src") or a.get("data-src")
             if src and not src.startswith("data:"):
@@ -80,9 +84,17 @@ class Article(HTMLParser):
             self.emit("`")
             self.inline = False
         elif tag == "a" and self.link:
-            href = self.link.pop()
+            href, buf, start = self.link.pop()
             if href:
-                self.emit(f"]({href})")
+                label = re.sub(r"\s+", " ", "".join(buf[start:])).strip()
+                del buf[start:]
+                images = re.findall(r"!\[[^\]]*\]\([^)]+\)", label)
+                label = re.sub(r"!\[[^\]]*\]\([^)]+\)", "", label).strip()
+                if images:
+                    buf.append(" ".join(images) + " ")
+                if label:
+                    label = label.replace("[", "【").replace("]", "】")
+                    buf.append(f"[{label}]({href}) ")
         elif tag in ("ul", "ol") and self.lists:
             self.lists.pop()
             self.emit("\n")
@@ -115,6 +127,6 @@ def render(html):
             parser.feed(region[1])
             parser.close()
             body = "".join(parser.output)
-            body = re.sub(r"(?m)^[-\d. ]+\n\n(?=\S)", "", body)
+            body = re.sub(r"(?m)^([ ]*(?:-|1\.)) +\n\n(?=\S)", r"\1 ", body)
             return re.sub(r"\n(?:[ \t]*\n)+", "\n\n", body).strip()
     raise ValueError("No article or main element")

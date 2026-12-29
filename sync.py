@@ -200,11 +200,30 @@ def image_url(href, source):
         return url
 
 
+def static_svg(data):
+    """Permit simple image files only. Skip executable or externally linked SVG."""
+    if b"<!ENTITY" in data.upper():
+        return False
+    root = ElementTree.fromstring(data)
+    if root.tag.rsplit("}", 1)[-1] != "svg":
+        return False
+    for node in root.iter():
+        if node.tag.rsplit("}", 1)[-1].lower() in {"script", "foreignobject", "iframe", "embed"}:
+            return False
+        for attr, value in node.attrib.items():
+            name = attr.rsplit("}", 1)[-1].lower()
+            if name.startswith("on") or (name in ("href", "src") and not value.startswith("#")):
+                return False
+    return True
+
+
 def download_image(url):
     try:
         data, mime = fetch(url, True)
         ext = {"image/webp": ".webp", "image/png": ".png", "image/jpeg": ".jpg",
                "image/gif": ".gif", "image/avif": ".avif"}.get(mime)
+        if mime == "image/svg+xml" and static_svg(data):
+            ext = ".svg"
         if ext and data:
             name = "docs/images/" + sha256(data).hexdigest()[:24] + ext
             path = ROOT / name
@@ -220,12 +239,14 @@ def download_image(url):
 def index_headings(parts, names):
     anchors, toc, result = {}, [], []
     for part, name in zip(parts, names):
+        for label in re.findall(r'<a (?:id|name)="([-\w]+)"', part):
+            anchors.setdefault(label, (name, label))
         def heading(match):
             label = match[2].strip()
             token = re.sub(r"[^\w -]", "", label.lower()).replace(" ", "-")
             anchor = "section-" + str(len(anchors) + 1)
             if token in anchors:
-                return match[0]
+                token += "-" + str(len(anchors))
             anchors[token] = (name, anchor)
             if match[1] == "##":
                 toc.append((label, name, anchor))
@@ -245,15 +266,16 @@ def rewrite(s, current, source, files, anchors, pictures):
         key = normalize(url)
         if key not in files and key:
             key = key.partition("?")[0]
+        if key == "developer-commands" and key not in files:
+            key = "developer-commands?surface=cli"
         if key not in files:
-            return f"[{label}]({url})" if href.startswith("/") else m[0]
+            return f"[{label}]({url})" if not urlsplit(href).scheme else m[0]
         target = files[key][0]
         fragment = unquote(urlsplit(url).fragment)
         address = anchors.get(key, {}).get(fragment)
         if address:
             target = address[0] + "#" + address[1]
-        elif fragment:
-            target += "#" + fragment.replace(" ", "-")
+
         return f"[{label}]({relative(current, target)})"
 
     return LINK.sub(replace, s)
@@ -364,7 +386,7 @@ def build():
              f"{intro}\n\n<!-- outline -->\n\n## [阅读本文](../{files[key][0]})\n\n" + "\n".join(links))
 
     zh = sum(info["language"] == "zh" for info in meta.values())
-    stats = f"**{len(files)} 篇正文** · {zh} 篇中文 · {len(files)-zh} 篇英文 · {sum(bool(v) for v in pictures.values())} 张配图"
+    stats = f"**{len(files)} 篇正文** · {zh} 篇中文 · {len(files)-zh} 篇英文 · {len(set(pictures.values()) - {None})} 张配图"
     print(stats, flush=True)
     parts = ["# ChatGPT 与 Codex 中文手册", stats,
              f"[从第一篇开始]({files[order[0]][0]})　·　[展开全书目录](CATALOG.md)　·　[同步报告](REPORT.md)",
@@ -382,6 +404,36 @@ def build():
               "## 保留旧版", "\n".join(f"- {k}" for k in stale) or "无",
               "## 英文版", "\n".join(f"- [{titles[k]}]({files[k][0]})" for k in order if meta[k]["language"] == "en") or "无",
               "## 未保存的图片", "\n".join(f"- {u}" for u, name in pictures.items() if not name) or "无"]
+    pages = set(f for _, f in all_names)
+    targets = set(re.findall(r"\]\((docs/[^)#]+\.md)\)", "\n\n".join(contents)))
+    if targets != {files[k][0] for k in order}:
+        raise ValueError("Catalog and manifest disagree")
+    checked = 0
+    unresolved = set()
+    for file in sorted(pages | {"README.md", "CATALOG.md"}):
+        text = (ROOT / file).read_text(encoding="utf-8")
+        if len(text.encode()) > 1_000_000:
+            print(f"Large article: {file} ({len(text.encode())} bytes)")
+        for block in FENCES.split(text)[::2]:
+            for m in LINK.finditer(block):
+                href = m[3]
+                url = urlsplit(href)
+                if url.scheme or url.netloc:
+                    if normalize(href) and "来源" not in m[2]:
+                        unresolved.add(href)
+                    continue
+                if not url.path:
+                    continue
+                dest = posixpath.normpath(posixpath.join(posixpath.dirname(file), url.path))
+                if not dest.startswith(("docs/", "guide/")) and dest not in {"README.md", "CATALOG.md", "REPORT.md"}:
+                    continue
+                if dest != "REPORT.md" and not (ROOT / dest).is_file():
+                    raise ValueError(f"Missing target {file} => {dest}")
+                checked += 1
+    report += ["## 目录和链接检查",
+               f"已核对 {len(targets)} 个目录入口、{len(pages)} 个正文文件和 {checked} 个相对文件链接。",
+               "## 尚未替换为仓库路径的 docs 链接",
+               "\n".join("- " + link for link in sorted(unresolved)) or "无"]
     save("REPORT.md", "\n\n".join(report))
     save("state.json", json.dumps({"pages": meta, "missing": missing}, ensure_ascii=False, indent=2, sort_keys=True))
 
