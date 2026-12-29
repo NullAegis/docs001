@@ -4189,8 +4189,8 @@ including required fields and allowed values.
 
 | Event           | When Daybreak sends it                                                                               | JSON Schema                                                      |
 | --------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `scan.finished` | A repository or commit scan ends.                                                                    | [Download schema](https://learn.chatgpt.com/docs/security/schemas/scan.finished.v1.json) |
-| `scan.updated`  | Findings change after a commit scan ends, for example, when validation finishes or severity changes. | [Download schema](https://learn.chatgpt.com/docs/security/schemas/scan.updated.v1.json)  |
+| `scan.finished` | A repository or commit scan ends.                                                                    | [Download schema](security/schemas/scan.finished.v1.json) |
+| `scan.updated`  | Findings change after a commit scan ends, for example, when validation finishes or severity changes. | [Download schema](security/schemas/scan.updated.v1.json)  |
 
 Both schemas use JSON Schema Draft 2020-12 and describe version 1 of the
 entire request body. See [example payloads](codex-manual--part-2.md#section-736) for requests
@@ -6281,7 +6281,7 @@ This example omits full scans and remediation.
 
 #### Adopt the production pipeline
 
-1. [Download the complete GitLab pipeline](https://learn.chatgpt.com/docs/security/cli/ci/gitlab.yml)
+1. [Download the complete GitLab pipeline](security/cli/ci/gitlab.yml)
    and save it as `.gitlab-ci.yml` in the repository root. If your repository
    already has a pipeline, merge the example's stages, hidden templates, and
    jobs into the existing file.
@@ -9187,7 +9187,7 @@ Security and privacy are foundational to user trust. Bake them into your plannin
 
 ### Codex Security
 
-Source: [Codex Security](https://learn.chatgpt.com/docs/security/index.md)
+Source: [Codex Security](security.md)
 
 Codex Security scans code for vulnerabilities and reports findings with supporting
 evidence. Run it in Daybreak Defense Factory, in Codex, from a terminal, or through

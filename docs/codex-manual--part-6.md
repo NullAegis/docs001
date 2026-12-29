@@ -1,6 +1,6 @@
 # Codex 手册（Markdown）（6/6）
 
-[全书目录](../CATALOG.md) · [上一章 · Codex 手册（Markdown）](codex-manual--part-5.md)
+[全书目录](../CATALOG.md) · [上一章 · Codex 手册（Markdown）](codex-manual--part-5.md) · [下一章 · 在 CI/CD 中维持 Codex 账号的登录状态（进阶）](auth/ci-cd-auth.md)
 
 <details>
 <summary>本章目录</summary>
@@ -4157,7 +4157,7 @@ is not an option on the runner, seed `auth.json` through secure storage, run
 Codex on the runner so Codex refreshes it in place, and persist the updated file
 between runs.
 
-See [Maintain Codex account auth in CI/CD (advanced)](https://learn.chatgpt.com/docs/auth/ci-cd-auth).
+See [Maintain Codex account auth in CI/CD (advanced)](auth/ci-cd-auth.md).
 
 <a name="section-2442"></a>
 
@@ -5305,7 +5305,7 @@ Use direct access when developers authenticate to the provider from their workst
 | Provider       | Setup guide                                                                                                                                         |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | OpenAI         | [Sign in with ChatGPT](auth.md#sign-in-with-chatgpt) for subscription access or [use an OpenAI API key](auth.md#sign-in-with-an-api-key).   |
-| Amazon Bedrock | [Configure Bedrock access](amazon-bedrock.md). For AWS GovCloud, use the [GovCloud deployment guide](https://learn.chatgpt.com/docs/enterprise/govcloud-configuration). |
+| Amazon Bedrock | [Configure Bedrock access](amazon-bedrock.md). For AWS GovCloud, use the [GovCloud deployment guide](enterprise/govcloud-configuration.md). |
 | Azure OpenAI   | [Configure the Azure endpoint and API key](config-file/config-advanced.md).                              |
 
 <a name="section-2493"></a>
@@ -18489,7 +18489,7 @@ Configure a direct cloud connection or an organization gateway, then choose whic
 
 - [Google Cloud](enterprise/connect-to-vertex-ai.md): Configure Codex CLI for the Vertex AI preview using your Google Cloud project and credentials.
 
-- [GovCloud deployment](https://learn.chatgpt.com/docs/enterprise/govcloud-configuration): Configure local Codex workflows with Amazon Bedrock in AWS GovCloud.
+- [GovCloud deployment](enterprise/govcloud-configuration.md): Configure local Codex workflows with Amazon Bedrock in AWS GovCloud.
 
 - [Connect to a gateway](enterprise/connect-to-a-gateway.md): Connect to your organization's model gateway with or without ChatGPT sign-in.
 
@@ -18569,7 +18569,7 @@ Review workspace security policies, governance, and audit controls.
 
 - [Prisma AIRS](enterprise/prisma-airs.md): Apply workspace-wide security policies to Codex prompts.
 
-- [HIPAA configuration](https://learn.chatgpt.com/docs/hipaa-configuration): Configure local runtime safeguards for workflows that may handle protected health information.
+- [HIPAA configuration](hipaa-configuration.md): Configure local runtime safeguards for workflows that may handle protected health information.
 
 - [Compliance API and audit events](enterprise/compliance-api.md): Export activity records for audit and investigation workflows.
 
@@ -20289,6 +20289,6 @@ If the binary isn't found, follow the [Codex CLI setup instructions](codex-manua
 
 ---
 
-[全书目录](../CATALOG.md) · [上一章 · Codex 手册（Markdown）](codex-manual--part-5.md)
+[全书目录](../CATALOG.md) · [上一章 · Codex 手册（Markdown）](codex-manual--part-5.md) · [下一章 · 在 CI/CD 中维持 Codex 账号的登录状态（进阶）](auth/ci-cd-auth.md)
 
 [OpenAI · 英文来源](https://learn.chatgpt.com/docs/codex-manual.md)

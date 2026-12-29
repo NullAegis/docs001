@@ -36,7 +36,7 @@ Codex 在每位开发者的工作站上运行。作为管理员，您可以选�
 | 提供商 | 配置指南 |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | OpenAI | [使用 ChatGPT 登录](../auth.md#sign-in-with-chatgpt)即可通过订阅访问 Codex，也可以[使用 OpenAI API 密钥](../auth.md#sign-in-with-an-api-key)访问。 |
-| Amazon Bedrock | [配置 Bedrock 访问权限](../amazon-bedrock.md)。如果使用 AWS GovCloud，请参阅 [GovCloud 部署指南](https://learn.chatgpt.com/zh-Hans/docs/enterprise/govcloud-configuration)。 |
+| Amazon Bedrock | [配置 Bedrock 访问权限](../amazon-bedrock.md)。如果使用 AWS GovCloud，请参阅 [GovCloud 部署指南](govcloud-configuration.md)。 |
 | Azure OpenAI | [配置 Azure 端点和 API 密钥](../config-file/config-advanced.md)。 |
 
 <a name="section-3"></a>

@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://developers.openai.com/codex/security/schemas/scan.updated.v1.json",
+  "title": "Daybreak scan.updated webhook (version 1)",
+  "description": "A snapshot of a terminal scan after a change. Daybreak currently sends updates only for commit scans.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "type",
+    "schema_version",
+    "occurred_at",
+    "workspace_id",
+    "is_test",
+    "data"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "type": { "type": "string", "const": "scan.updated" },
+    "schema_version": { "type": "integer", "const": 1 },
+    "occurred_at": { "type": "string", "format": "date-time" },
+    "workspace_id": { "type": "string" },
+    "is_test": { "type": "boolean" },
+    "data": {
+      "type": "object",
+      "required": ["scan_id", "repo_id", "status", "changed_sections"],
+      "properties": {
+        "scan_id": { "type": "string" },
+        "repo_id": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["finished", "failed", "cancelled"]
+        },
+        "changed_sections": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": { "type": "string", "enum": ["status", "findings"] }
+        },
+        "commit_hash": { "type": "string" },
+        "started_at": { "type": "string", "format": "date-time" },
+        "finished_at": { "type": "string", "format": "date-time" },
+        "findings_summary": { "$ref": "#/$defs/findingsSummary" }
+      },
+      "oneOf": [
+        {
+          "required": ["source"],
+          "properties": { "source": { "const": "repository_scan" } }
+        },
+        {
+          "required": ["source", "scan_configuration_id"],
+          "properties": {
+            "source": { "const": "commit_scan" },
+            "scan_configuration_id": { "type": "string" }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  },
+  "$defs": {
+    "findingsSummary": {
+      "description": "Scan-wide counts by severity. Current deliveries omit this summary.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "distribution"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "distribution": {
+          "type": "array",
+          "description": "Each criticality appears at most once. The counts must sum to total.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["criticality", "count"],
+            "properties": {
+              "criticality": {
+                "type": "string",
+                "enum": ["informational", "low", "medium", "high", "critical"]
+              },
+              "count": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "allOf": [
+            {
+              "contains": {
+                "type": "object",
+                "properties": { "criticality": { "const": "informational" } }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": { "criticality": { "const": "low" } }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": { "criticality": { "const": "medium" } }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": { "criticality": { "const": "high" } }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "type": "object",
+                "properties": { "criticality": { "const": "critical" } }
+              },
+              "minContains": 0,
+              "maxContains": 1
+            }
+          ]
+        }
+      }
+    }
+  }
+}

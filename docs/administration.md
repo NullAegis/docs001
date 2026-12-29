@@ -84,7 +84,7 @@
   -  [高级部署方案](enterprise/self-managed-overview.md)  
   -  [Amazon Bedrock](amazon-bedrock.md)  
   -  [Google Cloud](enterprise/connect-to-vertex-ai.md)  
-  -  [GovCloud 部署](https://learn.chatgpt.com/zh-Hans/docs/enterprise/govcloud-configuration)  
+  -  [GovCloud 部署](enterprise/govcloud-configuration.md)  
   -  [连接到网关](enterprise/connect-to-a-gateway.md)  
   -  [部署网关](enterprise/roll-out-a-gateway.md)   
 
@@ -136,7 +136,7 @@
   -  [智能体安全](enterprise/agent-security.md)  
   -  [dot 的使用安全与安全防护](enterprise/dots-security.md)  
   -  [Prisma AIRS](enterprise/prisma-airs.md)  
-  -  [HIPAA 配置](https://learn.chatgpt.com/zh-Hans/docs/hipaa-configuration)  
+  -  [HIPAA 配置](hipaa-configuration.md)  
   -  [合规 API 和审计事件](enterprise/compliance-api.md)
 
 ---

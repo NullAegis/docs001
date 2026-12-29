@@ -121,7 +121,7 @@ for examples and approval tradeoffs.
 Set `model` to one available to your signed-in account or workspace. See
 [model availability by plan](pricing.md) before using the example value.
 
-You can find the latest JSON schema for `config.toml` [here](https://learn.chatgpt.com/docs/config-schema.json).
+You can find the latest JSON schema for `config.toml` [here](config-schema.json).
 
 To get autocompletion and diagnostics when editing `config.toml` in VS Code or Cursor, you can install the [Even Better TOML](https://marketplace.visualstudio.com/items?itemName=tamasfe.even-better-toml) extension and add this line to the top of your `config.toml`:
 
@@ -2080,7 +2080,7 @@ docker cp ~/.codex/auth.json MY_CONTAINER:"$CONTAINER_HOME/.codex/auth.json"
 ```
 
 For a more advanced version of this same pattern on trusted CI/CD runners, see
-[Maintain Codex account auth in CI/CD (advanced)](https://learn.chatgpt.com/docs/auth/ci-cd-auth).
+[Maintain Codex account auth in CI/CD (advanced)](auth/ci-cd-auth.md).
 That guide explains how to let Codex refresh `auth.json` during normal runs and
 then keep the updated file for the next job. API keys are still the recommended
 default for automation.

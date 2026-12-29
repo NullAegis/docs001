@@ -1,6 +1,7 @@
 {
   "missing": {
-    "screenshot-review": "zh/md HTTP Error 404: Not Found / zh/html HTTP Error 404: Not Found / en/md HTTP Error 404: Not Found / en/html HTTP Error 404: Not Found"
+    "screenshot-review": "zh/md HTTP Error 404: Not Found / zh/html HTTP Error 404: Not Found / en/md HTTP Error 404: Not Found / en/html HTTP Error 404: Not Found",
+    "security/index": "zh/md HTTP Error 404: Not Found / zh/html HTTP Error 404: Not Found / en/md HTTP Error 404: Not Found / en/html HTTP Error 404: Not Found"
   },
   "pages": {
     "/": {
@@ -128,6 +129,15 @@
       "language": "zh",
       "sha256": "9cf1b0b25e6b8d57467a6c7acc8975aeae2a24b198f5882121435b2dd3a0531f",
       "source": "https://learn.chatgpt.com/zh-Hans/docs/auth"
+    },
+    "auth/ci-cd-auth": {
+      "files": [
+        "docs/auth/ci-cd-auth.md"
+      ],
+      "format": "md",
+      "language": "en",
+      "sha256": "958d015d4c95fa3429afbc038682f152d37320f575fef972161bb6a91bab1a0d",
+      "source": "https://learn.chatgpt.com/docs/auth/ci-cd-auth"
     },
     "automations": {
       "files": [
@@ -696,6 +706,15 @@
       "sha256": "278297f37047fadbc90fcae2b5f9f14e682452cf988dbe605e556810c987ebce",
       "source": "https://learn.chatgpt.com/zh-Hans/docs/enterprise/gateway-compatibility"
     },
+    "enterprise/govcloud-configuration": {
+      "files": [
+        "docs/enterprise/govcloud-configuration.md"
+      ],
+      "format": "html",
+      "language": "en",
+      "sha256": "2b86b98a7bc9773616426267709f77a4dcfbb9ecb6f95d165d794fd997477f6f",
+      "source": "https://learn.chatgpt.com/docs/enterprise/govcloud-configuration"
+    },
     "enterprise/governance": {
       "files": [
         "docs/enterprise/governance.md"
@@ -1074,6 +1093,15 @@
       "sha256": "9efc2c9d407cee2c74690f3361b6ce62958e13d6869b2539044d7ffd7d76c1be",
       "source": "https://learn.chatgpt.com/zh-Hans/docs/glossary"
     },
+    "hipaa-configuration": {
+      "files": [
+        "docs/hipaa-configuration.md"
+      ],
+      "format": "md",
+      "language": "en",
+      "sha256": "5e535304100d3370ae4e7ce81ea2bd95301d5504a1956eb8c9671585b72c3574",
+      "source": "https://learn.chatgpt.com/docs/hipaa-configuration"
+    },
     "hooks": {
       "files": [
         "docs/hooks.md"
@@ -1307,6 +1335,15 @@
       "language": "en",
       "sha256": "a7b56684db51c0a11970fb3bf4abce07813697317267adf40863bae8ebb02561",
       "source": "https://learn.chatgpt.com/docs/reference/settings"
+    },
+    "reference/slash-commands": {
+      "files": [
+        "docs/reference/slash-commands.md"
+      ],
+      "format": "md",
+      "language": "en",
+      "sha256": "e0b214efbc91c236b043751d7878f109674072ef498b1a65c1bd8632522f4de9",
+      "source": "https://learn.chatgpt.com/docs/reference/slash-commands"
     },
     "reference/troubleshooting": {
       "files": [

@@ -368,3 +368,16 @@
 - [Codex 手册（Markdown）](docs/codex-manual.md) · 英文
 
 [返回首页](README.md)
+
+<a name="vol-11"></a>
+
+## 11　站内补充
+
+### 从正文链接发现
+
+- [在 CI/CD 中维持 Codex 账号的登录状态（进阶）](docs/auth/ci-cd-auth.md) · 英文
+- [GovCloud 部署](docs/enterprise/govcloud-configuration.md) · 英文
+- [HIPAA 配置](docs/hipaa-configuration.md) · 英文
+- [应用中的斜杠命令](docs/reference/slash-commands.md) · 英文
+
+[返回首页](README.md)

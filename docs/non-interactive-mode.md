@@ -191,7 +191,7 @@ API 密钥更容易配置和轮换，因此是自动化场景的默认选择。�
 
 请勿在公开或开源的代码仓库中使用此工作流。如果无法在运行器上使用 `codex login`，请从安全存储中取出 `auth.json` 并将其放到运行器上，再在该运行器上运行 Codex，让 Codex 就地刷新文件。请保留更新后的文件，供后续运行使用。
 
-请参阅[在 CI/CD 中维护 Codex 账号的身份验证信息（进阶）](https://learn.chatgpt.com/zh-Hans/docs/auth/ci-cd-auth)。
+请参阅[在 CI/CD 中维护 Codex 账号的身份验证信息（进阶）](auth/ci-cd-auth.md)。
 
 <a name="section-8"></a>
 

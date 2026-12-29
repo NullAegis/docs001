@@ -11,7 +11,7 @@
 - [配置和状态的存储位置](#section-47)
 - [项目配置文件（`.codex/config.toml`）](#section-48)
 - [钩子](#section-49)
-- [智能体角色（`[agents]`，位于 `config.toml` 中）](#section-50)
+- [智能体角色（`【agents】`，位于 `config.toml` 中）](#section-50)
 - [项目根目录检测](#section-51)
 - [自定义模型提供商](#section-52)
 - [OSS 模式（本地提供商）](#section-55)

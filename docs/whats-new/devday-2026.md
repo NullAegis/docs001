@@ -13,7 +13,7 @@
 
 </details>
 
-[返回最新动态](../whats-new.md)
+[返回最新动态](../whats-new.md#section-31)
 
 2026 年 9 月 29 日
 

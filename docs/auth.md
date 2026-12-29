@@ -337,7 +337,7 @@ docker exec MY_CONTAINER mkdir -p "$CONTAINER_HOME/.codex"
 docker cp ~/.codex/auth.json MY_CONTAINER:"$CONTAINER_HOME/.codex/auth.json"
 ```
 
-要在受信任的 CI/CD 运行器上使用这一方法，请参阅[在 CI/CD 中维持 Codex 账号的登录状态（进阶）](https://learn.chatgpt.com/zh-Hans/docs/auth/ci-cd-auth)。该指南介绍了如何让 Codex 在正常运行期间刷新 `auth.json`，并保存更新后的文件供下一个作业使用。对于自动化流程，仍建议默认使用 API 密钥。
+要在受信任的 CI/CD 运行器上使用这一方法，请参阅[在 CI/CD 中维持 Codex 账号的登录状态（进阶）](auth/ci-cd-auth.md)。该指南介绍了如何让 Codex 在正常运行期间刷新 `auth.json`，并保存更新后的文件供下一个作业使用。对于自动化流程，仍建议默认使用 API 密钥。
 
 <a name="section-27"></a>
 

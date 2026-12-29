@@ -1,0 +1,302 @@
+# HIPAA 配置
+
+[全书目录](../CATALOG.md) · [上一章 · GovCloud 部署](enterprise/govcloud-configuration.md) · [下一章 · 应用中的斜杠命令](reference/slash-commands.md)
+
+<details>
+<summary>本章目录</summary>
+
+- [Who this guide is for](#section-9)
+- [Scope](#section-10)
+- [Overview](#section-11)
+- [Shared responsibility](#section-12)
+- [OpenAI security program](#section-13)
+- [Sign-in and workspace access](#section-14)
+- [Your responsibilities](#section-15)
+- [Configure workspace access and permissions](#section-16)
+- [Review plugins and connectors](#section-17)
+- [Configure managed requirements and defaults](#section-18)
+- [Practical rollout steps](#section-22)
+- [References](#section-23)
+
+</details>
+
+<a id="whos-this-for"></a>
+
+<a name="section-9"></a>
+
+## Who this guide is for
+
+This guide helps IT administrators and compliance professionals configure local workflows that may handle protected health information (PHI). These workflows can be orchestrated from the desktop or the cloud.
+
+<a name="section-10"></a>
+
+## Scope
+
+Before using Codex or ChatGPT Work with PHI, confirm that you use a [HIPAA-eligible product](https://help.openai.com/en/articles/20001069-hipaa-eligible-products-and-functionality), have an applicable OpenAI Business Associate Agreement (BAA), and have the required product and workspace permissions.
+
+OpenAI's BAA applies to OpenAI's processing of PHI through eligible services. The BAA does not extend to execution on customer-managed devices. Your organization is responsible for securing and managing the local execution environment. This includes workstations, source repositories, local data retention, local Model Context Protocol (MCP) servers, browser and computer use, desktop applications, and connected third-party services.
+
+This guide explains how to use workspace settings and `requirements.toml` to configure local execution in accordance with your organization's HIPAA requirements.
+
+The following environments support local execution.
+
+- ChatGPT Work in the desktop app
+- Codex in the desktop app, IDE extension, and CLI
+- ChatGPT Work in the cloud with local computer access enabled
+
+Workflows that execute entirely in OpenAI-hosted environments are outside the scope of this guide. Codex Cloud and ChatGPT Work support [HIPAA-eligible](https://help.openai.com/en/articles/20001069-hipaa-eligible-products-and-functionality) functionality under an applicable BAA. Coverage depends on the workspace and functionality used. Cloud execution uses separate runtime controls. Local device policies, mobile device management (MDM) settings, and local network restrictions do not automatically apply to hosted environments.
+
+<a name="section-11"></a>
+
+## Overview
+
+Use [workspace settings and permissions](enterprise/roles-and-workspace-permissions.md) to restrict access to products, execution environments, and cloud capabilities to authorized users. Configure [application and plugin controls](enterprise/apps-and-connectors.md) to restrict available applications, permitted connections, and application actions, where supported. Within connected third-party services, limit the data and resources that agents can access or share. These controls govern access to capabilities across local and cloud workflows.
+
+Set [managed requirements using `requirements.toml`](enterprise/managed-configuration.md) to restrict network destinations, filesystem access, third-party integrations, browser and computer use, command execution, and telemetry, where supported. You can configure supported requirements centrally through [Agent Security in the Admin Console](enterprise/agent-security.md) without deploying a local configuration file. Separately, configure [device-managed authentication requirements](enterprise/managed-configuration.md) to restrict Codex authentication to approved sign-in methods and workspaces. Verify that each client and execution environment enforces the intended restrictions.
+
+When ChatGPT Work coordinates a task in the cloud and runs steps on a connected computer, verify that managed policy is enabled. In [Agent Security](enterprise/agent-security.md), configure approval policies and web search modes under **Global**. The cloud coordinator doesn't read these settings from the device.
+
+You can also set baseline filesystem and network restrictions under **Global**. For steps that run on the connected computer, use **Local** overrides or device-managed requirements as needed. Verify which restrictions the computer enforces separately from those that apply to cloud coordination.
+
+For a complete list of supported settings and configuration options, see the [`requirements.toml` configuration reference](config-file/config-reference.md#requirementstoml).
+
+This guide isn't legal advice. If you're a covered entity or business
+  associate, review the final configuration against your HIPAA policies, risk
+  analysis, BAA inventory, endpoint controls, and data-flow documentation.
+
+<a name="section-12"></a>
+
+## Shared responsibility
+
+ChatGPT Enterprise stores inputs and outputs in the OpenAI cloud. Your users' workstations also keep local files and working data used in these workflows. Inputs, such as prompts and files, are sent to OpenAI for processing, and outputs are returned to users. When users sign in to Codex with ChatGPT, OpenAI keeps audit records for up to 30 days so you can retrieve them through the [Compliance API](enterprise/compliance-api.md). OpenAI doesn't train on ChatGPT Enterprise data or Codex data.
+
+Your local configuration doesn't change OpenAI's BAA obligations. Configure each workflow in accordance with your organization's policies for handling PHI.
+
+<a name="section-13"></a>
+
+## OpenAI security program
+
+OpenAI maintains an enterprise security program designed to protect the data processed by OpenAI services and to support regulated organizations in meeting their compliance obligations. Learn more about OpenAI's security program on the [Trust Portal](https://trust.openai.com).
+
+OpenAI deploys an **Enterprise Risk Management** program and a formal risk governance structure that includes reporting to board committees. Product assurance activities help ensure product launches preserve safeguards such as encryption, least-privilege access, and granular logging to support HIPAA compliance. Product risk assessments, control monitoring, and compliance reviews help identify reasonably anticipated risks to your data, evaluate the effectiveness of safeguards, and support continuous improvement of controls used by ChatGPT Enterprise, the API platform, and services used in these workflows.
+
+**Secure development and CI/CD safeguards** help reduce the risk that changes to the OpenAI services used in these workflows introduce unauthorized access, data leakage, or integrity issues. These safeguards include controlled source access, peer review, automated testing, security checks in build and deployment workflows, secret-handling controls, and monitored deployment processes.
+
+**OpenAI's vulnerability management program** includes continuous scans, dependency and infrastructure reviews, severity-based triage, remediation tracking, and validation of fixes. OpenAI also uses internal and external red teams, independent security testing, and responsible-disclosure channels to identify and address security weaknesses before they can affect your data.
+
+**Data protection controls** include encryption of your data in transit and at rest, identity and access controls, role-based administration, logging, and retention controls that follow the applicable ChatGPT Enterprise or API organization settings.
+
+<a id="codex-sign-in"></a>
+
+<a name="section-14"></a>
+
+## Sign-in and workspace access
+
+For workflows authenticated through ChatGPT, confirm that the account is HIPAA-eligible, the applicable OpenAI BAA is in place, and the required product and workspace permissions are enabled.
+
+When you run Codex locally with OpenAI models, you can sign in with ChatGPT for subscription access or use an API key for usage-based access. For API key sign-in, the BAA covers data processed by OpenAI only if the agreement includes API Services with Modified Retention as an Eligible Service. OpenAI must also provision the API organization with Modified Retention unless it specifies otherwise. See [HIPAA eligible products and functionality](https://help.openai.com/en/articles/20001069-hipaa-eligible-products-and-functionality) for more information.
+
+For Codex with ChatGPT sign-in, usage follows the user's ChatGPT workspace permissions, role-based access control (RBAC), and ChatGPT Enterprise retention and residency settings. For Codex with API key sign-in, usage follows the OpenAI API organization's retention, data-sharing, and administrative settings rather than the ChatGPT workspace settings. API key sign-in is commonly used for programmatic Codex CLI workflows, such as trusted CI/CD jobs, but you shouldn't expose API keys in public or untrusted execution environments.
+
+<a name="section-15"></a>
+
+## Your responsibilities
+
+You remain responsible for the workstations used for these workflows. Complete your own risk analysis for local use, including controls such as workstation configuration, operating system security, disk encryption, malware protection, device management, patching, user access, secure credential storage, and local retention.
+
+You decide who can run these workflows, which sign-in methods and workspaces they can access, which repositories and folders can contain PHI, and whether external services may be used.
+
+You control access to third-party services such as Microsoft SharePoint, Google Drive, and GitHub. Before enabling a browser destination, plugin, connector, or MCP server that can share PHI with a third party, confirm that your organization has approved the service for PHI and has a BAA with that third party.
+
+<a id="enable-codex"></a>
+
+<a id="enable-access"></a>
+
+<a id="configure-role-based-access-control"></a>
+
+<a name="section-16"></a>
+
+## Configure workspace access and permissions
+
+Follow the [admin rollout guide](enterprise/admin-setup.md) to enable approved local capabilities for the intended users and groups. Confirm that your BAA covers the [HIPAA-eligible product](https://help.openai.com/en/articles/20001069-hipaa-eligible-products-and-functionality) you plan to use.
+
+Use RBAC to tailor permissions to each group's needs. For example, you can apply stricter controls to users who handle PHI. On the [ChatGPT admin permissions and roles page](https://chatgpt.com/admin/permissions), create groups and assign each group the permissions it needs.
+
+<a id="review-apps-and-plugins"></a>
+
+<a name="section-17"></a>
+
+## Review plugins and connectors
+
+The ChatGPT desktop app and Codex CLI support plugins for local workflows. Plugins aren't available in the IDE extension. Plugins can include connectors and skills. Connectors let you exchange data with third-party services. Before enabling a connector, review the third-party requirements in [Your responsibilities](hipaa-configuration.md#section-15).
+
+Skills are instructions that operate within the configured policies. Review skills as you would any other script to make sure they're fit for purpose.
+
+Workspace administrators must make the plugin available through plugin controls and enable its connectors separately. Configure connector access in [connector settings](https://chatgpt.com/admin/ca).
+
+<a name="section-18"></a>
+
+## Configure managed requirements and defaults
+
+Managed requirements set constraints that users can't override. In [Agent Security](enterprise/agent-security.md), use the available controls or the TOML editor to configure cloud-managed requirements.
+
+For local execution, the following sources appear in order from lowest to highest priority.
+
+1. System `requirements.toml`
+2. Cloud-managed requirements
+3. Legacy `managed_config.toml` requirements
+4. macOS MDM requirements
+
+Higher-precedence layers override ordinary scalar and list values. Some requirements have field-specific merge rules.
+
+To restrict Codex workflows that handle PHI to an approved ChatGPT workspace, deploy both `allowed_login_methods = ["chatgpt"]` and `allowed_chatgpt_workspaces = ["<workspace-id>"]` through the system `requirements.toml` file or macOS MDM. Cloud-managed requirements ignore both settings, and workspace restrictions alone don't block API key sign-in. For Codex API key workflows, use the system file or macOS MDM because these workflows don't receive cloud-managed workspace requirements.
+
+Legacy managed defaults (`managed_config.toml`) set the initial configuration for a supported local client. Users can change those settings during a session. The client reapplies the defaults the next time it starts. Use defaults to standardize preferences such as the model or permission profile. Put any setting you need to enforce for PHI workflows in managed requirements.
+
+For legacy managed defaults, macOS MDM managed preferences have the highest precedence, followed by system `managed_config.toml` and then the user's local `config.toml`.
+
+The table summarizes selected settings for local execution. Support varies by product, client version, and execution environment. Use the resources in [References](hipaa-configuration.md#section-23) to confirm which settings apply to your deployment.
+
+| Configuration tool                                                                                               | Available settings                                                                                             | Explanation                                                                       |
+| ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| [Sign-in method](auth.md)                                                                                    | ChatGPT sign-in; Codex API key sign-in only with BAA-covered API Services with Modified Retention.             | Determines whether ChatGPT workspace controls or API organization controls apply. |
+| [Approval policy](agent-approvals-security.md)                                    | `allowed_approval_policies`: `"on-request"`, `"untrusted"`, `"never"`, and inline-table `granular`<sup>1</sup> | Controls when approval is required.                                               |
+| [Approval reviewer](enterprise/managed-configuration.md#configure-automatic-review-policy)                   | `allowed_approvals_reviewers = ["user", "auto_review"]`                                                        | Controls how sandbox boundary approvals are routed.                               |
+| [Permission profiles](enterprise/managed-configuration.md)<sup>2</sup> | `default_permissions = ":workspace"`<br />Allow only `:read-only` and `:workspace`.                            | This policy allows read-only and workspace access, but not full access.           |
+| [Web search](config-file/config-basic.md)                                                    | `allowed_web_search_modes = ["cached", "indexed", "live", "disabled"]`                                         | Configures web search availability.                                               |
+| [Browser and computer-use features](enterprise/managed-configuration.md)                   | `true` or `false`                                                                                              | Configures surface-specific features.                                             |
+| [MCP servers](extend/mcp.md)                                                                                        | Leave `[mcp_servers]` empty by default; allowlist only exact, approved servers.                                | Disables local MCP services by default. Add only approved servers or connectors.  |
+
+1. The `"granular"` value allows administrators to permit granular approval policies. In `allowed_approval_policies`, encode it as an inline table that defines every approval category:
+
+```toml
+   allowed_approval_policies = [
+     "on-request",
+     "untrusted",
+     "never",
+     { granular = { sandbox_approval = true, rules = true, mcp_elicitations = true, request_permissions = true, skill_approval = true } },
+   ]
+```
+
+   To select a granular policy in `config.toml`, configure `approval_policy` with the same inline-table shape. When a category is `false`, the local client rejects those requests instead of asking for approval.
+
+2. Permission-profile allowlists require Codex 0.138.0 or later. To enforce the restriction in the table, include the complete allowlist in `requirements.toml`:
+
+```toml
+   default_permissions = ":workspace"
+
+   [allowed_permission_profiles]
+   ":read-only" = true
+   ":workspace" = true
+```
+
+   When `[allowed_permission_profiles]` is present, omitted profiles are denied. Omitting `:danger-full-access` therefore prevents users from selecting full access.
+
+Keep `untrusted` in `allowed_approval_policies` to preserve the stricter
+approval policy Codex derives for projects with `trust_level = "untrusted"`.
+Don't set `approval_policy = "untrusted"` directly; Codex and ChatGPT no longer
+support that setting. See [Migrate from the retired `untrusted` approval
+policy](https://learn.chatgpt.com/docs/agent-approvals-security#migrate-from-the-retired-untrusted-approval-policy).
+
+<a id="example-1-enable-the-google-drive-app"></a>
+
+<a id="example-1-enable-the-google-drive-plugin"></a>
+
+<a name="section-19"></a>
+
+### Example 1: Configure the Google Drive connector
+
+Enable Google Drive only for an approved group after confirming its data flow, OAuth scopes, access controls, and applicable third-party BAA requirements. OpenAI's BAA governs OpenAI's handling of PHI; it doesn't automatically cover Google as a recipient or holder of PHI.
+
+This workspace-managed connector requires ChatGPT sign-in and isn't available with API key authentication.
+
+Connector settings use the `apps` configuration key. This example sets local defaults for the Google Drive connector. Replace `<approved-google-drive-app-id>` with the exact app ID from your approved installation; a display name or guessed ID won't apply the configuration.
+
+```toml
+# Example config.toml change for a group approved to use
+# the Google Drive connector with PHI, after legal and security review.
+[features]
+apps = true
+[apps."<approved-google-drive-app-id>"]
+enabled = true
+destructive_enabled = false
+default_tools_approval_mode = "prompt"
+```
+
+These defaults block connector tools marked as destructive and prompt for approval for other tools. Users can override the defaults at the app or tool level. Use workspace and RBAC controls to restrict access, and use managed requirements to disable an app or require approval for specific approved tools. Review Google Workspace audit logs for connector activity where available.
+
+<a name="section-20"></a>
+
+### Example 2: Use GitHub locally
+
+This example applies to Git and the GitHub CLI on a developer's workstation. If repositories, issues, pull requests, or comments might contain PHI, confirm that your organization has approved the GitHub environment for PHI before granting access.
+
+```toml
+# Example requirements.toml addition for local GitHub use.
+# Keep local repository actions reviewable.
+[rules]
+prefix_rules = [
+  { pattern = [{ token = "git" }, { any_of = ["push", "commit"] }], decision = "prompt", justification = "Require review before changing repository history." },
+  { pattern = [{ token = "gh" }], decision = "prompt", justification = "Require review before using GitHub CLI." },
+]
+```
+
+These rules request approval when Codex attempts to run `git push`, `git commit`, or `gh` commands outside the sandbox.
+
+<a name="section-21"></a>
+
+### Optional: Use a vetted GitHub MCP server
+
+If your team uses a GitHub MCP server instead of only local Git commands, allowlist the exact approved server identity and restrict tools to the smallest approved set.
+
+```toml
+# Optional: allow a vetted GitHub MCP server.
+# Use the exact approved server identity for your environment.
+# requirements.toml
+[mcp_servers.github]
+identity = { url = "https://github-mcp.example.com/mcp" }
+# config.toml
+[mcp_servers.github]
+url = "https://github-mcp.example.com/mcp"
+enabled = true
+default_tools_approval_mode = "prompt"
+enabled_tools = ["<approved-read-tools>", "<approved-pr-tools>"]
+```
+
+<a name="section-22"></a>
+
+## Practical rollout steps
+
+1. **Select approved sign-in methods.** Choose a method for each client and workspace. For Codex, decide whether to use ChatGPT sign-in, API keys, or both for separate workflows. See [Codex authentication](auth.md).
+2. **Check your OpenAI BAA.** Verify that the agreement covers the [HIPAA-eligible product](https://help.openai.com/en/articles/20001069-hipaa-eligible-products-and-functionality) you plan to use. For Codex API key workflows, confirm that the agreement includes API Services with Modified Retention as an Eligible Service. Verify that OpenAI has provisioned your API organization with Modified Retention unless OpenAI specifies otherwise.
+3. **Enable approved features and define RBAC groups.** Use the [admin rollout guide](enterprise/admin-setup.md) to grant access to the intended users and groups. Review permissions for local workflows separately from cloud access, and limit administrator access to the people who need it.
+4. **Deploy managed requirements and set defaults.** Configure permission profiles, feature pins, command rules, and MCP allowlists where supported. Use managed defaults only for settings users can change.
+   - **Cloud coordination.** For ChatGPT Work tasks coordinated in the cloud with [local computer access](enterprise/cloud-local-access.md), verify that managed policy is enabled. In [Agent Security](enterprise/agent-security.md), open **Global** and configure **Allowed approval policies** and **Allowed web search modes**. Verify that the cloud coordinator enforces both settings.
+   - **Local execution.** Set baseline filesystem and network restrictions under **Global**. Review any **Local** overrides and device-managed requirements. Separately test which files and network destinations the agent can access on the connected computer.
+   - **Codex authentication.** Use the system `requirements.toml` file or macOS MDM to restrict sign-in methods and workspaces and to enforce requirements for Codex API key workflows.
+5. **Train users on approvals and sandbox boundaries.** Use [Agent approvals and security](agent-approvals-security.md) to explain which actions can run inside the sandbox, when approval is required, and why users should review network, file-transfer, repository-write, and third-party connector actions.
+6. **Review third-party access to PHI.** Before enabling plugins, connectors, browser destinations, or MCP servers, confirm that your organization has approved each third party that may receive PHI and has an appropriate BAA with that party.
+7. **Track, review, and refresh the deployment.** Use Compliance API exports, workspace analytics, endpoint logs, plugin and connected-service audit logs, and repository audit logs to confirm that the deployed configuration remains consistent with your internal policies.
+
+<a name="section-23"></a>
+
+## References
+
+- [Codex authentication](auth.md)
+- [Config basics](config-file/config-basic.md)
+- [Admin rollout guide](enterprise/admin-setup.md)
+- Read [Managed configuration](enterprise/managed-configuration.md)
+- [Agent approvals and security](agent-approvals-security.md)
+- [Codex Model Context Protocol](extend/mcp.md)
+- [Codex governance](enterprise/governance.md)
+- [Codex permissions](permissions.md)
+- Check [HIPAA eligible products and functionality](https://help.openai.com/en/articles/20001069-hipaa-eligible-products-and-functionality)
+- Learn about [ChatGPT for Clinicians](https://help.openai.com/en/articles/20001202-chatgpt-for-clinicians)
+- Review the [Business Associate Agreement for OpenAI API services](https://help.openai.com/en/articles/8660679-how-can-i-get-a-business-associate-agreement-baa-with-openai)
+- Read the [Codex Security Whitepaper](https://app.safebase.io/portal?itemUid=382f924d-54f3-43a8-a9df-c39e6c959958&source=search)
+
+---
+
+[全书目录](../CATALOG.md) · [上一章 · GovCloud 部署](enterprise/govcloud-configuration.md) · [下一章 · 应用中的斜杠命令](reference/slash-commands.md)
+
+[OpenAI · 英文来源](https://learn.chatgpt.com/docs/hipaa-configuration)

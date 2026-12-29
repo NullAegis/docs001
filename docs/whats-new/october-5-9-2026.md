@@ -5,7 +5,7 @@
 <details>
 <summary>本章目录</summary>
 
-- [[在 ChatGPT 移动应用中创建您的 dot](https://learn.chatgpt.com/zh-Hans/docs/whats-new/dots-october-9-2026)](#section-1)
+- [在 ChatGPT 移动应用中创建您的 dot](#section-1)
 - [在极速模式下使用 GPT-6.1 Sol](#section-2)
 
 </details>

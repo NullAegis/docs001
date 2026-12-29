@@ -24,8 +24,8 @@
 
 | 事件 | Daybreak 的发送时机 | JSON 模式 |
 | --- | --- | --- |
-| `scan.finished` | 代码仓库扫描或提交扫描结束时。 | [下载模式](https://learn.chatgpt.com/docs/security/schemas/scan.finished.v1.json) |
-| `scan.updated` | 提交扫描结束后，扫描结果发生变化时，例如验证完成或严重程度发生变化时。 | [下载模式](https://learn.chatgpt.com/docs/security/schemas/scan.updated.v1.json) |
+| `scan.finished` | 代码仓库扫描或提交扫描结束时。 | [下载模式](schemas/scan.finished.v1.json) |
+| `scan.updated` | 提交扫描结束后，扫描结果发生变化时，例如验证完成或严重程度发生变化时。 | [下载模式](schemas/scan.updated.v1.json) |
 
 这两个模式都遵循 JSON 模式规范 Draft 2020-12，描述的是第 1 版请求体的完整格式。有关端点可能收到的请求，请参阅[载荷示例](notifications.md#section-4)。
 

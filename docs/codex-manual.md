@@ -425,7 +425,7 @@ Find commands and settings for the ChatGPT desktop app.
 
 - [Commands](reference/commands.md): Use app commands, keyboard shortcuts, and deep links.
 
-- [Slash commands](https://learn.chatgpt.com/docs/reference/slash-commands): Use shortcuts for common interactive actions.
+- [Slash commands](reference/slash-commands.md): Use shortcuts for common interactive actions.
 
 - [Settings](reference/settings.md): Configure ChatGPT desktop app preferences.
 

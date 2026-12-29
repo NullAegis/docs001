@@ -136,7 +136,7 @@ codex-security-gate:
 
 ## 采用生产流水线
 
-1. [下载完整的 GitLab 流水线配置](https://learn.chatgpt.com/docs/security/cli/ci/gitlab.yml)，并将其保存为代码仓库根目录下的 `.gitlab-ci.yml`。如果代码仓库已有流水线，请将示例中的阶段、隐藏模板和作业合并到现有文件中。
+1. [下载完整的 GitLab 流水线配置](gitlab.yml)，并将其保存为代码仓库根目录下的 `.gitlab-ci.yml`。如果代码仓库已有流水线，请将示例中的阶段、隐藏模板和作业合并到现有文件中。
 2. 保留现有的构建、测试和部署阶段。如果项目使用 `workflow: rules`，请确认规则允许您希望扫描的事件触发流水线。
 
 本示例新增了 `security_scan`、`security_remediation`、`security_publish` 和 `security_gate` 阶段。如果只需要扫描报告，只需配置 `CODEX_SECURITY_API_KEY`。

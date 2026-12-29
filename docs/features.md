@@ -117,7 +117,7 @@
  参考资料   查找 ChatGPT 桌面应用的命令和设置。   
 
   -  [命令](reference/commands.md)  
-  -  [斜杠命令](https://learn.chatgpt.com/zh-Hans/docs/reference/slash-commands)  
+  -  [斜杠命令](reference/slash-commands.md)  
   -  [设置](reference/settings.md)  
   -  [故障排查](reference/troubleshooting.md)
 

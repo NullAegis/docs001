@@ -1312,7 +1312,7 @@ branch names, so you can search for a phrase from the chat or a branch such as
 Use **Find in chat** after opening a chat to find text within it. It doesn't
 search across other chats.
 
-For actions that start with `/`, see [Slash commands](https://learn.chatgpt.com/docs/reference/slash-commands).
+For actions that start with `/`, see [Slash commands](reference/slash-commands.md).
 
 <a name="section-1185"></a>
 
@@ -1518,7 +1518,7 @@ to do nothing.
 
 - [Features](features.md)
 - [Settings](reference/settings.md)
-- [Slash commands](https://learn.chatgpt.com/docs/reference/slash-commands)
+- [Slash commands](reference/slash-commands.md)
 
 <a name="section-1198"></a>
 

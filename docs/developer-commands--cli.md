@@ -36,7 +36,7 @@ ChatGPT 网页版的编辑器有自己的命令菜单。输入 `/` 即可查看�
 
 通用[命令](reference/commands.md) 页面介绍应用导航、聊天快捷键、键盘快捷键自定义，以及用于打开聊天、设置、技能、计划任务、插件和宠物的深层链接。
 
-[斜杠命令](https://learn.chatgpt.com/zh-Hans/docs/reference/slash-commands) 页面介绍应用编辑器中可用的命令，包括 `/feedback`、`/goal`、`/init`、`/mcp`、`/plan`、`/review` 和 `/status`。
+[斜杠命令](reference/slash-commands.md) 页面介绍应用编辑器中可用的命令，包括 `/feedback`、`/goal`、`/init`、`/mcp`、`/plan`、`/review` 和 `/status`。
 
  Codex CLI  
 

@@ -288,7 +288,7 @@ Codex 正在处理任务时，您可以继续发送消息，无需等待本次�
 
 <a id="goal-mode"></a>
 
-对于多步骤任务，如果您希望 Codex 先调查并提出方案，再开始编辑，请在应用的编辑器中输入 `/plan`。如果可以使用[目标模式](long-running-work.md)，请在制订计划后使用 `/goal` 设定持续有效的目标。当前命令列表请参阅[应用中的斜杠命令](https://learn.chatgpt.com/zh-Hans/docs/reference/slash-commands)。
+对于多步骤任务，如果您希望 Codex 先调查并提出方案，再开始编辑，请在应用的编辑器中输入 `/plan`。如果可以使用[目标模式](long-running-work.md)，请在制订计划后使用 `/goal` 设定持续有效的目标。当前命令列表请参阅[应用中的斜杠命令](reference/slash-commands.md)。
 
 <a name="section-37"></a>
 
