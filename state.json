@@ -1,0 +1,17 @@
+{
+  "observed_change": "2026-12-29",
+  "sha256": {
+    "https://learn.chatgpt.com/zh-Hans/docs/agent-configuration/agents-md": "6bc19989dc0812bc4e01e50b3d9e0f0be6320f3c3ce80cceb9432ab8fe472231",
+    "https://learn.chatgpt.com/zh-Hans/docs/agent-configuration/rules": "aeeb3bae1dce4b892e2d1884481b02c9c0e68d144cc1581e62cae09153f11804",
+    "https://learn.chatgpt.com/zh-Hans/docs/agent-configuration/subagents": "694d8d7f72a04b448a01c5d3a92153b734bb86d081938d01484546abb0a93503",
+    "https://learn.chatgpt.com/zh-Hans/docs/build-skills": "eea09508dd5d03b9dd03c5ee1e2c334d67331e20a1d890ae6b0af84453edff3b",
+    "https://learn.chatgpt.com/zh-Hans/docs/codex/cli": "892635f32f16bfe76be637240cfff16f80f608ec1f6405ebad907628b5d0290b",
+    "https://learn.chatgpt.com/zh-Hans/docs/config-file/config-basic": "d9e0d895841fd98ecdceac066245278b3701e1cf03946c962f0fe88d96053a2d",
+    "https://learn.chatgpt.com/zh-Hans/docs/extend/mcp": "0108355667ee7ca531af71450a846ddc837550865f1a9813aa332da9560219d9",
+    "https://learn.chatgpt.com/zh-Hans/docs/hooks": "50b43dcc62e38c95f2423058ae02d74c4fe1b196ca303a8723cd4f544c406141",
+    "https://learn.chatgpt.com/zh-Hans/docs/prompting": "fdd7dfd9cbc60e73bcc6cbe0206f28d82b8af88189f6cf42a91971f7adec92d2",
+    "https://learn.chatgpt.com/zh-Hans/docs/working-with-agents": "6f91f44d3f139f1d570e61eed09732be711e556783105c19f05be3fcfa4fd470",
+    "index": "d5487a6ad4e69442cdb1b3b5ad7ec6be926aaa610dca86ae2a261a51fac29883",
+    "llms-full.txt": "66504fcae054d433ae5a6b21f78c834ac153364243d177d15785f1bffab67aac"
+  }
+}

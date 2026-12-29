@@ -1,0 +1,35 @@
+name: Sync documentation
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 20 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - name: Refresh official indexes and chapter outlines
+        run: python3 -B sync.py --book
+      - name: Publish changes
+        run: |
+          git add -- README.md CATALOG.md guide/*.md state.json
+          if git diff --cached --quiet; then
+            echo "No documentation changes." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git diff --cached --stat >> "$GITHUB_STEP_SUMMARY"
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "docs: refresh reading index and chapter outlines"
+          git push origin HEAD:main
