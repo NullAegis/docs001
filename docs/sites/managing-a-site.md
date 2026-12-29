@@ -5,18 +5,20 @@
 <details>
 <summary>本章目录</summary>
 
-- [查看站点流量分析](#section-1)
-- [更改站点 URL](#section-3)
-- [连接自定义域名](#section-4)
-- [配置运行时环境值](#section-5)
-- [下线或删除站点](#section-6)
-- [了解项目、版本和部署](#section-7)
+- [查看站点流量分析](#section-7)
+- [更改站点 URL](#section-9)
+- [连接自定义域名](#section-10)
+- [配置运行时环境值](#section-11)
+- [下线或删除站点](#section-12)
+- [了解项目、版本和部署](#section-13)
 
 </details>
 
 在 ChatGPT 中重新打开您的站点，即可查看访问流量、更改设置或管理已保存的版本。
 
-<a name="section-1"></a>
+<a name="查看站点流量分析"></a>
+
+<a name="section-7"></a>
 
 ## 查看站点流量分析
 
@@ -24,11 +26,11 @@
 
 只有站点所有者才能打开该站点的分析视图，这也适用于 Enterprise 工作空间。即使您是站点编辑者、工作空间所有者或工作空间管理员，也必须拥有该站点才能查看其分析数据。
 
-在 ChatGPT 桌面应用中打开站点，或在网页上前往 [ChatGPT 中的站点](https://chatgpt.com/sites)。找到相应站点，然后选择更多操作 > 分析。
+在 ChatGPT 桌面应用中打开站点，或在网页上前往 [ChatGPT 中的站点](https://chatgpt.com/sites) 。找到相应站点，然后选择更多操作 > 分析。
 
 站点›哥布林故事集
 
-<a name="section-2"></a>
+<a name="section-8"></a>
 
 ### 数据分析
 
@@ -54,15 +56,19 @@ Page views
 
 独立访客数页面浏览量806040200Jul 9, 12 AMJul 9, 5 PMJul 10, 11 AMJul 11, 4 AMJul 11, 9 PMJul 12, 3 PMJul 13, 8 AMJul 14, 1 AMJul 14, 7 PMJul 15, 12 PM  
 
-如果您是站点所有者，可以在站点设置中将[所有权转移](https://help.openai.com/en/articles/20001338-managing-chatgpt-sites-for-your-workspace)给工作空间中的另一位活跃成员。工作空间所有者和管理员也可以转移站点所有权。转移后，只有新的站点所有者才能打开分析视图。
+如果您是站点所有者，可以在站点设置中将[所有权转移](https://help.openai.com/en/articles/20001338-managing-chatgpt-sites-for-your-workspace) 给工作空间中的另一位活跃成员。工作空间所有者和管理员也可以转移站点所有权。转移后，只有新的站点所有者才能打开分析视图。
 
-<a name="section-3"></a>
+<a name="更改站点-url"></a>
+
+<a name="section-9"></a>
 
 ## 更改站点 URL
 
-站点所有者可以在设置中管理站点名称和 URL。有关当前可用的选项和操作步骤，请参阅帮助中心的[《创建和使用 ChatGPT 站点》](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites)。
+站点所有者可以在设置中管理站点名称和 URL。有关当前可用的选项和操作步骤，请参阅帮助中心的[《创建和使用 ChatGPT 站点》](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites) 。
 
-<a name="section-4"></a>
+<a name="连接自定义域名"></a>
+
+<a name="section-10"></a>
 
 ## 连接自定义域名
 
@@ -79,21 +85,25 @@ Page views
 
 您也可以让 ChatGPT 帮您将域名指向您的站点。如果已启用浏览或计算机使用功能，您登录域名服务商的管理界面后，ChatGPT 可以帮您找到相应的设置。
 
-<a name="section-5"></a>
+<a name="配置运行时环境值"></a>
+
+<a name="section-11"></a>
 
 ## 配置运行时环境值
 
 打开站点，然后进入相应站点的设置，添加、更新或移除托管环境中的环境变量和密钥。请勿在提示词、附件或站点内容中包含密钥值。
 
-前往 [ChatGPT 中的站点](https://chatgpt.com/sites)，找到相应站点，然后选择更多操作 > 设置。
+前往 [ChatGPT 中的站点](https://chatgpt.com/sites) ，找到相应站点，然后选择更多操作 > 设置。
 
 如果您使用的是本地源码项目，还请遵循以下文件配置要求：
 
 请勿将这些值存储在 `.openai/hosting.json` 中。请确保本地 `.env` 和 `.env.example` 文件中的键与本地开发所需的键保持一致，并且不要提交密钥值。
 
-请按照站点设置中显示的说明进行配置。有关站点所有者当前可用的管理选项，请参阅帮助中心的[《创建和使用 ChatGPT 站点》](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites)。
+请按照站点设置中显示的说明进行配置。有关站点所有者当前可用的管理选项，请参阅帮助中心的[《创建和使用 ChatGPT 站点》](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites) 。
 
-<a name="section-6"></a>
+<a name="下线或删除站点"></a>
+
+<a name="section-12"></a>
 
 ## 下线或删除站点
 
@@ -107,7 +117,9 @@ Page views
 
 删除操作会永久移除站点。已删除的站点无法恢复。
 
-<a name="section-7"></a>
+<a name="了解项目版本和部署"></a>
+
+<a name="section-13"></a>
 
 ## 了解项目、版本和部署
 

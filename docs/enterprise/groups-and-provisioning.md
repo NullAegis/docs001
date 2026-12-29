@@ -50,7 +50,7 @@
 
 ### 为群组分配适当的权限
 
-工作空间所有者可以将自定义角色分配给群组，也可以在支持直接分配时将角色分配给成员。成员拥有其各个普通角色授予的全部权限。锁定模式的限制、席位类型和产品使用资格要求仍然适用。请参阅[角色权限如何合并](roles-and-workspace-permissions.md#set-the-workspace-default-then-create-targeted-custom-roles)。
+工作空间所有者可以将自定义角色分配给群组，也可以在支持直接分配时将角色分配给成员。成员拥有其各个普通角色授予的全部权限。锁定模式的限制、席位类型和产品使用资格要求仍然适用。请参阅[角色权限如何合并](roles-and-workspace-permissions.md)。
 
 SCIM 用于预配工作空间成员资格并将成员分配到群组。它不会授予 GitHub、Google Drive、Slack 或其他已连接系统中的权限，也不能替代本地运行时要求或平台 API 的组织访问权限。
 

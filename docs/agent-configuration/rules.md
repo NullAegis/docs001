@@ -62,7 +62,7 @@ Codex 启动时会扫描每个已启用配置层下的 `rules/` 目录，包括[
 
 启用智能审批（默认设置）后，Codex 在请求提升权限时可能会向您建议一条 `prefix_rule`。请在接受之前仔细检查建议的前缀。
 
-管理员也可以通过 `prefix_rule` 条目强制实施限制。相关条目在 [`requirements.toml`](../enterprise/managed-configuration.md#admin-enforced-requirements-requirementstoml) 中配置。
+管理员也可以通过 `prefix_rule` 条目强制实施限制。相关条目在 [`requirements.toml`](../enterprise/managed-configuration.md) 中配置。
 
 <a name="section-2"></a>
 

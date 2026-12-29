@@ -2,7 +2,7 @@
 
 [首页](README.md) · [全书目录](CATALOG.md) · [逐篇来源和文件清单](state.json)
 
-**214 篇正文** · 208 篇中文 · 6 篇英文 · 103 张配图
+**214 篇正文** · 208 篇中文 · 6 篇英文 · 179 张配图
 
 清单发现 215 个地址，尝试 215 个，成功获取 214 篇，保留旧版 0 篇，未收录 1 个。
 
@@ -25,78 +25,33 @@
 
 ## 未保存的图片
 
-- https://learn.chatgpt.com/images/codex/apps/slack.svg
-- https://learn.chatgpt.com/images/codex/chatgpt/microphone-regular-24.svg
-- https://learn.chatgpt.com/images/codex/dots/sidebar-menu.svg
-- https://learn.chatgpt.com/images/codex/icons/app-avatar.svg
-- https://learn.chatgpt.com/images/codex/icons/app-bottom-bar.svg
-- https://learn.chatgpt.com/images/codex/icons/app-branch.svg
-- https://learn.chatgpt.com/images/codex/icons/app-check-md.svg
-- https://learn.chatgpt.com/images/codex/icons/app-commit.svg
-- https://learn.chatgpt.com/images/codex/icons/app-diff-unified.svg
-- https://learn.chatgpt.com/images/codex/icons/app-document-search.svg
-- https://learn.chatgpt.com/images/codex/icons/app-expand.svg
-- https://learn.chatgpt.com/images/codex/icons/app-face.svg
-- https://learn.chatgpt.com/images/codex/icons/app-file.svg
-- https://learn.chatgpt.com/images/codex/icons/app-folders.svg
-- https://learn.chatgpt.com/images/codex/icons/app-hand.svg
-- https://learn.chatgpt.com/images/codex/icons/app-homepage-logo.svg
-- https://learn.chatgpt.com/images/codex/icons/app-lightning-bolt-outline.svg
-- https://learn.chatgpt.com/images/codex/icons/app-mcp.svg
-- https://learn.chatgpt.com/images/codex/icons/app-mic.svg
-- https://learn.chatgpt.com/images/codex/icons/app-pin.svg
-- https://learn.chatgpt.com/images/codex/icons/app-search.svg
-- https://learn.chatgpt.com/images/codex/icons/app-settings-cog.svg
-- https://learn.chatgpt.com/images/codex/icons/app-shield-code.svg
-- https://learn.chatgpt.com/images/codex/icons/app-shield-exclamation.svg
-- https://learn.chatgpt.com/images/codex/icons/app-shortcuts.svg
-- https://learn.chatgpt.com/images/codex/icons/app-stop.svg
-- https://learn.chatgpt.com/images/codex/icons/app-subagent-01.svg
-- https://learn.chatgpt.com/images/codex/icons/app-subagent-02.svg
-- https://learn.chatgpt.com/images/codex/icons/app-sun.svg
-- https://learn.chatgpt.com/images/codex/icons/app-terminal.svg
-- https://learn.chatgpt.com/images/codex/icons/app-text-longer.svg
-- https://learn.chatgpt.com/images/codex/icons/app-three-dots.svg
-- https://learn.chatgpt.com/images/codex/icons/app-unlock.svg
-- https://learn.chatgpt.com/images/codex/icons/app-window.svg
-- https://learn.chatgpt.com/images/codex/icons/arrow-up.svg
-- https://learn.chatgpt.com/images/codex/icons/chatgpt-plugin-adobe-acrobat.svg
-- https://learn.chatgpt.com/images/codex/icons/chatgpt-plugin-canva.svg
-- https://learn.chatgpt.com/images/codex/icons/chatgpt-plugin-dropbox.svg
-- https://learn.chatgpt.com/images/codex/icons/chatgpt-plugin-github.svg
-- https://learn.chatgpt.com/images/codex/icons/chatgpt-plugin-gmail.svg
-- https://learn.chatgpt.com/images/codex/icons/chatgpt-plugin-google-calendar.svg
-- https://learn.chatgpt.com/images/codex/icons/chatgpt-plugin-google-drive.svg
-- https://learn.chatgpt.com/images/codex/icons/chatgpt-plugin-linkedin.svg
-- https://learn.chatgpt.com/images/codex/icons/chatgpt-plugin-outlook.svg
-- https://learn.chatgpt.com/images/codex/icons/chatgpt-plugin-salesforce.svg
-- https://learn.chatgpt.com/images/codex/icons/chatgpt-plugin-sharepoint.svg
-- https://learn.chatgpt.com/images/codex/icons/chatgpt-plugin-slack.svg
-- https://learn.chatgpt.com/images/codex/icons/chatgpt-plugin-teams.svg
-- https://learn.chatgpt.com/images/codex/icons/chatgpt-plugin-zoom.svg
-- https://learn.chatgpt.com/images/codex/icons/chevron.svg
-- https://learn.chatgpt.com/images/codex/icons/codex-more-menu.svg
-- https://learn.chatgpt.com/images/codex/icons/compose.svg
-- https://learn.chatgpt.com/images/codex/icons/diff.svg
-- https://learn.chatgpt.com/images/codex/icons/file-document.svg
-- https://learn.chatgpt.com/images/codex/icons/file-pdf.svg
-- https://learn.chatgpt.com/images/codex/icons/file-presentation.svg
-- https://learn.chatgpt.com/images/codex/icons/file-spreadsheet.svg
-- https://learn.chatgpt.com/images/codex/icons/folder.svg
-- https://learn.chatgpt.com/images/codex/icons/google-chrome.svg
-- https://learn.chatgpt.com/images/codex/icons/paperclip.svg
-- https://learn.chatgpt.com/images/codex/icons/plan.svg
-- https://learn.chatgpt.com/images/codex/icons/plus.svg
-- https://learn.chatgpt.com/images/codex/icons/remote-control-other-devices.svg
-- https://learn.chatgpt.com/images/codex/icons/remote-devices.svg
-- https://learn.chatgpt.com/images/codex/icons/remote-info.svg
-- https://learn.chatgpt.com/images/codex/icons/remote-regenerate.svg
-- https://learn.chatgpt.com/images/codex/icons/sidebar-folder.svg
-- https://learn.chatgpt.com/images/codex/icons/sidebar.svg
-- https://learn.chatgpt.com/images/codex/icons/target.svg
-- https://learn.chatgpt.com/images/codex/icons/template-creator.svg
-- https://learn.chatgpt.com/images/codex/icons/terminal.svg
-- https://learn.chatgpt.com/images/codex/quickstart/app-sidebar/apps.svg
-- https://learn.chatgpt.com/images/codex/quickstart/app-sidebar/clock.svg
-- https://learn.chatgpt.com/images/codex/quickstart/app-sidebar/compose.svg
-- https://learn.chatgpt.com/images/codex/quickstart/codex-cursor-pointer.svg
+无
+
+## 目录和链接检查
+
+已核对 214 个目录入口、223 个正文文件和 7568 个相对文件链接。
+
+## 尚未替换为仓库路径的 docs 链接
+
+- https://learn.chatgpt.com/docs/auth/ci-cd-auth
+- https://learn.chatgpt.com/docs/config-schema.json
+- https://learn.chatgpt.com/docs/enterprise/govcloud-configuration
+- https://learn.chatgpt.com/docs/hipaa-configuration
+- https://learn.chatgpt.com/docs/reference/slash-commands
+- https://learn.chatgpt.com/docs/security/cli/ci/gitlab.yml
+- https://learn.chatgpt.com/docs/security/index.md
+- https://learn.chatgpt.com/docs/security/schemas/scan.finished.v1.json
+- https://learn.chatgpt.com/docs/security/schemas/scan.updated.v1.json
+- https://learn.chatgpt.com/zh-Hans/docs/auth/ci-cd-auth
+- https://learn.chatgpt.com/zh-Hans/docs/enterprise/govcloud-configuration
+- https://learn.chatgpt.com/zh-Hans/docs/hipaa-configuration
+- https://learn.chatgpt.com/zh-Hans/docs/reference/slash-commands
+- https://learn.chatgpt.com/zh-Hans/docs/whats-new/devday-2026
+- https://learn.chatgpt.com/zh-Hans/docs/whats-new/dots-october-28-2026
+- https://learn.chatgpt.com/zh-Hans/docs/whats-new/dots-october-9-2026
+- https://learn.chatgpt.com/zh-Hans/docs/whats-new/gpt-62-astra-sol
+- https://learn.chatgpt.com/zh-Hans/docs/whats-new/gpt-63-astra
+- https://learn.chatgpt.com/zh-Hans/docs/whats-new/november-2-6-2026
+- https://learn.chatgpt.com/zh-Hans/docs/whats-new/october-26-30-2026
+- https://learn.chatgpt.com/zh-Hans/docs/whats-new/october-5-9-2026
+- https://learn.chatgpt.com/zh-Hans/docs/whats-new/september-28-october-2-2026

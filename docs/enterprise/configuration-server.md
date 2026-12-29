@@ -26,7 +26,7 @@
 
 ## 配置 Codex 以使用服务器
 
-在测试计算机上，创建或更新系统级 `requirements.toml` 文件。添加 `[config_server]` 表，在其中填写配置服务器的基础 URL。在 Linux 和 macOS 上，文件路径为 `/etc/codex/requirements.toml`，在 Windows 上则为 `%ProgramData%\OpenAI\Codex\requirements.toml`。在 macOS 上，您也可以通过[托管偏好设置](managed-configuration.md#mdm-setup-workflow)分发该表。
+在测试计算机上，创建或更新系统级 `requirements.toml` 文件。添加 `[config_server]` 表，在其中填写配置服务器的基础 URL。在 Linux 和 macOS 上，文件路径为 `/etc/codex/requirements.toml`，在 Windows 上则为 `%ProgramData%\OpenAI\Codex\requirements.toml`。在 macOS 上，您也可以通过[托管偏好设置](managed-configuration.md)分发该表。
 
 ```toml
 [config_server]
@@ -75,8 +75,8 @@ GET https://codex-config.example.com/team/codex/config/bundle
 
 配置包将 TOML 条目分为两个数组：
 
-- `config_toml.enterprise_managed` 包含要应用的默认设置。每个条目的 `contents` 字段都是 [`config.toml` 文本](../config-file/config-reference.md#section-6)。
-- `requirements_toml.enterprise_managed` 包含要强制执行的配置要求。每个条目的 `contents` 字段都是 [`requirements.toml` 文本](../config-file/config-reference.md#section-7)。
+- `config_toml.enterprise_managed` 包含要应用的默认设置。每个条目的 `contents` 字段都是 [`config.toml` 文本](../config-file/config-reference.md#configtoml)。
+- `requirements_toml.enterprise_managed` 包含要强制执行的配置要求。每个条目的 `contents` 字段都是 [`requirements.toml` 文本](../config-file/config-reference.md#requirementstoml)。
 
 每个数组条目都有三个字符串字段：`id`、`name`（显示名称）和 `contents`。对于不需要的类别，请使用空数组。
 
@@ -110,7 +110,7 @@ GET https://codex-config.example.com/team/codex/config/bundle
 ## 在 Codex 中验证配置
 
 1. 在测试计算机的项目目录中打开终端，运行 `codex`。如果系统提示登录，请使用公司账号完成登录。
-2. 在 Codex CLI 的交互式提示符下输入 [`/debug-config`](../developer-commands--cli.md#cli-inspect-config-layers-with-debug-config)，然后按 Enter 键。
+2. 在 Codex CLI 的交互式提示符下输入 [`/debug-config`](../developer-commands--cli.md)，然后按 Enter 键。
 3. 如果服务器提供默认设置，请在 **Config layer stack** 下查找相应条目的名称和 ID。如果使用上面的示例，请查找 `enterprise-managed (Default web search, search-default) (enabled)`。
 4. 如果服务器提供强制设置，请在 **Requirements** 下找到一项您强制执行的设置，并核对旁边列出的策略来源。
 

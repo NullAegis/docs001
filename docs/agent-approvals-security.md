@@ -65,7 +65,7 @@ trust_level = "untrusted"
 Codex 的安全控制分为相互配合的两层：
 
 - **沙盒模式**决定 Codex 在执行模型生成的命令时可以执行哪些操作，例如可以写入哪些位置，以及能否访问网络。
-- **审批策略**决定 Codex 在运行命令、访问网络或在沙盒外执行操作时，何时需要获得批准。您可以自行审查请求，也可以对符合条件的请求使用[自动审查](agent-approvals-security.md#automatic-approval-reviews)。
+- **审批策略**决定 Codex 在运行命令、访问网络或在沙盒外执行操作时，何时需要获得批准。您可以自行审查请求，也可以对符合条件的请求使用[自动审查](agent-approvals-security.md)。
 
 Codex 使用的沙盒模式取决于运行位置：
 
@@ -99,7 +99,7 @@ GPT-6 Astra 在 Codex 和 ChatGPT 中提供安全监控。监控异步运行，�
 
 ## 网络访问<ElevatedRiskBadge class="ml-2"></ElevatedRiskBadge>
 
-有关当前版本 Codex 云端的网络设置，请参阅[连接到服务](environments/cloud-environments.md#connect-to-services)。如果使用 Codex 云端（旧版），请参阅[智能体互联网访问](cloud/internet-access.md)，了解如何启用完整的互联网访问权限或配置域名允许列表。
+有关当前版本 Codex 云端的网络设置，请参阅[连接到服务](environments/cloud-environments.md)。如果使用 Codex 云端（旧版），请参阅[智能体互联网访问](cloud/internet-access.md)，了解如何启用完整的互联网访问权限或配置域名允许列表。
 
 在 ChatGPT 桌面应用、Codex CLI 或 IDE 扩展程序中，默认的 `workspace-write` 沙盒模式会关闭网络访问，除非您在配置中启用它：
 
@@ -114,7 +114,7 @@ network_access = true
 
 在支持此功能的托管 Codex 云端执行路径上，智能体安全要求限制命令的网络访问。Codex 云端环境的互联网设置单独生效。即使智能体安全要求允许某个域名，云端环境的互联网设置仍可限制对该域名的访问。这些针对命令的网络控制措施本身不会禁用托管的网页搜索、应用或 MCP。ChatGPT 云端单独管理功能权限，不会继承这些智能体安全要求。
 
-托管的命令网络允许列表适用于使用托管代理的命令。如果策略允许完全提升沙盒权限，并且该请求已获批准，此次执行就可以绕过命令代理。授予有限的网络访问权限与完全提升沙盒权限适用不同的权限范围。请根据预期的安全边界配置强制执行的审批和沙盒要求，并分别测试普通命令和提升权限后运行的命令。请参阅[托管配置](enterprise/managed-configuration.md#configure-network-access-requirements)。
+托管的命令网络允许列表适用于使用托管代理的命令。如果策略允许完全提升沙盒权限，并且该请求已获批准，此次执行就可以绕过命令代理。授予有限的网络访问权限与完全提升沙盒权限适用不同的权限范围。请根据预期的安全边界配置强制执行的审批和沙盒要求，并分别测试普通命令和提升权限后运行的命令。请参阅[托管配置](enterprise/managed-configuration.md)。
 
 网络访问通过目标地址规则控制，这些规则适用于命令启动的脚本、程序和子进程。在命令已能访问网络的情况下，启用 `network_proxy` 功能即可按照您配置的网络策略限制这些流量。仅添加域名规则不会启用代理。
 
@@ -143,7 +143,7 @@ codex \
 - 网络开启，`network_proxy` 关闭：网络保持开启，命令可以直接访问外部网络，出站流量不受限制。
 - 网络开启，`network_proxy` 开启：网络保持开启，出站流量受所配置的网络策略约束。
 
-代理功能也适用于[权限配置档案](permissions.md#network-permissions)。配置档案中的 `network.enabled = true` 授予命令网络访问权限，而 `features.network_proxy = true` 则让代理强制执行该配置档案中的域名规则：
+代理功能也适用于[权限配置档案](permissions.md)。配置档案中的 `network.enabled = true` 授予命令网络访问权限，而 `features.network_proxy = true` 则让代理强制执行该配置档案中的域名规则：
 
 ```toml
 default_permissions = "project-edit"
@@ -163,7 +163,7 @@ enabled = true
 
 如果在此示例中省略代理功能设置，命令将直接访问网络，针对 `api.openai.com` 的允许规则不会限制命令可访问的目标地址。
 
-管理员管理的 `experimental_network` 要求独立于用户侧的功能开关。这些要求可以在未启用 `features.network_proxy` 的情况下配置并启动沙盒网络，但如果当前沙盒关闭了网络访问，它们不会开启网络访问。请参阅[托管配置](enterprise/managed-configuration.md#configure-network-access-requirements)，了解管理员侧 `requirements.toml` 的配置结构。
+管理员管理的 `experimental_network` 要求独立于用户侧的功能开关。这些要求可以在未启用 `features.network_proxy` 的情况下配置并启动沙盒网络，但如果当前沙盒关闭了网络访问，它们不会开启网络访问。请参阅[托管配置](enterprise/managed-configuration.md)，了解管理员侧 `requirements.toml` 的配置结构。
 
 <a name="section-6"></a>
 
@@ -231,11 +231,11 @@ enabled = true
 
 网络代理会过滤本地命令沙盒中运行的脚本、程序和子进程产生的流量。它不会过滤网页搜索、应用或连接器工具调用、MCP 服务器连接、浏览器或计算机使用活动、Codex 云任务，也不会过滤客户端发出的模型请求和身份验证请求。这些功能各自使用独立的服务连接、功能设置、工作空间策略或环境控制措施。
 
-浏览器工具在访问某个源之前，会单独检查托管的网络拒绝规则，以及仅允许访问所列目标的允许列表。浏览器的源策略可以进一步限制站点访问、上传、下载和开发者工具。请参阅[托管浏览器控制](enterprise/managed-configuration.md#control-browser-and-computer-use)。
+浏览器工具在访问某个源之前，会单独检查托管的网络拒绝规则，以及仅允许访问所列目标的允许列表。浏览器的源策略可以进一步限制站点访问、上传、下载和开发者工具。请参阅[托管浏览器控制](enterprise/managed-configuration.md)。
 
 对于受托管策略约束的用户，请将命令网络策略与其他控制措施配合使用，例如 `allowed_web_search_modes`、已批准的 `mcp_servers`，以及针对应用、插件、浏览器或计算机使用的功能要求。请参阅[托管配置](enterprise/managed-configuration.md)。
 
-您也可以单独控制[网页搜索工具](https://platform.openai.com/docs/guides/tools-web-search)，无需向启动的命令授予完整的网络访问权限。Codex 默认使用网页搜索缓存获取结果。该缓存是 OpenAI 维护的网页搜索结果索引，因此缓存模式返回已编入索引的结果，无需实时抓取页面。这可以降低实时网页中的任意内容带来的提示词注入风险。请将网页搜索结果视为不可信内容。如果您使用 `--yolo` 或其他[授予完全访问权限的沙盒设置](agent-approvals-security.md#common-sandbox-and-approval-combinations)，网页搜索默认返回实时结果。使用 `--search` 或设置 `web_search = "live"` 可允许实时浏览，设为 `"disabled"` 可关闭该工具：
+您也可以单独控制[网页搜索工具](https://platform.openai.com/docs/guides/tools-web-search)，无需向启动的命令授予完整的网络访问权限。Codex 默认使用网页搜索缓存获取结果。该缓存是 OpenAI 维护的网页搜索结果索引，因此缓存模式返回已编入索引的结果，无需实时抓取页面。这可以降低实时网页中的任意内容带来的提示词注入风险。请将网页搜索结果视为不可信内容。如果您使用 `--yolo` 或其他[授予完全访问权限的沙盒设置](agent-approvals-security.md)，网页搜索默认返回实时结果。使用 `--search` 或设置 `web_search = "live"` 可允许实时浏览，设为 `"disabled"` 可关闭该工具：
 
 ```toml
 web_search = "cached"  # default
@@ -309,11 +309,11 @@ approvals_reviewer = "auto_review"
 
 审查策略会检查是否存在数据外泄、凭据探查、持续削弱安全防护或破坏性操作。策略允许时，低风险和中风险操作可以继续执行。策略会拒绝风险等级为“严重”的操作。高风险操作需要充分的用户授权，且不能匹配任何拒绝规则。如果 Codex 无法完成审查或解读审查结果，就不会执行该操作。Codex 会单独报告超时情况。
 
-如需在本地或整个组织范围内替换审查策略，请参阅[自动审查配置](sandboxing/auto-review.md#configuration)。
+如需在本地或整个组织范围内替换审查策略，请参阅[自动审查配置](sandboxing/auto-review.md)。
 
 在 ChatGPT 桌面应用中，您可以在聊天中找到相应操作，查看审查决定。例如，您可能会看到**自动审查已批准**、**自动审查已拒绝**或**自动审查已超时**。
 
-管理员可以[设置默认审查者，或指定必须采用人工审查或自动审查](enterprise/managed-configuration.md#configure-auto-review-policy)。
+管理员可以[设置默认审查者，或指定必须采用人工审查或自动审查](enterprise/managed-configuration.md)。
 
 <a name="section-15"></a>
 
@@ -333,7 +333,7 @@ approvals_reviewer = "auto_review"
 
 #### 在 `config.toml` 中配置
 
-有关完整的配置流程，请参阅[配置基础](config-file/config-basic.md)、[高级配置](config-file/config-advanced.md#approval-policies-and-sandbox-modes)和[配置参考](config-file/config-reference.md)。
+有关完整的配置流程，请参阅[配置基础](config-file/config-basic.md)、[高级配置](config-file/config-advanced.md)和[配置参考](config-file/config-reference.md)。
 
 ```toml
 # Interactive approvals with a read-only sandbox
@@ -355,7 +355,7 @@ network_access = true
 # } }
 ```
 
-您也可以将预设保存为[配置档案文件](config-file/config-advanced.md#profiles)，再使用 `codex --profile profile-name` 选择要使用的预设：
+您也可以将预设保存为[配置档案文件](config-file/config-advanced.md)，再使用 `codex --profile profile-name` 选择要使用的预设：
 
 ```toml
 # ~/.codex/full_auto.config.toml
@@ -413,7 +413,7 @@ Codex 实施沙盒限制的方式取决于您的操作系统：
 prefer_mxc = true
 ```
 
-请在 `windows.sandbox` 中保留一种策略允许的旧版实现作为回退方案。有关配置和兼容性限制，请参阅 [Windows 设置指南](windows/windows-sandbox.md#enable-mxc)。
+请在 `windows.sandbox` 中保留一种策略允许的旧版实现作为回退方案。有关配置和兼容性限制，请参阅 [Windows 设置指南](windows/windows-sandbox.md)。
 
 在 Docker 等容器化环境中运行 Linux 时，如果主机或容器配置阻止 Codex 执行所需的命名空间操作、运行设置了 setuid 的 `bwrap` 或执行所需的 `seccomp` 操作，沙盒可能无法工作。
 
@@ -516,7 +516,7 @@ Codex 批量发送事件，并在关闭时发送剩余事件。Codex 仅导出�
 - 除非策略明确允许存储提示词内容，否则请保持 `log_user_prompt = false`。提示词可能包含源代码和敏感数据。
 - 仅将遥测数据发送到您控制的收集器，并根据合规要求设置保留限制和访问控制。
 - 请将工具参数和输出视为敏感数据。尽可能在收集器或 SIEM 中进行脱敏处理。
-- 如果您不希望 Codex 在本地保存会话记录，请检查本地数据保留设置（例如 `history.persistence` / `history.max_bytes`），确认是否会在 `CODEX_HOME` 下保留这些记录。请参阅[高级配置](config-file/config-advanced.md#history-persistence)和[配置参考](config-file/config-reference.md)。
+- 如果您不希望 Codex 在本地保存会话记录，请检查本地数据保留设置（例如 `history.persistence` / `history.max_bytes`），确认是否会在 `CODEX_HOME` 下保留这些记录。请参阅[高级配置](config-file/config-advanced.md)和[配置参考](config-file/config-reference.md)。
 - 如果您在关闭网络访问的情况下运行 CLI，OTel 导出的数据无法发送到收集器。要导出数据，请在 `workspace-write` 模式下允许访问 OTel 端点，或将收集器域名加入允许列表后从 Codex 云端导出。
 - 定期检查事件，留意审批或沙盒设置的变更，以及意外的工具执行。
 

@@ -13,7 +13,7 @@
 
 </details>
 
-[返回最新动态](../whats-new.md#devday-2026)
+[返回最新动态](../whats-new.md)
 
 2026 年 9 月 29 日
 
@@ -28,7 +28,7 @@
 dot 是始终在线的智能体，可以长期负责您交给它的工作。您可以为 dot 设定目标，并明确它能自行处理哪些事项。它会在自己的计算机上使用已连接的应用，在两次对话之间继续推进任务，并将结果交给您审阅。遇到需要您判断的事情时，它会主动联系您。dot 正逐步向符合条件的账户开放。
 
 [认识您的 dot](../dots.md)
-[开放范围](../dots.md#access)
+[开放范围](../dots.md)
 [管理员指南](../enterprise/dots-admin-guide.md)
 
 <a name="section-3"></a>
@@ -37,7 +37,7 @@ dot 是始终在线的智能体，可以长期负责您交给它的工作。您�
 
 在桌面端的 ChatGPT 工作模式中新建同步任务，然后在网页端或移动端继续处理。已连接的计算机只要保持在线，就能执行需要使用其本地文件和工具的步骤。现有任务会保留原有模式。
 
-[跨设备继续聊天](../use-chatgpt-for-work.md#continue-work-across-devices)
+[跨设备继续聊天](../use-chatgpt-for-work.md)
 [设置同步](../enterprise/cloud-local-access.md)
 
 <a name="section-4"></a>
@@ -62,7 +62,7 @@ dot 是始终在线的智能体，可以长期负责您交给它的工作。您�
 
 使用每月 500 美元的 Pro 套餐，或符合条件的 Enterprise 或 Edu 套餐，即可在 Codex 和 ChatGPT 工作模式中使用 GPT-6 Astra Ultrafast。Enterprise 工作空间的所有者可以控制访问权限。要求推理在美国境外进行的工作空间无法使用此功能。
 
-[超快模式](../agent-configuration/speed.md#ultrafast-mode)
+[超快模式](../agent-configuration/speed.md)
 [套餐和用量](../pricing.md)
 
 <a name="section-7"></a>
@@ -101,8 +101,8 @@ dot 是始终在线的智能体，可以长期负责您交给它的工作。您�
 
 构建站点，让站点使用每位访客自己已连接的应用。仅限工作空间内部访问的私有站点可在启用插件功能后使用插件。访客自行选择账户并授权访问。
 
-[使用插件构建站点](../sites.md#load-visitor-data-via-plugins)
-[共享和访问权限](../sites.md#control-access-and-secrets)
+[使用插件构建站点](../sites.md)
+[共享和访问权限](../sites.md)
 
 <a name="section-12"></a>
 
@@ -140,7 +140,7 @@ dot 是始终在线的智能体，可以长期负责您交给它的工作。您�
 在复杂编程任务和专业工作中，GPT-6.1 Sol 以更低的成本提供接近 Astra 的性能。您可以在已开放该模型的 API 和 Codex 中使用它。该模型支持 Responses 的多智能体功能（测试版），并支持在标准、弹性和批处理模式下将数据驻留在欧盟。
 
 [API 模型](https://developers.openai.com/zh-Hans/api/docs/models/gpt-6.1-sol)
-[Codex 开放范围](../models.md#gpt-61-sol)
+[Codex 开放范围](../models.md)
 [多智能体功能（测试版）](https://developers.openai.com/zh-Hans/api/docs/guides/responses-multi-agent)
 
 <a name="section-17"></a>

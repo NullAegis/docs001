@@ -5,19 +5,19 @@
 <details>
 <summary>本章目录</summary>
 
-- [常见问题](#section-1)
-- [反馈和日志](#section-17)
-- [聊天卡住时的恢复方法](#section-18)
-- [终端问题](#section-19)
-- [环境允许访问网络，但操作被阻止](#section-20)
+- [常见问题](#section-7)
+- [反馈和日志](#section-23)
+- [聊天卡住时的恢复方法](#section-24)
+- [终端问题](#section-25)
+- [环境允许访问网络，但操作被阻止](#section-26)
 
 </details>
 
-<a name="section-1"></a>
+<a name="section-7"></a>
 
 ## 常见问题
 
-<a name="section-2"></a>
+<a name="section-8"></a>
 
 ### 侧面板中出现了 Codex 未编辑的文件
 
@@ -29,7 +29,7 @@
 
 [详细了解如何使用审查面板](../code-review.md)。
 
-<a name="section-3"></a>
+<a name="section-9"></a>
 
 ### 从侧边栏移除项目
 
@@ -40,21 +40,21 @@
 <a id="find-archived-threads"></a>
 <a id="find-archived-tasks"></a>
 
-<a name="section-4"></a>
+<a name="section-10"></a>
 
 ### 查找已归档的聊天
 
 您可以在[设置](codex://settings)中找到已归档的聊天。取消归档后，聊天会重新出现在侧边栏的原位置。
 
-<a name="section-5"></a>
+<a name="section-11"></a>
 
 ### 在另一台设备上找不到“工作”模式中的对话
 
 - 在每台设备上使用同一账号登录 ChatGPT，进入同一工作空间，然后在 ChatGPT 历史记录中查找该对话。Codex 有单独的历史记录。
-- 请工作空间所有者检查工作云端和**允许访问本地计算机**这两项设置是否已在[工作空间权限](../enterprise/cloud-local-access.md#how-to-set-up-local-computer-access)中启用。如果云端策略启用了 `enforce_residency`，就会阻止对本地计算机的访问。
-- 如果任务是在启用本地计算机访问权限之前创建的，请在桌面应用中[新建云任务](../use-chatgpt-for-work.md#continue-work-across-devices)。现有任务会保留原有设置。
+- 请工作空间所有者检查工作云端和**允许访问本地计算机**这两项设置是否已在[工作空间权限](../enterprise/cloud-local-access.md)中启用。如果云端策略启用了 `enforce_residency`，就会阻止对本地计算机的访问。
+- 如果任务是在启用本地计算机访问权限之前创建的，请在桌面应用中[新建云任务](../use-chatgpt-for-work.md)。现有任务会保留原有设置。
 
-<a name="section-6"></a>
+<a name="section-12"></a>
 
 ### 已同步的任务无法使用计算机上的文件或工具
 
@@ -62,13 +62,13 @@
 
 <a id="a-turn-stopped-after-local-computer-access-was-turned-off"></a>
 
-<a name="section-7"></a>
+<a name="section-13"></a>
 
 ### 关闭工作云端的本地计算机访问权限后，当前轮次停止了
 
 如果您仍有权使用“工作”模式，请在现有的云端对话中发送一条新消息。新一轮可以使用工作云端，但无法访问本地文件。
 
-<a name="section-8"></a>
+<a name="section-14"></a>
 
 ### 策略未自动更新
 
@@ -77,25 +77,25 @@
 <a id="only-some-threads-appear-in-the-sidebar"></a>
 <a id="only-some-tasks-appear-in-the-sidebar"></a>
 
-<a name="section-9"></a>
+<a name="section-15"></a>
 
 ### 侧边栏只显示部分聊天
 
 您可以在侧边栏中根据项目状态筛选聊天。如果找不到某些聊天，请点击**聊天**旁的筛选图标，然后选择**按时间顺序**。如果仍然找不到，请打开[设置](codex://settings)，查看**已归档的聊天**。
 
-<a name="section-10"></a>
+<a name="section-16"></a>
 
 ### 代码无法在工作树中运行
 
-工作树创建在单独的目录中，默认包含已提交到 Git 的文件。根据您管理项目依赖项和工具的方式，您可能需要使用[本地环境](../environments/local-environment.md)在工作树中运行设置脚本，或使用 [`.worktreeinclude`](../environments/git-worktrees.md#copy-ignored-local-files-into-managed-worktrees) 复制被 Git 忽略的设置文件。您也可以在平时使用的本地项目中检出这些更改。详情请参阅[工作树文档](../environments/git-worktrees.md)。
+工作树创建在单独的目录中，默认包含已提交到 Git 的文件。根据您管理项目依赖项和工具的方式，您可能需要使用[本地环境](../environments/local-environment.md)在工作树中运行设置脚本，或使用 [`.worktreeinclude`](../environments/git-worktrees.md) 复制被 Git 忽略的设置文件。您也可以在平时使用的本地项目中检出这些更改。详情请参阅[工作树文档](../environments/git-worktrees.md)。
 
-<a name="section-11"></a>
+<a name="section-17"></a>
 
 ### 应用未识别团队成员共享的本地环境
 
 本地环境配置必须放在项目根目录下的 `.codex` 文件夹中。如果您使用的是包含多个项目的单一代码仓库，请确保从包含 `.codex` 文件夹的目录打开项目。
 
-<a name="section-12"></a>
+<a name="section-18"></a>
 
 ### Codex 请求访问 Apple Music
 
@@ -103,19 +103,19 @@
 
 <a id="automations-create-many-worktrees"></a>
 
-<a name="section-13"></a>
+<a name="section-19"></a>
 
 ### 计划任务创建了大量工作树
 
 频繁运行计划任务可能会逐渐积累大量工作树。请归档不再需要的计划任务运行记录，仅在打算保留对应工作树时才置顶运行记录。
 
-<a name="section-14"></a>
+<a name="section-20"></a>
 
 ### 选错运行目标后找回提示词
 
 如果您开始聊天时误选了运行目标（**本地**、**工作树**或**云端**），可以取消当前运行，然后在编辑器中按向上方向键找回之前的提示词。
 
-<a name="section-15"></a>
+<a name="section-21"></a>
 
 ### 找不到“代我审批”选项或该选项已被禁用
 
@@ -125,9 +125,9 @@
 2. 如果在本地运行 Codex，请检查实际生效的配置中是否明确设置了 `features.guardian_approval = false`，并核对其中指定的权限配置文件、审批策略和审批方。有关配置的优先顺序，请参阅[配置基础](../config-file/config-basic.md)。本地配置无法控制受管的云端运行环境。
 3. 如果受管工作空间中缺少某个模式或该模式已被禁用，请让管理员检查允许使用的权限配置文件、沙盒模式、审批策略和审批方。组织或设备策略可能会限制这些选项，本地设置无法覆盖这些限制。
 
-如果该模式按理应当可用，但仍无法使用，请在[反馈](troubleshooting.md#section-17)中注明应用版本、操作系统、执行环境，以及该选项是未显示还是已被禁用。
+如果该模式按理应当可用，但仍无法使用，请在[反馈](troubleshooting.md#section-23)中注明应用版本、操作系统、执行环境，以及该选项是未显示还是已被禁用。
 
-<a name="section-16"></a>
+<a name="section-22"></a>
 
 ### 某项功能在 Codex CLI 中可用，但在 ChatGPT 桌面应用中不可用
 
@@ -145,7 +145,7 @@ codex --version
 /Applications/Codex.app/Contents/Resources/codex --version
 ```
 
-<a name="section-17"></a>
+<a name="section-23"></a>
 
 ## 反馈和日志
 
@@ -164,7 +164,7 @@ codex --version
 
 分享日志前，请先检查日志内容，确认其中没有敏感信息。
 
-<a name="section-18"></a>
+<a name="section-24"></a>
 
 ## 聊天卡住时的恢复方法
 
@@ -176,7 +176,7 @@ codex --version
 
 如果您误取消了工作树的创建操作，导致提示词丢失，请在编辑器中按向上方向键找回提示词。
 
-<a name="section-19"></a>
+<a name="section-25"></a>
 
 ## 终端问题
 
@@ -194,7 +194,7 @@ codex --version
 
 Codex 的审查面板、集成终端以及应用中显示的其他代码都使用同一种字体。您可以在[设置](codex://settings)面板中通过**代码字体**选项设置字体。
 
-<a name="section-20"></a>
+<a name="section-26"></a>
 
 ## 环境允许访问网络，但操作被阻止
 

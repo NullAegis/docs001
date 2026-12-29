@@ -5,12 +5,12 @@
 <details>
 <summary>本章目录</summary>
 
-- [选择求助方式](#section-1)
-- [使用斜杠命令](#section-2)
-- [在 ChatGPT 资料空间中使用 dot](#section-3)
-- [修改发布简报](#section-4)
-- [让页面或演示文稿保持最新](#section-5)
-- [与他人协作](#section-6)
+- [选择求助方式](#section-7)
+- [使用斜杠命令](#section-8)
+- [在 ChatGPT 资料空间中使用 dot](#section-9)
+- [修改发布简报](#section-10)
+- [让页面或演示文稿保持最新](#section-11)
+- [与他人协作](#section-12)
 
 </details>
 
@@ -18,7 +18,9 @@
 
 @AllPeoplePagesChatsAddChatGPTStart a taskMy dotSend to my dot   
 
-<a name="section-1"></a>
+<a name="选择求助方式"></a>
+
+<a name="section-7"></a>
 
 ## 选择求助方式
 
@@ -47,19 +49,23 @@ AM您1 分钟前
 
 AM回复…  
 
-<a name="section-2"></a>
+<a name="使用斜杠命令"></a>
+
+<a name="section-8"></a>
 
 ## 使用斜杠命令
 
-在页面中输入 `/` 即可打开斜杠菜单。选择生成可直接在正文中生成文本，选择可视化可创建交互式可视化内容，选择图像可添加图像块。在图像块中选择生成，然后描述您想要的图像。更多示例请参阅[向页面添加内容](pages.md#add-content-with-the-insert-menu)和[生成图像](pages.md#generate-images)。
+在页面中输入 `/` 即可打开斜杠菜单。选择生成可直接在正文中生成文本，选择可视化可创建交互式可视化内容，选择图像可添加图像块。在图像块中选择生成，然后描述您想要的图像。更多示例请参阅[向页面添加内容](pages.md) 和[生成图像](pages.md) 。
 
 /GenerateGenerateDescribe what you want to writeVisualizeCreate an interactive visualizationMediaImageUpload or generate an image  
 
-<a name="section-3"></a>
+<a name="在-chatgpt-资料空间中使用-dot"></a>
+
+<a name="section-9"></a>
 
 ## 在 ChatGPT 资料空间中使用 dot
 
-您可以直接在 ChatGPT 资料空间中与 [dot](../dots.md) 协作。在页面中输入 `@`，打开提及菜单并选择您的 dot。
+您可以直接在 ChatGPT 资料空间中与 [dot](../dots.md)  协作。在页面中输入 `@`，打开提及菜单并选择您的 dot。
 
 在正文或页面评论中输入 `@dot`，然后输入提示词。例如：
 
@@ -67,7 +73,9 @@ AM回复…
 
 继续之前，请检查 dot 的回复以及它对页面所做的任何修改。
 
-<a name="section-4"></a>
+<a name="修改发布简报"></a>
+
+<a name="section-10"></a>
 
 ## 修改发布简报
 
@@ -77,7 +85,9 @@ AM回复…
 
 接受修改前，请先检查建议的表述。
 
-<a name="section-5"></a>
+<a name="让页面或演示文稿保持最新"></a>
+
+<a name="section-11"></a>
 
 ## 让页面或演示文稿保持最新
 
@@ -87,15 +97,17 @@ AM回复…
 
 首次实际更新后，请对照信息来源核对更新结果。确认页面或演示文稿反映了最新信息，保留了您要求保留的内容，并且明确标出了缺失的信息，没有自行补全。对于幻灯片，除了内容，还要检查版式。如果用途或信息来源发生变化，请重新检查更新指令。
 
-有关运行计划的管理方式和任务执行要求，请参阅[计划任务](../automations.md)。如需了解目前的可用范围和使用限制，请参阅[帮助中心的 ChatGPT 资料空间指南](https://help.openai.com/en/articles/20001549-getting-started-with-space-in-chatgpt)。
+有关运行计划的管理方式和任务执行要求，请参阅[计划任务](../automations.md) 。如需了解目前的可用范围和使用限制，请参阅[帮助中心的 ChatGPT 资料空间指南](https://help.openai.com/en/articles/20001549-getting-started-with-space-in-chatgpt) 。
 
-<a name="section-6"></a>
+<a name="与他人协作"></a>
+
+<a name="section-12"></a>
 
 ## 与他人协作
 
 协作者共享页面内容，但各自使用的智能体、已连接的工具或指令可能不同。请商定每个人负责修改的内容，并检查修改结果。
 
-有关访问权限和审阅的指导，请参阅[协作](collaboration.md)。
+有关访问权限和审阅的指导，请参阅[协作](collaboration.md) 。
 
 ---
 

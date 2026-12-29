@@ -5,12 +5,12 @@
 <details>
 <summary>本章目录</summary>
 
-- [访问管理工具和文档](#section-1)
-- [分析仪表板](#section-2)
-- [相关的 ChatGPT 用量控制](#section-3)
-- [分析 API](#section-4)
-- [合规 API](#section-5)
-- [相关文档](#section-6)
+- [访问管理工具和文档](#section-19)
+- [分析仪表板](#section-20)
+- [相关的 ChatGPT 用量控制](#section-21)
+- [分析 API](#section-22)
+- [合规 API](#section-23)
+- [相关文档](#section-24)
 
 </details>
 
@@ -22,12 +22,12 @@ Codex 活动治理涵盖交互式分析、通过程序生成报表、相关的 C
 | 如果您需要 | 请先查看 |
 | ------------------------------------------------------- | ------------------------------------------------------------------------- |
 | 了解 ChatGPT 的整体采用情况 | [工作空间分析](workspace-analytics.md) |
-| 以交互方式查看 Codex 的采用情况和活动 | [Codex 分析](governance.md#section-2) |
+| 以交互方式查看 Codex 的采用情况和活动 | [Codex 分析](governance.md#section-20) |
 | 将 Codex 汇总报表数据导入其他系统 | [分析 API](analytics-api.md) |
 | 导出记录以供审计或调查 | [合规 API](compliance-api.md) |
 | 查看当前套餐支持的 ChatGPT 工作空间额度控制 | [ChatGPT 用量限制与支出控制](usage-limits.md) |
 
-<a name="section-1"></a>
+<a name="section-19"></a>
 
 ## 访问管理工具和文档
 
@@ -37,7 +37,7 @@ Codex 活动治理涵盖交互式分析、通过程序生成报表、相关的 C
 
 例如，您可以通过工作空间分析快速查看采用情况，通过分析 API 将 Codex 汇总报表数据导入商业智能系统，或通过合规 API 将可供审计的记录发送到 SIEM 系统或电子证据开示工作流。
 
-<a name="section-2"></a>
+<a name="section-20"></a>
 
 ## 分析仪表板
 
@@ -48,7 +48,7 @@ ChatGPT 提供覆盖整个工作空间的分析数据，便于了解整体采用
 
 请参阅[工作空间分析](workspace-analytics.md)，比较这两种分析工具，并查找由各自负责团队维护的最新资料。您也可以直接打开[工作空间分析](https://chatgpt.com/admin/usage)。仪表板上的标签和下载报表中的字段可能随产品更新而变化，请勿将其用作报表集成的长期接口约定。
 
-<a name="section-3"></a>
+<a name="section-21"></a>
 
 ## 相关的 ChatGPT 用量控制
 
@@ -56,7 +56,7 @@ ChatGPT 工作空间的用量控制独立于分析功能，也不用于配置功
 
 有关这些控制项的适用范围和帮助中心的最新资料，请参阅 [ChatGPT 用量限制与支出控制](usage-limits.md)。
 
-<a name="section-4"></a>
+<a name="section-22"></a>
 
 ## 分析 API
 
@@ -72,7 +72,7 @@ ChatGPT 工作空间的用量控制独立于分析功能，也不用于配置功
 
 有关访问要求、路由、数据模式、字段、报表时间范围和分页方式，请查阅 API 参考文档。[分析 API](analytics-api.md) 页面提供集成指南和参考文档链接。
 
-<a name="section-5"></a>
+<a name="section-23"></a>
 
 ## 合规 API
 
@@ -82,7 +82,7 @@ ChatGPT 工作空间的用量控制独立于分析功能，也不用于配置功
 
 基于钩子的审计。如果您的工作空间已启用此功能，可以使用管理员定义的 MCP 钩子。这些钩子在云端协调器（编排器）上运行，处理受支持的生命周期事件和工具事件。在替换现有审计工作流之前，请测试回调连接、事件覆盖范围以及发生故障时的行为。请单独检查这些记录，并另行核实合规 API 的覆盖范围。
 
-有关支持的记录类型，以及合规 API 记录、本地遥测数据和基于钩子的日志记录之间的区别，请参阅[合规 API 和审计事件](compliance-api.md#audit-records-for-local-computer-access-with-work-cloud)。仅凭可查看的对话，无法确认所有本地操作均有记录。
+有关支持的记录类型，以及合规 API 记录、本地遥测数据和基于钩子的日志记录之间的区别，请参阅[合规 API 和审计事件](compliance-api.md)。仅凭可查看的对话，无法确认所有本地操作均有记录。
 
 <a id="what-it-measures-1"></a>
 <a id="what-you-can-export"></a>
@@ -99,7 +99,7 @@ ChatGPT 工作空间的用量控制独立于分析功能，也不用于配置功
 
 有关这些工具的推出顺序和验证步骤，请参阅[管理员部署指南](admin-setup.md)。
 
-<a name="section-6"></a>
+<a name="section-24"></a>
 
 ## 相关文档
 

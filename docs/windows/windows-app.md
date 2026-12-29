@@ -16,7 +16,7 @@
 
 使用 [Windows 版 ChatGPT 桌面应用](https://get.microsoft.com/installer/download/9PLM9XGG6VKS?cid=website_cta_psi)，您可以在同一界面中处理多个项目、同时进行多个聊天并审查结果。
 Windows 应用支持工作树、计划任务、Git 功能、应用内浏览器、文件预览、插件和技能等核心功能。
-应用可通过 PowerShell 和 [Windows 沙盒](windows-sandbox.md#windows-sandbox)在 Windows 上原生运行，也可配置为在[适用于 Linux 的 Windows 子系统 2（WSL2）](windows-app.md#windows-subsystem-for-linux-wsl)中运行。
+应用可通过 PowerShell 和 [Windows 沙盒](windows-sandbox.md#windows-sandbox)在 Windows 上原生运行，也可配置为在[适用于 Linux 的 Windows 子系统 2（WSL2）](windows-app.md)中运行。
 
 > Illustration: Windows 版 ChatGPT 桌面应用，显示项目侧边栏、当前聊天和审查窗格
 
@@ -40,9 +40,9 @@ winget install --id 9PLM9XGG6VKS -s msstore
 
 ## 原生沙盒
 
-智能体在 PowerShell 中运行时，Windows 版 ChatGPT 桌面应用支持原生 [Windows 沙盒](windows-sandbox.md#windows-sandbox)。智能体在[适用于 Linux 的 Windows 子系统 2（WSL2）](windows-app.md#windows-subsystem-for-linux-wsl)中运行时，应用使用 Linux 沙盒。在这两种环境中，无论选择**请求审批**还是 **Approve for me**，这两种[权限模式](../permission-modes.md)都会保留沙盒保护。
+智能体在 PowerShell 中运行时，Windows 版 ChatGPT 桌面应用支持原生 [Windows 沙盒](windows-sandbox.md#windows-sandbox)。智能体在[适用于 Linux 的 Windows 子系统 2（WSL2）](windows-app.md)中运行时，应用使用 Linux 沙盒。在这两种环境中，无论选择**请求审批**还是 **Approve for me**，这两种[权限模式](../permission-modes.md)都会保留沙盒保护。
 
-在完全访问权限模式下，Codex 可以访问项目目录以外的位置，也可能意外执行破坏性操作，造成数据丢失。请保留沙盒边界，并使用[规则](../agent-configuration/rules.md)为特定情况设置例外。您也可以将[审批策略设为 never](../agent-approvals-security.md#run-without-approval-prompts)，让 Codex 根据您的[审批和安全设置](../agent-approvals-security.md)，在不请求提升权限的情况下尝试解决问题。
+在完全访问权限模式下，Codex 可以访问项目目录以外的位置，也可能意外执行破坏性操作，造成数据丢失。请保留沙盒边界，并使用[规则](../agent-configuration/rules.md)为特定情况设置例外。您也可以将[审批策略设为 never](../agent-approvals-security.md)，让 Codex 根据您的[审批和安全设置](../agent-approvals-security.md)，在不请求提升权限的情况下尝试解决问题。
 
 <a name="section-3"></a>
 
@@ -87,7 +87,7 @@ Codex 对 WSL1 的支持持续到 `0.114` 版本。从 Codex `0.115` 开始，Li
 
 > Illustration: ChatGPT 桌面应用设置中的智能体选择器，提供 Windows 原生和 WSL 两个选项
 
-集成终端和智能体的运行环境可以分别配置。有关终端选项，请参阅[自定义开发环境](windows-app.md#customize-for-your-dev-setup)。根据工作流程，您可以让智能体在 WSL 中运行，同时在终端中使用 PowerShell，也可以让两者都使用 WSL。
+集成终端和智能体的运行环境可以分别配置。有关终端选项，请参阅[自定义开发环境](windows-app.md)。根据工作流程，您可以让智能体在 WSL 中运行，同时在终端中使用 PowerShell，也可以让两者都使用 WSL。
 
 <a name="section-7"></a>
 
@@ -155,7 +155,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned
 
 如果需要 Windows 特有的行为，请为 Windows 单独创建设置脚本或操作。
 
-操作在集成终端所用的环境中运行。请参阅[自定义开发环境](windows-app.md#customize-for-your-dev-setup)。
+操作在集成终端所用的环境中运行。请参阅[自定义开发环境](windows-app.md)。
 
 本地设置脚本在智能体所用的环境中运行。如果智能体使用 WSL，脚本就在 WSL 中运行，否则就在 PowerShell 中运行。
 

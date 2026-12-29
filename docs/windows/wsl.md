@@ -119,7 +119,7 @@ codex
 which codex || echo "codex not found"
 ```
 
-如果找不到该可执行文件，请按照 [Codex CLI 设置说明](wsl.md#use-codex-cli-with-wsl)进行操作。
+如果找不到该可执行文件，请按照 [Codex CLI 设置说明](wsl.md)进行操作。
 
 ---
 

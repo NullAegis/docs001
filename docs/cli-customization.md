@@ -68,7 +68,7 @@ eval "$(codex completion zsh)"
 
 编写较长的提示词时，您可以在 Codex 编辑器中按 <kbd>Ctrl</kbd>+<kbd>G</kbd> 打开外部编辑器。Codex 优先使用 `VISUAL` 指定的编辑器。只有在 `EDITOR` 已设置且 `VISUAL` 未设置时，Codex 才会使用前者指定的编辑器。保存文本并关闭外部编辑器后，文本会回到 Codex 编辑器中，您就可以发送提示词了。
 
-有关交互式会话的键盘操作以及完整的命令和选项列表，请参阅[命令](developer-commands--cli.md#cli-interactive-shortcuts)。
+有关交互式会话的键盘操作以及完整的命令和选项列表，请参阅[命令](developer-commands--cli.md)。
 
 ---
 

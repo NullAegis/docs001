@@ -18,7 +18,7 @@
 
 如果您的集成需要身份验证、对话历史记录、审批功能以及流式接收智能体事件，请使用 [Codex App Server](app-server.md)。
 
-App Server 使用自己的 [JSON-RPC 协议](app-server.md#protocol)。它不是 MCP 服务器，也无法直接替代 MCP 客户端。请更新您的集成，将原有的 MCP 工具调用改为通过 App Server 协议通信。app-server 命令仍处于实验阶段，不支持生产环境中的工作负载。
+App Server 使用自己的 [JSON-RPC 协议](app-server.md)。它不是 MCP 服务器，也无法直接替代 MCP 客户端。请更新您的集成，将原有的 MCP 工具调用改为通过 App Server 协议通信。app-server 命令仍处于实验阶段，不支持生产环境中的工作负载。
 
 <a name="section-2"></a>
 

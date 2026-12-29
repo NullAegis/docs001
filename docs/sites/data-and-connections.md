@@ -5,16 +5,18 @@
 <details>
 <summary>本章目录</summary>
 
-- [选择存储和登录功能](#section-1)
-- [添加“使用 ChatGPT 登录”功能](#section-2)
-- [使用 SIWC 旁路令牌调用私有站点](#section-3)
-- [使用插件将用户数据引入站点](#section-4)
+- [选择存储和登录功能](#section-9)
+- [添加“使用 ChatGPT 登录”功能](#section-10)
+- [使用 SIWC 旁路令牌调用私有站点](#section-11)
+- [使用插件将用户数据引入站点](#section-12)
 
 </details>
 
 您的站点可能需要保存请求、记录进度或显示已连接应用中的信息。请告诉 ChatGPT 要保存哪些内容、信息来自哪里，以及哪些人应有权访问。
 
-<a name="section-1"></a>
+<a name="选择存储和登录功能"></a>
+
+<a name="section-9"></a>
 
 ## 选择存储和登录功能
 
@@ -33,7 +35,9 @@
 
 主题选择、横幅是否已关闭等临时界面状态无需使用持久存储。如果用户期望托管站点能记住某些产品数据，请要求站点持久保存这些数据。
 
-<a name="section-2"></a>
+<a name="添加使用-chatgpt-登录功能"></a>
+
+<a name="section-10"></a>
 
 ## 添加“使用 ChatGPT 登录”功能
 
@@ -59,7 +63,9 @@
 
 请在服务端代码中做出授权决定，不要依赖分别传递姓和名的请求头。
 
-<a name="section-3"></a>
+<a name="使用-siwc-旁路令牌调用私有站点"></a>
+
+<a name="section-11"></a>
 
 ## 使用 SIWC 旁路令牌调用私有站点
 
@@ -83,15 +89,19 @@ OAI-Sites-Authorization: Bearer <siwc_bypass_bearer_token>
 
 请妥善保管令牌，任何持有它的人都可以通过该站点的登录检查。请将令牌保存在服务的机密信息存储中，不要将其写入浏览器端代码、URL 或版本控制系统。如果令牌泄露，请生成新令牌，并更新所有调用方。新令牌立即生效，但旧令牌在缓存的配置过期前可能仍然有效，最长可达 5 分钟。
 
-<a name="section-4"></a>
+<a name="使用插件将用户数据引入站点"></a>
+
+<a name="section-12"></a>
 
 ## 使用插件将用户数据引入站点
 
 使用插件构建站点时，可以让站点从每位访客自己连接的应用中加载数据。例如，在同一个问题跟踪面板上，您可以看到分配给您的问题，队友则可以看到分配给他们的问题。每位访客使用 ChatGPT 登录后，可自行选择允许站点使用哪些已连接的账号，以及授予哪些访问权限。
 
-工作空间必须启用插件，且站点必须仅对该工作空间开放。访客必须是工作空间成员，并使用自己已有的应用权限。管理员可参阅[在站点中启用插件](../enterprise/sites.md#enable-plugin-use-in-sites)，查看各插件的权限和租户限制。
+工作空间必须启用插件，且站点必须仅对该工作空间开放。访客必须是工作空间成员，并使用自己已有的应用权限。管理员可参阅[在站点中启用插件](../enterprise/sites.md) ，查看各插件的权限和租户限制。
 
-<a name="section-5"></a>
+<a name="使用已连接应用的数据构建站点"></a>
+
+<a name="section-13"></a>
 
 ### 使用已连接应用的数据构建站点
 
@@ -105,7 +115,9 @@ OAI-Sites-Authorization: Bearer <siwc_bypass_bearer_token>
 
 您还可以构建文档查找工具，提供指向原始文档的链接，或创建汇总工单和消息的项目概览。
 
-<a name="section-6"></a>
+<a name="加载数据"></a>
+
+<a name="section-14"></a>
 
 ### 加载数据
 
@@ -117,9 +129,13 @@ OAI-Sites-Authorization: Bearer <siwc_bypass_bearer_token>
 
 站点使用 `getContext()` 查找插件提供的操作。该方法返回已缓存的工具名称、说明和模式定义，不会重新执行插件发现。
 
-有关已连接应用支持的操作及其可用范围，请参阅帮助中心的[创建和使用 ChatGPT 站点](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites)。
+<a name="write-to-an-app"></a>
 
-<a name="section-7"></a>
+有关已连接应用支持的操作及其可用范围，请参阅帮助中心的[创建和使用 ChatGPT 站点](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites) 。
+
+<a name="让访客选择自己的连接"></a>
+
+<a name="section-15"></a>
 
 ### 让访客选择自己的连接
 

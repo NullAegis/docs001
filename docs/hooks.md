@@ -60,7 +60,7 @@
 
 如果未设置 `CODEX_HOME`，macOS 和 Linux 上的用户钩子文件为 `~/.codex/hooks.json`，Windows 上则为 `%USERPROFILE%\.codex\hooks.json`。
 
-即使同一目录中没有 `config.toml`，且 `requirements.toml` 中也没有引用，Codex 仍能发现独立的 `hooks.json`。如果移动或删除系统级文件，Codex 会在下次加载钩子时跳过该来源。可以通过文件和目录权限控制谁能编辑或移动该文件。管理员也可以直接在 [`requirements.toml`](hooks.md#managed-hooks-in-local-codex) 中声明钩子。
+即使同一目录中没有 `config.toml`，且 `requirements.toml` 中也没有引用，Codex 仍能发现独立的 `hooks.json`。如果移动或删除系统级文件，Codex 会在下次加载钩子时跳过该来源。可以通过文件和目录权限控制谁能编辑或移动该文件。管理员也可以直接在 [`requirements.toml`](hooks.md) 中声明钩子。
 
 Codex 会检查从项目根目录到当前工作目录沿途的 `.codex` 目录，只从受信任的项目配置层加载钩子。在链接的 Git 工作树中，项目配置层可以从主工作树中的对应目录读取钩子。在不受信任的项目中，用户钩子和系统钩子仍可加载。
 
@@ -186,9 +186,9 @@ Codex 会先列出已配置的钩子，再确定哪些可以运行。对于非�
 - 如果省略 `timeout`，大多数钩子的默认超时时间为 `600` 秒。
   - `SessionEnd` 和 `Interrupt` 的默认超时时间为 `1` 秒，最长支持 `3` 秒。
 - `statusMessage` 为可选字段。
-- `additionalContextLimit` 限制命令钩子可以通过 `additionalContext` 向模型发送的内容量。超过该限制时，Codex 会将全文保存到磁盘，并向模型发送较短的预览。请参阅[处理过长的钩子输出](hooks.md#large-hook-output)。
+- `additionalContextLimit` 限制命令钩子可以通过 `additionalContext` 向模型发送的内容量。超过该限制时，Codex 会将全文保存到磁盘，并向模型发送较短的预览。请参阅[处理过长的钩子输出](hooks.md)。
 - `commandWindows` 为可选字段，用于仅在 Windows 上替换要执行的命令。在 TOML 中可以使用 `command_windows` 或 `commandWindows`。
-- 将 `async` 设为 `true` 即可[在后台运行命令钩子](hooks.md#run-hooks-in-the-background)。
+- 将 `async` 设为 `true` 即可[在后台运行命令钩子](hooks.md)。
 - 支持 `command` 和 `mcp_tool` 处理程序。Codex 会解析 `prompt` 和 `agent` 处理程序，但会跳过执行。
 - 命令使用会话的 `cwd` 作为工作目录。
 - 对于代码仓库本地的钩子，建议从 Git 根目录解析路径，避免使用 `.codex/hooks/...` 之类的相对路径。Codex 可能从子目录启动，而从 Git 根目录解析路径可以确保始终找到同一位置的钩子。
@@ -326,11 +326,11 @@ hooks = false
 
 ### 云端编排中的钩子
 
-在已启用托管策略和远程钩子的工作空间中，具有本地计算机访问权限的云端 Work 模式以及 dot 都可以在受支持的任务事件和工具事件发生时调用 MCP 服务。这些调用使用工作空间管理员在[智能体安全](enterprise/agent-security.md#hooks-in-local-computer-access-with-work-cloud)中配置的 `mcp_tool` 处理程序。没有本地计算机访问权限的云端 Work 模式和个人账户不会使用这些企业钩子。
+在已启用托管策略和远程钩子的工作空间中，具有本地计算机访问权限的云端 Work 模式以及 dot 都可以在受支持的任务事件和工具事件发生时调用 MCP 服务。这些调用使用工作空间管理员在[智能体安全](enterprise/agent-security.md)中配置的 `mcp_tool` 处理程序。没有本地计算机访问权限的云端 Work 模式和个人账户不会使用这些企业钩子。
 
 云端编排仅支持全局 MCP 钩子，即使工具在已连接的计算机上运行也是如此。云端编排不支持命令、提示词或智能体处理程序，也不支持来自本地配置、插件或本地目录的钩子、限定于特定环境的钩子以及 `SessionEnd` MCP 钩子。如果编排和执行都在本地进行，仅在本地运行的 Work 模式线程和 Codex 线程仍支持原有的钩子。
 
-受支持的钩子可以通过明确返回拒绝决定来阻止操作。如果 `PreToolUse` 出错、超时或返回的响应格式有误，工具仍有可能运行。MCP 钩子只能提供部分审计记录。有关上线检查和审计覆盖范围，请参阅[检查钩子和网络兼容性](enterprise/cloud-local-access.md#check-hooks-and-network-compatibility)。
+受支持的钩子可以通过明确返回拒绝决定来阻止操作。如果 `PreToolUse` 出错、超时或返回的响应格式有误，工具仍有可能运行。MCP 钩子只能提供部分审计记录。有关上线检查和审计覆盖范围，请参阅[检查钩子和网络兼容性](enterprise/cloud-local-access.md)。
 
 <a name="section-11"></a>
 
@@ -402,11 +402,11 @@ statusMessage = "Checking managed Bash command"
 | 事件 | `matcher` 的筛选依据 | 说明 |
 | --- | --- | --- |
 | `PermissionRequest` | 工具名称 | 支持 `Bash`、`apply_patch`\* 和 MCP 工具名称 |
-| `PostToolUse` | 工具名称 | 请参阅[支持的工具](hooks.md#tool-coverage) |
+| `PostToolUse` | 工具名称 | 请参阅[支持的工具](hooks.md) |
 | `PostCompact` | 压缩触发方式 | 值为 `manual` 或 `auto` |
 | `PreModelRequest`、`PostModelRequest` | 不支持 | 每次尝试向模型发出请求时，这两个事件都会触发 |
 | `PreCompact` | 压缩触发方式 | 值为 `manual` 或 `auto` |
-| `PreToolUse` | 工具名称 | 请参阅[支持的工具](hooks.md#tool-coverage) |
+| `PreToolUse` | 工具名称 | 请参阅[支持的工具](hooks.md) |
 | `SessionEnd` | 结束原因 | 目前只有 `other` |
 | `SessionStart` | 启动来源 | 值为 `startup`、`resume`、`clear`、`compact` 或 `fork` |
 | `SubagentStart` | 子智能体类型 | 取决于启动的子智能体 |
@@ -568,7 +568,7 @@ async = true
 timeout = 120
 ```
 
-后台钩子与同步命令钩子使用相同的输入、匹配器、信任审查流程、超时规则和[过长输出处理机制](hooks.md#large-hook-output)。与其他命令钩子一样，`timeout` 以秒为单位，默认为 `600`。`Interrupt` 钩子的默认超时时间为 1 秒，最长为 3 秒，在后台运行时也是如此。
+后台钩子与同步命令钩子使用相同的输入、匹配器、信任审查流程、超时规则和[过长输出处理机制](hooks.md)。与其他命令钩子一样，`timeout` 以秒为单位，默认为 `600`。`Interrupt` 钩子的默认超时时间为 1 秒，最长为 3 秒，在后台运行时也是如此。
 
 <a name="section-20"></a>
 
@@ -602,7 +602,7 @@ timeout = 120
 
 对于此事件，`matcher` 根据 `source` 进行匹配。
 
-除[通用输入字段](hooks.md#common-input-fields)外，此事件还包含以下字段：
+除[通用输入字段](hooks.md)外，此事件还包含以下字段：
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -612,7 +612,7 @@ timeout = 120
 
 写入 `stdout` 的纯文本会作为附加的开发者上下文传给模型。
 
-写入 `stdout` 的 JSON 支持[通用输出字段](hooks.md#common-output-fields)和以下钩子专用结构：
+写入 `stdout` 的 JSON 支持[通用输出字段](hooks.md)和以下钩子专用结构：
 
 ```json
 {
@@ -637,7 +637,7 @@ Codex 压缩根会话后，`SessionStart` 钩子只要匹配 `source: "compact"`
 
 `matcher` 根据此事件的 `reason` 进行筛选。目前，`reason` 始终为 `other`。您可以省略 `matcher`，也可以使用 `other`，使钩子在每次 `SessionEnd` 事件发生时运行。
 
-除[通用输入字段](hooks.md#common-input-fields)外，此事件还包含以下字段：
+除[通用输入字段](hooks.md)外，此事件还包含以下字段：
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -663,7 +663,7 @@ Codex 压缩根会话后，`SessionStart` 钩子只要匹配 `source: "compact"`
 
 对于此事件，`matcher` 根据 `agent_type` 进行匹配。
 
-除[通用输入字段](hooks.md#common-input-fields)外，此事件还包含以下字段：
+除[通用输入字段](hooks.md)外，此事件还包含以下字段：
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -691,11 +691,11 @@ Codex 压缩根会话后，`SessionStart` 钩子只要匹配 `source: "compact"`
 
 ### PreToolUse
 
-`PreToolUse` 可以拦截 Bash 调用、通过 `apply_patch` 进行的文件编辑、MCP 工具调用以及其他本地函数工具调用。有关支持的调用方式和例外情况，请参阅[支持的工具](hooks.md#tool-coverage)。
+`PreToolUse` 可以拦截 Bash 调用、通过 `apply_patch` 进行的文件编辑、MCP 工具调用以及其他本地函数工具调用。有关支持的调用方式和例外情况，请参阅[支持的工具](hooks.md)。
 
 `matcher` 根据 `tool_name` 和匹配器别名进行匹配。对于通过 `apply_patch` 进行的文件编辑，`matcher` 的值可以是 `apply_patch`、`Edit` 或 `Write`，但钩子输入中仍会报告 `tool_name: "apply_patch"`。
 
-除[通用输入字段](hooks.md#common-input-fields)外，此事件还包含以下字段：
+除[通用输入字段](hooks.md)外，此事件还包含以下字段：
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -766,7 +766,7 @@ Codex 会解析 `permissionDecision: "ask"`、旧版 `decision: "approve"`、`co
 
 `matcher` 根据 `tool_name` 和匹配器别名进行匹配。目前的规范值包括 `Bash`、`apply_patch` 和 `mcp__server__tool` 这样的 MCP 工具名称。`apply_patch` 还匹配 `Edit` 和 `Write`。
 
-除[通用输入字段](hooks.md#common-input-fields)外，此事件还包含以下字段：
+除[通用输入字段](hooks.md)外，此事件还包含以下字段：
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -814,11 +814,11 @@ Codex 会忽略写入 `stdout` 的纯文本。
 
 ### PostToolUse
 
-`PostToolUse` 在受支持的工具产生输出后运行，适用于 Bash、`apply_patch`、MCP 工具调用和其他本地函数工具。对于 Bash，即使命令以非零状态码退出，此钩子也会运行。它无法撤销已经运行的工具产生的副作用。有关支持的调用方式和例外情况，请参阅[支持的工具](hooks.md#tool-coverage)。
+`PostToolUse` 在受支持的工具产生输出后运行，适用于 Bash、`apply_patch`、MCP 工具调用和其他本地函数工具。对于 Bash，即使命令以非零状态码退出，此钩子也会运行。它无法撤销已经运行的工具产生的副作用。有关支持的调用方式和例外情况，请参阅[支持的工具](hooks.md)。
 
 `matcher` 根据 `tool_name` 和匹配器别名进行匹配。对于通过 `apply_patch` 进行的文件编辑，`matcher` 的值可以是 `apply_patch`、`Edit` 或 `Write`，但钩子输入中仍会报告 `tool_name: "apply_patch"`。
 
-除[通用输入字段](hooks.md#common-input-fields)外，此事件还包含以下字段：
+除[通用输入字段](hooks.md)外，此事件还包含以下字段：
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -886,7 +886,7 @@ Codex 会解析 `updatedMCPToolOutput` 和 `suppressOutput`，但尚不支持这
 
 `PreCompact` 在 Codex 压缩聊天上下文之前运行。`matcher` 根据 `trigger` 进行匹配，其值为 `manual` 或 `auto`。
 
-除[通用输入字段](hooks.md#common-input-fields)外，此事件还包含以下字段：
+除[通用输入字段](hooks.md)外，此事件还包含以下字段：
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -895,7 +895,7 @@ Codex 会解析 `updatedMCPToolOutput` 和 `suppressOutput`，但尚不支持这
 
 Codex 会忽略写入 `stdout` 的纯文本。
 
-写入 `stdout` 的 JSON 支持[通用输出字段](hooks.md#common-output-fields)。如果匹配的 `PreCompact` 钩子返回 `continue: false`，Codex 会在压缩前停止。
+写入 `stdout` 的 JSON 支持[通用输出字段](hooks.md)。如果匹配的 `PreCompact` 钩子返回 `continue: false`，Codex 会在压缩前停止。
 
 <a name="section-32"></a>
 
@@ -903,7 +903,7 @@ Codex 会忽略写入 `stdout` 的纯文本。
 
 `PostCompact` 在 Codex 压缩聊天上下文之后运行。`matcher` 根据 `trigger` 进行匹配，其值为 `manual` 或 `auto`。
 
-除[通用输入字段](hooks.md#common-input-fields)外，此事件还包含以下字段：
+除[通用输入字段](hooks.md)外，此事件还包含以下字段：
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -912,7 +912,7 @@ Codex 会忽略写入 `stdout` 的纯文本。
 
 Codex 会忽略写入 `stdout` 的纯文本。
 
-写入 `stdout` 的 JSON 支持[通用输出字段](hooks.md#common-output-fields)。如果匹配的 `PostCompact` 钩子返回 `continue: false`，Codex 会在压缩后停止。
+写入 `stdout` 的 JSON 支持[通用输出字段](hooks.md)。如果匹配的 `PostCompact` 钩子返回 `continue: false`，Codex 会在压缩后停止。
 
 <a name="section-33"></a>
 
@@ -920,7 +920,7 @@ Codex 会忽略写入 `stdout` 的纯文本。
 
 此事件目前不使用 `matcher`。
 
-除[通用输入字段](hooks.md#common-input-fields)外，此事件还包含以下字段：
+除[通用输入字段](hooks.md)外，此事件还包含以下字段：
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -929,7 +929,7 @@ Codex 会忽略写入 `stdout` 的纯文本。
 
 写入 `stdout` 的纯文本会作为附加的开发者上下文传给模型。
 
-写入 `stdout` 的 JSON 支持[通用输出字段](hooks.md#common-output-fields)和以下钩子专用结构：
+写入 `stdout` 的 JSON 支持[通用输出字段](hooks.md)和以下钩子专用结构：
 
 ```json
 {
@@ -959,7 +959,7 @@ Codex 会忽略写入 `stdout` 的纯文本。
 
 对于此事件，`matcher` 根据 `agent_type` 进行匹配。
 
-除[通用输入字段](hooks.md#common-input-fields)外，此事件还包含以下字段：
+除[通用输入字段](hooks.md)外，此事件还包含以下字段：
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -972,7 +972,7 @@ Codex 会忽略写入 `stdout` 的纯文本。
 
 对于 `SubagentStop`，退出码为 `0` 时，必须向 `stdout` 输出 JSON。此事件不接受纯文本输出。
 
-写入 `stdout` 的 JSON 支持[通用输出字段](hooks.md#common-output-fields)。要让 Codex 继续执行子智能体的流程，请返回：
+写入 `stdout` 的 JSON 支持[通用输出字段](hooks.md)。要让 Codex 继续执行子智能体的流程，请返回：
 
 ```json
 {
@@ -991,7 +991,7 @@ Codex 会忽略写入 `stdout` 的纯文本。
 
 此事件目前不使用 `matcher`。
 
-除[通用输入字段](hooks.md#common-input-fields)外，此事件还包含以下字段：
+除[通用输入字段](hooks.md)外，此事件还包含以下字段：
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
@@ -1001,7 +1001,7 @@ Codex 会忽略写入 `stdout` 的纯文本。
 
 对于 `Stop`，退出码为 `0` 时，必须向 `stdout` 输出 JSON。此事件不接受纯文本输出。
 
-写入 `stdout` 的 JSON 支持[通用输出字段](hooks.md#common-output-fields)。要让 Codex 继续运行，请返回：
+写入 `stdout` 的 JSON 支持[通用输出字段](hooks.md)。要让 Codex 继续运行，请返回：
 
 ```json
 {
@@ -1022,7 +1022,7 @@ Codex 会忽略写入 `stdout` 的纯文本。
 
 当您中断主线程中正在进行的轮次时，`Interrupt` 会运行。您可以用它记录中断，或清理钩子启动的工作。它不会针对空闲线程或子智能体运行，并且会忽略配置的 `matcher`。
 
-除[通用输入字段](hooks.md#common-input-fields)外，此事件还包含 `turn_id`（被中断轮次的 ID）和 `permission_mode`。
+除[通用输入字段](hooks.md)外，此事件还包含 `turn_id`（被中断轮次的 ID）和 `permission_mode`。
 
 命令钩子的默认超时时间为 1 秒，可配置范围为 1 至 3 秒。钩子输出无法阻止中断或重新启动该轮次。您可以使用退出码 `0` 退出且不输出任何内容，也可以返回 JSON，并通过可选的 `systemMessage` 字段显示警告。此事件不接受纯文本输出。
 

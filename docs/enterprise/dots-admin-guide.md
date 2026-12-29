@@ -35,11 +35,11 @@ dot 是 ChatGPT 中的个人智能体，可以持续处理工作、使用已连�
 | 向某个群组授予访问权限 | [为工作配置 dot](dots-admin-guide.md#section-3) |
 | 指定哪些成员可以记录会议笔记 | [管理在会议中使用 dot 的权限](dots-admin-guide.md#section-9) |
 | 指定 dot 可以使用的数据和工具 | [应用访问权限](dots-admin-guide.md#section-5)和[计算机功能](dots-admin-guide.md#section-11) |
-| 管理电子邮件和 Slack 访问权限 | [通信渠道](dots-admin-guide.md#3-configure-communication-channels) |
-| 在扩大试点范围前查看用量 | [用量统计](dots-admin-guide.md#monitor-usage)和[计费条款](dots-admin-guide.md#section-2) |
-| 查找、暂停、恢复或删除个人 dot | [管理工作空间中的 dot](dots-admin-guide.md#manage-dots-in-your-workspace) |
-| 了解 dot 的使用情况或调查某项操作 | [监控用量](dots-admin-guide.md#monitor-usage)和[查看管理员活动和合规记录](dots-admin-guide.md#section-19) |
-| 在成员转岗或离职时撤销访问权限 | [管理访问权限变更](dots-admin-guide.md#manage-access-changes) |
+| 管理电子邮件和 Slack 访问权限 | [通信渠道](dots-admin-guide.md) |
+| 在扩大试点范围前查看用量 | [用量统计](dots-admin-guide.md)和[计费条款](dots-admin-guide.md#section-2) |
+| 查找、暂停、恢复或删除个人 dot | [管理工作空间中的 dot](dots-admin-guide.md) |
+| 了解 dot 的使用情况或调查某项操作 | [监控用量](dots-admin-guide.md)和[查看管理员活动和合规记录](dots-admin-guide.md#section-19) |
+| 在成员转岗或离职时撤销访问权限 | [管理访问权限变更](dots-admin-guide.md) |
 
 <a name="section-2"></a>
 
@@ -71,13 +71,13 @@ dot 是 ChatGPT 中的个人智能体，可以持续处理工作、使用已连�
 
 - **对 dot 使用自定义规则**：允许成员为自己的 dot 添加或编辑规则。
 
-有关如何创建和分配角色以及检查访问权限，请参阅[基于角色的访问控制指南](roles-and-workspace-permissions.md#set-the-workspace-default-then-create-targeted-custom-roles)。
+有关如何创建和分配角色以及检查访问权限，请参阅[基于角色的访问控制指南](roles-and-workspace-permissions.md)。
 
 1. 打开**管理控制台** > **权限**。
 
 2. 如果要默认开放访问，请在权限 &gt; 工作空间默认设置 &gt; 工作空间功能下启用**使用 dot**。否则，请通过自定义角色授予访问权限。
 
-3. 设置是否允许 dot 参与 Slack 对话，以及是否允许成员自定义 dot 规则。本地计算机访问需要管理员单独启用。启用前，请查看[本地计算机访问设置](cloud-local-access.md#enable-local-computer-access)。
+3. 设置是否允许 dot 参与 Slack 对话，以及是否允许成员自定义 dot 规则。本地计算机访问需要管理员单独启用。启用前，请查看[本地计算机访问设置](cloud-local-access.md)。
 
 4. 在**允许智能体使用云端计算机**下，根据组织策略是否允许浏览网站、访问在线服务和操作应用，分别检查**使用浏览器**、**允许网络访问**和**允许计算机使用**这三项设置。请同时检查工作空间默认设置和自定义角色。
 
@@ -91,7 +91,7 @@ dot 是 ChatGPT 中的个人智能体，可以持续处理工作、使用已连�
 
 要在之后检查这些权限，请前往**管理控制台** > **权限** > **工作空间默认设置** > **工作空间功能** > **允许智能体使用云端计算机**。本地计算机访问需要单独启用。
 
-您启用访问权限后，成员仍需完成 [Slack 设置](../dots/channels.md#section-7)和[本地计算机设置](../dots/computers-and-apps.md#connect-your-computer)。如果成员已建立受支持的应用连接，其 dot 或许能直接使用这些连接。
+您启用访问权限后，成员仍需完成 [Slack 设置](../dots/channels.md#slack)和[本地计算机设置](../dots/computers-and-apps.md)。如果成员已建立受支持的应用连接，其 dot 或许能直接使用这些连接。
 
 <a name="section-5"></a>
 
@@ -103,9 +103,9 @@ dot 是 ChatGPT 中的个人智能体，可以持续处理工作、使用已连�
 2. **已连接的账号可以访问哪些内容。** 在来源应用中检查该账号的权限。启用 dot 不会让它自动获得对所有共享云盘、频道或文档的访问权限。
 3. **哪些情况需要审批。** 检查已连接应用针对具体操作（如发送消息）的审批设置。仅启用应用并不等于授权 dot 发送消息。有关可选设置，请参阅[应用权限](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt)。
 
-如果应用连接为只读，dot 就无法通过该应用编辑共享文档。如果工作流还使用浏览器，请检查 dot 在网站上使用的账号。该账号可能有权编辑同一份文档。请参阅[权限在各个环境中如何生效](dots-security.md#controls-by-work-environment)。
+如果应用连接为只读，dot 就无法通过该应用编辑共享文档。如果工作流还使用浏览器，请检查 dot 在网站上使用的账号。该账号可能有权编辑同一份文档。请参阅[权限在各个环境中如何生效](dots-security.md)。
 
-要了解自动审查，以及授权起草和授权发送之间的区别，请参阅[审批与无人值守工作](dots-security.md#set-rules-for-approvals-and-unattended-work)。
+要了解自动审查，以及授权起草和授权发送之间的区别，请参阅[审批与无人值守工作](dots-security.md)。
 
 <a name="section-6"></a>
 
@@ -117,7 +117,7 @@ dot 是 ChatGPT 中的个人智能体，可以持续处理工作、使用已连�
 
 在 Enterprise 电子邮件功能预览期间，**使用 dot 的电子邮箱**默认关闭。此设置控制 dot 自己的电子邮件地址，与已连接的邮件应用相互独立。成员可以将一组往来邮件转发到该地址，无需让 dot 访问收件箱中的其他邮件。
 
-只有所有者才能通过电子邮件向 dot 分配任务。Enterprise 电子邮件功能更新后，即使所有者在**收件人**或**抄送**栏中添加了其他人，dot 从自己的地址发出的邮件也只会发送给所有者。其他人仍会收到所有者发送的原始邮件。请参阅[电子邮件权限和收件人](dots-security.md#email-your-dot)以及[电子邮件功能当前的可用范围和收件人规则](https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email)。
+只有所有者才能通过电子邮件向 dot 分配任务。Enterprise 电子邮件功能更新后，即使所有者在**收件人**或**抄送**栏中添加了其他人，dot 从自己的地址发出的邮件也只会发送给所有者。其他人仍会收到所有者发送的原始邮件。请参阅[电子邮件权限和收件人](dots-security.md)以及[电子邮件功能当前的可用范围和收件人规则](https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email)。
 
 <a name="section-8"></a>
 
@@ -130,7 +130,7 @@ dot 是 ChatGPT 中的个人智能体，可以持续处理工作、使用已连�
 | 通过插件连接成员的 Slack 账号 | 成员在 ChatGPT 中与自己的 dot 对话。dot 无需拥有独立的 Slack 身份，即可使用成员的 Slack 连接。 | Slack 插件访问权限、已连接的账号、允许的操作和审批设置。 |
 | 为 dot 设置独立的 Slack 身份 | 所有者可以在 Slack 中给 dot 发消息或提及它。参与该对话的人都能看到 dot 发布的内容。 | dot 的消息权限、Slack 应用审批，以及每位成员各自的 dot 设置。 |
 
-关闭 dot 的 Slack 身份后，它仍可通过成员已连接的 Slack 账号访问 Slack。撤销 Slack 访问权限时，请检查这两种方式。有关成员端的设置步骤，请参阅[消息](../dots/channels.md#section-7)。
+关闭 dot 的 Slack 身份后，它仍可通过成员已连接的 Slack 账号访问 Slack。撤销 Slack 访问权限时，请检查这两种方式。有关成员端的设置步骤，请参阅[消息](../dots/channels.md#slack)。
 
 **在成员将 dot 连接到 Slack 之前**
 
@@ -138,7 +138,7 @@ dot 是 ChatGPT 中的个人智能体，可以持续处理工作、使用已连�
 
 - **Slack 工作空间所有者或应用管理员：** 确认 Slack 中已安装 ChatGPT 应用。如果您的工作空间要求审批，请审批应用请求。请参阅[Slack 应用审批指南](https://slack.com/help/articles/360024269514-Manage-app-requests-for-your-workspace)。
 
-- **每位成员：** 打开自己 dot 的资料页，将它连接到 Slack。请参阅[在 Slack 中给您的 dot 发消息](../dots/channels.md#section-7)。
+- **每位成员：** 打开自己 dot 的资料页，将它连接到 Slack。请参阅[在 Slack 中给您的 dot 发消息](../dots/channels.md#slack)。
 
 启用 ChatGPT 权限不会在 Slack 中安装应用，也不会自动连接成员的 dot。
 
@@ -196,13 +196,13 @@ dot 是 ChatGPT 中的个人智能体，可以持续处理工作、使用已连�
 | 自定义 dot 规则 | 禁用后，成员无法添加或编辑自定义规则，他们已保存的个人规则也不再生效。 |
 | 模型 | Enterprise 的模型控制和默认设置不适用于 dot 本身。请分别检查 dot 委派给 ChatGPT 和 Codex 的任务。 |
 
-有关云端浏览器的站点规则和网络设置，请参阅[浏览器、网络和设备访问](dots-security.md#review-browser-network-and-device-access)。有关已连接的计算机和委派的任务，请参阅[不同工作环境的管理设置](dots-security.md#controls-by-work-environment)。
+有关云端浏览器的站点规则和网络设置，请参阅[浏览器、网络和设备访问](dots-security.md)。有关已连接的计算机和委派的任务，请参阅[不同工作环境的管理设置](dots-security.md)。
 
 <a name="section-12"></a>
 
 ## 检查可用性和数据要求
 
-启用 dot 前，请查看 [dot 入门指南](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)和设置过程中显示的工作空间通知，了解当前可用情况。有关目前支持的地区和覆盖范围，请参阅帮助中心的[《ChatGPT 的数据驻留和推理驻留》](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt)。有关推出 dot 时还需考虑的事项，请查看安全指南中的[使用条件和数据要求](dots-security.md#confirm-eligibility-and-data-requirements)。启用访问权限前，请确认工作空间配置、任何适用的业务伙伴协议（BAA）以及计划使用的工作流均符合组织要求。
+启用 dot 前，请查看 [dot 入门指南](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)和设置过程中显示的工作空间通知，了解当前可用情况。有关目前支持的地区和覆盖范围，请参阅帮助中心的[《ChatGPT 的数据驻留和推理驻留》](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt)。有关推出 dot 时还需考虑的事项，请查看安全指南中的[使用条件和数据要求](dots-security.md)。启用访问权限前，请确认工作空间配置、任何适用的业务伙伴协议（BAA）以及计划使用的工作流均符合组织要求。
 
 请分别检查适用于 dot 本身、它委派给 ChatGPT 或 Codex 的任务以及任何已连接计算机的要求。有关云端浏览器、网络访问和计算机使用，请参阅[云端安全](chatgpt-work-cloud-security.md)。有关在员工设备上执行工作的说明，请参阅[本地计算机访问](cloud-local-access.md)。
 
@@ -216,7 +216,7 @@ dot 是 ChatGPT 中的个人智能体，可以持续处理工作、使用已连�
 
 ### 查看 dot 详情
 
-详情页显示创建 dot 的成员、dot 的状态（活跃或已暂停）、dot 的身份及其 Slack 连接状态。dot 的身份由其服务账号标识。没有可用的服务账号时，则以 dot ID 标识。连接状态显示 dot 是否已连接到 Slack。[消息权限](dots-admin-guide.md#3-configure-communication-channels)决定谁可以建立该连接。
+详情页显示创建 dot 的成员、dot 的状态（活跃或已暂停）、dot 的身份及其 Slack 连接状态。dot 的身份由其服务账号标识。没有可用的服务账号时，则以 dot ID 标识。连接状态显示 dot 是否已连接到 Slack。[消息权限](dots-admin-guide.md)决定谁可以建立该连接。
 
 <a name="section-15"></a>
 
@@ -249,7 +249,7 @@ dot 创建的文件、Codex 线程和 ChatGPT 对话单独存储，不会随 dot
 
 撤销访问权限后，dot 会被标记为已禁用。列表的筛选条件会排除已禁用的 dot，因此，即使 dot 未被删除，也可能不再显示在列表中。
 
-办理离职手续时，还请按照[管理访问权限变更](dots-admin-guide.md#manage-access-changes)中的说明检查连接和已委派的工作。
+办理离职手续时，还请按照[管理访问权限变更](dots-admin-guide.md)中的说明检查连接和已委派的工作。
 
 <a name="section-18"></a>
 
@@ -269,7 +269,7 @@ dot 创建的文件、Codex 线程和 ChatGPT 对话单独存储，不会随 dot
 
 审计日志会记录管理员对 dot 执行的操作，包括暂停、恢复、删除、管理以及更改已保存的层级设置。您可以通过这些记录查看管理员所做的更改。
 
-要调查 dot 执行过的工作，请使用[合规 API](compliance-api.md#confirm-the-administration-boundaries)。支持的 dot 记录包括用户提示词及相应回复、受支持的工具调用事件，以及已连接应用的 MCP 调用和结果。归属于 dot 的记录使用 `client_id = DOTS`。如果有可用的 dot ID、名称和类型，智能体对象会包含这些信息。
+要调查 dot 执行过的工作，请使用[合规 API](compliance-api.md)。支持的 dot 记录包括用户提示词及相应回复、受支持的工具调用事件，以及已连接应用的 MCP 调用和结果。归属于 dot 的记录使用 `client_id = DOTS`。如果有可用的 dot ID、名称和类型，智能体对象会包含这些信息。
 
 工作空间所有者或管理员可以在管理控制台中选择自己的工作空间，然后打开**凭据** > **管理员密钥**，根据用途选择可用权限并创建密钥。要生成统一用量报告，请选择 `enterprise.analytics.usage.read` 权限。要获取 dot 合规记录，请选择 `CODEX_LOG` 访问权限。在支持相应权限的情况下，只有工作空间所有者可以授予广泛的合规访问权限或**对话消息**访问权限。请按照[管理 API 参考文档](https://chatgpt.com/public/admin/api-reference)列出并下载合规 JSONL 文件，然后筛选出 `client_id = DOTS` 的记录。
 
@@ -277,15 +277,15 @@ dot 创建的文件、Codex 线程和 ChatGPT 对话单独存储，不会随 dot
 
 ### 核查可用于调查的记录
 
-要查明谁暂停了某个 dot，请在审计日志中查找该 dot 的 ID。要核实 dot 是否在 Slack 中发布了消息，请将合规记录中的工具调用与目标频道中的消息进行比对。请参阅[如何追踪操作](dots-security.md#trace-an-action)。
+要查明谁暂停了某个 dot，请在审计日志中查找该 dot 的 ID。要核实 dot 是否在 Slack 中发布了消息，请将合规记录中的工具调用与目标频道中的消息进行比对。请参阅[如何追踪操作](dots-security.md)。
 
-要跟踪已委派的任务，请[查看智能体追踪记录](compliance-api.md#verify-your-first-agent-trace)，了解 dot 分配了哪些步骤，以及收到了哪些结果。追踪记录可能不完整，部分内容也可能已被隐去。请在目标应用中核实结果。
+要跟踪已委派的任务，请[查看智能体追踪记录](compliance-api.md)，了解 dot 分配了哪些步骤，以及收到了哪些结果。追踪记录可能不完整，部分内容也可能已被隐去。请在目标应用中核实结果。
 
 <a name="section-21"></a>
 
 ### 查看个人 dot 的记忆
 
-活动记录可以显示 dot 曾请求获取某个文件，但无法完整呈现 dot 记住的所有内容。要查看 dot 当前的上下文，请使用工作空间 ID 和从管理 API 获取的完整 dot ID [请求记忆摘要](dots-security.md#review-a-personal-dots-memory-summary)。摘要可能会省略一些细节，且不包含私密研究笔记和早期版本。
+活动记录可以显示 dot 曾请求获取某个文件，但无法完整呈现 dot 记住的所有内容。要查看 dot 当前的上下文，请使用工作空间 ID 和从管理 API 获取的完整 dot ID [请求记忆摘要](dots-security.md)。摘要可能会省略一些细节，且不包含私密研究笔记和早期版本。
 
 请根据下载记录中所含消息和已连接数据的敏感程度，对记录采取相应的保护措施。
 
@@ -297,7 +297,7 @@ dot 创建的文件、Codex 线程和 ChatGPT 对话单独存储，不会随 dot
 
 1. **撤销 dot 访问权限。** 检查工作空间默认设置，以及直接或通过群组分配给该成员的每个角色。请逐一撤销所有授予访问权限的授权。只要还有一项授权，访问权限就可能继续有效。
 2. **检查已连接的账号和设备。** 检查插件授权、网站会话、本地计算机访问权限，以及 dot 的 Slack 身份。这些项目各有独立的设置。
-3. **决定如何处理仍在进行的工作。** 查看[暂停和删除功能](dots-admin-guide.md#manage-dots-in-your-workspace)，然后分别检查正在执行的任务、定期运行计划，以及委派给 ChatGPT 或 Codex 的任务。确定哪些工作应停止，以及由谁接手剩余职责。
+3. **决定如何处理仍在进行的工作。** 查看[暂停和删除功能](dots-admin-guide.md)，然后分别检查正在执行的任务、定期运行计划，以及委派给 ChatGPT 或 Codex 的任务。确定哪些工作应停止，以及由谁接手剩余职责。
 4. **按需删除数据。** 变更访问权限和删除数据是两个独立步骤。请按相应流程删除 dot 的上下文，以及存储在其他位置的文件或任务。
 
 有关如何添加和移除工作空间成员，请参阅[用户生命周期管理](user-lifecycle.md)。有关如何撤销 dot 访问权限，请参阅[在 ChatGPT 工作空间中管理 dot](https://help.openai.com/en/articles/20001554-managing-dots-in-chatgpt-workspaces)。
@@ -328,7 +328,7 @@ dot 创建的文件、Codex 线程和 ChatGPT 对话单独存储，不会随 dot
 
 只要求 dot 起草报告时，成员仍可自行决定如何分享报告。“每周五在团队频道发布已批准的进展报告”则同时授予了 dot 发布权限。
 
-如果您的组织限制模型使用，请查看[哪些模型控制设置适用](dots-security.md#controls-by-work-environment)。Enterprise 的模型控制和默认设置不适用于 dot 的主对话。dot 委派给 ChatGPT 或 Codex 的任务遵循相应产品的模型权限设置。
+如果您的组织限制模型使用，请查看[哪些模型控制设置适用](dots-security.md)。Enterprise 的模型控制和默认设置不适用于 dot 的主对话。dot 委派给 ChatGPT 或 Codex 的任务遵循相应产品的模型权限设置。
 
 成员应检查重要结果，并了解如何查看活动、调整运行计划和暂停自己的 dot。您可以向成员分享[入门指南](../dots/getting-started.md)、[任务与记忆](../dots/tasks-and-memory.md)和[控制设置](../dots/controls.md)，帮助他们开始使用 dot。
 

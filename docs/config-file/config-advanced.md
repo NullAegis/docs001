@@ -5,51 +5,55 @@
 <details>
 <summary>本章目录</summary>
 
-- [将这些示例用于工作云端的本地计算机访问功能](#section-1)
-- [配置档案](#section-2)
-- [通过 CLI 临时覆盖配置](#section-3)
-- [配置和状态的存储位置](#section-4)
-- [项目配置文件（`.codex/config.toml`）](#section-5)
-- [钩子](#section-6)
-- [智能体角色（`[agents]`，位于 `config.toml` 中）](#section-7)
-- [项目根目录检测](#section-8)
-- [自定义模型提供商](#section-9)
-- [OSS 模式（本地提供商）](#section-12)
-- [Azure 提供商和各提供商的参数调整](#section-13)
-- [使用数据驻留的 API 组织](#section-14)
-- [模型推理、回复详略和限制](#section-15)
-- [审批策略和沙盒模式](#section-16)
-- [Shell 环境策略](#section-18)
-- [MCP 服务器](#section-19)
-- [可观测性和遥测](#section-20)
-- [通知](#section-34)
-- [历史记录持久化](#section-36)
-- [可点击的引用](#section-37)
-- [查找项目指令](#section-38)
-- [桌面应用](#section-39)
-- [TUI 选项](#section-41)
+- [将这些示例用于工作云端的本地计算机访问功能](#section-44)
+- [配置档案](#section-45)
+- [通过 CLI 临时覆盖配置](#section-46)
+- [配置和状态的存储位置](#section-47)
+- [项目配置文件（`.codex/config.toml`）](#section-48)
+- [钩子](#section-49)
+- [智能体角色（`[agents]`，位于 `config.toml` 中）](#section-50)
+- [项目根目录检测](#section-51)
+- [自定义模型提供商](#section-52)
+- [OSS 模式（本地提供商）](#section-55)
+- [Azure 提供商和各提供商的参数调整](#section-56)
+- [使用数据驻留的 API 组织](#section-57)
+- [模型推理、回复详略和限制](#section-58)
+- [审批策略和沙盒模式](#section-59)
+- [Shell 环境策略](#section-61)
+- [MCP 服务器](#section-62)
+- [可观测性和遥测](#section-63)
+- [通知](#section-77)
+- [历史记录持久化](#section-79)
+- [可点击的引用](#section-80)
+- [查找项目指令](#section-81)
+- [桌面应用](#section-82)
+- [TUI 选项](#section-84)
 
 </details>
 
-如果您需要更细致地控制提供商、策略和集成，可以使用这些选项。如需快速上手，请参阅[配置基础](config-basic.md)。
+如果您需要更细致地控制提供商、策略和集成，可以使用这些选项。如需快速上手，请参阅[配置基础](config-basic.md) 。
 
-有关项目指令、可复用的能力、自定义斜杠命令、子智能体工作流和集成的背景信息，请参阅[自定义](../customization/overview.md)。有关配置键，请参阅[配置参考](config-reference.md)。
+有关项目指令、可复用的能力、自定义斜杠命令、子智能体工作流和集成的背景信息，请参阅[自定义](../customization/overview.md) 。有关配置键，请参阅[配置参考](config-reference.md) 。
 
-<a name="section-1"></a>
+<a name="将这些示例用于工作云端的本地计算机访问功能"></a>
+
+<a name="section-44"></a>
 
 ## 将这些示例用于工作云端的本地计算机访问功能
 
-这些示例介绍的是 Codex 配置。如果您要调整示例，以便通过工作云端访问本地计算机，请先查阅[配置参考](config-reference.md)。
+这些示例介绍的是 Codex 配置。如果您要调整示例，以便通过工作云端访问本地计算机，请先查阅[配置参考](config-reference.md) 。
 
 - 策略适用范围： 对于具有本地访问权限的工作模式和 dot，启用托管策略后，共享的云端编排器受其支持的全局策略约束，连接的计算机则受适用的本地执行要求约束。工作模式的云端容器继续沿用现有的工作云端策略。 
 - 本地执行： MDM 要求和旧版受管设备要求的优先级高于智能体安全策略。设备上的系统要求文件优先级低于智能体安全策略。 
 - 企业钩子： 如果您的工作空间已启用此功能，管理员可以为受支持的生命周期事件和工具事件定义 MCP 钩子。这些钩子在云端协调器（编排器）上运行。即使工具在本地执行，云端编排也不支持命令钩子或来自本地配置或插件的钩子。 
 - 审计： 在依赖这些钩子之前，请测试回调连接，确认它能收到哪些事件，并检查回调失败会如何影响任务。MCP 钩子无法提供完整的合规 API 审计记录。 
-- 其他设置： 托管配置不会将自定义模型提供商和主机本地路径应用到此功能。有关网络限制和各字段的合并规则，请参阅[托管配置](../enterprise/managed-configuration.md)。 
+- 其他设置： 托管配置不会将自定义模型提供商和主机本地路径应用到此功能。有关网络限制和各字段的合并规则，请参阅[托管配置](../enterprise/managed-configuration.md) 。 
 
-有关支持范围和设置方法，请参阅[钩子](../hooks.md)。
+有关支持范围和设置方法，请参阅[钩子](../hooks.md) 。
 
-<a name="section-2"></a>
+<a name="配置档案"></a>
+
+<a name="section-45"></a>
 
 ## 配置档案
 
@@ -57,7 +61,7 @@
 
 请为每个配置档案创建单独的 TOML 文件。在文件顶层设置配置键，不要将其嵌套在 `[profiles.profile-name]` 下。
 
-本示例使用 [GPT-6.1 Sol](../models.md#gpt-6.1-sol)，您登录的账号或工作空间需要有权访问该模型。如果无法访问，请选择您可以使用的模型。
+本示例使用 [GPT-6.1 Sol](../models.md) ，您登录的账号或工作空间需要有权访问该模型。如果无法访问，请选择您可以使用的模型。
 
 ````
 # ~/.codex/deep-review.config.toml
@@ -76,7 +80,9 @@ codex exec --profile deep-review "review this change"
 
 从 Codex 0.134.0 开始，`--profile` 不再读取 `[profiles.profile-name]`（位于 `config.toml` 中），顶层的 `profile = "profile-name"` 选择器也不再受支持。请将旧版配置档案中的设置移至 `~/.codex/profile-name.config.toml`，然后删除对应的 `[profiles.profile-name]` 表和 `profile = "profile-name"` 选择器（两者均位于 `config.toml` 中）。
 
-<a name="section-3"></a>
+<a name="通过-cli-临时覆盖配置"></a>
+
+<a name="section-46"></a>
 
 ## 通过 CLI 临时覆盖配置
 
@@ -85,7 +91,7 @@ codex exec --profile deep-review "review this change"
 - 如果有专用参数，请优先使用，例如 `--model`。 
 - 如需覆盖任意配置键，请使用 `-c` 或 `--config`。 
 
-下面的模型覆盖示例同样需要 [GPT-6.1 Sol 访问权限](../models.md#gpt-6.1-sol)。如果您没有访问权限，请将其替换为您可用的模型：
+下面的模型覆盖示例同样需要 [GPT-6.1 Sol 访问权限](../models.md) 。如果您没有访问权限，请将其替换为您可用的模型：
 
 ````
 # Dedicated flag
@@ -102,7 +108,9 @@ codex --config 'shell_environment_policy.include_only=["PATH","HOME"]'
 - `--config` 的值按 TOML 格式解析。如果不确定是否需要引号，请用引号括住值，避免 shell 按空格拆分。 
 - 如果某个值无法按 TOML 格式解析，Codex 会将其视为字符串。 
 
-<a name="section-4"></a>
+<a name="配置和状态的存储位置"></a>
+
+<a name="section-47"></a>
 
 ## 配置和状态的存储位置
 
@@ -115,9 +123,9 @@ Codex 将本地状态存储在 `CODEX_HOME` 下（默认为 `~/.codex`）。
 - `history.jsonl`（如果已启用历史记录持久化） 
 - 日志、缓存等按用户存储的其他状态 
 
-有关身份验证的详细信息（包括凭据存储模式），请参阅[身份验证](../auth.md)。如需查看完整的配置键列表，请参阅[配置参考](config-reference.md)。
+有关身份验证的详细信息（包括凭据存储模式），请参阅[身份验证](../auth.md) 。如需查看完整的配置键列表，请参阅[配置参考](config-reference.md) 。
 
-有关存放在代码仓库或系统路径中的共享默认设置、规则和技能，请参阅[团队配置](../enterprise/admin-setup.md#step-4-standardize-local-configuration-with-team-config)。
+有关存放在代码仓库或系统路径中的共享默认设置、规则和技能，请参阅[团队配置](../enterprise/admin-setup.md#step-4-standardize-local-configuration-with-team-config) 。
 
 如果您只需让内置 OpenAI 提供商连接到 LLM 代理、路由器或启用了数据驻留的项目，请设置 `openai_base_url`（位于 `config.toml` 中），无需定义新提供商。这样即可更改内置 `openai` 提供商的基础 URL，无需单独添加 `model_providers.<id>` 条目。
 
@@ -125,7 +133,9 @@ Codex 将本地状态存储在 `CODEX_HOME` 下（默认为 `~/.codex`）。
 openai_base_url = "https://us.api.openai.com/v1"
 ````
 
-<a name="section-5"></a>
+<a name="项目配置文件codexconfigtoml"></a>
+
+<a name="section-48"></a>
 
 ## 项目配置文件（`.codex/config.toml`）
 
@@ -137,7 +147,9 @@ openai_base_url = "https://us.api.openai.com/v1"
 
 项目配置文件不能覆盖以下设置：重定向凭据、更改由主机控制的应用请求元数据、更改提供商身份验证方式、选择配置档案，或在本机运行通知或遥测命令。Codex 启动时如果在项目本地 `.codex/config.toml` 中发现以下键，会忽略这些键并发出警告：`openai_base_url`、`chatgpt_base_url`、`apps_mcp_product_sku`、`model_provider`、`model_providers`、`notify`、`profile`、`profiles`、`experimental_realtime_ws_base_url` 和 `otel`。请在用户级 `~/.codex/config.toml` 中设置提供商、通知和遥测相关的键，并使用 `--profile profile-name` 和 `~/.codex/profile-name.config.toml` 选择配置档案。
 
-<a name="section-6"></a>
+<a name="钩子"></a>
+
+<a name="section-49"></a>
 
 ## 钩子
 
@@ -167,15 +179,19 @@ statusMessage = "Checking Bash command"
 
 如果同一配置层同时包含 `hooks.json` 和内联 `[hooks]` 表，Codex 会加载两者并发出警告。建议每层只使用一种写法。
 
-有关当前的事件列表、输入字段、输出行为和限制，请参阅[钩子](../hooks.md)。
+有关当前的事件列表、输入字段、输出行为和限制，请参阅[钩子](../hooks.md) 。
 
-<a name="section-7"></a>
+<a name="智能体角色agents位于-configtoml-中"></a>
+
+<a name="section-50"></a>
 
 ## 智能体角色（`[agents]`，位于 `config.toml` 中）
 
-有关子智能体角色配置（`[agents]`，位于 `config.toml` 中），请参阅[子智能体](../agent-configuration/subagents.md)。
+有关子智能体角色配置（`[agents]`，位于 `config.toml` 中），请参阅[子智能体](../agent-configuration/subagents.md) 。
 
-<a name="section-8"></a>
+<a name="项目根目录检测"></a>
+
+<a name="section-51"></a>
 
 ## 项目根目录检测
 
@@ -190,11 +206,13 @@ project_root_markers = [".git", ".hg", ".sl"]
 
 设置 `project_root_markers = []` 可跳过对父目录的搜索，将当前工作目录视为项目根目录。
 
-<a name="section-9"></a>
+<a name="自定义模型提供商"></a>
+
+<a name="section-52"></a>
 
 ## 自定义模型提供商
 
-如果您的组织提供模型网关，请按照[连接到网关](../enterprise/connect-to-a-gateway.md)中的说明设置并验证客户端。如需在整个组织中部署，请参阅[部署网关](../enterprise/roll-out-a-gateway.md)。
+如果您的组织提供模型网关，请按照[连接到网关](../enterprise/connect-to-a-gateway.md) 中的说明设置并验证客户端。如需在整个组织中部署，请参阅[部署网关](../enterprise/roll-out-a-gateway.md) 。
 
 模型提供商定义 Codex 连接模型的方式，包括基础 URL、通信 API、身份验证方式和可选的 HTTP 请求头。请为每个自定义提供商选择唯一的 ID。Codex 为内置提供商保留了以下 ID：`openai`、`ollama`、`lmstudio`、`amazon-bedrock`、`amazon-bedrock-runtime` 和 `gcp`。
 
@@ -226,7 +244,7 @@ env_key = "OPENAI_API_KEY"
 supports_standalone_web_search = true
 ````
 
-对于自定义提供商，此设置默认为 `false`。独立网页搜索仍在开发中，默认关闭。将提供商能力设为 `true` 不会启用此功能：提供商必须支持兼容的端点，所选模型和运行时也必须支持独立搜索。已配置的 [`web_search` 模式](../web-search.md)和托管搜索限制仍然适用。
+对于自定义提供商，此设置默认为 `false`。独立网页搜索仍在开发中，默认关闭。将提供商能力设为 `true` 不会启用此功能：提供商必须支持兼容的端点，所选模型和运行时也必须支持独立搜索。已配置的 [`web_search` 模式](../web-search.md) 和托管搜索限制仍然适用。
 
 如有需要，可以添加请求头：
 
@@ -236,7 +254,7 @@ http_headers = { "X-Example-Header" = "example-value" }
 env_http_headers = { "X-Example-Features" = "EXAMPLE_FEATURES" }
 ````
 
-如需通过组织的身份提供商登录，请使用[原生网关 OAuth](../enterprise/connect-to-a-gateway.md#use-native-gateway-oauth)。在 `[model_providers.<id>.gateway_oauth]` 中配置授权 URL、令牌 URL 和公共客户端 ID。如果网关支持设备代码登录，请设置 `device_authorization_url`，以便 CLI 用户通过 SSH 登录。
+如需通过组织的身份提供商登录，请使用[原生网关 OAuth](../enterprise/connect-to-a-gateway.md) 。在 `[model_providers.<id>.gateway_oauth]` 中配置授权 URL、令牌 URL 和公共客户端 ID。如果网关支持设备代码登录，请设置 `device_authorization_url`，以便 CLI 用户通过 SSH 登录。
 
 如果提供商需要 Codex 从外部凭据辅助程序获取 Bearer 令牌，请使用基于命令的身份验证：
 
@@ -255,7 +273,9 @@ refresh_interval_ms = 300000
 
 身份验证命令不会收到 `stdin` 输入，且必须将令牌写入标准输出。Codex 会去除首尾空白字符，将空令牌视为错误，并按 `refresh_interval_ms` 指定的间隔主动刷新令牌。设置 `refresh_interval_ms = 0` 可改为仅在身份验证重试后刷新。请勿将 `[model_providers.<id>.auth]` 与 `env_key`、`experimental_bearer_token` 或 `requires_openai_auth` 配合使用。
 
-<a name="section-10"></a>
+<a name="amazon-bedrock-提供商"></a>
+
+<a name="section-53"></a>
 
 ### Amazon Bedrock 提供商
 
@@ -272,9 +292,11 @@ region = "eu-central-1"
 
 如果省略 `profile`，Codex 会使用标准 AWS 凭据链。请将 `region` 设为您希望用于处理请求且受 Bedrock 支持的区域。
 
-有关完整设置流程、身份验证选项、受支持的模型和功能可用性，请参阅[将 ChatGPT 和 Codex 与 Amazon Bedrock 配合使用](../amazon-bedrock.md)。
+有关完整设置流程、身份验证选项、受支持的模型和功能可用性，请参阅[将 ChatGPT 和 Codex 与 Amazon Bedrock 配合使用](../amazon-bedrock.md) 。
 
-<a name="section-11"></a>
+<a name="google-cloud-vertex-ai-提供商"></a>
+
+<a name="section-54"></a>
 
 ### Google Cloud Vertex AI 提供商
 
@@ -296,7 +318,9 @@ location = "global"
 
 如果您的部署使用不同的端点、令牌获取命令或静态请求头，请分别设置 `base_url`、`auth` 或 `http_headers`，配置位置为 `[model_providers.gcp]`。
 
-<a name="section-12"></a>
+<a name="oss-模式本地提供商"></a>
+
+<a name="section-55"></a>
 
 ## OSS 模式（本地提供商）
 
@@ -307,7 +331,9 @@ location = "global"
 oss_provider = "ollama" # or "lmstudio"
 ````
 
-<a name="section-13"></a>
+<a name="azure-提供商和各提供商的参数调整"></a>
+
+<a name="section-56"></a>
 
 ## Azure 提供商和各提供商的参数调整
 
@@ -325,11 +351,13 @@ stream_idle_timeout_ms = 300000
 
 要更改内置 OpenAI 提供商的基础 URL，请使用 `openai_base_url`。请勿创建 `[model_providers.openai]`，因为内置提供商 ID 无法覆盖。
 
-<a name="section-14"></a>
+<a name="使用数据驻留的-api-组织"></a>
+
+<a name="section-57"></a>
 
 ## 使用数据驻留的 API 组织
 
-如果项目在创建时启用了[数据驻留](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt)，您可以为该项目创建模型提供商，将 `base_url` 更新为带有[正确前缀](https://developers.openai.com/zh-Hans/api/docs/guides/data-residency#which-models-and-features-are-eligible-for-data-residency)的地址。启用了数据驻留的 ChatGPT 工作空间无需自定义提供商。使用 ChatGPT 登录时，Codex 会遵循工作空间的数据驻留设置。
+如果项目在创建时启用了[数据驻留](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt) ，您可以为该项目创建模型提供商，将 `base_url` 更新为带有[正确前缀](https://developers.openai.com/zh-Hans/api/docs/guides/data-residency#which-models-and-features-are-eligible-for-data-residency) 的地址。启用了数据驻留的 ChatGPT 工作空间无需自定义提供商。使用 ChatGPT 登录时，Codex 会遵循工作空间的数据驻留设置。
 
 ````
 model_provider = "openaidr"
@@ -338,7 +366,9 @@ name = "OpenAI Data Residency"
 base_url = "https://us.api.openai.com/v1" # Replace 'us' with domain prefix
 ````
 
-<a name="section-15"></a>
+<a name="模型推理回复详略和限制"></a>
+
+<a name="section-58"></a>
 
 ## 模型推理、回复详略和限制
 
@@ -350,21 +380,23 @@ model_context_window = 128000    # Context window size
 
 `model_verbosity` 仅适用于使用 Responses API 的提供商。使用 Chat Completions 的提供商会忽略此设置。
 
-<a name="section-16"></a>
+<a name="审批策略和沙盒模式"></a>
+
+<a name="section-59"></a>
 
 ## 审批策略和沙盒模式
 
 您可以选择审批的严格程度（决定 Codex 何时暂停以等待审批）和沙盒级别（决定文件和网络访问权限）。
 
-有关编辑 `config.toml` 的说明，请参阅[常用沙盒和审批组合](../agent-approvals-security.md#common-sandbox-and-approval-combinations)、[可写根目录中的受保护路径](../agent-approvals-security.md#protected-paths-in-writable-roots)和[网络访问](../agent-approvals-security.md#network-access)。
+有关编辑 `config.toml` 的说明，请参阅[常用沙盒和审批组合](../agent-approvals-security.md) 、[可写根目录中的受保护路径](../agent-approvals-security.md) 和[网络访问](../agent-approvals-security.md) 。
 
-Codex 和 ChatGPT 不再支持 `approval_policy = "untrusted"`。有关受支持的设置以及如何根据项目配置实施更严格的审批，请参阅[从已停用的 `untrusted` 审批策略迁移](../agent-approvals-security.md#migrate-from-the-retired-untrusted-approval-policy)。
+Codex 和 ChatGPT 不再支持 `approval_policy = "untrusted"`。有关受支持的设置以及如何根据项目配置实施更严格的审批，请参阅[从已停用的 `untrusted` 审批策略迁移](../agent-approvals-security.md) 。
 
-有关同时配置文件系统和网络访问权限的测试版权限档案，请参阅[权限](../permissions.md)。
+有关同时配置文件系统和网络访问权限的测试版权限档案，请参阅[权限](../permissions.md) 。
 
 您也可以使用细粒度审批策略（`approval_policy = { granular = { ... } }`），按类别允许发起审批请求或自动拒绝请求。这样，部分情况仍可正常进行交互式审批，而其他请求（例如 `request_permissions` 或技能脚本审批请求）则会自动被拒绝。
 
-设置 `approvals_reviewer = "auto_review"` 可将符合条件的交互式审批请求交由自动审查处理。如需替换审查方使用的策略，请参阅[自动审查配置](../sandboxing/auto-review.md#configuration)。
+设置 `approvals_reviewer = "auto_review"` 可将符合条件的交互式审批请求交由自动审查处理。如需替换审查方使用的策略，请参阅[自动审查配置](../sandboxing/auto-review.md) 。
 
 ````
 approval_policy = "on-request"  # Other options: never or { granular = { ... } }
@@ -388,15 +420,17 @@ writable_roots = ["/Users/YOU/.pyenv/shims"]
 network_access = false          # Opt in to outbound network
 ````
 
-<a name="section-17"></a>
+<a name="具名权限档案"></a>
+
+<a name="section-60"></a>
 
 ### 具名权限档案
 
-有关内置档案、自定义档案语法，以及完整的文件系统和网络配置模型，请参阅[权限](../permissions.md)。
+有关内置档案、自定义档案语法，以及完整的文件系统和网络配置模型，请参阅[权限](../permissions.md) 。
 
-有关完整的配置键列表及管理要求施加的限制，请参阅[配置参考](config-reference.md)和[托管配置](../enterprise/managed-configuration.md)。
+有关完整的配置键列表及管理要求施加的限制，请参阅[配置参考](config-reference.md) 和[托管配置](../enterprise/managed-configuration.md) 。
 
-在 workspace-write 模式下，即使工作空间的其他部分可写，某些环境仍会将 `.git/`、`.agents/`、`.codex/` 和 `.aws/` 设为只读。因此，`git commit` 等命令可能仍需获得审批才能在沙盒外运行。如果您希望 Codex 跳过特定命令（例如阻止在沙盒外运行 `git commit`），请使用[规则](../agent-configuration/rules.md)。
+在 workspace-write 模式下，即使工作空间的其他部分可写，某些环境仍会将 `.git/`、`.agents/`、`.codex/` 和 `.aws/` 设为只读。因此，`git commit` 等命令可能仍需获得审批才能在沙盒外运行。如果您希望 Codex 跳过特定命令（例如阻止在沙盒外运行 `git commit`），请使用[规则](../agent-configuration/rules.md) 。
 
 完全禁用沙盒（仅当您的环境已隔离进程时使用）：
 
@@ -404,7 +438,9 @@ network_access = false          # Opt in to outbound network
 sandbox_mode = "danger-full-access"
 ````
 
-<a name="section-18"></a>
+<a name="shell-环境策略"></a>
+
+<a name="section-61"></a>
 
 ## Shell 环境策略
 
@@ -429,13 +465,17 @@ Codex 先应用自动排除规则，再应用自定义排除规则，然后应�
 
 现有配置仍可使用旧版 `exclude` 和 `include_only` 数组。请勿在同一配置层中将其中任一数组与 `[shell_environment_policy.filters]` 配合使用，Codex 会拒绝这种组合。
 
-<a name="section-19"></a>
+<a name="mcp-服务器"></a>
+
+<a name="section-62"></a>
 
 ## MCP 服务器
 
-有关配置详情，请参阅 [MCP 文档](../extend/mcp.md)。
+有关配置详情，请参阅 [MCP 文档](../extend/mcp.md) 。
 
-<a name="section-20"></a>
+<a name="可观测性和遥测"></a>
+
+<a name="section-63"></a>
 
 ## 可观测性和遥测
 
@@ -448,7 +488,7 @@ exporter = "none"         # set to otlp-http or otlp-grpc to send events
 log_user_prompt = false   # redact user prompts unless explicitly enabled
 ````
 
-管理员可以在 [`requirements.toml`](../enterprise/managed-configuration.md#enforce-opentelemetry-settings) 中强制指定导出器和各项日志记录设置。
+管理员可以在 [`requirements.toml`](../enterprise/managed-configuration.md)  中强制指定导出器和各项日志记录设置。
 
 选择导出器：
 
@@ -469,9 +509,11 @@ exporter = { otlp-grpc = {
 }}
 ````
 
-如果设置 `exporter = "none"`，Codex 会记录事件，但不会发送。导出器会异步批量发送事件，并在关闭时发送剩余事件。事件元数据包括服务名称、CLI 版本、环境标签、对话 ID、模型、沙盒和审批设置，以及各类事件特有的字段（请参阅[配置参考](config-reference.md)）。
+如果设置 `exporter = "none"`，Codex 会记录事件，但不会发送。导出器会异步批量发送事件，并在关闭时发送剩余事件。事件元数据包括服务名称、CLI 版本、环境标签、对话 ID、模型、沙盒和审批设置，以及各类事件特有的字段（请参阅[配置参考](config-reference.md) ）。
 
-<a name="section-21"></a>
+<a name="刷新收集器凭据"></a>
+
+<a name="section-64"></a>
 
 ### 刷新收集器凭据
 
@@ -487,9 +529,11 @@ headers_helper = "/opt/company/bin/otel-auth"
 
 Codex 在启动时运行辅助程序，之后每 29 分钟运行一次。如需更改刷新间隔，请将 `headers_helper_refresh_interval_ms` 设为大于零的毫秒数。辅助程序返回的请求头会覆盖同名的静态请求头。如果刷新失败，或辅助程序返回了无效的请求头，受影响的导出操作会暂停，直到辅助程序成功返回有效的请求头。
 
-辅助程序支持通过 OTLP/HTTP 导出日志、跟踪数据和指标。您无法在项目配置中设置此辅助程序，也无法通过它修改托管导出器。有关系统级部署和通过 MDM 部署的说明，请参阅[托管收集器凭据](../enterprise/managed-configuration.md#managed-collector-credentials)。
+辅助程序支持通过 OTLP/HTTP 导出日志、跟踪数据和指标。您无法在项目配置中设置此辅助程序，也无法通过它修改托管导出器。有关系统级部署和通过 MDM 部署的说明，请参阅[托管收集器凭据](../enterprise/managed-configuration.md) 。
 
-<a name="section-22"></a>
+<a name="记录哪些事件"></a>
+
+<a name="section-65"></a>
 
 ### 记录哪些事件
 
@@ -505,7 +549,9 @@ Codex 会为运行过程和工具使用情况生成结构化日志事件。常�
 - `codex.tool_decision`（是否批准，以及决定来自配置还是用户） 
 - `codex.tool_result`（耗时、是否成功和输出片段） 
 
-<a name="section-23"></a>
+<a name="上报的-otel-指标"></a>
+
+<a name="section-66"></a>
 
 ### 上报的 OTel 指标
 
@@ -526,9 +572,11 @@ Codex 会为运行过程和工具使用情况生成结构化日志事件。常�
 | `codex.tool.call` | 计数器 | `tool`、`success` | 按工具名称和成功与否统计的调用次数。 |
 | `codex.tool.call.duration_ms` | 直方图 | `tool`、`success` | 按工具名称和结果统计的执行耗时，单位为毫秒。 |
 
-有关遥测的安全和隐私指导，请参阅[安全](../agent-approvals-security.md#monitoring-and-telemetry)。
+有关遥测的安全和隐私指导，请参阅[安全](../agent-approvals-security.md) 。
 
-<a name="section-24"></a>
+<a name="指标"></a>
+
+<a name="section-67"></a>
 
 ### 指标
 
@@ -545,7 +593,9 @@ enabled = false
 
 每项指标都包含自身的字段和以下默认上下文字段。
 
-<a name="section-25"></a>
+<a name="默认上下文字段适用于所有事件和指标"></a>
+
+<a name="section-68"></a>
 
 #### 默认上下文字段（适用于所有事件和指标）
 
@@ -553,13 +603,17 @@ enabled = false
 - `model`：所用模型的名称。 
 - `app.version`：Codex 版本。 
 
-<a name="section-26"></a>
+<a name="指标目录"></a>
+
+<a name="section-69"></a>
 
 #### 指标目录
 
 每项指标都包含所需字段和上述默认上下文字段。以下指标名称省略了 `codex.` 前缀。 大多数指标名称集中定义在 `codex-rs/otel/src/metrics/names.rs` 中。此处也列出了在该文件之外上报的特定功能指标。 如果指标包含 `tool` 字段，其值表示使用的内部工具（例如 `apply_patch` 或 `shell`），不包含 `codex` 尝试执行的具体 shell 命令或应用的补丁内容。
 
-<a name="section-27"></a>
+<a name="运行时和模型传输"></a>
+
+<a name="section-70"></a>
 
 #### 运行时和模型传输
 
@@ -591,7 +645,9 @@ enabled = false
 
 `cloud_requirements.fetch_attempt` 指标包含 `trigger`、`attempt`、`outcome` 和 `status_code` 字段。`cloud_requirements.fetch_final` 指标包含 `trigger`、`outcome`、`reason`、`attempt_count` 和 `status_code` 字段。
 
-<a name="section-28"></a>
+<a name="交互轮次和工具活动"></a>
+
+<a name="section-71"></a>
 
 #### 交互轮次和工具活动
 
@@ -618,7 +674,9 @@ enabled = false
 
 `mcp.call` 和 `mcp.call.duration_ms` 指标包含 `status`。正常上报工具调用时，还会包含 `tool`，以及可获取的 `connector_id` 和 `connector_name`。如果 Codex 应用的 MCP 调用被阻止，上报的 `mcp.call` 可能仅包含 `status`。
 
-<a name="section-29"></a>
+<a name="线程任务和功能"></a>
+
+<a name="section-72"></a>
 
 #### 线程、任务和功能
 
@@ -650,7 +708,9 @@ enabled = false
 
 `shell_snapshot` 指标包含 `success`，失败时还包含 `failure_reason`。
 
-<a name="section-30"></a>
+<a name="记忆和本地状态"></a>
+
+<a name="section-73"></a>
 
 #### 记忆和本地状态
 
@@ -673,7 +733,9 @@ enabled = false
 
 `external_agent_config.detect` 和 `external_agent_config.import` 指标包含 `migration_type`。迁移技能时还包含 `skills_count`。
 
-<a name="section-31"></a>
+<a name="windows-沙盒"></a>
+
+<a name="section-74"></a>
 
 #### Windows 沙盒
 
@@ -700,7 +762,9 @@ enabled = false
 
 如果能获取 Windows 设置失败的详细信息，提权设置失败指标会包含 `code` 和 `message`。从共享设置流程上报时，还可能包含 `originator`。从共享设置流程上报的 `windows_sandbox.legacy_setup_preflight_failed` 指标会包含 `originator`，但从回退提示触发的预检失败可能不包含任何字段。
 
-<a name="section-32"></a>
+<a name="反馈设置"></a>
+
+<a name="section-75"></a>
 
 ### 反馈设置
 
@@ -713,7 +777,9 @@ enabled = false
 
 如果本地应用服务器支持诊断归档，即使已关闭上传，您仍可按 Ctrl+ S （在 CLI 的 `/feedback` 编辑器中）将诊断归档保存为本地 ZIP 文件。
 
-<a name="section-33"></a>
+<a name="隐藏或显示推理事件"></a>
+
+<a name="section-76"></a>
 
 ### 隐藏或显示推理事件
 
@@ -731,7 +797,9 @@ show_raw_agent_reasoning = true
 
 请仅在工作流允许显示原始推理内容时启用此设置。有些模型或提供商（例如 `gpt-oss`）不输出原始推理内容，此时启用该设置不会产生可见效果。
 
-<a name="section-34"></a>
+<a name="通知"></a>
+
+<a name="section-77"></a>
 
 ## 通知
 
@@ -744,6 +812,10 @@ notify = ["python3", "/path/to/notify.py"]
 这些程序会在 macOS 上响应 `agent-turn-complete` 事件。请先安装 `terminal-notifier`。
 
 如果使用 TypeScript，请将源代码保存为 `notify.ts`，然后在配置中设置 `notify = ["node", "--experimental-strip-types", "/path/to/notify.ts"]`。
+
+<a name="select-trigger-_r70R_9_"></a>
+
+<a name="_r70R_7p_"></a>
 
 TypeScript
 
@@ -1026,7 +1098,9 @@ end
 
 将脚本保存到磁盘，然后将 `notify` 指向该脚本。
 
-<a name="section-35"></a>
+<a name="notify-与-tuinotifications-的区别"></a>
+
+<a name="section-78"></a>
 
 #### `notify` 与 `tui.notifications` 的区别
 
@@ -1037,9 +1111,11 @@ end
 
 在 `auto` 模式下，Codex 优先使用 OSC 9 通知（部分终端会将这种转义序列解释为桌面通知），不支持时则回退到 BEL（`\x07`）。
 
-有关具体配置键，请参阅[配置参考](config-reference.md)。
+有关具体配置键，请参阅[配置参考](config-reference.md) 。
 
-<a name="section-36"></a>
+<a name="历史记录持久化"></a>
+
+<a name="section-79"></a>
 
 ## 历史记录持久化
 
@@ -1057,7 +1133,9 @@ persistence = "none"
 max_bytes = 104857600 # 100 MiB
 ````
 
-<a name="section-37"></a>
+<a name="可点击的引用"></a>
+
+<a name="section-80"></a>
 
 ## 可点击的引用
 
@@ -1069,7 +1147,9 @@ file_opener = "vscode" # or cursor, windsurf, vscode-insiders, none
 
 例如，`/home/user/project/main.py:42` 这样的引用可以转换为可点击的 `vscode://file/...:42` 链接。
 
-<a name="section-38"></a>
+<a name="查找项目指令"></a>
+
+<a name="section-81"></a>
 
 ## 查找项目指令
 
@@ -1078,15 +1158,19 @@ Codex 会读取 `AGENTS.md` 和相关文件，并在会话的第一轮交互中�
 - `project_doc_max_bytes`：从每个 `AGENTS.md` 文件读取的最大字节数 
 - `project_doc_fallback_filenames`：如果某一级目录中没有 `AGENTS.md`，则尝试查找的其他文件名 
 
-有关详细说明，请参阅[使用 AGENTS.md 自定义指令](../agent-configuration/agents-md.md)。
+有关详细说明，请参阅[使用 AGENTS.md 自定义指令](../agent-configuration/agents-md.md) 。
 
-<a name="section-39"></a>
+<a name="桌面应用"></a>
+
+<a name="section-82"></a>
 
 ## 桌面应用
 
 本节中的选项仅适用于 ChatGPT 桌面应用。
 
-<a name="section-40"></a>
+<a name="添加自定义文件处理程序"></a>
+
+<a name="section-83"></a>
 
 ### 添加自定义文件处理程序
 
@@ -1157,7 +1241,9 @@ command = "/opt/company/bin/editor"
 
 将自定义处理程序选为首选编辑器后，应用会像保存内置编辑器选择一样保存此设置，也支持按项目保存偏好。
 
-<a name="section-41"></a>
+<a name="tui-选项"></a>
+
+<a name="section-84"></a>
 
 ## TUI 选项
 
@@ -1168,12 +1254,12 @@ command = "/opt/company/bin/editor"
 - `tui.notification_condition`：选择仅在终端未获得焦点时（`unfocused`）发送通知，还是始终发送（`always`） 
 - `tui.animations`：启用或禁用 ASCII 动画和微光效果 
 - `tui.alternate_screen`：控制是否使用备用屏幕缓冲区（设为 `never` 可保留终端的回滚记录） 
-- `tui.max_conversation_width`：限制较宽终端中的[对话显示宽度](../cli-customization.md#conversation-width) 
+- `tui.max_conversation_width`：限制较宽终端中的[对话显示宽度](../cli-customization.md)  
 - `tui.show_tooltips`：在欢迎界面上显示或隐藏入门提示 
 
 `tui.notification_method` 默认为 `auto`。在 `auto` 模式下，如果终端看起来支持 OSC 9 通知，Codex 会优先使用它（部分终端会将这种转义序列解释为桌面通知），否则会回退到 BEL（`\x07`）。
 
-有关完整的配置键列表，请参阅[配置参考](config-reference.md)。
+有关完整的配置键列表，请参阅[配置参考](config-reference.md) 。
 
 ---
 

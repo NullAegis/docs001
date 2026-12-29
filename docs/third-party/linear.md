@@ -5,12 +5,12 @@
 <details>
 <summary>本章目录</summary>
 
-- [设置 Linear 集成](#section-1)
-- [将工作委派给 Codex](#section-2)
-- [自动将议题分配给 Codex](#section-6)
-- [数据使用、隐私与安全](#section-7)
-- [使用提示与故障排查](#section-8)
-- [连接 Linear 以在本地处理议题（MCP）](#section-9)
+- [设置 Linear 集成](#section-2)
+- [将工作委派给 Codex](#section-3)
+- [自动将议题分配给 Codex](#section-7)
+- [数据使用、隐私与安全](#section-8)
+- [使用提示与故障排查](#section-9)
+- [连接 Linear 以在本地处理议题（MCP）](#section-10)
 
 </details>
 
@@ -20,7 +20,7 @@
 
 如果您使用的是 Enterprise 套餐，请让 ChatGPT 工作空间管理员在[工作空间设置](https://chatgpt.com/admin/settings)中开启 Codex 云端聊天，并启用 **Codex for Linear**（可在[连接器设置](https://chatgpt.com/admin/ca)中操作）。
 
-<a name="section-1"></a>
+<a name="section-2"></a>
 
 ## 设置 Linear 集成
 
@@ -28,13 +28,13 @@
 2. 前往 [Codex 设置](https://chatgpt.com/codex/settings/connectors)，为您的工作空间安装 **Codex for Linear**。
 3. 在 Linear 议题的评论串中提及 `@Codex`，以关联您的 Linear 账户。
 
-<a name="section-2"></a>
+<a name="section-3"></a>
 
 ## 将工作委派给 Codex
 
 您可以通过以下两种方式委派工作：
 
-<a name="section-3"></a>
+<a name="section-4"></a>
 
 ### 将议题分配给 Codex
 
@@ -42,7 +42,7 @@
 
 > Illustration: 将 Linear 议题分配给 Codex
 
-<a name="section-4"></a>
+<a name="section-5"></a>
 
 ### 在评论中提及 `@Codex`
 
@@ -50,7 +50,7 @@
 
 > Illustration: 在 Linear 议题的评论中提及 Codex
 
-Codex 开始处理议题后，会[选择工作所用的环境和代码仓库](linear.md#section-5)。
+Codex 开始处理议题后，会[选择工作所用的环境和代码仓库](linear.md#section-6)。
 如果您要指定代码仓库，请在评论中写明仓库名称，例如：`@Codex 请在 openai/codex 中修复这个问题`。
 
 您可以通过以下方式跟踪进度：
@@ -60,7 +60,7 @@ Codex 开始处理议题后，会[选择工作所用的环境和代码仓库](li
 
 Codex 完成工作后，会发布摘要并附上该次聊天的链接，方便您创建 pull request。
 
-<a name="section-5"></a>
+<a name="section-6"></a>
 
 ### Codex 如何选择环境和代码仓库
 
@@ -68,7 +68,7 @@ Codex 完成工作后，会发布摘要并附上该次聊天的链接，方便�
 - 聊天会在该环境的代码仓库映射中所列第一个代码仓库的默认分支上运行。如果您想更换默认代码仓库或添加更多代码仓库，请在 Codex 中更新代码仓库映射。
 - 如果没有合适的环境或代码仓库可用，Codex 会在 Linear 中回复，说明如何解决问题，以便您重试。
 
-<a name="section-6"></a>
+<a name="section-7"></a>
 
 ## 自动将议题分配给 Codex
 
@@ -84,7 +84,7 @@ Linear 会自动将进入分流流程的新议题分配给 Codex。
 
 > Illustration: Linear 分流规则自动将议题分配给 Codex
 
-<a name="section-7"></a>
+<a name="section-8"></a>
 
 ## 数据使用、隐私与安全
 
@@ -94,7 +94,7 @@ Linear 会自动将进入分流流程的新议题分配给 Codex。
 
 Codex 使用的大语言模型可能会出错。请务必审查回答和代码差异。
 
-<a name="section-8"></a>
+<a name="section-9"></a>
 
 ## 使用提示与故障排查
 
@@ -105,7 +105,7 @@ Codex 使用的大语言模型可能会出错。请务必审查回答和代码�
 
 <a id="connect-linear-for-local-tasks-mcp"></a>
 
-<a name="section-9"></a>
+<a name="section-10"></a>
 
 ## 连接 Linear 以在本地处理议题（MCP）
 
@@ -115,7 +115,7 @@ Codex 使用的大语言模型可能会出错。请务必审查回答和代码�
 
 IDE 扩展程序和 CLI 共用同一份配置，因此两者设置 MCP 服务器的步骤相同。
 
-<a name="section-10"></a>
+<a name="section-11"></a>
 
 ### 使用 CLI（推荐）
 
@@ -127,7 +127,7 @@ codex mcp add linear --url https://mcp.linear.app/mcp
 
 系统会提示您登录 Linear 账户，并将其连接到 Codex。
 
-<a name="section-11"></a>
+<a name="section-12"></a>
 
 ### 手动配置
 

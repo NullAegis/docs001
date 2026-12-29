@@ -56,7 +56,7 @@ ChatGPT 可以使用哪些文件和工具，取决于任务的运行位置、用
 
 请参阅[代码和 shell 沙盒](../sandboxing.md)、[创建和编辑文档、电子表格和演示文稿](https://help.openai.com/en/articles/20001278-creating-and-editing-documents-spreadsheets-and-presentations-with-chatgpt-work)以及 [ChatGPT 中的文件存储和文件库](https://help.openai.com/en/articles/20001052-library-for-chatgpt)。
 
-要了解哪些任务可以跨设备继续，以及如何在各类设备上继续任务，请参阅[跨设备继续聊天](../use-chatgpt-for-work.md#continue-work-across-devices)。
+要了解哪些任务可以跨设备继续，以及如何在各类设备上继续任务，请参阅[跨设备继续聊天](../use-chatgpt-for-work.md)。
 
 <a name="section-4"></a>
 
@@ -70,11 +70,11 @@ ChatGPT 可以使用哪些文件和工具，取决于任务的运行位置、用
 
 - **本地执行。** MDM 和旧版受管设备要求的优先级高于智能体安全设置。设备上的系统要求文件的优先级低于智能体安全设置。
 
-- **企业钩子。** 请查看[云端编排时会运行哪些钩子](../hooks.md#hooks-with-cloud-orchestration)。推出此功能前，请针对工作空间所依赖的事件，验证回调能否送达、回调失败时系统如何处理，以及[审计覆盖哪些事件](cloud-local-access.md#check-hooks-and-network-compatibility)。
+- **企业钩子。** 请查看[云端编排时会运行哪些钩子](../hooks.md)。推出此功能前，请针对工作空间所依赖的事件，验证回调能否送达、回调失败时系统如何处理，以及[审计覆盖哪些事件](cloud-local-access.md)。
 
 请在全局设置中配置审批、网页搜索等编排器控制项。如果提供了审批策略、审批审核者和网页搜索模式的相应控制项，请使用这些控制项。其他受支持的字段请通过 TOML 配置。有关字段列表和执行范围，请参阅[配置参考](../config-file/config-reference.md)。
 
-关闭本地计算机访问前，请查看[需要告知受影响用户的事项](admin-setup.md#if-you-need-to-turn-local-computer-access-off)。
+关闭本地计算机访问前，请查看[需要告知受影响用户的事项](admin-setup.md)。
 
 启用云端工作模式的本地计算机访问功能后，Codex 仍保留自己的配置和对话历史记录。请参阅[托管配置](managed-configuration.md)和[工作模式管理员常见问题](work-admin-faq.md)。
 

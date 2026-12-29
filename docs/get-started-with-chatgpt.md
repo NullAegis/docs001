@@ -5,16 +5,16 @@
 <details>
 <summary>本章目录</summary>
 
-- [将想法转化为实用的成果](#section-1)
-- [选择适合您的工作方式](#section-2)
-- [为 ChatGPT 提供合适的上下文](#section-7)
-- [分享 Codex 会话的只读快照](#section-11)
-- [确保结果可供使用](#section-12)
-- [后续步骤](#section-13)
+- [将想法转化为实用的成果](#section-5)
+- [选择适合您的工作方式](#section-6)
+- [为 ChatGPT 提供合适的上下文](#section-11)
+- [分享 Codex 会话的只读快照](#section-15)
+- [确保结果可供使用](#section-16)
+- [后续步骤](#section-17)
 
 </details>
 
-<a name="section-1"></a>
+<a name="section-5"></a>
 
 ## 将想法转化为实用的成果
 
@@ -28,7 +28,7 @@ ChatGPT 是一款 AI 智能体，您可以用自然语言与它交流：
 
 4. 查看结果，调整方向并提出修改要求。您无需在第一次就写出完美的提示词，也不需要使用特殊命令。
 
-<a name="section-2"></a>
+<a name="section-6"></a>
 
 ## 选择适合您的工作方式
 
@@ -44,7 +44,7 @@ ChatGPT 是一款 AI 智能体，您可以用自然语言与它交流：
 
 <a id="what-chatgpt-work-can-do"></a>
 
-<a name="section-3"></a>
+<a name="section-7"></a>
 
 ### 委派任务
 
@@ -68,15 +68,15 @@ ChatGPT 是一款 AI 智能体，您可以用自然语言与它交流：
 
 <a id="choose-cloud-or-local-work"></a>
 
-<a name="section-4"></a>
+<a name="section-8"></a>
 
 ### 任务在哪里运行
 
-在网页版中，任务在云端运行。您可以关闭桌面应用，然后[在另一台设备上继续云端聊天](use-chatgpt-for-work.md#continue-work-across-devices)。
+在网页版中，任务在云端运行。您可以关闭桌面应用，然后[在另一台设备上继续云端聊天](use-chatgpt-for-work.md)。
 
 在受管理的工作空间中，您的权限决定了桌面应用中新建的任务在哪里运行。
 
-- **同时拥有 Work Cloud 和 Work Local 权限。** 新任务会自动在云端运行。要使用您计算机上的文件或应用，管理员还必须在 **Work Cloud** 下启用 [Allow local computer access](enterprise/cloud-local-access.md#how-to-set-up-local-computer-access)（允许访问本地计算机）。执行需要访问本地计算机的步骤时，请保持计算机在线，并让桌面应用保持打开状态。
+- **同时拥有 Work Cloud 和 Work Local 权限。** 新任务会自动在云端运行。要使用您计算机上的文件或应用，管理员还必须在 **Work Cloud** 下启用 [Allow local computer access](enterprise/cloud-local-access.md)（允许访问本地计算机）。执行需要访问本地计算机的步骤时，请保持计算机在线，并让桌面应用保持打开状态。
 - **仅拥有 Work Local 权限。** 任务在您的计算机上运行。ChatGPT 工作期间，请保持桌面应用打开。
 
 ChatGPT 会显示进度，并在需要您提供信息或审批时暂停。对于影响重大的操作，请先仔细审查再批准。使用或分享最终结果之前，请先进行检查。
@@ -85,7 +85,7 @@ ChatGPT 会显示进度，并在需要您提供信息或审批时暂停。对于
 
 <a id="compare-chatgpt-work-and-codex-on-desktop"></a>
 
-<a name="section-5"></a>
+<a name="section-9"></a>
 
 ### 比较桌面版中的 ChatGPT 和 Codex
 
@@ -101,7 +101,7 @@ ChatGPT 和 Codex 的部分功能相同。如果您更喜欢 Codex，可以继�
 | 智能体的沟通方式 | 倾向于使用通俗语言并直接展示成品 | 可以包含技术和实现细节 |
 | Pull Request 窗格 | ChatGPT 中不可用 | 启用后可用 |
 
-<a name="section-6"></a>
+<a name="section-10"></a>
 
 ### 用自然的方式与 ChatGPT 交流
 
@@ -134,19 +134,19 @@ ChatGPT 和 Codex 的部分功能相同。如果您更喜欢 Codex，可以继�
 
 进一步了解[如何编写提示词](prompting.md)，或参加 [AI 基础课程](https://academy.openai.com/home/courses/ai-foundations-juzjs?utm_source=learn_website)，在指导下进行练习。
 
-<a name="section-7"></a>
+<a name="section-11"></a>
 
 ## 为 ChatGPT 提供合适的上下文
 
 向 ChatGPT 提供与任务相关的信息、工具和指令。您无需提供所有信息，只需补充那些会影响结果是否符合要求的上下文。
 
-<a name="section-8"></a>
+<a name="section-12"></a>
 
 ### 将相关工作集中在一个项目中
 
 通过项目，您可以围绕某个主题、目标或一系列持续开展的工作来组织 ChatGPT 中的内容。如果工作需要持续一段时间，或依赖相同的上下文，请将相关聊天、文件和指令放在同一个项目中。[进一步了解项目。](projects.md)
 
-<a name="section-9"></a>
+<a name="section-13"></a>
 
 ### 添加附件
 
@@ -159,7 +159,7 @@ ChatGPT 和 Codex 的部分功能相同。如果您更喜欢 Codex，可以继�
 
 ChatGPT 创建文件后，请打开预览并检查内容。随后，您可以直接提出修改要求，无需从头开始。进一步了解[如何处理文件](artifacts-viewer.md)。
 
-<a name="section-10"></a>
+<a name="section-14"></a>
 
 ### 通过插件连接工具
 
@@ -169,7 +169,7 @@ ChatGPT 创建文件后，请打开预览并检查内容。随后，您可以直
 
 插件是否可用取决于您的套餐、工作空间设置和插件本身。进一步了解[技能和插件](skills-and-plugins.md)。
 
-<a name="section-11"></a>
+<a name="section-15"></a>
 
 ## 分享 Codex 会话的只读快照
 
@@ -195,7 +195,7 @@ ChatGPT 创建文件后，请打开预览并检查内容。随后，您可以直
 
 要查看或撤销分享链接，请打开 [ChatGPT 数据控制](https://chatgpt.com/#settings/DataControls)，然后选择**分享的链接**。
 
-<a name="section-12"></a>
+<a name="section-16"></a>
 
 ## 确保结果可供使用
 
@@ -222,7 +222,7 @@ ChatGPT 创建文件后，请打开预览并检查内容。随后，您可以直
 
 法律、财务、医疗、安全等涉及重大风险的决策需要由相应领域的专家审查。请使用 ChatGPT 辅助您在充分了解情况的基础上做出判断，切勿让它代替您做出判断。
 
-<a name="section-13"></a>
+<a name="section-17"></a>
 
 ## 后续步骤
 

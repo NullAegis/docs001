@@ -5,19 +5,19 @@
 <details>
 <summary>本章目录</summary>
 
-- [计算机历史记录有哪些用途](#section-4)
-- [计算机历史记录的工作原理](#section-8)
-- [权限与访问](#section-9)
-- [开启计算机历史记录](#section-10)
-- [控制记录范围](#section-11)
-- [查看和清除历史记录](#section-14)
-- [隐私与本地存储](#section-15)
-- [Token 用量](#section-19)
-- [故障排除](#section-20)
+- [计算机历史记录有哪些用途](#section-21)
+- [计算机历史记录的工作原理](#section-25)
+- [权限与访问](#section-26)
+- [开启计算机历史记录](#section-27)
+- [控制记录范围](#section-28)
+- [查看和清除历史记录](#section-31)
+- [隐私与本地存储](#section-32)
+- [Token 用量](#section-36)
+- [故障排除](#section-37)
 
 </details>
 
-对于 ChatGPT Pro、Business 和 Enterprise 用户，macOS 版 ChatGPT 桌面应用中的计算机历史记录默认关闭。Pro 用户可以自行开启。在 Business 和 Enterprise 工作空间中，管理员必须先明确授予访问权限，每位成员才能自行选择是否开启。计算机历史记录还需要启用[记忆](memories.md)功能。使用 API 密钥或 Amazon Bedrock 时无法使用计算机历史记录。支持此功能的地区包括欧洲经济区（EEA）、瑞士和英国。
+对于 ChatGPT Pro、Business 和 Enterprise 用户，macOS 版 ChatGPT 桌面应用中的计算机历史记录默认关闭。Pro 用户可以自行开启。在 Business 和 Enterprise 工作空间中，管理员必须先明确授予访问权限，每位成员才能自行选择是否开启。计算机历史记录还需要启用[记忆](memories.md) 功能。使用 API 密钥或 Amazon Bedrock 时无法使用计算机历史记录。支持此功能的地区包括欧洲经济区（EEA）、瑞士和英国。
 
 计算机历史记录将您在不同应用和网站中的活动整理成记忆和时间线，供 ChatGPT 和 Codex 参考。您可以用日常语言询问近期的工作，继续上次未完成的任务，了解自己的工作习惯，还可以将重复的工作流程转化为技能或自动化。
 
@@ -27,63 +27,73 @@
 
 今天上午 9:20
 
-<a name="section-1"></a>
+<a name="section-18"></a>
 
 ### 已撰写上线进展简报
 
 您查看了上线计划，核对了实现情况，收集了反馈，然后更新了文档。
 
-![](../images/bf323eb32c20b985e31edce1.png)![](../images/0f4b715b3a236d548585c123.webp)![](../images/07f95331055bab4bd86a8858.webp)![](https://learn.chatgpt.com/images/codex/apps/slack.svg)![](https://learn.chatgpt.com/images/codex/icons/terminal.svg)推荐的技能
+![](../images/bf323eb32c20b985e31edce1.png)![](../images/0f4b715b3a236d548585c123.webp)![](../images/07f95331055bab4bd86a8858.webp)![](../images/2944a7fbf8ae35b70a2c040e.svg)![](../images/8c1354ef00c92260f3d698c4.svg)推荐的技能
 
 将您撰写上线进展简报的步骤整理成可复用的技能。
 
 创建上线进展简报技能9:10 AM
 
-<a name="section-2"></a>
+<a name="section-19"></a>
 
 ### Reviewed project feedback
 
 You compared comments on the project brief and followed up with the team.
 
-![](../images/bf323eb32c20b985e31edce1.png)![](../images/0f4b715b3a236d548585c123.webp)![](https://learn.chatgpt.com/images/codex/apps/slack.svg)9:00 AM
+![](../images/bf323eb32c20b985e31edce1.png)![](../images/0f4b715b3a236d548585c123.webp)![](../images/2944a7fbf8ae35b70a2c040e.svg)9:00 AM
 
-<a name="section-3"></a>
+<a name="section-20"></a>
 
 ### Organized your work for the day
 
 You checked your task list, reviewed recent changes, and planned what to tackle next.
 
-![](../images/0f4b715b3a236d548585c123.webp)![](../images/07f95331055bab4bd86a8858.webp)![](https://learn.chatgpt.com/images/codex/icons/terminal.svg)推荐的自动化
+![](../images/0f4b715b3a236d548585c123.webp)![](../images/07f95331055bab4bd86a8858.webp)![](../images/8c1354ef00c92260f3d698c4.svg)推荐的自动化
 
 Summarize what I worked on and prepare a short recap each weekday.
 
 Create daily recap automation  
 
-<a name="section-4"></a>
+<a name="计算机历史记录有哪些用途"></a>
+
+<a name="section-21"></a>
 
 ## 计算机历史记录有哪些用途
 
 计算机历史记录可将近期活动作为上下文提供给 ChatGPT 和 Codex。如果某个文件、Slack 对话、Google 文档或其他来源更适合当前任务，ChatGPT 和 Codex 可以通过历史记录找到相应来源，再直接读取其中的内容。
 
-<a name="section-5"></a>
+<a name="继续上次未完成的工作"></a>
+
+<a name="section-22"></a>
 
 ### 继续上次未完成的工作
 
 休息回来后，您可以直接询问休息前在做什么，无需逐一回想当时打开了哪些应用和文档，以及接下来打算做什么。
 
-<a name="section-6"></a>
+<a name="查找近期的工作内容"></a>
+
+<a name="section-23"></a>
 
 ### 查找近期的工作内容
 
 您可以根据记得的细节描述某份文档、某段对话或某项任务。计算机历史记录可以通过活动时间线找到您指的来源。
 
-<a name="section-7"></a>
+<a name="复用工作流程"></a>
+
+<a name="section-24"></a>
 
 ### 复用工作流程
 
 当计算机历史记录发现某项工作可以重复执行时，相应的时间线条目可能会建议您创建技能或自动化。查看建议后，您可以让 Codex 根据记录的工作流程创建相应的技能或自动化。
 
-<a name="section-8"></a>
+<a name="计算机历史记录的工作原理"></a>
+
+<a name="section-25"></a>
 
 ## 计算机历史记录的工作原理
 
@@ -105,20 +115,24 @@ Create daily recap automation
 - “列出我今天处理过的任务，并标明各项任务的状态。” 
 - “帮我总结一下昨天做的事，供站会使用。” 
 
-<a name="section-9"></a>
+<a name="权限与访问"></a>
+
+<a name="section-26"></a>
 
 ## 权限与访问
 
 计算机历史记录提供单独的设置，分别控制工作空间访问权限、个人是否启用、记忆功能，以及历史记录涵盖的应用和网站：
 
-- 工作空间访问权限： Business 和 Enterprise 工作空间默认关闭计算机历史记录，只有管理员明确授予访问权限后，成员才能使用。Enterprise 管理员可以使用启用计算机历史记录选项向相应的工作空间角色授予访问权限，该选项位于[工作空间设置 > 权限与角色](https://chatgpt.com/admin/settings)中。 
+- 工作空间访问权限： Business 和 Enterprise 工作空间默认关闭计算机历史记录，只有管理员明确授予访问权限后，成员才能使用。Enterprise 管理员可以使用启用计算机历史记录选项向相应的工作空间角色授予访问权限，该选项位于[工作空间设置 > 权限与角色](https://chatgpt.com/admin/settings) 中。 
 - 个人启用： 授予工作空间访问权限后，成员可以自行选择是否开启计算机历史记录。授权不会为任何人自动开启此功能。每位用户都必须自行启用，包括 ChatGPT Pro 用户。 
-- 记忆： 计算机历史记录还需要启用[记忆](memories.md)功能。使用 `/memories` 可控制单个聊天能否使用本地记忆，或为今后生成的记忆提供内容。 
+- 记忆： 计算机历史记录还需要启用[记忆](memories.md) 功能。使用 `/memories` 可控制单个聊天能否使用本地记忆，或为今后生成的记忆提供内容。 
 - 应用和网站： 您为应用和网站设置的权限决定了哪些来源可以提供交互事件。您可以只允许特定来源，也可以排除不希望记录的应用和网址。 
 
 如果您的工作空间角色没有访问权限，更改本地设置也无法启用计算机历史记录。
 
-<a name="section-10"></a>
+<a name="开启计算机历史记录"></a>
+
+<a name="section-27"></a>
 
 ## 开启计算机历史记录
 
@@ -132,13 +146,17 @@ Create daily recap automation
 
 计算机历史记录不需要屏幕录制权限。如果找不到这项设置，请确认您的套餐支持计算机历史记录。如果您所在的工作空间需要管理员授权，还请确认管理员已向您授予访问权限。
 
-<a name="section-11"></a>
+<a name="控制记录范围"></a>
+
+<a name="section-28"></a>
 
 ## 控制记录范围
 
 您可以决定今后记录哪些应用和网站的活动，也可以控制计算机历史记录当前是否采集交互事件。
 
-<a name="section-12"></a>
+<a name="选择应用和网站"></a>
+
+<a name="section-29"></a>
 
 ### 选择应用和网站
 
@@ -151,7 +169,9 @@ Create daily recap automation
 
 私密浏览模式下的网页活动始终不会被记录。更改应用或网站权限只会影响今后的历史记录。如需移除已有条目，请将其删除或清除。
 
-<a name="section-13"></a>
+<a name="暂停恢复或停止采集"></a>
+
+<a name="section-30"></a>
 
 ### 暂停、恢复或停止采集
 
@@ -165,7 +185,9 @@ Create daily recap automation
 
 暂停计算机历史记录后，系统不会采集新的交互事件，但如果正在为此前的事件生成摘要，该过程可能会持续到摘要生成完毕。
 
-<a name="section-14"></a>
+<a name="查看和清除历史记录"></a>
+
+<a name="section-31"></a>
 
 ## 查看和清除历史记录
 
@@ -173,7 +195,9 @@ Create daily recap automation
 
 清除历史记录会删除相应的交互事件以及根据这些事件生成的所有记忆。此操作无法撤销。
 
-<a name="section-15"></a>
+<a name="隐私与本地存储"></a>
+
+<a name="section-32"></a>
 
 ## 隐私与本地存储
 
@@ -181,17 +205,21 @@ Create daily recap automation
 
 临时事件文件最多保留 48 小时。生成的记忆文件会保存在您的文件系统中，直到您将其删除或清除。您可以从历史记录时间线查看这些文件的位置。
 
-<a name="section-16"></a>
+<a name="计算机历史记录将我的数据存储在哪里"></a>
+
+<a name="section-33"></a>
 
 ### 计算机历史记录将我的数据存储在哪里？
 
-计算机历史记录会将交互事件临时保存在您的 Mac 上。事件文件隔离存储在 ChatGPT 的[应用组](https://developer.apple.com/documentation/xcode/protecting-local-app-data-using-containers)中，其他应用必须获得明确授权才能访问。ChatGPT 和 Codex 会在 48 小时后删除这些事件文件。
+计算机历史记录会将交互事件临时保存在您的 Mac 上。事件文件隔离存储在 ChatGPT 的[应用组](https://developer.apple.com/documentation/xcode/protecting-local-app-data-using-containers) 中，其他应用必须获得明确授权才能访问。ChatGPT 和 Codex 会在 48 小时后删除这些事件文件。
 
 计算机历史记录生成的本地记忆与 Codex 生成的本地记忆格式相同，都是您可以阅读和修改的纯文本 Markdown 文件。这些文件存储在 `$CODEX_HOME/memories/extensions/skysight/` 下，该路径通常对应 `~/.codex/memories/extensions/skysight/`。
 
 计算机历史记录文件可能包含敏感信息。计算机历史记录不会加密这些文件，以您的 macOS 用户身份运行的其他程序可能有权访问这些文件。请保护好您的 Mac 账户，并排除您不希望记录的来源。 
 
-<a name="section-17"></a>
+<a name="哪些数据会与-openai-共享"></a>
+
+<a name="section-34"></a>
 
 ### 哪些数据会与 OpenAI 共享？
 
@@ -199,21 +227,27 @@ Create daily recap automation
 
 OpenAI 在其服务器上处理临时事件文件以生成记忆，生成的记忆随后会存储在您的 Mac 上。除非法律要求保留，否则 OpenAI 不会在处理完毕后保留这些事件文件。OpenAI 不会将这些文件用于训练。
 
-当 ChatGPT 或 Codex 在后续聊天中使用某条记忆时，相关的记忆内容和交互事件可能会作为上下文纳入聊天。如果您的 [ChatGPT 数据控制设置](https://help.openai.com/en/articles/7730893-data-controls-faq)允许，OpenAI 可能会使用这些聊天内容来改进模型。这些记忆也适用[与其他 Codex 记忆相同的聊天级控制设置](memories.md#control-memories-per-chat)。
+当 ChatGPT 或 Codex 在后续聊天中使用某条记忆时，相关的记忆内容和交互事件可能会作为上下文纳入聊天。如果您的 [ChatGPT 数据控制设置](https://help.openai.com/en/articles/7730893-data-controls-faq) 允许，OpenAI 可能会使用这些聊天内容来改进模型。这些记忆也适用[与其他 Codex 记忆相同的聊天级控制设置](memories.md#control-memories-per-chat) 。
 
-<a name="section-18"></a>
+<a name="提示词注入风险"></a>
+
+<a name="section-35"></a>
 
 ### 提示词注入风险
 
 计算机历史记录会增加应用和网站中的内容引发提示词注入的风险。例如，如果您访问的网站包含恶意指令，ChatGPT 或 Codex 可能会执行这些指令。
 
-<a name="section-19"></a>
+<a name="token-用量"></a>
+
+<a name="section-36"></a>
 
 ## Token 用量
 
 计算机历史记录在汇总活动和生成记忆时会消耗 Token。
 
-<a name="section-20"></a>
+<a name="故障排除"></a>
+
+<a name="section-37"></a>
 
 ## 故障排除
 

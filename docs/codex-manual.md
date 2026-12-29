@@ -5,27 +5,27 @@
 <details>
 <summary>本章目录</summary>
 
-- [Find By Topic](#section-1)
-- [Surfaces and experiences](#section-2)
-- [Execution Model and Workflows](#section-238)
-- [Fast mode](#section-252)
+- [Find By Topic](#section-3)
+- [Surfaces and experiences](#section-4)
+- [Execution Model and Workflows](#section-278)
+- [Fast mode](#section-292)
 
 </details>
 
-<a name="section-1"></a>
+<a name="section-3"></a>
 
 ## Find By Topic
 
 - `pricing`, `plans`, `ChatGPT`, `API key`, `Plus`, `Pro`, `Business`, `Enterprise`, `Edu`, `feature maturity`, `what's new`: [Surfaces and experiences](codex-manual.md#surfaces-and-modes)
-- `prompting`, `model selection`, `threads`, `context window`, `multi_agent`, `subagents`, `projects`, `long-running work`, `/plan`, `workflow`: [Execution Model and Workflows](codex-manual.md#section-238)
-- `approval_policy`, `sandbox_mode`, `permissions`, `permission profiles`, `network access`, `read-only`, `workspace-write`, `danger-full-access`, `security`, `cyber`: [Approvals, Sandboxing, and Security](codex-manual--part-2.md#section-459)
-- `config.toml`, `.codex/config.toml`, `auth.json`, `ChatGPT sign-in`, `API key login`, `models`, `providers`, `model_reasoning_effort`: [Configuration, Authentication, and Models](codex-manual.md#configuration-auth-and-models)
-- `codex exec`, `codex cloud`, `codex mcp`, `worktrees`, `cloud environments`, `internet access`, `Voice`, `remote connections`, `web search`, `image generation`: [CLI, IDE, App, and Cloud Behavior](codex-manual.md#surface-behavior)
-- `AGENTS.md`, `skills`, `plugins`, `plugin packaging`, `plugin marketplace`, `hooks`, `Docs MCP`, `rules`, `Code Review rules`, `custom prompts`, `MCP`, `GitHub integration`, `GitLab integration`, `Slack integration`: [Customization, Skills, Rules, MCP, and Integrations](codex-manual.md#customization-and-tooling)
-- `sdk`, `noninteractive`, `app-server`, `scheduled tasks`, `github-action`, `CI`, `auth in CI`: [Noninteractive and Programmatic Interfaces](codex-manual.md#automation-and-programmatic-interfaces)
-- `Linux`, `Ubuntu`, `Debian`, `Fedora`, `Windows`, `WSL`, `enterprise`, `managed configuration`, `Amazon Bedrock`, `RBAC`, `data residency`, `OSS`: [Platform, Enterprise, and Caveats](codex-manual--part-6.md#section-2272)
+- `prompting`, `model selection`, `threads`, `context window`, `multi_agent`, `subagents`, `projects`, `long-running work`, `/plan`, `workflow`: [Execution Model and Workflows](codex-manual.md#execution-model-and-workflows)
+- `approval_policy`, `sandbox_mode`, `permissions`, `permission profiles`, `network access`, `read-only`, `workspace-write`, `danger-full-access`, `security`, `cyber`: [Approvals, Sandboxing, and Security](codex-manual--part-2.md#approvals-sandboxing-and-security)
+- `config.toml`, `.codex/config.toml`, `auth.json`, `ChatGPT sign-in`, `API key login`, `models`, `providers`, `model_reasoning_effort`: [Configuration, Authentication, and Models](codex-manual--part-3.md#configuration-auth-and-models)
+- `codex exec`, `codex cloud`, `codex mcp`, `worktrees`, `cloud environments`, `internet access`, `Voice`, `remote connections`, `web search`, `image generation`: [CLI, IDE, App, and Cloud Behavior](codex-manual--part-4.md#surface-behavior)
+- `AGENTS.md`, `skills`, `plugins`, `plugin packaging`, `plugin marketplace`, `hooks`, `Docs MCP`, `rules`, `Code Review rules`, `custom prompts`, `MCP`, `GitHub integration`, `GitLab integration`, `Slack integration`: [Customization, Skills, Rules, MCP, and Integrations](codex-manual--part-5.md#customization-and-tooling)
+- `sdk`, `noninteractive`, `app-server`, `scheduled tasks`, `github-action`, `CI`, `auth in CI`: [Noninteractive and Programmatic Interfaces](codex-manual--part-6.md#automation-and-programmatic-interfaces)
+- `Linux`, `Ubuntu`, `Debian`, `Fedora`, `Windows`, `WSL`, `enterprise`, `managed configuration`, `Amazon Bedrock`, `RBAC`, `data residency`, `OSS`: [Platform, Enterprise, and Caveats](codex-manual--part-6.md#platform-enterprise-and-caveats)
 
-<a name="section-2"></a>
+<a name="section-4"></a>
 
 ## Surfaces and experiences
 
@@ -33,7 +33,7 @@
 
 Entry points, plans, supported surfaces, maturity, and high-level product framing.
 
-<a name="section-3"></a>
+<a name="section-5"></a>
 
 ### Chat and Work are now in one place
 
@@ -45,23 +45,23 @@ Codex remains separate in the ChatGPT desktop app.
 
 This change is rolling out to Plus, Pro, and Business users on the web, desktop, and mobile. On Enterprise, the rollout will start in beta, and admins can choose which roles get access.
 
-<a name="section-4"></a>
+<a name="section-6"></a>
 
 #### Choose how long ChatGPT thinks
 
 You can start on **Instant**. For more complex tasks, ChatGPT can switch to higher reasoning automatically or suggest it and let you decide.
 
-To [choose a reasoning level](use-chatgpt-for-work.md#choose-how-long-chatgpt-thinks) yourself, select the model name in the message box and move the slider. At **Medium** or higher, ChatGPT can create and edit files in the cloud and use its built-in browser to take action on the web. You can switch back to **Instant** at any point.
+To [choose a reasoning level](use-chatgpt-for-work.md) yourself, select the model name in the message box and move the slider. At **Medium** or higher, ChatGPT can create and edit files in the cloud and use its built-in browser to take action on the web. You can switch back to **Instant** at any point.
 
-<a name="section-5"></a>
+<a name="section-7"></a>
 
 #### Check your shared usage
 
-On Plus, Pro, and Business, ChatGPT and Codex now share a [usage allowance](pricing.md#included-usage). Text replies on Instant don’t count toward it. If ChatGPT switches to higher reasoning or generates an image, that step counts even if you started on Instant.
+On Plus, Pro, and Business, ChatGPT and Codex now share a [usage allowance](pricing.md). Text replies on Instant don’t count toward it. If ChatGPT switches to higher reasoning or generates an image, that step counts even if you started on Instant.
 
 Go to **Settings** → **Usage** to see how much you have left and when your allowance resets. You can keep chatting on Instant after you reach your limit.
 
-<a name="section-6"></a>
+<a name="section-8"></a>
 
 ### ChatGPT on the web
 
@@ -69,7 +69,7 @@ Source: [ChatGPT on the web](web.md)
 
 Use ChatGPT on the web to research, analyze, and create files.
 
-<a name="section-7"></a>
+<a name="section-9"></a>
 
 ### Create your dot in the ChatGPT mobile app
 
@@ -80,7 +80,7 @@ customize its appearance, and connect plugins, all from your phone. You can
 also choose to open ChatGPT directly to your dot’s conversation, so it’s
 ready when you want to pick up where you left off.
 
-<a name="section-8"></a>
+<a name="section-10"></a>
 
 #### Bring your dot into your Codex work
 
@@ -93,7 +93,7 @@ helping keep related work together.
 Your dot can read and edit ChatGPT Work automations, too. Ask it to review
 what’s scheduled or update a recurring task as your needs change.
 
-<a name="section-9"></a>
+<a name="section-11"></a>
 
 #### Other improvements
 
@@ -116,36 +116,36 @@ what’s scheduled or update a recurring task as your needs change.
 - **More reliable Enterprise access:** Fixed access issues on the web and
   when starting a voice call.
 
-<a name="section-10"></a>
+<a name="section-12"></a>
 
 ### DevDay 2026
 
 Source: [DevDay 2026](whats-new/devday-2026.md)
 
-<a name="section-11"></a>
+<a name="section-13"></a>
 
 #### ChatGPT
 
-<a name="section-12"></a>
+<a name="section-14"></a>
 
 #### Meet your dot
 
 Dots are always-on agents that take on ongoing responsibility. Give your dot a goal and define what it can do on its own. It works across connected apps on its own computer, keeps making progress between conversations, and brings back results for your review. It reaches out when a decision needs your judgment. Dots are rolling out gradually to eligible accounts.
 
 [Meet your dot](dots.md)
-[Availability](dots.md#access)
+[Availability](dots.md)
 [Admin guide](enterprise/dots-admin-guide.md)
 
-<a name="section-13"></a>
+<a name="section-15"></a>
 
 #### Work across devices
 
 Start a new synced ChatGPT Work task on desktop and continue on web or mobile. An online, connected computer can run steps that need its local files and tools. Existing tasks keep their original mode.
 
-[Continue a chat across devices](use-chatgpt-for-work.md#continue-work-across-devices)
+[Continue a chat across devices](use-chatgpt-for-work.md)
 [Set up sync](enterprise/cloud-local-access.md)
 
-<a name="section-14"></a>
+<a name="section-16"></a>
 
 #### ChatGPT Space
 
@@ -157,20 +157,20 @@ Bring files and Pages together. Draft and revise with ChatGPT, edit your work di
 [Collaboration](space/collaboration.md)
 [Admin guide](enterprise/chatgpt-space.md)
 
-<a name="section-15"></a>
+<a name="section-17"></a>
 
 #### Codex
 
-<a name="section-16"></a>
+<a name="section-18"></a>
 
 #### Astra Ultrafast in Codex
 
 Use GPT-6 Astra Ultrafast in Codex and ChatGPT Work on the Pro $500/month plan and eligible Enterprise and Edu plans. Enterprise owners control access; workspaces requiring inference residency outside the US aren't eligible.
 
-[Ultrafast mode](agent-configuration/speed.md#ultrafast-mode)
+[Ultrafast mode](agent-configuration/speed.md)
 [Plans and usage](pricing.md)
 
-<a name="section-17"></a>
+<a name="section-19"></a>
 
 #### Reusable cloud environments
 
@@ -178,7 +178,7 @@ Describe your development setup, let Codex prepare and test it, then publish the
 
 [Cloud environments](environments/cloud-environments.md)
 
-<a name="section-18"></a>
+<a name="section-20"></a>
 
 #### Codex Security Cloud
 
@@ -187,11 +187,11 @@ Scan connected GitHub repositories or monitor new commits with the Security Clou
 [Set up Security Cloud](security/setup.md)
 [Threat model](security/threat-model.md)
 
-<a name="section-19"></a>
+<a name="section-21"></a>
 
 #### Sites & plugins
 
-<a name="section-20"></a>
+<a name="section-22"></a>
 
 #### Sign in with ChatGPT
 
@@ -200,16 +200,16 @@ Let users sign in with ChatGPT and, for eligible Plus and Pro users, use their C
 [Quickstart](https://developers.openai.com/siwc/quickstart)
 [Open-source apps](https://developers.openai.com/siwc/token-sharing-open-source)
 
-<a name="section-21"></a>
+<a name="section-23"></a>
 
 #### Sites with connected data
 
 Build a Site that uses each visitor's own connected apps. Plugins in Sites are available for workspace-private Sites where enabled; visitors choose their accounts and consent to access.
 
-[Build with plugins](sites.md#load-visitor-data-via-plugins)
-[Sharing and access](sites.md#control-access-and-secrets)
+[Build with plugins](sites.md)
+[Sharing and access](sites.md)
 
-<a name="section-22"></a>
+<a name="section-24"></a>
 
 #### Plugin Extensions
 
@@ -218,7 +218,7 @@ Add sidebar apps, conversation panels, file viewers and editors, and forms to Ch
 [Build extensions](https://developers.openai.com/plugins/build/extensions)
 [Package a plugin](https://developers.openai.com/plugins/build/plugins)
 
-<a name="section-23"></a>
+<a name="section-25"></a>
 
 #### MCP Events
 
@@ -226,7 +226,7 @@ Let users ask ChatGPT to monitor updates from your MCP server and act when match
 
 [Build event subscriptions](https://developers.openai.com/plugins/build/mcp-events)
 
-<a name="section-24"></a>
+<a name="section-26"></a>
 
 #### Website annotations
 
@@ -234,21 +234,21 @@ Choose what people can select, attach useful context, and add controls to previe
 
 [Annotations Extensibility](annotations-extensibility.md)
 
-<a name="section-25"></a>
+<a name="section-27"></a>
 
 #### API
 
-<a name="section-26"></a>
+<a name="section-28"></a>
 
 #### GPT-6.1 Sol
 
 GPT-6.1 Sol offers near-Astra performance at a lower cost for complex coding and professional work. Use it in the API and Codex, where available. It supports Multi-agent beta in Responses and EU data residency with Standard, Flex, and Batch processing.
 
 [API model](https://developers.openai.com/api/docs/models/gpt-6.1-sol)
-[Codex availability](models.md#gpt-61-sol)
+[Codex availability](models.md)
 [Multi-agent beta](https://developers.openai.com/api/docs/guides/responses-multi-agent)
 
-<a name="section-27"></a>
+<a name="section-29"></a>
 
 #### Astra Ultrafast in the API
 
@@ -257,11 +257,11 @@ Reduce the time between generated output tokens with GPT-6 Astra Ultrafast in th
 [Ultrafast guide](https://developers.openai.com/api/docs/guides/ultrafast-mode)
 [Pricing](https://developers.openai.com/api/docs/pricing?latest-pricing=ultrafast)
 
-<a name="section-28"></a>
+<a name="section-30"></a>
 
 #### Enterprise
 
-<a name="section-29"></a>
+<a name="section-31"></a>
 
 #### ChatGPT in Slack and Teams
 
@@ -269,7 +269,7 @@ Bring ChatGPT into approved conversations with your deployment's connected tools
 
 [Slack and Teams guide](enterprise/chatgpt-slack-and-teams.md)
 
-<a name="section-30"></a>
+<a name="section-32"></a>
 
 #### Team Tasks
 
@@ -277,7 +277,7 @@ Run scheduled or event-triggered work through a team's service account and appro
 
 [Set up Team Tasks](enterprise/teams.md)
 
-<a name="section-31"></a>
+<a name="section-33"></a>
 
 #### Workspace connections
 
@@ -285,7 +285,7 @@ Connect company-managed accounts for supported teams and workflows. Each connect
 
 [Manage shared connections](enterprise/shared-connections.md)
 
-<a name="section-32"></a>
+<a name="section-34"></a>
 
 #### Agent Security
 
@@ -295,7 +295,7 @@ Control which tools agents can use and how they access files and the network. Se
 [Managed configuration](enterprise/managed-configuration.md)
 [Work sync](enterprise/cloud-local-access.md)
 
-<a name="section-33"></a>
+<a name="section-35"></a>
 
 ### Features
 
@@ -307,7 +307,7 @@ ChatGPT brings projects and long-running chats together with web browsing, files
 
 [Explore projects and chats](projects.md)
 
-<a name="section-34"></a>
+<a name="section-36"></a>
 
 #### Workflows
 
@@ -331,7 +331,7 @@ Ways to organize, delegate, and review work.
 
 - [Codex Micro](features/codex-micro.md): Monitor and control ChatGPT chats from a Work Louder keyboard.
 
-<a name="section-35"></a>
+<a name="section-37"></a>
 
 #### Capabilities
 
@@ -363,7 +363,7 @@ Tools ChatGPT can use to understand, create, and take action.
 
 - [Work with files](artifacts-viewer.md): Create, preview, and refine documents and other generated files.
 
-<a name="section-36"></a>
+<a name="section-38"></a>
 
 #### Sites
 
@@ -381,7 +381,7 @@ Build, connect, publish, and manage websites in ChatGPT.
 
 - [Usage and cost](sites/usage-and-cost.md): Check hosting allowances, rates, and estimated monthly costs.
 
-<a name="section-37"></a>
+<a name="section-39"></a>
 
 #### ChatGPT dots
 
@@ -401,6 +401,8 @@ Set up your dot and manage its ongoing work.
 
 - [Controls](dots/controls.md): Review activity, manage rules, and stop work.
 
+<a name="section-40"></a>
+
 #### ChatGPT Space
 
 Develop shared work in Pages with ChatGPT and collaborators.
@@ -415,7 +417,7 @@ Develop shared work in Pages with ChatGPT and collaborators.
 
 - [Collaboration](space/collaboration.md): Choose who can view, comment on, or edit your work.
 
-<a name="section-38"></a>
+<a name="section-41"></a>
 
 #### Reference
 
@@ -429,7 +431,7 @@ Find commands and settings for the ChatGPT desktop app.
 
 - [Troubleshooting](reference/troubleshooting.md): Resolve common issues in the ChatGPT desktop app.
 
-<a name="section-39"></a>
+<a name="section-42"></a>
 
 ### Get started with ChatGPT
 
@@ -441,7 +443,7 @@ OpenBook,
 Settings,
 } from "@components/react/icons/openai/index.react";
 
-<a name="section-40"></a>
+<a name="section-43"></a>
 
 #### Go from idea to useful result
 
@@ -459,7 +461,7 @@ ChatGPT is an AI agent that you communicate with in natural language:
 4. Review the result, correct the direction, and ask for changes. You don't need
    a perfect first prompt or special commands.
 
-<a name="section-41"></a>
+<a name="section-44"></a>
 
 #### Choose how you want to work
 
@@ -478,7 +480,7 @@ The [models and settings](models.md) you see depend on your account.
 In supported chats, you can change the setting for a follow-up and keep
 your earlier messages. Temporary chats and custom GPTs can have different controls.
 
-<a name="section-42"></a>
+<a name="section-45"></a>
 
 #### Delegate a task
 
@@ -524,18 +526,18 @@ plugins, browser use, and network access. See [pricing and
 usage](https://learn.chatgpt.com/docs/pricing) for how higher reasoning and tools count toward your
 plan.
 
-<a name="section-43"></a>
+<a name="section-46"></a>
 
 #### Where your task runs
 
 On the web, tasks run in the cloud. You can close the desktop app and
-[continue a cloud chat on another device](use-chatgpt-for-work.md#continue-work-across-devices).
+[continue a cloud chat on another device](use-chatgpt-for-work.md).
 
 In a managed workspace, your permissions determine where new desktop tasks run.
 
 - **Work Cloud and Work Local.** New tasks run in the cloud automatically.
   To use files or apps on your computer, your admin must also enable
-  [Allow local computer access](enterprise/cloud-local-access.md#how-to-set-up-local-computer-access)
+  [Allow local computer access](enterprise/cloud-local-access.md)
   under **Work Cloud**. Keep your computer online and the desktop app open
   for steps that need it.
 - **Work Local only.** Tasks run on your computer. Keep the desktop app open
@@ -545,7 +547,7 @@ ChatGPT shows its progress and pauses when it needs information or approval.
 Review consequential actions before approving them, and check the final result
 before you use or share it.
 
-<a name="section-44"></a>
+<a name="section-47"></a>
 
 #### Compare ChatGPT and Codex on desktop
 
@@ -554,7 +556,7 @@ prefer Codex, you can keep using it for research, documents, presentations, and
 other knowledge work. When both are available to you, the desktop app changes
 the interface and how the agent presents its work.
 
-<a name="section-45"></a>
+<a name="section-48"></a>
 
 #### Detailed comparison
 
@@ -566,7 +568,7 @@ the interface and how the agent presents its work.
 | Agent communication | Prefers nontechnical language and finished outputs            | Can include technical and implementation details       |
 | Pull requests pane  | Not available in ChatGPT                                      | Available when enabled                                 |
 
-<a name="section-46"></a>
+<a name="section-49"></a>
 
 #### Talk to ChatGPT naturally
 
@@ -586,7 +588,7 @@ Learn more about [prompting](prompting.md), or take the
 [AI Foundations course](https://academy.openai.com/home/courses/ai-foundations-juzjs?utm_source=learn_website)
 for guided practice.
 
-<a name="section-47"></a>
+<a name="section-50"></a>
 
 #### Bring the right context into ChatGPT
 
@@ -594,7 +596,7 @@ Give ChatGPT the information, tools, and instructions that matter to the task.
 You don't need to provide everything—include the context that changes what a
 good result looks like.
 
-<a name="section-48"></a>
+<a name="section-51"></a>
 
 #### Keep related work in a project
 
@@ -603,7 +605,7 @@ work. Keep related chats, files, and instructions in one project
 when the work will continue over time or depend on the same context. [Learn more
 about projects.](https://learn.chatgpt.com/docs/projects)
 
-<a name="section-49"></a>
+<a name="section-52"></a>
 
 #### Attach files
 
@@ -619,7 +621,7 @@ When ChatGPT creates a file, open the preview and check its contents. You can
 then ask for changes without starting over. Learn more about
 [working with files](artifacts-viewer.md).
 
-<a name="section-50"></a>
+<a name="section-53"></a>
 
 #### Connect tools with plugins
 
@@ -631,7 +633,7 @@ repeatable workflow.
 Plugin availability depends on your plan, workspace settings, and the plugin
 itself. Learn more about [skills and plugins](skills-and-plugins.md).
 
-<a name="section-51"></a>
+<a name="section-54"></a>
 
 #### Share a read-only snapshot of a Codex thread
 
@@ -675,7 +677,7 @@ snapshot as an attachment and refer to it in a new thread.
 To view or revoke a shared link, open [ChatGPT data
 controls](https://chatgpt.com/#settings/DataControls) and select **Shared links**.
 
-<a name="section-52"></a>
+<a name="section-55"></a>
 
 #### Make the result ready to use
 
@@ -707,7 +709,7 @@ Legal, financial, medical, security, and other high-stakes decisions require
 appropriate expert review. Use ChatGPT to support informed judgment, not
 replace it.
 
-<a name="section-53"></a>
+<a name="section-56"></a>
 
 #### Next steps
 
@@ -730,7 +732,7 @@ a]:min-w-0 [&>a]:no-underline">
 
 ](/codex/personalize)
 
-<a name="section-54"></a>
+<a name="section-57"></a>
 
 ### Glossary
 
@@ -738,7 +740,7 @@ Source: [Glossary](glossary.md)
 
 Use this glossary as a quick reference for Codex terms across the app, CLI, IDE extension, cloud, SDK, and related integrations.
 
-<a name="section-55"></a>
+<a name="section-58"></a>
 
 ### GPT-6.2
 
@@ -748,33 +750,35 @@ import "@styles/gpt-62-release.css";
 
 GPT-6.2 Astra and Sol launch in ChatGPT Work, Codex, and the API. Choose Astra for your hardest projects or Sol for everyday coding and writing.
 
-<a name="section-56"></a>
+<a name="section-59"></a>
 
 #### What’s new
 
-<a name="section-57"></a>
+<a name="section-60"></a>
 
 #### ChatGPT Work
 
 This release describes the earlier Chat and Work options. If you see one message box, [choose a model there](models.md).
 
-Use Astra or Sol in Work on the web, desktop, or mobile with Plus, Pro, Business, Enterprise, or Edu. Enterprise and Edu admins must first [enable the models in workspace settings](enterprise/workspace-model-availability.md#gpt-62-astra-and-gpt-62-sol-in-enterprise-and-edu).
+Use Astra or Sol in Work on the web, desktop, or mobile with Plus, Pro, Business, Enterprise, or Edu. Enterprise and Edu admins must first [enable the models in workspace settings](enterprise/workspace-model-availability.md).
 
 On supported consumer plans, new Work chats default to Sol at **Light** reasoning effort. Enterprise workspaces with model access default to Sol at **Medium**. If you see the Power slider, open **Advanced** to [choose a model and reasoning effort](models.md).
+
+<a name="section-61"></a>
 
 #### Codex
 
 In the Codex app and CLI, choose Astra to trace a bug across services, fix it, and test the affected workflows. Choose Sol to review a pull request or revise code in response to feedback. Use the model picker in the app or `/model` in the CLI.
 
-Codex and Work share usage. Pro $200 subscribers can use Ultrafast with Sol. Pro $500 subscribers can use it with either model, as can eligible Enterprise and Edu workspaces once an owner enables Ultrafast. See [speed options](agent-configuration/speed.md#gpt-62-speed-options) and [plan and client availability](pricing.md#feature-availability).
+Codex and Work share usage. Pro $200 subscribers can use Ultrafast with Sol. Pro $500 subscribers can use it with either model, as can eligible Enterprise and Edu workspaces once an owner enables Ultrafast. See [speed options](agent-configuration/speed.md) and [plan and client availability](pricing.md).
 
-<a name="section-58"></a>
+<a name="section-62"></a>
 
 #### Chat
 
 If you see separate Chat and Work options, select **Work** to use GPT-6.2 Astra or Sol. For the models you can select in Chat, see [models in ChatGPT](https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt).
 
-<a name="section-59"></a>
+<a name="section-63"></a>
 
 #### Responses API
 
@@ -784,17 +788,17 @@ In standard, single-agent mode, you can change reasoning effort or switch from p
 
 If your project uses data residency, both models support US and EU regions for Standard, Fast, and Batch processing. Ultrafast supports US data residency only. See the [GPT-6.2 migration guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.2-astra) and [API pricing by service tier](https://developers.openai.com/api/docs/pricing#text-tokens).
 
-<a name="section-60"></a>
+<a name="section-64"></a>
 
 #### Choose your model
 
-<a name="section-61"></a>
+<a name="section-65"></a>
 
 #### GPT-6.2 Astra
 
 Astra is the stronger choice for complex reasoning. It can work through a research question across multiple sources and check its conclusions against the data.
 
-<a name="section-62"></a>
+<a name="section-66"></a>
 
 #### Example use cases
 
@@ -802,11 +806,13 @@ Astra is the stronger choice for complex reasoning. It can work through a resear
 - **Build a deck from a report.** Give Astra the report and your slide template. Ask it to present the findings in your team’s layout and writing style.
 - **Investigate a research question.** Give Astra the sources and ask it to compare their findings and identify where the evidence disagrees.
 
-<a name="section-63"></a>
+<a name="section-67"></a>
 
 #### GPT-6.2 Sol
 
 Sol handles everyday coding, writing, and work that takes several steps. Compared with GPT-6.1 Sol, it lets you complete more tasks on the same paid plan.
+
+<a name="section-68"></a>
 
 #### Example use cases
 
@@ -816,7 +822,7 @@ Sol handles everyday coding, writing, and work that takes several steps. Compare
 
 Explore the benchmarks and safety evaluations in the [release announcement](https://openai.com/index/introducing-gpt-6-2-astra-sol/).
 
-<a name="section-64"></a>
+<a name="section-69"></a>
 
 ### GPT-6.3 Astra
 
@@ -824,7 +830,7 @@ Source: [GPT-6.3 Astra](whats-new/gpt-63-astra.md)
 
 import "@styles/gpt-62-release.css";
 
-<a name="section-65"></a>
+<a name="section-70"></a>
 
 #### GPT-6.3 Astra in ChatGPT, Codex, and the API
 
@@ -832,9 +838,9 @@ GPT-6.3 Astra is our most capable model yet for coding, visual design, and analy
 
 Astra can take an idea from an early design to working software. It follows the conventions of your project and tests the changes it makes. Now that it can understand audio and video directly, it can also watch and listen to what it builds and refine the result.
 
-In the ChatGPT desktop app, [choose GPT-6.3 Astra](models.md#app-gpt-63-astra) below the message box. If you see the Power slider, open **Advanced**. In Codex, use the app’s model picker or [`/model`](developer-commands--cli.md#set-the-active-model-with-model) in the CLI. In the Responses API, set the model to [`gpt-6.3-astra`](https://developers.openai.com/api/docs/models/gpt-6.3-astra).
+In the ChatGPT desktop app, [choose GPT-6.3 Astra](models.md) below the message box. If you see the Power slider, open **Advanced**. In Codex, use the app’s model picker or [`/model`](developer-commands--cli.md) in the CLI. In the Responses API, set the model to [`gpt-6.3-astra`](https://developers.openai.com/api/docs/models/gpt-6.3-astra).
 
-<a name="section-66"></a>
+<a name="section-71"></a>
 
 #### Audio & video understanding
 
@@ -842,87 +848,87 @@ GPT-6.3 Astra can analyze speech, music, and background sounds directly from a r
 
 With the Responses API, you can [analyze a call](https://developers.openai.com/api/docs/guides/audio-perception) to find when a voice agent interrupts a caller or [review a product demo](https://developers.openai.com/api/docs/guides/tools-video-perception) to check that the narration matches each step. Astra can replay a short exchange or inspect a few seconds of video at a higher frame rate to catch a brief movement.
 
-<a name="section-67"></a>
+<a name="section-72"></a>
 
 #### Persistent mode
 
 GPT-6.3 Astra can work on a single request for hours, checking its progress and trying different approaches without waiting for another prompt. For example, if you’re building a game, Astra can play through the levels and smooth out sudden jumps in difficulty. Or if you’re making an animation, it can render a scene several times, refining the lighting with each pass. It’s a great way to let Astra handle the trial and error when you have a clear goal in mind.
 
-To [turn on Persistent mode in Codex](long-running-work.md#app-use-persistent-mode), choose **GPT-6.3 Astra** in the ChatGPT desktop app, then select the infinity button (∞) next to the reasoning slider. Persistent mode can use substantially more tokens.
+To [turn on Persistent mode in Codex](long-running-work.md), choose **GPT-6.3 Astra** in the ChatGPT desktop app, then select the infinity button (∞) next to the reasoning slider. Persistent mode can use substantially more tokens.
 
 In the Responses API, [persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning) is available in beta and gives Astra up to 24 hours to work on a request.
 
-<a name="section-68"></a>
+<a name="section-73"></a>
 
 #### Where GPT-6.3 Astra shines
 
-<a name="section-69"></a>
+<a name="section-74"></a>
 
 #### Web design
 
 Astra designs websites with a more distinctive visual style. Its layouts adapt more naturally to different screen sizes, from phones to desktop displays.
 
-<a name="section-70"></a>
+<a name="section-75"></a>
 
 #### Software engineering
 
 Astra follows the patterns your team uses to write and test code. It’s better at working through problems on its own and recognizing when it needs your input.
 
-<a name="section-71"></a>
+<a name="section-76"></a>
 
 #### Video and animation
 
 Movement looks more natural, and scenes follow your storyboard more closely. You have finer control over the pacing of a scene and the details of each shot.
 
-<a name="section-72"></a>
+<a name="section-77"></a>
 
 #### 3D design and engineering
 
 Astra has a better grasp of how parts fit together in complex assemblies. It can use simulation results to refine a design and improve its performance.
 
-<a name="section-73"></a>
+<a name="section-78"></a>
 
 #### Financial analysis
 
 Astra handles complex financial modeling more reliably. It’s better at identifying what drives a company’s performance and explaining what that means for investors.
 
-<a name="section-74"></a>
+<a name="section-79"></a>
 
 #### Research and reporting
 
 Astra can draw on evidence from documents, images, and recordings. Given more time to investigate an open question, it can weigh competing explanations and revisit its assumptions.
 
-<a name="section-75"></a>
+<a name="section-80"></a>
 
 ### November 2–6, 2026
 
 Source: [November 2–6, 2026](whats-new/november-2-6-2026.md)
 
-<a name="section-76"></a>
+<a name="section-81"></a>
 
 #### Reply to your dot from an iOS notification
 
-On iOS, you can [reply to your dot from a notification or share content from another app](dots/channels.md#reply-and-share-on-ios). If you tap a notification to open the conversation, it loads faster. Supported Gmail message links open the referenced email in the Gmail app when available, or in your browser. You can also [set up the Action button](dots/channels.md#create-an-apple-shortcut) to open your dot on supported iPhones.
+On iOS, you can [reply to your dot from a notification or share content from another app](dots/channels.md). If you tap a notification to open the conversation, it loads faster. Supported Gmail message links open the referenced email in the Gmail app when available, or in your browser. You can also [set up the Action button](dots/channels.md) to open your dot on supported iPhones.
 
 When you call your dot, it greets you sooner.
 
 To report a bug, suggest a feature, or give product feedback, tell your main dot in conversation. Your dot can also suggest submitting feedback when you run into a problem.
 
-On desktop, [browser and file annotations](dots/computers-and-apps.md#annotate-a-browser-page-or-file) are rolling out. You can point your dot to the part of a page or file you want it to work on.
+On desktop, [browser and file annotations](dots/computers-and-apps.md) are rolling out. You can point your dot to the part of a page or file you want it to work on.
 
 On Windows, your dot can more reliably continue tasks in local threads, use your computer and browser, and work with local tools and plugins.
 
 [GPT-6.1 Terra is now one of the models that power dots](dots.md).
 
-Eligible ChatGPT Enterprise, Edu, and Healthcare workspaces can now enable dots. Enterprise admins can review [preview access and billing](enterprise/dots-admin-guide.md#enterprise-preview-and-billing) before billing begins on November 18.
+Eligible ChatGPT Enterprise, Edu, and Healthcare workspaces can now enable dots. Enterprise admins can review [preview access and billing](enterprise/dots-admin-guide.md) before billing begins on November 18.
 
-<a name="section-77"></a>
+<a name="section-82"></a>
 
 ### October 26–30, 2026
 
 Source: [October 26–30, 2026](whats-new/october-26-30-2026.md)
 
-<a name="section-78"></a>
+<a name="section-83"></a>
 
 #### [Text your dot](whats-new/dots-october-28-2026.md)
 
@@ -930,11 +936,11 @@ Reach your dot through iMessage or RCS on Android for one-to-one conversations
 with text, photos, and voice messages. Texting is rolling out in beta to ChatGPT
 Pro users in the U.S.
 
-<a name="section-79"></a>
+<a name="section-84"></a>
 
 #### Use GPT-6.1 Terra for visual reasoning and computer use
 
-[GPT-6.1 Terra](models.md#app-gpt-61-terra) is now available in ChatGPT Work
+[GPT-6.1 Terra](models.md) is now available in ChatGPT Work
 and Codex on Plus, Pro, Business, Enterprise, and Edu plans. It's a fast,
 efficient model for professional work that combines strong image understanding
 with precise computer use.
@@ -952,27 +958,27 @@ app or ChatGPT Work on the web. Work also supports Terra on mobile. The model is
 availability and administrator controls. Browser use and computer use each
 have setup and access requirements.
 
-See [Models](models.md#app-gpt-61-terra), [browser use](browser.md), and
+See [Models](models.md), [browser use](browser.md), and
 [computer use](computer-use.md) to get started. Read the
-[launch announcement](changelog.md#codex-2026-10-26-gpt-61-terra).
+[launch announcement](changelog.md).
 
-<a name="section-80"></a>
+<a name="section-85"></a>
 
 ### October 5–9, 2026
 
 Source: [October 5–9, 2026](whats-new/october-5-9-2026.md)
 
-<a name="section-81"></a>
+<a name="section-86"></a>
 
 #### [Create your dot in the ChatGPT mobile app](whats-new/dots-october-9-2026.md)
 
 Create your dot, give it a name, customize its appearance, and connect plugins from your phone. This week's Dots update also brings more context from ChatGPT and Codex, faster cloud browsing, and fixes to notifications, setup, and everyday use.
 
-<a name="section-82"></a>
+<a name="section-87"></a>
 
 #### Use GPT-6.1 Sol with Ultrafast mode
 
-Ultrafast mode speeds up token generation with [GPT-6.1 Sol](models.md#gpt-61-sol)
+Ultrafast mode speeds up token generation with [GPT-6.1 Sol](models.md)
 in Codex and ChatGPT Work. Ultrafast is available on Pro $500 and eligible
 Enterprise and Edu plans.
 
@@ -980,11 +986,11 @@ Enterprise access is off by default; workspace owners must enable it.
 GPT-6.1 Sol Ultrafast supports inference residency in the United States and
 Europe (EEA + Switzerland).
 
-See [Ultrafast mode](agent-configuration/speed.md#ultrafast-mode) for plan
+See [Ultrafast mode](agent-configuration/speed.md) for plan
 and workspace requirements and [Pricing](pricing.md) for usage and credit
-rates. Read the [launch announcement](changelog.md#codex-2026-10-08-gpt-61-sol-ultrafast).
+rates. Read the [launch announcement](changelog.md).
 
-<a name="section-83"></a>
+<a name="section-88"></a>
 
 ### Resources
 
@@ -992,23 +998,23 @@ Source: [Resources](https://learn.chatgpt.com/resources.md)
 
 Find Codex videos, community programs, and OpenAI resources
 
-<a name="section-84"></a>
+<a name="section-89"></a>
 
 ### September 28–October 2, 2026
 
 Source: [September 28–October 2, 2026](whats-new/september-28-october-2-2026.md)
 
-<a name="section-85"></a>
+<a name="section-90"></a>
 
 #### Choose GPT-6.1 Sol for complex work
 
-[GPT-6.1 Sol](models.md#gpt-61-sol) offers near-Astra performance at a
+[GPT-6.1 Sol](models.md) offers near-Astra performance at a
 lower cost than Astra. Consider it for repeated, long-running work across code,
 apps, and documents. Availability depends on your plan, client, and workspace
-settings. See the [launch announcement](changelog.md#codex-2026-09-29-gpt-61-sol)
+settings. See the [launch announcement](changelog.md)
 and [pricing](pricing.md) for details.
 
-<a name="section-86"></a>
+<a name="section-91"></a>
 
 #### Delegate ongoing work to your dot
 
@@ -1022,13 +1028,13 @@ Start with one dot, give it a name, and make it your own. Your dot has its
 own cloud computer and browser. It brings back results for your review
 and reaches out through supported contact methods when a decision needs
 your judgment. You can review its work or give it a new direction anytime.
-Dots are rolling out gradually. See [availability](dots.md#access) for eligible plans, regions, and setup requirements.
+Dots are rolling out gradually. See [availability](dots.md) for eligible plans, regions, and setup requirements.
 
-<a name="section-87"></a>
+<a name="section-92"></a>
 
 #### Use GPT-6 Astra Ultrafast
 
-[Ultrafast mode](agent-configuration/speed.md#ultrafast-mode) is available
+[Ultrafast mode](agent-configuration/speed.md) is available
 in Codex and ChatGPT Work on the Pro \$500/month plan and eligible Enterprise and Edu
 plans. On Pro, it draws from included usage or available credits. Enterprise
 usage follows the workspace's credit-based or USD usage-based agreement.
@@ -1037,7 +1043,7 @@ Enterprise access is off by default; workspace owners can enable it for
 selected users or the workspace. Ultrafast isn't available to workspaces
 that require inference residency outside the United States.
 
-<a name="section-88"></a>
+<a name="section-93"></a>
 
 #### Prepare reusable Codex Cloud environments
 
@@ -1046,7 +1052,7 @@ tools, and test the workflow. [Publish the environment](environments/cloud-envir
 to reuse its prepared filesystem. Each new task gets its own isolated
 workspace. Access depends on your plan and workspace settings.
 
-<a name="section-89"></a>
+<a name="section-94"></a>
 
 #### Scan repositories with Codex Security Cloud
 
@@ -1056,7 +1062,7 @@ plugin to scan connected GitHub repositories or monitor new commits. Review
 findings, validation evidence, and available patches before creating a draft
 pull request.
 
-<a name="section-90"></a>
+<a name="section-95"></a>
 
 #### Continue Work across devices
 
@@ -1065,10 +1071,10 @@ and continue the conversation from web or mobile. Tasks can use approved
 files and tools on a connected computer; keep that computer online for steps
 that need it. Existing tasks keep their original mode.
 
-See [Work across devices](use-chatgpt-for-work.md#continue-work-across-devices)
+See [Work across devices](use-chatgpt-for-work.md)
 and the [administrator setup guide](enterprise/cloud-local-access.md).
 
-<a name="section-91"></a>
+<a name="section-96"></a>
 
 #### Work together in ChatGPT Space
 
@@ -1081,7 +1087,7 @@ Review the available permissions before sharing.
 Start with the [Space getting-started guide](space/getting-started.md)
 or learn how to [work on Pages together](space/collaboration.md).
 
-<a name="section-92"></a>
+<a name="section-97"></a>
 
 #### Set up shared team workflows
 
@@ -1096,7 +1102,7 @@ or learn how to [work on Pages together](space/collaboration.md).
 
 Availability and supported controls depend on your workspace and rollout.
 
-<a name="section-93"></a>
+<a name="section-98"></a>
 
 #### Sign in to apps with ChatGPT
 
@@ -1108,7 +1114,7 @@ Commercial sign-in is in a limited trial with selected partners. ChatGPT plan
 usage is available to open-source partners and selected private clients.
 Start with the [open-source integration](https://developers.openai.com/siwc/token-sharing-open-source).
 
-<a name="section-94"></a>
+<a name="section-99"></a>
 
 #### Extend your plugin's interface
 
@@ -1116,7 +1122,7 @@ Start with the [open-source integration](https://developers.openai.com/siwc/toke
 apps, conversation panels, file viewers and editors, and forms to ChatGPT.
 Composer mentions are available only in the desktop app. Free and Go web extensions are coming soon.
 
-<a name="section-95"></a>
+<a name="section-100"></a>
 
 #### Respond to MCP events
 
@@ -1127,7 +1133,7 @@ a user can ask ChatGPT to summarize new messages or respond to document feedback
 ChatGPT supports webhook delivery from
 the draft MCP Events specification; polling and streaming aren't supported.
 
-<a name="section-96"></a>
+<a name="section-101"></a>
 
 #### Customize website annotations
 
@@ -1137,7 +1143,7 @@ controls for previewing changes before sending feedback to ChatGPT. The
 Browser Annotation API is available in supported versions of the desktop
 app's built-in browser.
 
-<a name="section-97"></a>
+<a name="section-102"></a>
 
 ### Text your dot
 
@@ -1151,7 +1157,9 @@ Your dot uses context from your conversations to choose where to reach you. You 
 
 If your dot needs approval, it sends you a link to review the request in ChatGPT.
 
-See [texting setup and availability](dots/channels.md#texting).
+See [texting setup and availability](dots/channels.md).
+
+<a name="section-103"></a>
 
 ### What's new
 
@@ -1161,19 +1169,19 @@ import "@styles/gpt-62-release.css";
 
 For every versioned update, bug fix, and minor improvement, see the [ChatGPT and Codex changelog](changelog.md) and [API changelog](https://developers.openai.com/api/docs/changelog).
 
-<a name="section-98"></a>
+<a name="section-104"></a>
 
 #### December 14–18, 2026
 
-<a name="section-99"></a>
+<a name="section-105"></a>
 
 #### Use your dot on Apple Watch
 
-[Read messages, dictate replies, or call your dot](dots/channels.md#use-your-dot-on-apple-watch) without taking out your iPhone. Add shortcuts to your watch face to reach your dot with a tap.
+[Read messages, dictate replies, or call your dot](dots/channels.md) without taking out your iPhone. Add shortcuts to your watch face to reach your dot with a tap.
 
 Rolling out to eligible Plus, Pro, and Business users with watchOS 26 or later.
 
-<a name="section-100"></a>
+<a name="section-106"></a>
 
 #### Give your dot its own email address
 
@@ -1181,39 +1189,39 @@ Email your dot a task, forward it a message, or CC it on a thread and tell it ho
 
 Your dot can also email other people from its own address and read their replies. For example, ask it to get a revised quote from a vendor and compare it with the original. Only you can give your dot instructions.
 
-To [set up email](dots/channels.md#email-your-dot), open your dot’s profile and go to **Customize** > **Contact info**. Select **Set up** next to **Email**.
+To [set up email](dots/channels.md), open your dot’s profile and go to **Customize** > **Contact info**. Select **Set up** next to **Email**.
 
 Available on Pro and Business, and rolling out on Plus.
 
-<a name="section-101"></a>
+<a name="section-107"></a>
 
 #### Open your dot from the Mac menu bar
 
-[Message your dot from the menu bar](dots/channels.md#use-your-dot-from-the-mac-menu-bar) without switching apps. For example, while you’re writing a proposal, ask your dot to check a deadline on your connected calendar. If you see the phone button, you can also start a call.
+[Message your dot from the menu bar](dots/channels.md) without switching apps. For example, while you’re writing a proposal, ask your dot to check a deadline on your connected calendar. If you see the phone button, you can also start a call.
 
 On macOS 26 or later, open your primary dot’s profile in the ChatGPT desktop app and turn on **Show in menu bar** under **Customize** > **Menu bar**.
 
-<a name="section-102"></a>
+<a name="section-108"></a>
 
 #### Use your iPhone apps with your dot
 
 Ask your dot to look up a contact, turn off the lights, or set an alarm. You can also say, “Add ‘Call Jordan’ to Apple Reminders for tomorrow at 9 AM.”
 
-To [connect an app](dots/computers-and-apps.md#use-contacts-reminders-apple-home-and-alarms-on-iphone), open your dot’s profile in ChatGPT on your iPhone. Go to **Customize** > **Plugins** and search for **Apple Contacts**, **Apple Reminders**, **Apple Home**, or **Alarms**. Select **Install plugin** if prompted and review the permissions.
+To [connect an app](dots/computers-and-apps.md), open your dot’s profile in ChatGPT on your iPhone. Go to **Customize** > **Plugins** and search for **Apple Contacts**, **Apple Reminders**, **Apple Home**, or **Alarms**. Select **Install plugin** if prompted and review the permissions.
 
 Available on Plus and Pro. Alarms require iOS 26 or later.
 
-<a name="section-103"></a>
+<a name="section-109"></a>
 
 #### December 14, 2026
 
-<a name="section-104"></a>
+<a name="section-110"></a>
 
 #### Control your Mac by voice with Skydive
 
 [Skydive](features/skydive.md) can start clicking, typing, and scrolling while you’re still talking. Keep speaking to steer it as it works.
 
-<a name="section-105"></a>
+<a name="section-111"></a>
 
 #### [Chat and Work are now in one place](whats-new/chat-and-work.md)
 
@@ -1221,11 +1229,11 @@ You no longer have to switch between Chat and Work tabs in ChatGPT. From a quick
 
 [Read the full update →](whats-new/chat-and-work.md)
 
-<a name="section-106"></a>
+<a name="section-112"></a>
 
 #### [December 11, 2026](whats-new/gpt-63-astra.md)
 
-<a name="section-107"></a>
+<a name="section-113"></a>
 
 #### [GPT-6.3 Astra](whats-new/gpt-63-astra.md)
 
@@ -1233,11 +1241,11 @@ Astra is better at writing code and designing interfaces. It can now analyze aud
 
 [Read the full update →](whats-new/gpt-63-astra.md)
 
-<a name="section-108"></a>
+<a name="section-114"></a>
 
 #### [November 17, 2026](whats-new/gpt-62-astra-sol.md)
 
-<a name="section-109"></a>
+<a name="section-115"></a>
 
 #### [GPT-6.2](whats-new/gpt-62-astra-sol.md)
 
@@ -1248,19 +1256,21 @@ coding, writing, and multistep workflows.
 
 [Read the full update →](whats-new/gpt-62-astra-sol.md)
 
-<a name="section-110"></a>
+<a name="section-116"></a>
 
 #### November 9–13, 2026
 
-<a name="section-111"></a>
+<a name="section-117"></a>
 
 #### Set custom instructions for your dot
 
 Tell your dot how you’d like it to respond and work with you. You can ask it to update your instructions in conversation or edit them in **Customize → Behavior**. [Learn how to set custom instructions](dots/controls.md).
 
-<a name="section-112"></a>
+<a name="section-118"></a>
 
 #### [November 2–6, 2026](whats-new/november-2-6-2026.md)
+
+<a name="section-119"></a>
 
 #### Reply to your dot from an iOS notification
 
@@ -1268,13 +1278,15 @@ Reply to your dot from a notification or share a photo from another app on iOS. 
 
 [Read the full update →](whats-new/november-2-6-2026.md)
 
-<a name="section-113"></a>
+<a name="section-120"></a>
 
 #### [October 26–30, 2026](whats-new/october-26-30-2026.md)
 
+<a name="section-121"></a>
+
 #### Use GPT-6.1 Terra for visual reasoning and computer use
 
-[GPT-6.1 Terra](models.md#app-gpt-61-terra) is now available in ChatGPT Work
+[GPT-6.1 Terra](models.md) is now available in ChatGPT Work
 and Codex on Plus, Pro, Business, Enterprise, and Edu plans. This fast, efficient model for professional work combines
 strong image understanding with precise computer use. Match product photos to
 catalog entries, review design assets, and act on what you find across your
@@ -1282,48 +1294,56 @@ browser, desktop, and apps.
 
 [Read the full update →](whats-new/october-26-30-2026.md)
 
-<a name="section-114"></a>
+<a name="section-122"></a>
 
 #### October 12–16, 2026
 
-<a name="section-115"></a>
+<a name="section-123"></a>
 
 #### Open your dot from iOS widgets and Shortcuts
 
 Add the **Your dot** Home Screen widget to open your conversation, with optional message and call buttons. In Apple Shortcuts, use **Open your dot** with **Messaging**, **Dictation**, or **Call** mode. You can assign a saved shortcut to your iPhone's Action button on supported models.
 
-These features are rolling out with ChatGPT for iOS 1.2026.279 and require [dot access](dots.md#access). [Set up widgets and shortcuts](dots/channels.md#ios-widgets-and-shortcuts).
+These features are rolling out with ChatGPT for iOS 1.2026.279 and require [dot access](dots.md). [Set up widgets and shortcuts](dots/channels.md).
 
-<a name="section-116"></a>
+<a name="section-124"></a>
 
 #### [October 5–9, 2026](whats-new/october-5-9-2026.md)
 
+<a name="section-125"></a>
+
 #### Use GPT-6.1 Sol with Ultrafast mode
 
-[Ultrafast mode](agent-configuration/speed.md#ultrafast-mode) speeds up
+[Ultrafast mode](agent-configuration/speed.md) speeds up
 token generation with GPT-6.1 Sol in Codex and ChatGPT Work. Ultrafast is
 available on Pro $500 and eligible Enterprise and Edu plans.
 
 [Read the full update →](whats-new/october-5-9-2026.md)
 
-<a name="section-117"></a>
+<a name="section-126"></a>
 
 #### [DevDay 2026](whats-new/devday-2026.md)
+
+<a name="section-127"></a>
 
 #### Meet your dot
 
 Give your dot ongoing responsibility. Dots keep making progress between conversations and are rolling out gradually to eligible accounts.
 
 [Meet your dot](dots.md)
-[Availability](dots.md#access)
+[Availability](dots.md)
 [Admin guide](enterprise/dots-admin-guide.md)
+
+<a name="section-128"></a>
 
 #### Work across devices
 
 Start a synced Work task on desktop and continue on web or mobile.
 
-[Use ChatGPT for work](use-chatgpt-for-work.md#continue-work-across-devices)
+[Use ChatGPT for work](use-chatgpt-for-work.md)
 [Set up sync](enterprise/cloud-local-access.md)
+
+<a name="section-129"></a>
 
 #### ChatGPT Space
 
@@ -1335,18 +1355,24 @@ Bring files and Pages together, and work with collaborators.
 [Collaboration](space/collaboration.md)
 [Admin guide](enterprise/chatgpt-space.md)
 
+<a name="section-130"></a>
+
 #### Astra Ultrafast in Codex
 
 Faster responses in Codex and Work on Pro $500 and eligible Enterprise and Edu plans.
 
-[Ultrafast mode](agent-configuration/speed.md#ultrafast-mode)
+[Ultrafast mode](agent-configuration/speed.md)
 [Plans and usage](pricing.md)
+
+<a name="section-131"></a>
 
 #### Reusable cloud environments
 
 Prepare a development setup once and reuse it in isolated cloud workspaces.
 
 [Cloud environments](environments/cloud-environments.md)
+
+<a name="section-132"></a>
 
 #### Codex Security Cloud
 
@@ -1355,6 +1381,8 @@ Scan repositories, review findings, and prepare patches in research preview.
 [Set up Security Cloud](security/setup.md)
 [Threat model](security/threat-model.md)
 
+<a name="section-133"></a>
+
 #### Sign in with ChatGPT
 
 Offer ChatGPT sign-in and eligible ChatGPT plan usage in your app. Commercial sign-in is in a limited trial with selected partners.
@@ -1362,12 +1390,16 @@ Offer ChatGPT sign-in and eligible ChatGPT plan usage in your app. Commercial si
 [Quickstart](https://developers.openai.com/siwc/quickstart)
 [Open-source apps](https://developers.openai.com/siwc/token-sharing-open-source)
 
+<a name="section-134"></a>
+
 #### Sites with connected data
 
 Build workspace-private Sites with each visitor’s connected apps, where enabled.
 
-[Build with plugins](sites.md#load-visitor-data-via-plugins)
-[Sharing and access](sites.md#control-access-and-secrets)
+[Build with plugins](sites.md)
+[Sharing and access](sites.md)
+
+<a name="section-135"></a>
 
 #### Plugin Extensions
 
@@ -1376,11 +1408,15 @@ Add sidebar apps, panels, editors, and forms to ChatGPT. Composer mentions requi
 [Build extensions](https://developers.openai.com/plugins/build/extensions)
 [Package a plugin](https://developers.openai.com/plugins/build/plugins)
 
+<a name="section-136"></a>
+
 #### MCP Events
 
 Let users ask ChatGPT to act on updates from your MCP server. ChatGPT supports webhook delivery.
 
 [Build event subscriptions](https://developers.openai.com/plugins/build/mcp-events)
+
+<a name="section-137"></a>
 
 #### Website annotations
 
@@ -1388,13 +1424,17 @@ Add context and preview controls to feedback from supported desktop browsers.
 
 [Annotations Extensibility](annotations-extensibility.md)
 
+<a name="section-138"></a>
+
 #### GPT-6.1 Sol
 
 Use GPT-6.1 Sol for complex coding and professional work in the API and Codex, where available.
 
 [API model](https://developers.openai.com/api/docs/models/gpt-6.1-sol)
-[Codex availability](models.md#gpt-61-sol)
+[Codex availability](models.md)
 [Multi-agent beta](https://developers.openai.com/api/docs/guides/responses-multi-agent)
+
+<a name="section-139"></a>
 
 #### Astra Ultrafast in the API
 
@@ -1403,11 +1443,15 @@ Generate output tokens faster in the Responses API, subject to availability.
 [Ultrafast guide](https://developers.openai.com/api/docs/guides/ultrafast-mode)
 [Pricing](https://developers.openai.com/api/docs/pricing?latest-pricing=ultrafast)
 
+<a name="section-140"></a>
+
 #### ChatGPT in Slack and Teams
 
 Bring ChatGPT and approved tools into Slack and Teams conversations.
 
 [Slack and Teams guide](enterprise/chatgpt-slack-and-teams.md)
+
+<a name="section-141"></a>
 
 #### Team Tasks
 
@@ -1415,11 +1459,15 @@ Run scheduled or event-triggered work through a team’s service account and app
 
 [Set up Team Tasks](enterprise/teams.md)
 
+<a name="section-142"></a>
+
 #### Workspace connections
 
 Connect company-managed accounts for supported teams and workflows.
 
 [Manage shared connections](enterprise/shared-connections.md)
+
+<a name="section-143"></a>
 
 #### Agent Security
 
@@ -1431,53 +1479,77 @@ Manage tool, file, and network access for local and cloud agents.
 
 [Read the full update →](whats-new/devday-2026.md)
 
-<a name="section-118"></a>
+<a name="section-144"></a>
 
 #### [September 28–October 2, 2026](whats-new/september-28-october-2-2026.md)
 
+<a name="section-145"></a>
+
 #### Choose GPT-6.1 Sol for complex work
 
-Use [GPT-6.1 Sol](models.md#gpt-61-sol) for coding and professional work at a lower cost than Astra. Access depends on your plan, client, and workspace settings.
+Use [GPT-6.1 Sol](models.md) for coding and professional work at a lower cost than Astra. Access depends on your plan, client, and workspace settings.
+
+<a name="section-146"></a>
 
 #### Delegate ongoing work to your dot
 
-[Dots](dots.md) continue work between conversations and bring back results for review. [Access is rolling out gradually](dots.md#access) to eligible accounts.
+[Dots](dots.md) continue work between conversations and bring back results for review. [Access is rolling out gradually](dots.md) to eligible accounts.
+
+<a name="section-147"></a>
 
 #### Use GPT-6 Astra Ultrafast
 
-[Ultrafast](agent-configuration/speed.md#ultrafast-mode) speeds up token generation in Codex and Work on Pro $500 and eligible Enterprise and Edu plans. Usage and workspace restrictions apply.
+[Ultrafast](agent-configuration/speed.md) speeds up token generation in Codex and Work on Pro $500 and eligible Enterprise and Edu plans. Usage and workspace restrictions apply.
+
+<a name="section-148"></a>
 
 #### Prepare reusable Codex Cloud environments
 
 [Prepare and publish a cloud environment](environments/cloud-environments.md) once, then reuse its filesystem in isolated workspaces for new tasks.
 
+<a name="section-149"></a>
+
 #### Scan repositories with Codex Security Cloud
 
 Install the [Security Cloud plugin](security/setup.md) to scan connected repositories and review findings and patches. Available in research preview to workspaces with access.
+
+<a name="section-150"></a>
 
 #### Continue Work across devices
 
 With [Local computer access with Work Cloud](enterprise/cloud-local-access.md) enabled, continue eligible tasks from desktop, web, or mobile. Keep your computer online for steps that need its local resources.
 
+<a name="section-151"></a>
+
 #### Work together in ChatGPT Space
 
 Create and share [Pages in Space](space/pages.md). Mention ChatGPT or your dot and use [slash commands](space/agents.md) while editing.
+
+<a name="section-152"></a>
 
 #### Set up shared team workflows
 
 Run scheduled or event-triggered [Team Tasks](enterprise/teams.md) with a service account and approved workspace connections. Admins also manage [ChatGPT access in Slack and Teams](enterprise/chatgpt-slack-and-teams.md).
 
+<a name="section-153"></a>
+
 #### Sign in to apps with ChatGPT
 
 Add [ChatGPT sign-in and eligible plan usage](https://developers.openai.com/siwc/quickstart) to your app. Commercial sign-in is in a limited trial; plan usage supports open-source partners and selected private clients.
+
+<a name="section-154"></a>
 
 #### Extend your plugin's interface
 
 [Plugin Extensions](https://developers.openai.com/plugins/build/extensions) add interfaces to ChatGPT. Composer mentions are desktop-only, and Free and Go web extensions are coming soon.
 
+<a name="section-155"></a>
+
 #### Respond to MCP events
 
 Build [webhook subscriptions](https://developers.openai.com/plugins/build/mcp-events) so users can ask ChatGPT to act on updates from your MCP server.
+
+<a name="section-156"></a>
 
 #### Customize website annotations
 
@@ -1485,11 +1557,11 @@ Use the [Browser Annotation API](annotations-extensibility.md) to attach context
 
 [Read the full update →](whats-new/september-28-october-2-2026.md)
 
-<a name="section-119"></a>
+<a name="section-157"></a>
 
 #### September 21–25, 2026
 
-<a name="section-120"></a>
+<a name="section-158"></a>
 
 #### Choose GPT-6 Sol and Luna
 
@@ -1499,14 +1571,14 @@ coding, or **Luna High** for focused, repeatable tasks. Availability depends
 on your plan, client, and workspace settings.
 
 See [Models](models.md) for model selection, [Pricing](pricing.md) for
-usage and credit rates, and the [launch announcement](changelog.md#codex-2026-09-22-gpt-6-sol-luna)
+usage and credit rates, and the [launch announcement](changelog.md)
 for availability details.
 
-<a name="section-121"></a>
+<a name="section-159"></a>
 
 #### September 14–18, 2026
 
-<a name="section-122"></a>
+<a name="section-160"></a>
 
 #### Prepare for GPT-5.5 retirement
 
@@ -1514,18 +1586,18 @@ GPT-5.5 will retire from ChatGPT, ChatGPT Work, and Codex on October 14, 2026,
 across all plans. The OpenAI API isn't affected.
 
 For Codex with ChatGPT sign-in, choose an available replacement for your plan
-and client. See [GPT-5.5 retirement](models.md#gpt-55-retirement) for
+and client. See [GPT-5.5 retirement](models.md) for
 migration guidance.
 Update saved model settings, workspace defaults, custom agents, scheduled
 tasks, and scripts that still select GPT-5.5 before the retirement date.
-[Read the retirement notice](changelog.md#codex-2026-09-14-gpt-55-retirement)
+[Read the retirement notice](changelog.md)
 for details.
 
-<a name="section-123"></a>
+<a name="section-161"></a>
 
 #### September 7–11, 2026
 
-<a name="section-124"></a>
+<a name="section-162"></a>
 
 #### Start a quick chat from your pet
 
@@ -1539,7 +1611,7 @@ controls without a pet. Press **Option+Space** on macOS or **Windows+Alt+P** on
 Windows to show the controls and focus Quick Chat. Use `@` to add context and
 `$` to choose a skill, then press **Enter** to send your request.
 
-<a name="section-125"></a>
+<a name="section-163"></a>
 
 #### Share an app window on Windows
 
@@ -1556,18 +1628,18 @@ in the main app first.
 Update the desktop app to use these features. Availability depends on rollout
 and workspace settings.
 
-[Read the September 11 release notes](changelog.md#codex-2026-09-11-app)
+[Read the September 11 release notes](changelog.md)
 for the full update and smaller improvements.
 
-<a name="section-126"></a>
+<a name="section-164"></a>
 
 #### August 31–September 4, 2026
 
-<a name="section-127"></a>
+<a name="section-165"></a>
 
 #### Take on demanding work with GPT-6 Astra
 
-[GPT-6 Astra](models.md#app-gpt-6-astra) combines advanced reasoning, computer
+[GPT-6 Astra](models.md) combines advanced reasoning, computer
 use, and stronger judgment for complex work across code, apps, and research in
 Codex and ChatGPT Work. Use it to carry out a workflow, check the result, and
 produce a document, spreadsheet, or presentation that fits your templates and
@@ -1578,11 +1650,11 @@ See [usage and pricing](pricing.md) before starting a large task.
 Enterprise access requires both rollout eligibility and an administrator to
 enable it.
 
-<a name="section-128"></a>
+<a name="section-166"></a>
 
 #### August 24–28, 2026
 
-<a name="section-129"></a>
+<a name="section-167"></a>
 
 #### Work with more websites
 
@@ -1600,7 +1672,7 @@ enable it.
 
 - **Sign in through the cloud browser:** On eligible plans, continue a task
   that needs a website account in ChatGPT Work on the web, iOS, or Android.
-  Follow the [sign-in request](browser.md#web-sign-in-to-a-website)
+  Follow the [sign-in request](browser.md)
   and enter your details in the sign-in flow, not in the chat. This doesn't
   connect your local browser profile. Website sign-in isn't available for
   Enterprise or Edu workspaces.
@@ -1616,11 +1688,11 @@ Use @Edge to read the current page and turn it into a concise checklist.
 [Read the August 25 browser release
 notes](https://learn.chatgpt.com/docs/changelog#codex-2026-08-25-browser).
 
-<a name="section-130"></a>
+<a name="section-168"></a>
 
 #### Run scheduled tasks from app events
 
-[Scheduled tasks](automations.md#web-trigger-tasks-from-app-events) can now
+[Scheduled tasks](automations.md) can now
 start when a supported event occurs in Gmail, Slack, or GitHub. Use an event
 trigger to triage new email, summarize channel activity, or act on pull request
 feedback without polling on a fixed cadence.
@@ -1638,25 +1710,25 @@ When one of my pull requests in <owner>/<repository> receives new review feedbac
 [Read the August 25 release
 notes](https://learn.chatgpt.com/docs/changelog#codex-2026-08-25-event-triggers).
 
-<a name="section-131"></a>
+<a name="section-169"></a>
 
 #### August 17–21, 2026
 
-<a name="section-132"></a>
+<a name="section-170"></a>
 
 #### Work with more of your apps and content
 
-- **Apple Messages:** [Find chats, summarize messages, prepare replies, and send through Messages on your Mac](plugins.md#app-use-apple-messages-from-codex). The plugin is available on all plans in the ChatGPT desktop app for macOS. Use it in ChatGPT Work and Codex, not in regular ChatGPT chats. By default, ChatGPT sends messages only after you approve the message and its recipients.
+- **Apple Messages:** [Find chats, summarize messages, prepare replies, and send through Messages on your Mac](plugins.md). The plugin is available on all plans in the ChatGPT desktop app for macOS. Use it in ChatGPT Work and Codex, not in regular ChatGPT chats. By default, ChatGPT sends messages only after you approve the message and its recipients.
 
-- **Site co-editing:** Where available, [invite active members of your workspace as editors](sites.md#collaborate-on-a-site). Editors can refine the Site and publish updates after its owner publishes it for the first time. Invited editors can read the Site's live database data; owners retain control of sharing and settings.
+- **Site co-editing:** Where available, [invite active members of your workspace as editors](sites.md). Editors can refine the Site and publish updates after its owner publishes it for the first time. Invited editors can read the Site's live database data; owners retain control of sharing and settings.
 
-- **Editable Site URLs:** Where available, [choose a new ChatGPT-hosted address for an existing Site](sites.md#change-a-site-url) without redeploying it. The previous address redirects to the new one.
+- **Editable Site URLs:** Where available, [choose a new ChatGPT-hosted address for an existing Site](sites.md) without redeploying it. The previous address redirects to the new one.
 
 - **Computer History in Europe:** Use [Computer History](customization/computer-history.md) in the EEA, Switzerland, and the United Kingdom. It remains off by default for ChatGPT Pro, Business, and Enterprise users on macOS. Business and Enterprise administrators must enable access first.
 
-- **Shared thread snapshots:** [Share a read-only snapshot of a local Codex thread](get-started-with-chatgpt.md#share-a-read-only-snapshot-of-a-codex-thread) from the ChatGPT desktop app for macOS. Personal-account links are viewable by anyone with the link; workspace-account links are limited to the originating workspace. Codex redacts known secret patterns, but review the snapshot before sharing because sensitive content may remain.
+- **Shared thread snapshots:** [Share a read-only snapshot of a local Codex thread](get-started-with-chatgpt.md) from the ChatGPT desktop app for macOS. Personal-account links are viewable by anyone with the link; workspace-account links are limited to the originating workspace. Codex redacts known secret patterns, but review the snapshot before sharing because sensitive content may remain.
 
-- **Unified pinned threads:** Keep your [pinned chats](projects.md#app-organize-projects-and-chats) in sync between desktop and iOS.
+- **Unified pinned threads:** Keep your [pinned chats](projects.md) in sync between desktop and iOS.
 
 **Prompt:**
 
@@ -1664,9 +1736,9 @@ notes](https://learn.chatgpt.com/docs/changelog#codex-2026-08-25-event-triggers)
 Find the latest Messages conversation about tomorrow's launch, summarize the open questions, and draft a reply without sending it.
 ```
 
-[Read the August 20 release notes](changelog.md#codex-2026-08-20-app).
+[Read the August 20 release notes](changelog.md).
 
-<a name="section-133"></a>
+<a name="section-171"></a>
 
 #### Work with GitLab projects in Codex cloud
 
@@ -1683,7 +1755,7 @@ workspace admin setup; webhook activity requires GitLab 19.0 or later.
 [Read the August 19 GitLab release
 notes](https://learn.chatgpt.com/docs/changelog#codex-2026-08-19-gitlab).
 
-<a name="section-134"></a>
+<a name="section-172"></a>
 
 #### Export public plugin metadata for review
 
@@ -1701,11 +1773,11 @@ workspaces.
 [Read the August 17 admin export release
 notes](https://learn.chatgpt.com/docs/changelog#codex-2026-08-17-admin-csv).
 
-<a name="section-135"></a>
+<a name="section-173"></a>
 
 #### August 10–14, 2026
 
-<a name="section-136"></a>
+<a name="section-174"></a>
 
 #### Find earlier work with Computer History
 
@@ -1726,7 +1798,7 @@ European Union, Switzerland, and the United Kingdom.
 Find the document and Slack thread I was reviewing earlier, then summarize the decisions I still need to act on.
 ```
 
-<a name="section-137"></a>
+<a name="section-175"></a>
 
 #### Use the ChatGPT desktop app on Linux
 
@@ -1739,7 +1811,7 @@ Sign in with your ChatGPT account to work with projects, local files, and
 Codex. Some features, including Computer Use, aren't yet available in the
 Linux preview.
 
-<a name="section-138"></a>
+<a name="section-176"></a>
 
 #### Bring your existing agent setup and work with you
 
@@ -1754,7 +1826,7 @@ Claude Code or Cursor into your local session.
 [Read the August 11 desktop and CLI release
 notes](https://learn.chatgpt.com/docs/changelog#codex-2026-08-11-app).
 
-<a name="section-139"></a>
+<a name="section-177"></a>
 
 #### Choose the right access for defensive security work
 
@@ -1770,11 +1842,11 @@ approved identity, workspace or organization, model, and product surface.
 [Read the August 10 Daybreak
 announcement](https://learn.chatgpt.com/docs/changelog#codex-2026-08-10-daybreak).
 
-<a name="section-140"></a>
+<a name="section-178"></a>
 
 #### August 3–7, 2026
 
-<a name="section-141"></a>
+<a name="section-179"></a>
 
 #### Talk through files and projects with ChatGPT Voice
 
@@ -1789,7 +1861,7 @@ instructions.
 Review the research brief I uploaded, explain the main tradeoffs out loud, and compare them with the sources already in this project.
 ```
 
-<a name="section-142"></a>
+<a name="section-180"></a>
 
 #### Study and teach with dedicated education plugins
 
@@ -1805,7 +1877,7 @@ deployments. Schools control which tools and permissions are available. Read
 the [education plugins
 announcement](https://openai.com/index/learn-teach-chatgpt-work-codex/).
 
-<a name="section-143"></a>
+<a name="section-181"></a>
 
 #### Reuse saved files and find past work faster
 
@@ -1821,7 +1893,7 @@ to move the content back into your message.
 Read the [ChatGPT release
 notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes).
 
-<a name="section-144"></a>
+<a name="section-182"></a>
 
 #### See your remaining ChatGPT Work usage
 
@@ -1830,7 +1902,7 @@ ChatGPT Work usage directly in the web sidebar. Available credit options depend
 on your account and workspace permissions. ChatGPT Work and Codex continue to
 share the same [usage limits and credits](pricing.md).
 
-<a name="section-145"></a>
+<a name="section-183"></a>
 
 #### Choose how GPT-5.6 responds in ChatGPT
 
@@ -1843,7 +1915,7 @@ These changes apply to ChatGPT conversations. They don't change model behavior
 in ChatGPT Work or Codex. Read the [ChatGPT release
 notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes).
 
-<a name="section-146"></a>
+<a name="section-184"></a>
 
 #### Organize work and switch agents in Codex CLI 0.147.0
 
@@ -1858,7 +1930,7 @@ review](https://learn.chatgpt.com/docs/sandboxing/auto-review) for eligible requ
 filesystem or network permissions. Amazon Bedrock sessions also gain cached
 web search and remote conversation compaction.
 
-<a name="section-147"></a>
+<a name="section-185"></a>
 
 #### Follow and resume deeper security scans
 
@@ -1873,7 +1945,7 @@ scan](https://learn.chatgpt.com/docs/security/plugin/deep-scans) when you need a
 assessment. Check the [plugin changelog](security/plugin/changelog.md) to
 confirm which features your installed version supports.
 
-<a name="section-148"></a>
+<a name="section-186"></a>
 
 #### Review GitHub pull requests for security risks
 
@@ -1886,11 +1958,11 @@ The feature is available in research preview to eligible ChatGPT Enterprise,
 Business, Edu, and Pro customers. It isn't available on Plus, and usage limits
 can apply.
 
-<a name="section-149"></a>
+<a name="section-187"></a>
 
 #### July 27–31, 2026
 
-<a name="section-150"></a>
+<a name="section-188"></a>
 
 #### Use GPT-5.6 Terra and Luna at lower rates
 
@@ -1899,7 +1971,7 @@ cached input, and output rates decreased by the same proportions. The updated
 [usage limits and rates](pricing.md) make Terra a stronger fit for everyday
 work and Luna especially useful for focused coding and high-volume tasks.
 
-<a name="section-151"></a>
+<a name="section-189"></a>
 
 #### Find useful context across your browser and open tabs
 
@@ -1914,7 +1986,7 @@ or select **Ask ChatGPT** from a page's context menu. Review and approve
 requests to use browser history before ChatGPT includes that information in a
 task.
 
-<a name="section-152"></a>
+<a name="section-190"></a>
 
 #### Review changes across repositories
 
@@ -1930,7 +2002,7 @@ review views.
 Review the changes across every repository in this project, identify integration risks, and summarize the fixes needed before I open a pull request.
 ```
 
-<a name="section-153"></a>
+<a name="section-191"></a>
 
 #### Refine generated images in your conversation
 
@@ -1939,7 +2011,7 @@ Open a generated image in the expanded viewer, then switch between
 versions you want to keep, and ask for targeted edits without leaving the chat.
 Learn more about [image generation](image-generation.md).
 
-<a name="section-154"></a>
+<a name="section-192"></a>
 
 #### Find chats that need your attention
 
@@ -1950,7 +2022,7 @@ to open the view.
 [Read the July 30 desktop release
 notes](https://learn.chatgpt.com/docs/changelog#codex-2026-07-30-app).
 
-<a name="section-155"></a>
+<a name="section-193"></a>
 
 #### Connect partner tools with Sign in with ChatGPT
 
@@ -1964,7 +2036,7 @@ available. Each plugin's requested access still requires a separate review
 and approval. Read the [July 29 sign-in
 announcement](https://learn.chatgpt.com/docs/changelog#codex-2026-07-29).
 
-<a name="section-156"></a>
+<a name="section-194"></a>
 
 #### Collaborate in a dedicated academic research workspace
 
@@ -1979,7 +2051,7 @@ The program covers ChatGPT access, not OpenAI API credits. Eligibility requires
 [institutional verification and a qualifying research
 paper](https://help.openai.com/en/articles/20001406).
 
-<a name="section-157"></a>
+<a name="section-195"></a>
 
 #### Continue Codex tasks more reliably on iOS
 
@@ -1993,7 +2065,7 @@ and visual themes, large workspace diffs, selected-text references, and model
 restoration. Read the [July 27 iOS release
 notes](https://learn.chatgpt.com/docs/changelog#codex-2026-07-27-mobile).
 
-<a name="section-158"></a>
+<a name="section-196"></a>
 
 #### Compare security scans and manage findings
 
@@ -2009,7 +2081,7 @@ catalog offers version `0.1.15`, while the public CLI plugin marketplace
 offers version `0.1.11`. Check the [Codex Security plugin
 changelog](https://learn.chatgpt.com/docs/security/plugin/changelog) before relying on a new feature.
 
-<a name="section-159"></a>
+<a name="section-197"></a>
 
 #### Run security scans from the terminal, CI, or TypeScript
 
@@ -2025,7 +2097,7 @@ scanning, progress reporting, cost controls, and cancellation into your own
 tools. The package is public, but running scans still requires Codex Security
 access. Some full-repository scans also require Trusted Access for Cyber.
 
-<a name="section-160"></a>
+<a name="section-198"></a>
 
 #### Organize sessions and extend Codex CLI 0.146.0
 
@@ -2040,21 +2112,21 @@ For custom clients, the [app server](app-server.md) can filter pinned
 threads, create in-memory forks, inspect installed connector state, and read
 connector metadata. Experimental WebSocket support also connects app-server to
 remote Code Mode hosts. Review the
-[app-server security requirements](app-server.md#connect-the-cli-terminal-ui)
+[app-server security requirements](app-server.md)
 before exposing a remote connection. The release also improves proxy support,
 MCP reconnection, terminal responsiveness, and Windows sandbox reliability.
 
-<a name="section-161"></a>
+<a name="section-199"></a>
 
 #### Use GPT-5.6 Sol for hosted Codex work
 
-[GPT-5.6 Sol](models.md#recommended-models) now powers Codex cloud code
+[GPT-5.6 Sol](models.md) now powers Codex cloud code
 review and quality assurance for eligible customers. Sol is the flagship
 GPT-5.6 model for complex coding, research, computer use, and security work.
 Codex cloud selects its model automatically; Terra and Luna remain available on
 supported local and web surfaces.
 
-<a name="section-162"></a>
+<a name="section-200"></a>
 
 #### Prepare for the GPT-5.4 model retirement
 
@@ -2064,16 +2136,16 @@ with `gpt-5.6-luna` in workspace defaults, saved model settings, managed
 configurations, custom agents, and scheduled tasks.
 
 The OpenAI API and Codex sessions authenticated with an API key are not
-affected. Review the [deprecated Codex models](models.md#deprecated-codex-models)
+affected. Review the [deprecated Codex models](models.md)
 and [workspace model
 availability](https://learn.chatgpt.com/docs/enterprise/workspace-model-availability) before the
 cutoff.
 
-<a name="section-163"></a>
+<a name="section-201"></a>
 
 #### July 20–24, 2026
 
-<a name="section-164"></a>
+<a name="section-202"></a>
 
 #### Talk through work with ChatGPT Voice
 
@@ -2086,9 +2158,9 @@ On macOS, say, “Take a look at this” to share an [appshot](appshots.md) of
 your frontmost window when **Screen context** is on.
 
 Voice is available with Plus, Pro, Business, Edu, and Enterprise plans in the
-desktop app and through [Remote on iOS](remote-connections.md#set-up-mobile-access).
+desktop app and through [Remote on iOS](remote-connections.md).
 
-<a name="section-165"></a>
+<a name="section-203"></a>
 
 #### Work across multiple folders in one local project
 
@@ -2100,13 +2172,13 @@ available for file search, reading, and editing.
 Open **Edit project** to [add folders and choose the primary
 folder](https://learn.chatgpt.com/docs/projects#use-local-projects-for-folders-and-codebases).
 
-[Read the July 23 release notes](changelog.md#codex-2026-07-23-app).
+[Read the July 23 release notes](changelog.md).
 
-<a name="section-166"></a>
+<a name="section-204"></a>
 
 #### July 13–17, 2026
 
-<a name="section-167"></a>
+<a name="section-205"></a>
 
 #### Keep Work conversations and Projects together on desktop
 
@@ -2126,7 +2198,7 @@ view that fits your task.
 Open the Launch project, review its files and recent conversations, and continue the launch plan from the latest Work conversation.
 ```
 
-<a name="section-168"></a>
+<a name="section-206"></a>
 
 #### Control parallel Codex work with Codex Micro
 
@@ -2137,7 +2209,7 @@ up to six chats and switch between them. Customizable Command Keys, an analog
 stick, and a dial can trigger common actions or skills, start push-to-talk, and
 adjust reasoning effort without leaving the keyboard.
 
-<a name="section-169"></a>
+<a name="section-207"></a>
 
 #### Use GPT-5.6 through Amazon Bedrock
 
@@ -2147,20 +2219,20 @@ Bedrock. Local ChatGPT Work and Codex surfaces can use the built-in
 AWS SDK credential chain. This includes Work and Codex in the ChatGPT desktop
 app, Codex CLI, the IDE extension, and the Codex SDK.
 
-<a name="section-170"></a>
+<a name="section-208"></a>
 
 #### Inspect Codex task visualizations on iOS
 
 ChatGPT for iOS 1.2026.188 added inline visualizations to Codex tasks and
 improved creating and managing tasks from conversations, including reliable
 links to newly created tasks. Read the
-[July 13 iOS release notes](changelog.md#codex-2026-07-13-mobile).
+[July 13 iOS release notes](changelog.md).
 
-<a name="section-171"></a>
+<a name="section-209"></a>
 
 #### July 6–10, 2026
 
-<a name="section-172"></a>
+<a name="section-210"></a>
 
 #### Take on ambitious work in ChatGPT
 
@@ -2182,18 +2254,18 @@ changes.
 Create a launch brief from the attached research and campaign template. Show me the plan and flag missing information before you build the final document, then adapt the approved brief into assets for three markets.
 ```
 
-<a name="section-173"></a>
+<a name="section-211"></a>
 
 #### Choose the right GPT-5.6 model
 
-The [GPT-5.6 family](models.md#recommended-models) offers three recommended
+The [GPT-5.6 family](models.md) offers three recommended
 models across ChatGPT Work, the ChatGPT desktop app, Codex CLI, and the Codex IDE
 extension. Sol is the flagship for complex coding, computer use, research, and
 security work. Terra balances capability and cost for everyday work, while Luna
 is the fastest, lowest-cost option. The default **Power** setting uses Sol with
 medium reasoning.
 
-<a name="section-174"></a>
+<a name="section-212"></a>
 
 #### Use Codex in the ChatGPT desktop app
 
@@ -2209,11 +2281,11 @@ view, use the Codex logo as the app icon, and access desktop Codex projects from
 the ChatGPT mobile app. The updated desktop app is available globally on every
 ChatGPT plan, including Free.
 
-<a name="section-175"></a>
+<a name="section-213"></a>
 
 #### June 15–19, 2026
 
-<a name="section-176"></a>
+<a name="section-214"></a>
 
 #### Turn demonstrated workflows into reusable skills
 
@@ -2223,11 +2295,11 @@ it for repetitive tasks that are easier to show than describe, then refine the
 generated skill and replay it with new inputs. Initial availability excludes
 the EEA, the United Kingdom, and Switzerland, and requires Computer Use.
 
-<a name="section-177"></a>
+<a name="section-215"></a>
 
 #### Continue a chat on another host
 
-[Chat handoff](remote-connections.md#hand-off-a-chat-between-hosts)
+[Chat handoff](remote-connections.md)
 moves a chat and its Git state between your local computer and a connected
 remote host. Codex can create or reuse a worktree on the destination, transfer
 the chat, and continue from the matching project.
@@ -2235,7 +2307,7 @@ the chat, and continue from the matching project.
 The same desktop release adds bulk actions to scheduled run history, so
 you can mark every run as read or archive eligible runs together.
 
-<a name="section-178"></a>
+<a name="section-216"></a>
 
 #### Browse and review workspaces from iOS
 
@@ -2248,19 +2320,19 @@ rolling out to the EEA, the United Kingdom, and Switzerland. Memories remain
 off by default in those regions, and Chronicle is an opt-in research preview
 for ChatGPT Pro subscribers on macOS.
 
-Read the [June 15 iOS](changelog.md#codex-2026-06-15-mobile),
-[June 16 availability](changelog.md#codex-2026-06-16-app), and
-[June 18 app](changelog.md#codex-2026-06-18-app) release notes.
+Read the [June 15 iOS](changelog.md),
+[June 16 availability](changelog.md), and
+[June 18 app](changelog.md) release notes.
 
-<a name="section-179"></a>
+<a name="section-217"></a>
 
 #### June 8–12, 2026
 
-<a name="section-180"></a>
+<a name="section-218"></a>
 
 #### Debug web apps with Browser Developer mode
 
-[Developer mode](browser.md#app-developer-mode) gives Codex controlled
+[Developer mode](browser.md) gives Codex controlled
 access to Chrome DevTools Protocol capabilities in Chrome and the built-in
 browser. Codex can inspect network traffic, console output, runtime errors, and
 page state while it profiles or debugs your app. Under **Developer mode** in
@@ -2276,7 +2348,7 @@ optimizations reduce browser round trips.
 Use @Browser to reproduce the slow checkout. Inspect the network timing and console errors, fix the cause, and verify the result.
 ```
 
-<a name="section-181"></a>
+<a name="section-219"></a>
 
 #### Bring your setup to Codex
 
@@ -2285,22 +2357,22 @@ onboarding. The Codex app also added `/init` for creating project instructions,
 plus improved plugin management, browser diagnostics, and completed-chat
 summaries.
 
-<a name="section-182"></a>
+<a name="section-220"></a>
 
 #### Set up Codex chats from iOS
 
 Remote on iOS can now choose a branch, create a worktree, run an environment
 setup script, manage goals, and add inline review comments.
 
-Read the [June 9 app](changelog.md#codex-2026-06-09-app),
-[June 9 iOS](changelog.md#codex-2026-06-09-mobile), and
-[June 11 app](changelog.md#codex-2026-06-11-app) release notes.
+Read the [June 9 app](changelog.md),
+[June 9 iOS](changelog.md), and
+[June 11 app](changelog.md) release notes.
 
-<a name="section-183"></a>
+<a name="section-221"></a>
 
 #### June 1–5, 2026
 
-<a name="section-184"></a>
+<a name="section-222"></a>
 
 #### Build and deploy websites with Sites
 
@@ -2316,7 +2388,7 @@ separate deployment stack.
 Build a responsive launch dashboard from this project with Sites. Validate it at mobile and desktop sizes, then save a version for review. Do not deploy it until I approve the saved version.
 ```
 
-<a name="section-185"></a>
+<a name="section-223"></a>
 
 #### Use Codex with Amazon Bedrock
 
@@ -2327,17 +2399,17 @@ line wrapping for diffs, and SSH connections to Windows machines. The desktop
 app added terminal placement controls and activity insights in the profile
 view.
 
-[Read all June 2026 release notes](changelog.md#month-2026-06).
+[Read all June 2026 release notes](changelog--part-5.md#month-2026-06).
 
-<a name="section-186"></a>
+<a name="section-224"></a>
 
 #### May 25–29, 2026
 
-<a name="section-187"></a>
+<a name="section-225"></a>
 
 #### Use Windows apps and control Codex remotely
 
-[Computer use](computer-use.md#windows-foreground-use) added support for
+[Computer use](computer-use.md) added support for
 seeing, clicking, and typing in Windows desktop apps. Install the Computer Use
 plugin before starting. On Windows, Codex uses the active desktop and takes
 over the foreground while the task runs. Remote connections also support
@@ -2357,14 +2429,14 @@ added chat coordination for local projects and worktrees, content and
 branch-name search for past chats, and consistent visual identifiers for
 background subagents.
 
-Read the [May 25 iOS](changelog.md#codex-2026-05-25-mobile) and
-[May 29 app](changelog.md#codex-2026-05-28-app) release notes.
+Read the [May 25 iOS](changelog.md) and
+[May 29 app](changelog.md) release notes.
 
-<a name="section-188"></a>
+<a name="section-226"></a>
 
 #### May 18–22, 2026
 
-<a name="section-189"></a>
+<a name="section-227"></a>
 
 #### Give Codex context from any Mac app with Appshots
 
@@ -2379,24 +2451,24 @@ without requiring you to copy, paste, or describe what's on screen.
 Use this appshot as the visual reference. Match the selected screen in the app, then open a preview and compare spacing, typography, and color.
 ```
 
-<a name="section-190"></a>
+<a name="section-228"></a>
 
 #### Follow long-running goals
 
 [Goal mode](prompting.md#goal-mode) left experimental status and is
 available in the Codex app, IDE extension, and CLI for objectives that can take
-hours or days. [Locked use](computer-use.md#locked-use) lets Codex
+hours or days. [Locked use](computer-use.md) lets Codex
 continue approved computer-use work after a Mac locks, including through
 **Remote** in the ChatGPT mobile app. ChatGPT Business workspaces can also
 [share reusable plugin bundles with workspace members](https://developers.openai.com/plugins/build/plugins#share-a-local-plugin-with-your-workspace).
 
-[Read the May 21 launch notes](changelog.md#codex-2026-05-21).
+[Read the May 21 launch notes](changelog.md).
 
-<a name="section-191"></a>
+<a name="section-229"></a>
 
 #### May 11–15, 2026
 
-<a name="section-192"></a>
+<a name="section-230"></a>
 
 #### Continue desktop work from mobile
 
@@ -2406,7 +2478,7 @@ credentials, plugins, skills, and configuration remain available when you
 continue from your phone. See [Remote connections](remote-connections.md)
 to set up a host and pick up work from another device.
 
-<a name="section-193"></a>
+<a name="section-231"></a>
 
 #### Automate trusted workflows
 
@@ -2416,13 +2488,13 @@ the agent lifecycle. ChatGPT Enterprise admins can also enable
 schedulers, and private CI runners. Enterprise guidance expanded to cover
 managed setup and controls for Codex.
 
-[Read the May 14 launch notes](changelog.md#codex-2026-05-13-app).
+[Read the May 14 launch notes](changelog.md).
 
-<a name="section-194"></a>
+<a name="section-232"></a>
 
 #### May 4–8, 2026
 
-<a name="section-195"></a>
+<a name="section-233"></a>
 
 #### Work across browser tabs with the Chrome extension
 
@@ -2442,15 +2514,15 @@ file paths, and code symbols. ChatGPT Enterprise workspace owners can allow
 members to create [Codex access tokens](enterprise/access-tokens.md) for
 trusted, non-interactive local workflows.
 
-Read the [May 5 app](changelog.md#codex-2026-05-05-app),
-[May 5 access-token](changelog.md#codex-2026-05-05), and
-[Codex for Chrome](changelog.md#codex-2026-05-07) launch notes.
+Read the [May 5 app](changelog.md),
+[May 5 access-token](changelog.md), and
+[Codex for Chrome](changelog.md) launch notes.
 
-<a name="section-196"></a>
+<a name="section-234"></a>
 
 #### April 20–24, 2026
 
-<a name="section-197"></a>
+<a name="section-235"></a>
 
 #### Use GPT-5.5 for complex work
 
@@ -2458,11 +2530,11 @@ Read the [May 5 app](changelog.md#codex-2026-05-05-app),
 tasks, with strengths across implementation, debugging, testing, computer use,
 research, and finished knowledge-work outputs.
 
-<a name="section-198"></a>
+<a name="section-236"></a>
 
 #### Let Codex operate the browser and review approvals
 
-[Computer Use in the built-in browser](browser.md#app-computer-use-in-the-browser)
+[Computer Use in the built-in browser](browser.md)
 lets Codex click through local development servers and file-backed pages to
 reproduce issues and verify fixes. Eligible approval requests can also go
 through [automatic approval review](sandboxing/auto-review.md),
@@ -2474,13 +2546,13 @@ which shows the review status and risk before the action runs.
 Use @Browser to open the local app, reproduce the checkout failure, fix it, and verify the flow end to end.
 ```
 
-[Read the April 23 launch notes](changelog.md#codex-2026-04-23).
+[Read the April 23 launch notes](changelog.md).
 
-<a name="section-199"></a>
+<a name="section-237"></a>
 
 #### April 13–17, 2026
 
-<a name="section-200"></a>
+<a name="section-238"></a>
 
 #### Preview and operate work in one place
 
@@ -2489,7 +2561,7 @@ comments, while [Computer Use](computer-use.md) let Codex see and
 operate macOS apps. Together, they made visual implementation and end-to-end
 verification part of the same task as the code change.
 
-<a name="section-201"></a>
+<a name="section-239"></a>
 
 #### Start with a chat and keep it moving
 
@@ -2499,13 +2571,13 @@ possible to begin without choosing a project folder. The same release added
 pull-request context, richer file previews, and [Memories](customization/memories.md) for
 work that spans chats.
 
-[Read the April 16 Codex app release notes](changelog.md#codex-2026-04-16-app).
+[Read the April 16 Codex app release notes](changelog.md).
 
-<a name="section-202"></a>
+<a name="section-240"></a>
 
 #### April 6–10, 2026
 
-<a name="section-203"></a>
+<a name="section-241"></a>
 
 #### Review and ship pull requests in the app
 
@@ -2514,15 +2586,15 @@ review modes, and clearer Git and source context. Pull-request activity,
 comments, and push choices then moved into the app alongside workspace file
 tabs, so you could inspect a change and respond without switching tools.
 
-Read the [April 9](changelog.md#codex-2026-04-09-app) and
-[April 10](changelog.md#codex-2026-04-10-app) Codex app release notes, or
+Read the [April 9](changelog.md) and
+[April 10](changelog.md) Codex app release notes, or
 learn how to [review changes in the app](code-review.md).
 
-<a name="section-204"></a>
+<a name="section-242"></a>
 
 #### March 23–27, 2026
 
-<a name="section-205"></a>
+<a name="section-243"></a>
 
 #### Package workflows as plugins
 
@@ -2531,15 +2603,15 @@ connectors, and MCP servers. They made complete workflows easier to discover,
 install, and share, while redesigned plugin and skill pages made their contents
 and status clearer. Search for past chats also arrived that week.
 
-Read the [task search](changelog.md#codex-2026-03-24-app),
-[plugins launch](changelog.md#codex-2026-03-25), and
-[Codex app](changelog.md#codex-2026-03-25-app) release notes.
+Read the [task search](changelog.md),
+[plugins launch](changelog.md), and
+[Codex app](changelog.md) release notes.
 
-<a name="section-206"></a>
+<a name="section-244"></a>
 
 #### March 16–20, 2026
 
-<a name="section-207"></a>
+<a name="section-245"></a>
 
 #### Branch earlier and choose tools from the composer
 
@@ -2548,15 +2620,15 @@ approach without losing the original path. Model and reasoning commands became
 available while drafting, enabled skills appeared in the `@` menu, and GPT-5.4
 mini added a faster option for lighter tasks and subagents.
 
-Read the [GPT-5.4 mini](changelog.md#codex-2026-03-17),
-[chat control](changelog.md#codex-2026-03-18-app), and
-[skill menu](changelog.md#codex-2026-03-19-app) release notes.
+Read the [GPT-5.4 mini](changelog.md),
+[chat control](changelog.md), and
+[skill menu](changelog.md) release notes.
 
-<a name="section-208"></a>
+<a name="section-246"></a>
 
 #### March 9–13, 2026
 
-<a name="section-209"></a>
+<a name="section-247"></a>
 
 #### Schedule work with the right environment
 
@@ -2565,11 +2637,11 @@ with an explicit model and reasoning level. Reusable templates made common
 tasks faster to configure, and custom themes made the workspace easier to
 personalize.
 
-<a name="section-210"></a>
+<a name="section-248"></a>
 
 #### Let Codex inspect terminal output
 
-Codex also learned to read the [integrated terminal](integrated-terminal.md#run-and-validate-your-project)
+Codex also learned to read the [integrated terminal](integrated-terminal.md)
 for the current chat. It could inspect a running development server or build
 output directly instead of asking you to paste it.
 
@@ -2579,14 +2651,14 @@ output directly instead of asking you to paste it.
 Every weekday, inspect changes from the last 24 hours, find one likely regression, fix it in a worktree, run the smallest relevant tests, and report the evidence.
 ```
 
-Read the [March 11](changelog.md#codex-2026-03-11-app) and
-[March 12](changelog.md#codex-2026-03-12-app) Codex app release notes.
+Read the [March 11](changelog.md) and
+[March 12](changelog.md) Codex app release notes.
 
-<a name="section-211"></a>
+<a name="section-249"></a>
 
 #### March 2–6, 2026
 
-<a name="section-212"></a>
+<a name="section-250"></a>
 
 #### Run Codex natively on Windows
 
@@ -2594,24 +2666,24 @@ The Codex app launched on [Windows](windows/windows-app.md) with native PowerShe
 and sandbox support, plus worktrees, scheduled tasks, and skills. WSL remained
 available for developers who preferred a Linux environment.
 
-<a name="section-213"></a>
+<a name="section-251"></a>
 
 #### Move chats between Local and Worktree
 
-[Local and Worktree handoff](environments/git-worktrees.md#working-between-local-and-worktree)
+[Local and Worktree handoff](environments/git-worktrees.md)
 made it possible to move an active chat while preserving its context. GPT-5.4
 also arrived in Codex that week for coding, computer use, and longer-context
 workflows.
 
-Read the [Windows launch](changelog.md#codex-2026-03-04-app),
-[worktree handoff](changelog.md#codex-2026-03-03-app), and
-[GPT-5.4](changelog.md#codex-2026-03-05) release notes.
+Read the [Windows launch](changelog.md),
+[worktree handoff](changelog.md), and
+[GPT-5.4](changelog.md) release notes.
 
-<a name="section-214"></a>
+<a name="section-252"></a>
 
 #### February 9–13, 2026
 
-<a name="section-215"></a>
+<a name="section-253"></a>
 
 #### Iterate in real time and branch an approach
 
@@ -2620,15 +2692,15 @@ real-time coding iteration. The app also added chat forking and a
 floating, always-on-top chat window, so you could explore another approach or
 keep Codex beside an editor or browser.
 
-Read the [Spark](changelog.md#codex-2026-02-12) and
-[Codex app](changelog.md#codex-2026-02-12-app) release notes, or see the
+Read the [Spark](changelog.md) and
+[Codex app](changelog.md) release notes, or see the
 current [model guide](models.md).
 
-<a name="section-216"></a>
+<a name="section-254"></a>
 
 #### February 2–6, 2026
 
-<a name="section-217"></a>
+<a name="section-255"></a>
 
 #### The Codex app launches on macOS
 
@@ -2636,17 +2708,19 @@ The Codex app launched as a desktop workspace for parallel project chats,
 built-in Git review, worktrees, skills, scheduled tasks, and voice dictation.
 Those capabilities now live in Codex in the [ChatGPT desktop app](app.md).
 
-<a name="section-218"></a>
+<a name="section-256"></a>
 
 #### Steer active work and add files
 
 Mid-turn steering made it possible to redirect Codex without stopping an
 active response, and file attachments expanded beyond images. These patterns
-became the foundation for [steering and queuing](prompting.md#steering-and-queuing)
+became the foundation for [steering and queuing](prompting.md)
 follow-ups with the context Codex needs.
 
-Read the [Codex app launch notes](changelog.md#codex-2026-02-02) and
-[February 5 app release notes](changelog.md#codex-2026-02-05-app).
+Read the [Codex app launch notes](changelog.md) and
+[February 5 app release notes](changelog.md).
+
+<a name="section-257"></a>
 
 ### ChatGPT
 
@@ -2654,7 +2728,7 @@ Source: [ChatGPT](_home.md)
 
 Use ChatGPT for ambitious work and software development
 
-<a name="section-219"></a>
+<a name="section-258"></a>
 
 ### Feature Maturity
 
@@ -2670,7 +2744,7 @@ Some ChatGPT and Codex features ship behind a maturity label so you can understa
 | Stable            | Fully supported, documented, and ready for broad use; behavior and configuration remain consistent over time. | Safe for production use; removals typically go through a deprecation process. |
 | Deprecated        | Still available for compatibility, but no longer recommended; OpenAI may remove it in a future release.       | Avoid new use and plan to migrate.                                            |
 
-<a name="section-220"></a>
+<a name="section-259"></a>
 
 ### Pricing
 
@@ -2683,14 +2757,14 @@ started on Instant. Check **Settings** > **Usage** for your remaining
 allowance and reset times.
 
 - **Included usage:** Your ChatGPT plan includes a usage allowance. See
-  [plan options](codex-manual.md#section-221) and [included usage](codex-manual.md#section-222).
+  [plan options](codex-manual.md#section-260) and [included usage](codex-manual.md#section-261).
 - **Credits and pay-as-you-go:** Eligible plans can extend usage with credits
-  or USD usage-based billing. See [token rates](codex-manual.md#section-224) and
-  [speed multipliers](codex-manual.md#section-223).
+  or USD usage-based billing. See [token rates](codex-manual.md#section-263) and
+  [speed multipliers](codex-manual.md#section-262).
 - **API-key billing:** API-key sessions use separate [API pricing](https://developers.openai.com/api/docs/pricing),
   not your ChatGPT allowance. API prices don't estimate included tasks.
 
-<a name="section-221"></a>
+<a name="section-260"></a>
 
 #### Pricing options
 
@@ -2717,9 +2791,9 @@ Power a few focused coding sessions each week.
 - Codex on the web, in the CLI, in the IDE extension, and on iOS
 - Cloud-based integrations like automatic code review and Slack
   integration
-- [Model options](codex-manual.md#section-234) include GPT-6.3 Astra,
+- [Model options](codex-manual.md#section-273) include GPT-6.3 Astra,
   GPT-6.2 Sol, and GPT-6 Luna
-- Flexibly extend usage with [ChatGPT credits](codex-manual.md#credits-overview)
+- Flexibly extend usage with [ChatGPT credits](codex-manual.md)
 - Other [ChatGPT features](https://chatgpt.com/pricing) as part of the
   Plus plan
 
@@ -2732,7 +2806,7 @@ Choose the Pro plan that fits your usage.
 Everything in Plus and:
 
 - Plans at $100, $200, or $500 USD per month
-- [Ultrafast](agent-configuration/speed.md#ultrafast-mode) (on eligible tiers)
+- [Ultrafast](agent-configuration/speed.md) (on eligible tiers)
 - Other [ChatGPT features](https://chatgpt.com/pricing) as part of the
   Pro plan
 
@@ -2757,7 +2831,7 @@ Bring Codex into your startup or growing business.
 
 - Access ChatGPT and Codex across desktop and mobile apps
 - Larger virtual machines to run cloud chats faster
-- Flexibly extend usage with [ChatGPT credits](codex-manual.md#credits-overview)
+- Flexibly extend usage with [ChatGPT credits](codex-manual.md)
 - A secure, dedicated workspace with essential admin controls, SAML SSO,
   and MFA
 - No training on your business data by default. [Learn
@@ -2787,7 +2861,7 @@ Everything in Business and:
 
 [Contact sales](https://chatgpt.com/contact-sales?utm_internal_source=openai_developers_codex)
 
-<a name="section-222"></a>
+<a name="section-261"></a>
 
 #### Included usage
 
@@ -2801,14 +2875,14 @@ Tasks that look similar can consume different amounts of your allowance. Model
 choice, context, reasoning, tool use, retrieval, and caching all affect usage,
 so prompt length alone isn't a reliable estimate.
 
-Compare [GPT-6.3 Astra](models.md#app-gpt-63-astra) and
-[GPT-6.2 Sol](models.md#app-gpt-62-sol), or see [all models](models.md).
+Compare [GPT-6.3 Astra](models.md) and
+[GPT-6.2 Sol](models.md), or see [all models](models.md).
 
 The estimates below show local messages per five-hour period for Plus and
 Standard Business. Pro plans currently have no five-hour limit. Cloud tasks
 may use more of your allowance than local messages. Usage depends on the model
 and task. These estimates are not fixed message limits; check your
-[usage dashboard](codex-manual.md#section-231) for current limits
+[usage dashboard](codex-manual.md#section-270) for current limits
 and reset times.
 
       Model
@@ -2853,7 +2927,7 @@ and reset times.
         limits may also apply.
 
         Enterprise/Edu users with flexible pricing have no fixed rate limits.
-        Usage scales with [credits](codex-manual.md#credits-overview).
+        Usage scales with [credits](codex-manual.md).
 
         Enterprise and Edu plans without flexible pricing have the same per-seat
         usage limits as Plus for most features. GPT-6.3 Astra usage limits
@@ -2866,7 +2940,7 @@ Excel](https://help.openai.com/articles/20001063) on Plus and Pro.
 GPT-6.1 Sol usage drawn from your subscription has no long-context surcharge
 in Codex or ChatGPT.
 
-<a name="section-223"></a>
+<a name="section-262"></a>
 
 #### Speed multipliers
 
@@ -2903,11 +2977,11 @@ credits and eligible Enterprise pay-as-you-go usage cost 3x the Standard rate
 through February 28, 2027. Both cost 6x starting March 1, 2027 (Pacific time).
 Included usage stays at 6x throughout.
 
-Check your [usage dashboard](codex-manual.md#section-231) for
+Check your [usage dashboard](codex-manual.md#section-270) for
 current limits and reset times. See [Speed](agent-configuration/speed.md)
 for supported models, plan eligibility, and administrator controls.
 
-<a name="section-224"></a>
+<a name="section-263"></a>
 
 #### Token rates
 
@@ -2933,7 +3007,7 @@ There’s no separate video fee.
 Codex credit billing has no separate cache-write charge. API-key usage follows
 [API pricing](https://developers.openai.com/api/docs/pricing).
 
-Check your [usage dashboard](codex-manual.md#section-231) for your
+Check your [usage dashboard](codex-manual.md#section-270) for your
 plan's current limits.
 
 A small subset of Enterprise customers should continue using the legacy rate
@@ -3066,9 +3140,9 @@ Pro.](https://help.openai.com/en/articles/12642688)
 [Learn more about credits in ChatGPT Business, Enterprise, and
 Edu.](https://help.openai.com/en/articles/11487671-flexible-pricing-for-the-enterprise-edu-and-business-plans)
 
-For Business and Enterprise/Edu credit billing, use the [credit-based rate card](https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing). If your Enterprise agreement specifies usage-based billing in USD, use the [Enterprise USD rate card](https://help.openai.com/en/articles/20001415-chatgpt-rate-card-enterprise-token-based-pricing) and your agreement instead. Workspace administrators can also review [ChatGPT usage and cost](enterprise/chatgpt-work-usage-and-cost.md#understand-tokens-and-credits).
+For Business and Enterprise/Edu credit billing, use the [credit-based rate card](https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing). If your Enterprise agreement specifies usage-based billing in USD, use the [Enterprise USD rate card](https://help.openai.com/en/articles/20001415-chatgpt-rate-card-enterprise-token-based-pricing) and your agreement instead. Workspace administrators can also review [ChatGPT usage and cost](enterprise/chatgpt-work-usage-and-cost.md).
 
-<a name="section-225"></a>
+<a name="section-264"></a>
 
 #### Invite friends and coworkers
 
@@ -3086,11 +3160,11 @@ Business referrals use separate shared-workspace credit rewards; review the
 [current terms](https://help.openai.com/en/articles/20001271) before you send an
 invitation.
 
-<a name="section-226"></a>
+<a name="section-265"></a>
 
 #### Frequently asked questions
 
-<a name="section-227"></a>
+<a name="section-266"></a>
 
 #### How much does Sites cost?
 
@@ -3100,7 +3174,7 @@ We plan to show your Sites hosting usage in the app starting January 1, 2027. Ho
 
 See [Sites usage and cost](sites/usage-and-cost.md) for plan allowances, hosting rates, and a monthly cost estimate.
 
-<a name="section-228"></a>
+<a name="section-267"></a>
 
 #### How much does Voice cost?
 
@@ -3116,7 +3190,7 @@ voice costs 1.25 credits per minute. This rate also applies when Plus and Pro
 users spend additional credits. ChatGPT Voice in Desktop isn't available via API
 key.
 
-<a name="section-229"></a>
+<a name="section-268"></a>
 
 #### What happens when you hit usage limits?
 
@@ -3137,7 +3211,7 @@ can purchase additional workspace credits to continue working.
 All users may also run extra local chats using an API key, with usage charged at
 [standard API rates](https://platform.openai.com/docs/pricing).
 
-<a name="section-230"></a>
+<a name="section-269"></a>
 
 #### How does image generation count toward usage limits?
 
@@ -3145,7 +3219,7 @@ Built-in image generation in Codex counts toward the same limits as local
 messages and cloud chats. On average, generating an image uses 3–5 times as
 much of your allowance as a similar turn without an image, depending on image
 quality and size. After you reach your included limits, you can use
-[credits](codex-manual.md#credits-overview) on eligible plans.
+[credits](codex-manual.md) on eligible plans.
 
 The Free plan doesn't include built-in image generation in Codex. You can
 still [create images in ChatGPT](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq)
@@ -3154,7 +3228,7 @@ with separate limits.
 If you use Codex with an API key, [API pricing](https://developers.openai.com/api/docs/pricing) applies
 instead of your ChatGPT limits.
 
-<a name="section-231"></a>
+<a name="section-270"></a>
 
 #### Where can I see my current usage limits?
 
@@ -3166,7 +3240,7 @@ Check the dashboard every week or two to understand your pace and remaining
 capacity. If usage is higher than expected, consider whether a smaller model or
 tighter task scope would still produce a useful result.
 
-<a name="section-232"></a>
+<a name="section-271"></a>
 
 #### What counts as Code Review usage?
 
@@ -3175,7 +3249,7 @@ example, when you tag `@Codex` for review in a pull request or enable automatic
 reviews on your repository. Reviews run locally or outside of GitHub count
 toward your general usage limits.
 
-<a name="section-233"></a>
+<a name="section-272"></a>
 
 #### What can I do to make my usage limits last longer?
 
@@ -3199,7 +3273,7 @@ tips:
 For guidance on choosing and scoping tasks, see [Use ChatGPT
 efficiently](https://learn.chatgpt.com/docs/prompting#use-work-efficiently).
 
-<a name="section-234"></a>
+<a name="section-273"></a>
 
 #### Feature availability
 
@@ -3211,7 +3285,7 @@ the Codex CLI to see which models you can use.
 In managed workspaces, access depends on [workspace model settings](enterprise/workspace-model-availability.md).
 API-key access follows [API model availability](https://developers.openai.com/api/docs/models).
 
-[GPT-6.1 Terra](models.md#app-gpt-61-terra) is available for supported tasks in ChatGPT and Codex on
+[GPT-6.1 Terra](models.md) is available for supported tasks in ChatGPT and Codex on
 Plus, Pro, Business, Enterprise, and Edu plans. It does not support
 UAE inference residency. The models you can select depend on your workspace and administrator controls.
 
@@ -3220,7 +3294,7 @@ UAE inference residency. The models you can select depend on your workspace and 
 
 † Some first party plugins are not available.
 
-<a name="section-235"></a>
+<a name="section-274"></a>
 
 ### Quickstart
 
@@ -3231,14 +3305,14 @@ CompareArrows,
 OpenBook,
 } from "@components/react/icons/openai/index.react";
 
-<a name="section-236"></a>
+<a name="section-275"></a>
 
 #### Where to use ChatGPT
 
 Start [on the web](https://chatgpt.com) or in the [ChatGPT desktop app](app.md).
 On a phone, use the [ChatGPT app for iOS or Android](quickstart.md#setup-mobile-sign-in).
 
-<a name="section-237"></a>
+<a name="section-276"></a>
 
 #### Setup
 
@@ -3261,7 +3335,7 @@ distributions and package installation, see the
 
    Open the app, then sign in with your ChatGPT account.
 
-   You may also use Codex with an API key. [Some features might not be available](pricing.md#feature-availability).
+   You may also use Codex with an API key. [Some features might not be available](pricing.md).
 
 2. Choose a project or folder
 
@@ -3322,12 +3396,14 @@ You can start in your browser and return to the conversation later.
    Describe what you need and attach any source files. In a supported
    conversation you can change effort again before sending a follow-up.
 
+<a name="section-277"></a>
+
 #### Next steps
 
 For development in a terminal or editor, try [Codex CLI](codex/cli.md) or the
 [Codex IDE extension](codex/ide.md). For remote coding tasks, select **Work in** >
 **Cloud** on the web or desktop, or open **Codex** on mobile. Use the default
-environment if available, or [prepare a reusable cloud environment](environments/cloud-environments.md#create-and-publish-an-environment).
+environment if available, or [prepare a reusable cloud environment](environments/cloud-environments.md).
 
 [
 
@@ -3340,7 +3416,7 @@ environment if available, or [prepare a reusable cloud environment](environments
 
 ](/codex/import)
 
-<a name="section-238"></a>
+<a name="section-278"></a>
 
 ## Execution Model and Workflows
 
@@ -3348,7 +3424,7 @@ environment if available, or [prepare a reusable cloud environment](environments
 
 How Codex reasons through work, tasks, prompting, speed, and multi-agent coordination.
 
-<a name="section-239"></a>
+<a name="section-279"></a>
 
 ### Best practices
 
@@ -3360,7 +3436,7 @@ Codex works best when you treat it less like a one-off assistant and more like a
 
 A useful way to think about this: start with the right context for the task, use `AGENTS.md` for durable guidance, configure Codex to match your workflow, connect external systems with MCP, turn repeated work into skills, and automate stable workflows.
 
-<a name="section-240"></a>
+<a name="section-280"></a>
 
 #### Strong first use: Context and prompts
 
@@ -3390,7 +3466,7 @@ configuration). See [Models](models.md) for available reasoning levels.
 To provide context faster, try using speech dictation inside the ChatGPT
 desktop app to dictate what you want Codex to do rather than typing it.
 
-<a name="section-241"></a>
+<a name="section-281"></a>
 
 #### Plan first for difficult tasks
 
@@ -3404,7 +3480,7 @@ A few approaches work well:
 
 **Use a PLANS.md template:** For more advanced workflows, you can configure Codex to follow a `PLANS.md` or execution-plan template for longer-running or multi-step work. For more detail, see the [execution plans guide](https://developers.openai.com/cookbook/articles/codex_exec_plans).
 
-<a name="section-242"></a>
+<a name="section-282"></a>
 
 #### Make guidance reusable with `AGENTS.md`
 
@@ -3432,7 +3508,7 @@ If `AGENTS.md` starts getting too large, keep the main file concise and referenc
 When Codex makes the same mistake twice, ask it for a retrospective and update
 `AGENTS.md`. Guidance stays practical and based on real friction.
 
-<a name="section-243"></a>
+<a name="section-283"></a>
 
 #### Configure Codex for consistency
 
@@ -3456,7 +3532,7 @@ Configure Codex for your real environment early. Many quality issues are
 really setup issues, like the wrong working directory, missing write access,
 wrong model defaults, or missing tools and connectors.
 
-<a name="section-244"></a>
+<a name="section-284"></a>
 
 #### Improve reliability with testing and review
 
@@ -3489,7 +3565,7 @@ Codex shouldn't just generate code. With the right instructions, it can also hel
 
 If you use GitHub Cloud, you can set up Codex to run [code reviews for your PRs](third-party/github.md). At OpenAI, Codex reviews 100% of PRs. You can enable automatic reviews or have Codex reactively review when you @Codex.
 
-<a name="section-245"></a>
+<a name="section-285"></a>
 
 #### Use MCPs for external context
 
@@ -3512,7 +3588,7 @@ Add tools only when they unlock a real workflow. Do not start by wiring in
 every tool you use. Start with one or two tools that clearly remove a manual
 loop you already do often, then expand from there.
 
-<a name="section-246"></a>
+<a name="section-286"></a>
 
 #### Turn repeatable work into skills
 
@@ -3539,7 +3615,7 @@ Personal skills are stored in `$HOME/.agents/skills`, and shared team skills
 can be checked into `.agents/skills` inside a repository. This is especially
 helpful for onboarding new teammates.
 
-<a name="section-247"></a>
+<a name="section-287"></a>
 
 #### Use scheduled tasks for repeated work
 
@@ -3565,7 +3641,7 @@ Use scheduled tasks for reflection and maintenance, not just execution. Review
 recent chats, summarize repeated friction, and improve prompts, instructions,
 or workflow setup over time.
 
-<a name="section-248"></a>
+<a name="section-288"></a>
 
 #### Organize long-running chats
 
@@ -3591,7 +3667,7 @@ Use Codex’s [subagent](agent-configuration/subagents.md) workflows to
 offload bounded work from the main thread. Keep the main agent focused on the
 core problem, and use subagents for tasks like exploration, tests, or triage.
 
-<a name="section-249"></a>
+<a name="section-289"></a>
 
 #### Common mistakes
 
@@ -3606,7 +3682,7 @@ A few common mistakes to avoid when first using Codex:
 - Treating Codex like something you have to watch step by step instead of using it in parallel with your own work
 - Using one chat for an entire project instead of one chat per coherent outcome. This leads to bloated context and worse results over time
 
-<a name="section-250"></a>
+<a name="section-290"></a>
 
 ### Fast and Ultrafast modes
 
@@ -3616,7 +3692,7 @@ In ChatGPT and Codex, **Fast** and **Ultrafast** generate tokens faster
 than **Standard** on the same model. Both can use more of your plan's
 allowance or credits.
 
-<a name="section-251"></a>
+<a name="section-291"></a>
 
 #### Choose a speed in the composer
 
@@ -3639,26 +3715,26 @@ model picker and use the speed setting.
 
 Try switching speeds in the desktop picker below.
 
-<a name="section-252"></a>
+<a name="section-292"></a>
 
 ## Fast mode
 
 Fast mode is available with GPT-6.3 Astra, GPT-6.2 Sol in Codex, and
 GPT-6.2 Sol Work in ChatGPT. For the full list of supported models and their
 usage rates, see
-[Fast pricing](pricing.md#speed-multipliers).
+[Fast pricing](pricing.md).
 
 With ChatGPT sign-in, you can also use Fast in the Codex CLI and IDE extension.
 
-<a name="section-253"></a>
+<a name="section-293"></a>
 
 #### Ultrafast mode
 
 On GPT-6.2 Astra and supported versions of GPT-6.2 Sol, Ultrafast generates
 tokens at up to 4.5 times the speed of Standard on the same model. For Sol,
 use **GPT-6.2 Sol Work** in ChatGPT or **GPT-6.2 Sol** in Codex. Choose Ultrafast in the
-[composer](codex-manual.md#section-251) in ChatGPT or the Codex app,
-or use the [Codex CLI](codex-manual.md#section-255).
+[composer](codex-manual.md#section-291) in ChatGPT or the Codex app,
+or use the [Codex CLI](codex-manual.md#section-295).
 
 - **Pro.** On Pro $200, Ultrafast is available only with GPT-6.2 Sol in Codex.
   On Pro $500, both models are available. Ultrafast uses your included
@@ -3666,24 +3742,24 @@ or use the [Codex CLI](codex-manual.md#section-255).
   [Compare ChatGPT Pro tiers](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers).
 - **Enterprise and Edu.** Both models support Ultrafast in eligible workspaces.
   If you don't see it, ask your workspace owner to check
-  [model access and Ultrafast permissions](codex-manual.md#section-254).
+  [model access and Ultrafast permissions](codex-manual.md#section-294).
 
 Usage depends on your plan and the speed you select. See
-[Ultrafast pricing](pricing.md#speed-multipliers)
+[Ultrafast pricing](pricing.md)
 for included usage, purchased credits, and eligible pay-as-you-go rates.
 
 GPT-6 Astra and GPT-6.1 Sol also support Ultrafast on Pro $500 and eligible
 Enterprise and Edu plans. In Codex, GPT-6 Astra generates tokens at up to
 eight times its Standard speed with Ultrafast.
 
-<a name="section-254"></a>
+<a name="section-294"></a>
 
 #### Ultrafast plan and workspace requirements
 
 Enterprise workspaces need a credit-based or USD usage-based agreement. Edu
 workspaces need a credit-based plan.
 
-Workspace owners must enable [the GPT-6.2 models they want members to use](enterprise/workspace-model-availability.md#gpt-62-astra-and-gpt-62-sol-in-enterprise-and-edu).
+Workspace owners must enable [the GPT-6.2 models they want members to use](enterprise/workspace-model-availability.md).
 Ultrafast is a separate permission and is off by default. Owners can enable it
 for selected users or the whole workspace in
 [workspace permissions](enterprise/roles-and-workspace-permissions.md).
@@ -3693,7 +3769,7 @@ For GPT-6.2 Astra, GPT-6.2 Sol, and GPT-6 Astra, Ultrafast supports inference
 residency only in the United States. For GPT-6.1 Sol, it also supports Europe
 (EEA and Switzerland).
 
-<a name="section-255"></a>
+<a name="section-295"></a>
 
 #### Codex CLI controls
 
@@ -3702,7 +3778,7 @@ Use `/fast` or `/ultrafast` to choose a speed. Repeat the active command to
 return to Standard. The CLI saves your selection. To show Fast mode in the
 footer, use `/statusline`.
 
-<a name="section-256"></a>
+<a name="section-296"></a>
 
 #### API billing
 
@@ -3711,14 +3787,14 @@ multipliers apply only when you sign in with ChatGPT. See
 [Ultrafast mode in the API](https://developers.openai.com/api/docs/guides/ultrafast-mode) for supported
 models, request configuration, and pricing.
 
-<a name="section-257"></a>
+<a name="section-297"></a>
 
 #### Retirement and migration
 
-[GPT-5.5 retired from Codex](models.md#gpt-55-retirement) for users signed
+[GPT-5.5 retired from Codex](models.md) for users signed
 in with ChatGPT on October 14, 2026, at noon PDT (19:00 UTC).
 
-<a name="section-258"></a>
+<a name="section-298"></a>
 
 ### From concept art to editable SVGs and 3D scenes
 
@@ -3728,7 +3804,7 @@ In October 2024, Simon Willison asked 16 language models to [draw a pelican ridi
 
 To take those capabilities further, Astra can ask GPT Image for a reference suited to the medium, refine it, and use it as concept art for everything from editable app icons to detailed parametric CAD. [SVG & 3D Design](https://chatgpt.com/plugins/Plugin_13c5903473e081919917a1070fad1dd1?open_in_app) is a Codex plugin that guides Astra through this workflow so you can create richer, more ambitious assets with just a few words of direction.
 
-<a name="section-259"></a>
+<a name="section-299"></a>
 
 #### Designing app icons for light and dark mode
 
@@ -3736,7 +3812,7 @@ Designing an app icon means thinking about how it will look everywhere from a hi
 
 When asking Astra for a moth field guide icon, tell it how small the icon will get. That constraint carries through to the reference it asks GPT Image to make and helps it decide which wing markings are worth turning into curves. The light and dark themes can then share the same SVG and use different palettes.
 
-<a name="section-260"></a>
+<a name="section-300"></a>
 
 #### Creating vector illustrations for the web
 
@@ -3744,7 +3820,7 @@ The tricky part of a web illustration is getting the richness of the art into a 
 
 Explore the original SVGs [without the skill](https://cdn.openai.com/devhub/docs/codex/svg-3d-design/tide-pool-without-skill.svg) and [with the skill](https://cdn.openai.com/devhub/docs/codex/svg-3d-design/tide-pool-with-skill.svg).
 
-<a name="section-261"></a>
+<a name="section-301"></a>
 
 #### Animating SVG curves and colors with code
 
@@ -3752,7 +3828,7 @@ One of the other benefits of SVG is that it’s all just math. You can compose s
 
 For a seascape that reacts to the weather, ask Astra to make wind speed a value you can set in JavaScript. That one value can change the height and speed of the waves and bend the foam along each crest. A separate daylight control lets you change the palette while the sea keeps moving.
 
-<a name="section-262"></a>
+<a name="section-302"></a>
 
 #### Building editable 3D models
 
@@ -3762,7 +3838,7 @@ With a simple prompt like “A miniature woodland just after the rain,” Astra 
 
 Here’s Simon’s pelican on a bicycle again, this time in 3D, with and without the skill.
 
-<a name="section-263"></a>
+<a name="section-303"></a>
 
 #### Art direction for game environments and effects
 
@@ -3772,7 +3848,7 @@ A little more steering pushed the exhibits further. One idea was a miniature vol
 
 Try [SVG & 3D Design](https://chatgpt.com/plugins/Plugin_13c5903473e081919917a1070fad1dd1?open_in_app) on a site or app you’re building. Pick an asset you’d love to give more personality, whether it’s an icon that changes with the theme or an illustration that moves as someone scrolls. Tell Codex where it will live and what it needs to do there, and give it room to explore the art direction.
 
-<a name="section-264"></a>
+<a name="section-304"></a>
 
 ### Multi-agent operations
 
@@ -3786,7 +3862,7 @@ codebase exploration or implementing a multi-step feature plan.
 In local Codex clients, you can also define custom agents with different model
 configurations and instructions for different tasks.
 
-<a name="section-265"></a>
+<a name="section-305"></a>
 
 #### Availability
 
@@ -3821,7 +3897,7 @@ delegation. When the background-agent UI is available, active subagents appear
 above the composer. Expand the panel to see their status, stop all active
 subagents, or open an individual subagent thread.
 
-<a name="section-266"></a>
+<a name="section-306"></a>
 
 #### Why subagent workflows help
 
@@ -3851,7 +3927,7 @@ exploration, tests, triage, and summarization. Be more careful with parallel
 write-heavy workflows, because agents editing code at once can create
 conflicts and increase coordination overhead.
 
-<a name="section-267"></a>
+<a name="section-307"></a>
 
 #### Core terms
 
@@ -3861,7 +3937,7 @@ Codex uses a few related terms in subagent workflows:
 - **Subagent**: A delegated agent that Codex starts to handle a specific task.
 - **Agent thread**: The thread where a subagent does its work. Supported clients let you open these threads to inspect progress or results.
 
-<a name="section-268"></a>
+<a name="section-308"></a>
 
 #### Triggering subagent workflows
 
@@ -3885,7 +3961,7 @@ return.
 Review this branch with parallel subagents. Spawn one subagent for security risks, one for test gaps, and one for maintainability. Wait for all three, then summarize the findings by category with file references.
 ```
 
-<a name="section-269"></a>
+<a name="section-309"></a>
 
 #### Choosing models and reasoning
 
@@ -3914,7 +3990,7 @@ Start with Sol for everyday tasks when your [plan and
 client](https://learn.chatgpt.com/docs/pricing#feature-availability) support it. Otherwise, choose a
 model from your model picker. Use `gpt-6-luna` for lighter, lower-cost work.
 
-<a name="section-270"></a>
+<a name="section-310"></a>
 
 #### Model choice
 
@@ -3922,7 +3998,7 @@ model from your model picker. Use `gpt-6-luna` for lighter, lower-cost work.
 - **`gpt-6.2-sol`**: Use Sol for everyday agents that plan, use tools, and check their work.
 - **`gpt-6-luna`**: Use for fast, narrowly scoped agents handling clear, repeatable, or high-volume work.
 
-<a name="section-271"></a>
+<a name="section-311"></a>
 
 #### Reasoning effort (`model_reasoning_effort`)
 
@@ -3941,7 +4017,7 @@ GPT-6 Luna explicitly, start with `high`.
 
 Higher reasoning effort increases response time and token usage, but it can improve quality for complex work. For details, see [Models](models.md), [Config basics](config-file/config-basic.md), and [Configuration Reference](config-file/config-reference.md).
 
-<a name="section-272"></a>
+<a name="section-312"></a>
 
 #### Orchestration and thread controls
 
@@ -3970,7 +4046,7 @@ I would like to review the following points on the current PR (this branch vs ma
 6. Maintainability of the code
 ```
 
-<a name="section-273"></a>
+<a name="section-313"></a>
 
 #### Managing subagents
 
@@ -3992,7 +4068,7 @@ subagent.
 - Ask Codex directly to steer a running subagent, stop it, or close completed
   subagent threads.
 
-<a name="section-274"></a>
+<a name="section-314"></a>
 
 #### Approvals and sandbox controls
 
@@ -4026,7 +4102,7 @@ Set sandbox and approval controls on the parent session. Custom agent
 instructions can ask an agent to avoid edits, but they don't create a separate
 read-only sandbox.
 
-<a name="section-275"></a>
+<a name="section-315"></a>
 
 #### Custom agents
 
@@ -4062,11 +4138,11 @@ file too if the selected model doesn't support that effort or you want a
 different one. Skills inherit from the parent, and a custom agent can disable
 individual skills with `skills.config`.
 
-<a name="section-276"></a>
+<a name="section-316"></a>
 
 #### Global settings
 
-Global subagent settings still live under `[agents]` in your [configuration](config-file/config-basic.md#configuration-precedence).
+Global subagent settings still live under `[agents]` in your [configuration](config-file/config-basic.md).
 
 | Field                                       | Type    | Required | Purpose                                                             |
 | ------------------------------------------- | ------- | :------: | ------------------------------------------------------------------- |
@@ -4084,7 +4160,7 @@ Global subagent settings still live under `[agents]` in your [configuration](con
 - `agents.interrupt_message` defaults to `true`. Set it to `false` to omit the model-visible interruption message from the agent's context.
 - If a custom agent name matches a built-in agent such as `explorer`, your custom agent takes precedence.
 
-<a name="section-277"></a>
+<a name="section-317"></a>
 
 #### Custom agent file schema
 
@@ -4116,7 +4192,7 @@ Codex identifies the custom agent by its `name` field. Matching the filename to
 the agent name is the simplest convention, but the `name` field is the source
 of truth.
 
-<a name="section-278"></a>
+<a name="section-318"></a>
 
 #### Example custom agents
 
@@ -4128,7 +4204,7 @@ The reviewer and browser debugger examples use Sol in the app or CLI. For a
 custom agent you also run in the IDE extension, choose a `model` available in
 each client.
 
-<a name="section-279"></a>
+<a name="section-319"></a>
 
 #### Example 1: PR review
 
@@ -4199,7 +4275,7 @@ This setup works well for prompts like:
 Review this branch against main. Have pr_explorer map the affected code paths, reviewer find real risks, and docs_researcher verify the framework APIs that the patch relies on.
 ```
 
-<a name="section-280"></a>
+<a name="section-320"></a>
 
 #### Example 2: Frontend integration debugging
 
@@ -4267,7 +4343,7 @@ This setup works well for prompts like:
 Investigate why the settings modal fails to save. Have browser_debugger reproduce it, code_mapper trace the responsible code path, and ui_fixer implement the smallest fix once the failure mode is clear.
 ```
 
-<a name="section-281"></a>
+<a name="section-321"></a>
 
 ### Projects and chats
 
@@ -4277,7 +4353,7 @@ Use a project to organize related chats and give ChatGPT the context it needs.
 The **Projects** view in the ChatGPT desktop app includes ChatGPT projects and
 local projects that connect to folders on your computer.
 
-<a name="section-282"></a>
+<a name="section-322"></a>
 
 #### Choose a project or start without one
 
@@ -4287,7 +4363,7 @@ when the work is self-contained and doesn't need shared project context.
 
 Use a project to keep related chats, files, instructions, and sources together.
 
-<a name="section-283"></a>
+<a name="section-323"></a>
 
 #### Choose a project or chat without one
 
@@ -4312,7 +4388,7 @@ The IDE extension treats the folder or workspace open in your IDE as the local
 project. In a multi-root workspace, select the workspace root for the chat. The
 extension doesn't expose the ChatGPT Projects view from the web or desktop app.
 
-<a name="section-284"></a>
+<a name="section-324"></a>
 
 #### Work in a project
 
@@ -4324,6 +4400,8 @@ collection of source files or a codebase.
 Start a separate chat for each distinct outcome so its messages and results stay
 focused while the project keeps related work organized.
 
+<a name="section-325"></a>
+
 #### Work in a project
 
 A ChatGPT project gives its chats access to the same uploaded files, project
@@ -4331,7 +4409,7 @@ instructions, and connected sources. Find your conversations in the project's
 **Chats** section. Start a separate chat for each distinct outcome so its
 messages and results stay focused while the project preserves shared context.
 
-<a name="section-285"></a>
+<a name="section-326"></a>
 
 #### Work in a project directory
 
@@ -4343,7 +4421,7 @@ The chat keeps its transcript and recorded working directory, while Codex reads
 files from the current working tree. Keep durable project guidance in
 `AGENTS.md` or checked-in documentation so it is available to future chats.
 
-<a name="section-286"></a>
+<a name="section-327"></a>
 
 #### Work in a workspace
 
@@ -4356,7 +4434,7 @@ The current selection and open files provide context for the current turn. Keep
 durable project guidance in `AGENTS.md` or checked-in documentation so it is
 available to future chats.
 
-<a name="section-287"></a>
+<a name="section-328"></a>
 
 #### Organize projects and chats
 
@@ -4380,6 +4458,8 @@ where the project or chat appears in the sidebar.
 
 Restore archived chats from **Settings > Archived chats**.
 
+<a name="section-329"></a>
+
 #### Organize projects and chats
 
 Keep active work visible and move finished work out of the way:
@@ -4400,7 +4480,7 @@ where the project or chat appears in the sidebar.
 
 Restore archived chats from **Settings > Data Controls > Archived chats**.
 
-<a name="section-288"></a>
+<a name="section-330"></a>
 
 #### Use locked chats
 
@@ -4433,11 +4513,11 @@ protected only by that PIN.
 See [Using locked chats](https://help.openai.com/en/articles/20001411-using-locked-chats-in-chatgpt)
 for availability, sharing, files, memory, and PIN settings.
 
-<a name="section-289"></a>
+<a name="section-331"></a>
 
 #### Use local projects for folders and codebases
 
-To use an approved project folder while you [continue a chat across devices](use-chatgpt-for-work.md#continue-work-across-devices),
+To use an approved project folder while you [continue a chat across devices](use-chatgpt-for-work.md),
 start a new cloud task after your workspace enables local computer access.
 Keep the computer that holds the folder online and connected.
 
@@ -4478,7 +4558,7 @@ attached.
 Projects and worktrees organize work, but the [sandbox](sandboxing.md)
 enforces what local commands can read, change, or access over the network.
 
-<a name="section-290"></a>
+<a name="section-332"></a>
 
 #### Start a chat without a project
 
@@ -4486,6 +4566,8 @@ In Codex, select **New chat** beside **Recents** to start without a project.
 Use this for self-contained work that doesn't need shared project files,
 instructions, or folder access. Create a project first when several chats will
 depend on the same context.
+
+<a name="section-333"></a>
 
 #### Start a chat without a project
 
@@ -4496,7 +4578,7 @@ If the work grows, move it into a project and use clear chat names for each
 outcome. A project can hold parallel chats for research, drafting, review, and
 follow-up without mixing every message into one context.
 
-<a name="section-291"></a>
+<a name="section-334"></a>
 
 #### Ask a quick question in ChatGPT
 
@@ -4504,7 +4586,7 @@ Select **ChatGPT** in the desktop app, then select **New chat**. Use
 **Instant** in the message box for a quick answer. To return to your coding
 projects, select **Codex**.
 
-<a name="section-292"></a>
+<a name="section-335"></a>
 
 #### Bring in other tools and context
 
@@ -4542,13 +4624,15 @@ projects, select **Codex**.
 - Use [memories](customization/memories.md), where available, to carry useful context from
   past work into future chats.
 
+<a name="section-336"></a>
+
 #### Next steps
 
 - [Learn how to write and refine prompts](prompting.md)
 - [Learn how to use ChatGPT](get-started-with-chatgpt.md)
 - [Continue long-running work](long-running-work.md)
 
-<a name="section-293"></a>
+<a name="section-337"></a>
 
 ### Prompting GPT-6.2 in Codex
 
@@ -4558,45 +4642,45 @@ Compared with GPT-6 Astra, GPT-6.2 Astra often gives you a first pass that’s c
 
 These prompting techniques apply across the GPT-6.2 model family, including GPT-6.2 Astra and GPT-6.2 Sol. Describe what you need the way you’d ask a colleague who knows the project, then tell Codex **what you’ll look for when you review the work**. If an icon needs to be recognizable in a 24-pixel toolbar, say so. Codex can pick up the style from the existing icons and work out how much detail will still read at that size.
 
-<a name="section-294"></a>
+<a name="section-338"></a>
 
 #### Match reasoning effort to the task
 
 Higher reasoning effort can help the model stick with a long-running task through the final checks, even when the answer you need is only a few lines. Tell it what counts as finished and where you want it to be exhaustive. If the team needs a recommendation, that might mean following a promising lead far enough to test it against competing explanations.
 
-Choose [reasoning effort](models.md#app-pick-a-reasoning-effort) based on the depth of the investigation. A quick survey can use **Medium**. Tracing even one suspected cause across several systems can warrant **High**. Consider **Extra High** when several causes may interact and the investigation needs to account for each one.
+Choose [reasoning effort](models.md) based on the depth of the investigation. A quick survey can use **Medium**. Tracing even one suspected cause across several systems can warrant **High**. Consider **Extra High** when several causes may interact and the investigation needs to account for each one.
 
-<a name="section-295"></a>
+<a name="section-339"></a>
 
 #### Use subagents for parallel work
 
-When a task has several parts that can move ahead independently, tell Codex to [**use subagents as needed**](agent-configuration/subagents.md#triggering-subagent-workflows). That gives Codex permission to decide when parallel work will help and how to divide the task.
+When a task has several parts that can move ahead independently, tell Codex to [**use subagents as needed**](agent-configuration/subagents.md). That gives Codex permission to decide when parallel work will help and how to divide the task.
 
 If the same kind of work comes up regularly, put that instruction in the relevant [skill](build-skills.md) or `AGENTS.md` and say when it applies. For a research skill, for example, it might apply to requests with several independent questions.
 
-With [**Ultra**](models.md#app-know-when-to-use-max-or-ultra), Codex decides on its own when to bring in subagents. Save it for especially ambitious work that splits cleanly, such as an open-ended research project with several questions that each warrant a deep investigation. Each agent can keep its own working context as it follows one of those questions.
+With [**Ultra**](models.md), Codex decides on its own when to bring in subagents. Save it for especially ambitious work that splits cleanly, such as an open-ended research project with several questions that each warrant a deep investigation. Each agent can keep its own working context as it follows one of those questions.
 
-<a name="section-296"></a>
+<a name="section-340"></a>
 
 #### Give Codex a visual reference and room to iterate
 
-When you have a particular look in mind, a reference image can show how the shapes fit together, which colors stand out, and where the eye should go first. Share one from your design software or ask Codex to create one with [GPT Image](image-generation.md#generate-or-edit-an-image). Once the reference captures the look you want, ask it to build the asset, render it, and refine it against the reference.
+When you have a particular look in mind, a reference image can show how the shapes fit together, which colors stand out, and where the eye should go first. Share one from your design software or ask Codex to create one with [GPT Image](image-generation.md). Once the reference captures the look you want, ask it to build the asset, render it, and refine it against the reference.
 
 Have Codex review the result **at the size people will actually see it**. Details that look good in a large render can disappear in the finished product. If the result is interactive, ask it to try the actions it’s meant to support.
 
 The [SVG &amp; 3D Design plugin](https://chatgpt.com/plugins/Plugin_13c5903473e081919917a1070fad1dd1) includes a skill that guides Codex through this process for editable illustrations and 3D models.
 
-<a name="section-297"></a>
+<a name="section-341"></a>
 
 #### Keep your `AGENTS.md` lean
 
 Use [`AGENTS.md`](agent-configuration/agents-md.md) for project requirements and conventions that Codex can’t infer from the code, tests, or docs. Include a workflow when the project depends on it. Leave routine decisions about how to do the work to Codex.
 
-Each task in [Codex Cloud](environments/cloud-environments.md#start-a-task-in-codex-cloud) has a virtual machine to itself. If you keep using your computer while Codex works, use your personal `~/.codex/AGENTS.md` to steer it toward tools that let you carry on with your work. For a quick email lookup, for example, encourage Codex to use an available mail connector so your active app keeps focus.
+Each task in [Codex Cloud](environments/cloud-environments.md) has a virtual machine to itself. If you keep using your computer while Codex works, use your personal `~/.codex/AGENTS.md` to steer it toward tools that let you carry on with your work. For a quick email lookup, for example, encourage Codex to use an available mail connector so your active app keeps focus.
 
 When several agents share the machine, ask each to consider how many builds or tests it needs to run at once and to leave CPU and memory available for other work where possible. Give a demanding job room to use the full machine when it needs it. When wrapping up, have each agent stop the background jobs it started and remove the temporary files it created once they’re no longer needed.
 
-<a name="section-298"></a>
+<a name="section-342"></a>
 
 ### Connect computers and apps to your dot
 
@@ -4609,7 +4693,7 @@ the [channels you use to message your dot](dots/channels.md). You can send
 a request from your phone while your dot works in the cloud or coordinates
 work on a connected computer.
 
-<a name="section-299"></a>
+<a name="section-343"></a>
 
 #### Use the cloud computer
 
@@ -4626,7 +4710,7 @@ keep its state between periods of use. It has its own files, software, and
 browser sessions. Signing in to a website on your computer doesn't sign your
 dot in to that website.
 
-<a name="section-300"></a>
+<a name="section-344"></a>
 
 #### Annotate a browser page or file
 
@@ -4636,19 +4720,19 @@ For a browser page, use the annotation tool in the in-app browser toolbar. Selec
 
 For a file, open a PDF, document, presentation, or spreadsheet in your own dot. Select the part you want to discuss, add a comment, and select **Send** in the file viewer.
 
-<a name="section-301"></a>
+<a name="section-345"></a>
 
 #### Cloud threads
 
 Your dot can start separate threads for cloud work. These appear in your desktop, web, and mobile apps, where you can review results and give further instructions while your dot continues coordinating. For coding work, it can use a Codex cloud environment you’ve set up with the repository and configuration it needs.
 
-Your dot can work on several things in parallel, and you can keep talking to it while those threads run. See [Tasks and memory](dots/tasks-and-memory.md#assigned-work).
+Your dot can work on several things in parallel, and you can keep talking to it while those threads run. See [Tasks and memory](dots/tasks-and-memory.md).
 
-<a name="section-302"></a>
+<a name="section-346"></a>
 
 #### Sign in to a website
 
-You can [sign in with 1Password](browser.md#web-sign-in-with-1password) in your dot’s cloud browser.
+You can [sign in with 1Password](browser.md) in your dot’s cloud browser.
 
 When a website needs a login, your dot can send you a request with a private form. Enter your
 credentials there and complete any verification the website requires, such as
@@ -4659,7 +4743,7 @@ You can also choose to sign in on the website instead. This opens your dot's
 browser in takeover mode so you can complete the steps yourself. Return control
 when you're ready for your dot to continue.
 
-<a name="section-303"></a>
+<a name="section-347"></a>
 
 #### Staying signed in
 
@@ -4668,7 +4752,7 @@ the website expires it. Your dot's cloud browser has its own sessions; it doesn'
 inherit logins from your personal browser. Some websites block cloud browsers
 or require further verification.
 
-<a name="section-304"></a>
+<a name="section-348"></a>
 
 #### Saving and reusing a login
 
@@ -4680,7 +4764,7 @@ A saved login and an active website session are different. Your dot can continue
 using a valid session without signing in again. Reusing a saved login to sign in
 requires your confirmation.
 
-<a name="section-305"></a>
+<a name="section-349"></a>
 
 #### Connect your computers
 
@@ -4700,7 +4784,7 @@ Your dot can create local ChatGPT or Codex tasks and continue existing local Cod
 tasks. A task can be managed
 in the cloud while using files and tools on your connected computer. Open the
 task to inspect where the work is happening or give instructions directly. See
-[Tasks and memory](dots/tasks-and-memory.md#assigned-work) for task types
+[Tasks and memory](dots/tasks-and-memory.md) for task types
 and connection requirements.
 
 If a website blocks the cloud browser, ask your dot to try your connected
@@ -4714,7 +4798,7 @@ the connection. Select **Revoke access** to remove access. Your dot's
 local-computer permission is separate from connecting a computer to Codex or
 enabling Work Sync. Neither connection alone gives your dot access.
 
-<a name="section-306"></a>
+<a name="section-350"></a>
 
 #### Connect apps
 
@@ -4731,7 +4815,7 @@ to reconnect it before continuing.
 Adding a contact method doesn't grant access to your apps or computer. For
 example, messaging your dot in Slack doesn't connect your inbox.
 
-<a name="section-307"></a>
+<a name="section-351"></a>
 
 #### Use Contacts, Reminders, Apple Home, and Alarms on iPhone
 
@@ -4752,7 +4836,7 @@ Go back to your chat on the same iPhone and try a request below. If asked, choos
 
 Alarms require iOS 26 or later. You can manage them in the Alarms plugin settings. They won’t appear in the Clock app, and your dot can’t see or change alarms you set there.
 
-<a name="section-308"></a>
+<a name="section-352"></a>
 
 ### Control your dot
 
@@ -4762,7 +4846,7 @@ You can check what your dot is doing, give it new instructions, and set rules
 for when it should ask for your approval. Built-in safeguards and your existing
 app permissions apply automatically.
 
-<a name="section-309"></a>
+<a name="section-353"></a>
 
 #### Review work
 
@@ -4782,13 +4866,13 @@ input. Respond to requests or give corrections in your conversation.
 
 Activity can show updates from scheduled tasks. Open **Scheduled** to review or
 change a schedule and its completion notifications. See
-[recurring tasks](dots/tasks-and-memory.md#recurring-tasks).
+[recurring tasks](dots/tasks-and-memory.md).
 
 Look for completed results and files in the original task where your dot created
 them. Local tasks appear in the sidebar on the connected computer. See
-[assigned work](dots/tasks-and-memory.md#assigned-work).
+[assigned work](dots/tasks-and-memory.md).
 
-<a name="section-310"></a>
+<a name="section-354"></a>
 
 #### How action review works
 
@@ -4810,7 +4894,7 @@ ways to help. The tools it uses for that research can't send messages, change
 app content, or control your browser or computer. Any follow-up action is
 subject to the same permissions and safety requirements.
 
-<a name="section-311"></a>
+<a name="section-355"></a>
 
 #### Set custom instructions
 
@@ -4837,9 +4921,9 @@ doesn't show **Behavior**, update the app or use your dot's chat on desktop or
 web.
 
 Custom rules, where available, let you choose how your dot handles specific
-actions and approvals. See [Set custom rules](codex-manual.md#section-312).
+actions and approvals. See [Set custom rules](codex-manual.md#section-356).
 
-<a name="section-312"></a>
+<a name="section-356"></a>
 
 #### Set custom rules
 
@@ -4866,7 +4950,7 @@ and select **Add rule**. The choices are:
 
 For example, you could choose **Ask before taking action** for sending messages
 to customers, or **Hand off to you** for deleting shared project files. Use your
-conversation or [custom instructions](codex-manual.md#section-311) for preferences
+conversation or [custom instructions](codex-manual.md#section-355) for preferences
 such as writing style or how you like updates;
 custom rules control when your dot can take an action.
 
@@ -4880,11 +4964,11 @@ to use a saved login.
 Use a rule's menu to edit or delete it. Select **Open Plugins** to review
 **Plugin permissions**, which control app actions separately from custom rules.
 If your workspace disables custom rules, you can't edit saved rules, and they
-don't apply. See [Configure dots permissions](codex-manual.md#for-workspace-admins).
+don't apply. See [Configure dots permissions](codex-manual.md).
 
 **For workspace admins:** See [Set up dots for work](enterprise/dots-admin-guide.md) for workspace permissions, setup, and security and governance guidance.
 
-<a name="section-313"></a>
+<a name="section-357"></a>
 
 #### Manage data settings
 
@@ -4893,7 +4977,7 @@ and the work it carries out. OpenAI doesn't train models directly on proactive
 research or its private notes. If information from that research becomes part
 of an eligible conversation or task, your data settings apply. See [data controls in ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt).
 
-<a name="section-314"></a>
+<a name="section-358"></a>
 
 #### Stop work
 
@@ -4903,13 +4987,13 @@ different effects:
 - **Pause** stops your dot's current main task. It doesn't stop every delegated
   task or cancel future scheduled runs.
 - Open the original delegated task to inspect and stop its work. See
-  [assigned work](dots/tasks-and-memory.md#assigned-work).
+  [assigned work](dots/tasks-and-memory.md).
 - Open **Scheduled** to disable or delete the recurring task you want to end.
 
 Use **Resume** to continue a paused dot. Stopping work doesn't undo completed
 actions. Review active tasks and schedules separately.
 
-<a name="section-315"></a>
+<a name="section-359"></a>
 
 #### Delete your dot
 
@@ -4917,7 +5001,7 @@ Use **Delete** to delete your dot. Read the confirmation for how deletion handle
 
 Deleting your dot doesn’t undo changes already made in connected apps or recall messages already delivered to other people.
 
-<a name="section-316"></a>
+<a name="section-360"></a>
 
 ### Developers
 
@@ -4929,7 +5013,7 @@ Codex supports everyday code work and deeper integrations across local and cloud
 
 [Explore workflows](code-review.md)
 
-<a name="section-317"></a>
+<a name="section-361"></a>
 
 #### Development workflows
 
@@ -4939,7 +5023,7 @@ Review changes and work with development tools in ChatGPT.
 
 - [Integrated terminal](integrated-terminal.md): Run commands and inspect output inside the ChatGPT desktop app.
 
-<a name="section-318"></a>
+<a name="section-362"></a>
 
 #### Extend and automate
 
@@ -4955,7 +5039,7 @@ Package development workflows and run deterministic automation.
 
 - [Hooks](hooks.md): Run custom commands when Codex emits lifecycle events.
 
-<a name="section-319"></a>
+<a name="section-363"></a>
 
 #### Environments
 
@@ -4969,7 +5053,7 @@ Choose where development work runs and how it is isolated.
 
 - [Dev box](environments/dev-box.md): Connect Codex to a private development host over SSH.
 
-<a name="section-320"></a>
+<a name="section-364"></a>
 
 #### Codex Cloud
 
@@ -4977,7 +5061,7 @@ Run coding tasks in the cloud with your project tools and service access.
 
 - [Cloud environments](environments/cloud-environments.md): Create, configure, and share reusable setups for cloud tasks.
 
-<a name="section-321"></a>
+<a name="section-365"></a>
 
 #### Build with Codex
 
@@ -4991,7 +5075,7 @@ Add Codex to products, systems, and automated workflows.
 
 - [Non-interactive mode](non-interactive-mode.md): Run Codex from scripts and other automated systems.
 
-<a name="section-322"></a>
+<a name="section-366"></a>
 
 #### Third-party integrations
 
@@ -5005,17 +5089,19 @@ Delegate and track work from tools your team already uses.
 
 - [Linear](third-party/linear.md): Assign issues to Codex and follow work through delivery.
 
+<a name="section-367"></a>
+
 #### Reference
 
 Find commands, settings, and plugin submission errors for developer surfaces.
 
 - [CLI customization](cli-customization.md): Adjust syntax highlighting, themes, and shell behavior.
 
-- [Developer commands](https://learn.chatgpt.com/docs/developer-commands?surface=app): Use commands and slash commands in the desktop app, Codex CLI, and IDE extension.
+- [Developer commands](developer-commands--cli.md): Use commands and slash commands in the desktop app, Codex CLI, and IDE extension.
 
 - [Developer settings](developer-settings.md): Configure the desktop app, Codex CLI, and IDE extension for development.
 
-<a name="section-323"></a>
+<a name="section-368"></a>
 
 ### Get started with your dot
 
@@ -5023,7 +5109,7 @@ Source: [Get started with your dot](dots/getting-started.md)
 
 Create your dot in the ChatGPT mobile app, desktop app, or a desktop browser. You can give it more than one ongoing responsibility.
 
-<a name="section-324"></a>
+<a name="section-369"></a>
 
 #### Create your dot
 
@@ -5031,23 +5117,23 @@ Create your dot in the ChatGPT mobile app, desktop app, or a desktop browser. Yo
 2. Give your dot a name and customize its appearance. You can keep the defaults and change them later.
 3. Connect plugins for the apps you want your dot to use, such as email, calendar, and files. You can skip this step and add them later.
 
-<a name="section-325"></a>
+<a name="section-370"></a>
 
 #### Set up on mobile or desktop
 
 Choose whichever device works best for you: the ChatGPT mobile app, desktop app, or a desktop browser. After setup, you can continue with the same dot across devices.
 
-If you prefer to set up on your phone, use the latest version of the ChatGPT mobile app. You can name your dot, customize its appearance, and connect plugins there. You can also choose to have ChatGPT open directly to your dot’s conversation. Mobile web is not supported. See [access and preview limits](dots.md#access) if dots is not available to your account.
+If you prefer to set up on your phone, use the latest version of the ChatGPT mobile app. You can name your dot, customize its appearance, and connect plugins there. You can also choose to have ChatGPT open directly to your dot’s conversation. Mobile web is not supported. See [access and preview limits](dots.md) if dots is not available to your account.
 
-<a name="section-326"></a>
+<a name="section-371"></a>
 
 #### Connect your computer
 
 Connecting your own computer lets your dot work there when it’s helpful: using files on your computer, working with the context of your signed-in browser, or starting and managing your local Codex tasks. Keep your computer online with the ChatGPT app open while your dot uses it.
 
-This connection is optional. Your dot has its own cloud computer and can work without access to your device. You can [connect your computer](dots/computers-and-apps.md#connect-your-computer) from the desktop app during setup or later, whether you created your dot on mobile or desktop.
+This connection is optional. Your dot has its own cloud computer and can work without access to your device. You can [connect your computer](dots/computers-and-apps.md) from the desktop app during setup or later, whether you created your dot on mobile or desktop.
 
-<a name="section-327"></a>
+<a name="section-372"></a>
 
 #### Connect tools and contact methods
 
@@ -5059,7 +5145,7 @@ Connect what your dot needs:
 
 These connections are separate. Connecting a messaging channel doesn't automatically grant access to an inbox, other apps, or your computer. Your dot lives in the cloud and has its own computer and browser for work that doesn't need your device.
 
-<a name="section-328"></a>
+<a name="section-373"></a>
 
 #### Your first conversation
 
@@ -5069,19 +5155,19 @@ talking to it while it gathers that context. If it needs more information or
 access, it can ask. Its suggestions depend on the information available to it.
 
 It starts with relevant ChatGPT memory and keeps notes as you work together.
-See [Tasks and memory](dots/tasks-and-memory.md#context-and-memory).
+See [Tasks and memory](dots/tasks-and-memory.md).
 
-<a name="section-329"></a>
+<a name="section-374"></a>
 
 #### Start working together
 
 Start with work you want your dot to keep track of, rather than treating each conversation as a fresh request. Describe what matters, share the relevant sources, and explain which decisions need your input. Built-in safeguards and approval checks apply alongside your existing app permissions. For example:
 
-Review the result and correct missing details. Your dot can delegate parts of a request to ChatGPT or Codex. Use [Activity](dots/controls.md#review-work) to follow progress and see which tasks need your input.
+Review the result and correct missing details. Your dot can delegate parts of a request to ChatGPT or Codex. Use [Activity](dots/controls.md) to follow progress and see which tasks need your input.
 
 For a guided walkthrough of sharing context, setting expectations, and giving feedback, see [Personalize your dot](https://developers.openai.com/training/walkthroughs/personalize-your-dot).
 
-<a name="section-330"></a>
+<a name="section-375"></a>
 
 #### Keep the work moving
 
@@ -5091,13 +5177,13 @@ Tell it where to send updates and when to interrupt you. You can also request a 
 
 Where a connected source supports it, you can also ask your dot to act when a specified event occurs, such as when a new bug report appears in a Slack channel. Ask it to confirm what it set up. You can revise a responsibility or cancel a recurring task later. Ending a conversation or voice call doesn't necessarily stop assigned work.
 
-<a name="section-331"></a>
+<a name="section-376"></a>
 
 ### Long-running work
 
 Source: [Long-running work](long-running-work.md)
 
-<a name="section-332"></a>
+<a name="section-377"></a>
 
 #### Use Persistent mode
 
@@ -5105,7 +5191,7 @@ Source: [Long-running work](long-running-work.md)
 
 **Persistent mode can use substantially more tokens on some tasks.** You may reach your [usage limits](pricing.md) sooner.
 
-<a name="section-333"></a>
+<a name="section-378"></a>
 
 #### Get started
 
@@ -5115,7 +5201,7 @@ Persistent mode is off by default. In the ChatGPT desktop app, go to **Settings 
 2. Select the infinity button next to the reasoning slider. The picker shows **Persistent**. Reasoning effort is fixed while Persistent mode is active.
 3. Describe what you want Codex to accomplish and then send your prompt.
 
-<a name="section-334"></a>
+<a name="section-379"></a>
 
 #### Long-running tasks
 
@@ -5123,7 +5209,7 @@ Use Persistent mode when you want Codex to work through several stages of a task
 
 You can ask Codex to rebuild a React Native app as two native apps, one in Kotlin for Android and one in Swift for iOS. Codex can use the existing app as a reference and work through the migration feature by feature.
 
-<a name="section-335"></a>
+<a name="section-380"></a>
 
 #### `/persistent` vs `/goal`
 
@@ -5133,7 +5219,7 @@ On supported models, `/persistent` and `/goal` both turn on Persistent mode. You
 
 Your usual [permissions and approvals](sandboxing.md) still apply.
 
-<a name="section-336"></a>
+<a name="section-381"></a>
 
 #### Wait for new input
 
@@ -5141,9 +5227,9 @@ Persistent mode can keep a task open while Codex waits for new input. Tell Codex
 
 When the app shows **Resting**, Codex is waiting between checks and uses no model tokens. It resumes on its own and uses tokens to check for changes and act on them.
 
-For example, while you review a [page in ChatGPT Space](space/pages.md#comment-and-collaborate), Codex can check for new comments, make the edits you request, and reply in each thread. Between comments, it waits for your next revision without a new prompt in chat.
+For example, while you review a [page in ChatGPT Space](space/pages.md), Codex can check for new comments, make the edits you request, and reply in each thread. Between comments, it waits for your next revision without a new prompt in chat.
 
-<a name="section-337"></a>
+<a name="section-382"></a>
 
 #### Iterate on visual work
 
@@ -5151,11 +5237,11 @@ For a 3D scene, you can specify what the viewer should see and leave creative de
 
 These clips show two results from the same request to animate a proof about the Navier–Stokes equations. Codex spent about 25 minutes in Persistent mode (left) and 7 minutes in Ultra mode (right).
 
-<a name="section-338"></a>
+<a name="section-383"></a>
 
 #### Steer Codex while it works
 
-Persistent mode helps Codex stay focused on your original goal through extended conversations. As you [steer Codex](prompting.md#steering-and-queuing), it can incorporate your feedback and return to unfinished work within the same turn.
+Persistent mode helps Codex stay focused on your original goal through extended conversations. As you [steer Codex](prompting.md), it can incorporate your feedback and return to unfinished work within the same turn.
 
 If you ask Codex what caused a bug while it’s fixing it, Codex can explain what it found and continue working on the fix without waiting for another prompt.
 
@@ -5179,14 +5265,14 @@ the same session to steer the work or ask for a status update.
 In the IDE extension chat, enter `/goal` to start Goal mode for the open
 workspace. Continue the same chat to steer the task while it runs.
 
-<a name="section-339"></a>
+<a name="section-384"></a>
 
 #### Use Goal mode on other models
 
 If Persistent mode isn't available, enter `/goal` to start Goal mode. The
 progress row lets you pause, resume, edit, or clear the goal while ChatGPT works.
 
-<a name="section-340"></a>
+<a name="section-385"></a>
 
 #### Start a goal
 
@@ -5198,7 +5284,7 @@ If the outcome is still unclear, start with `/plan`. Ask ChatGPT to interview yo
 identify constraints, and turn the result into a goal with measurable success
 criteria. Then start the refined goal with `/goal`.
 
-<a name="section-341"></a>
+<a name="section-386"></a>
 
 #### Define what done means
 
@@ -5218,7 +5304,7 @@ Migrate this codebase from JavaScript to TypeScript. Preserve existing behavior,
 compile in strict mode without explicit `any` types, and make the full test suite pass.
 ```
 
-<a name="section-342"></a>
+<a name="section-387"></a>
 
 #### Steer a running goal
 
@@ -5230,7 +5316,7 @@ Use a side chat when you want a status recap or an explanation without
 interrupting the main chat. Pause the goal before you expect to lose
 connectivity, then resume it when you're ready for ChatGPT to continue.
 
-<a name="section-343"></a>
+<a name="section-388"></a>
 
 #### Steer running work
 
@@ -5238,11 +5324,15 @@ Continue in the same chat to add context, adjust constraints, or ask
 for a status recap. Start a separate chat when another task can run
 independently.
 
+<a name="section-389"></a>
+
 #### Steer a running goal
 
 Send a follow-up message in the same interactive session to add context or
 adjust constraints. Ask for a status recap when you want Codex to summarize
 progress before it continues.
+
+<a name="section-390"></a>
 
 #### Steer a running goal
 
@@ -5255,7 +5345,7 @@ needs a decision. With [automatic approval
 reviews](https://learn.chatgpt.com/docs/sandboxing/auto-review), a separate reviewer can
 evaluate eligible requests without expanding those boundaries.
 
-<a name="section-344"></a>
+<a name="section-391"></a>
 
 #### Run goals in parallel
 
@@ -5269,7 +5359,7 @@ stays awake. Use [Pets](pets.md) or [system
 notifications](https://learn.chatgpt.com/docs/notifications?surface=app) to see when a chat needs input
 or is ready for review.
 
-<a name="section-345"></a>
+<a name="section-392"></a>
 
 #### Related docs
 
@@ -5277,13 +5367,15 @@ or is ready for review.
 - [Goal mode and prompting](prompting.md#goal-mode)
 - [Git worktrees](environments/git-worktrees.md)
 
+<a name="section-393"></a>
+
 #### Related docs
 
 - [Projects and chats](projects.md)
 - [Scheduled tasks](automations.md)
 - [Sandbox and permissions](sandboxing.md)
 
-<a name="section-346"></a>
+<a name="section-394"></a>
 
 ### Meet dots
 
@@ -5297,13 +5389,13 @@ We’re expanding the family of frontier models that power dots to include GPT-6
 
 Your dot lives in the cloud and has its own computer and browser. You can reach it and it can keep working even when your computer is off. It can research, analyze data, prepare documents, and build software, using relevant context from past conversations and your preferences.
 
-See [availability and access](codex-manual.md#section-361) for plan, region, and workspace requirements.
+See [availability and access](codex-manual.md#section-409) for plan, region, and workspace requirements.
 
-<a name="section-347"></a>
+<a name="section-395"></a>
 
 #### Make it your own
 
-Create your dot in the ChatGPT mobile app, desktop app, or a desktop browser. On your phone, you can give it a name, customize its appearance, and connect plugins. In the desktop app, you can also connect your computer. See [Getting started](dots/getting-started.md#create-your-dot) for setup steps.
+Create your dot in the ChatGPT mobile app, desktop app, or a desktop browser. On your phone, you can give it a name, customize its appearance, and connect plugins. In the desktop app, you can also connect your computer. See [Getting started](dots/getting-started.md) for setup steps.
 
 Your dot introduces itself and uses the context available to it to suggest ways it can help. You can start talking to it while it gets to know your work.
 
@@ -5311,7 +5403,7 @@ Give your dot a name and choose its shape, color, eyes, glasses, and accessories
 
 Your dot starts with a handle such as @yourname-dot. Naming it updates the handle, for example, @tibo-alfred for a dot named Alfred.
 
-<a name="section-348"></a>
+<a name="section-396"></a>
 
 #### Message or call your dot
 
@@ -5323,11 +5415,11 @@ You reach the same dot in ChatGPT, Slack, or a call. Changing where you talk to 
 
 Tell your dot where to send different kinds of updates. For example, ask it to keep routine progress in ChatGPT and bring decisions to you in Slack. Explain which changes need your attention, such as a deadline at risk.
 
-Open your dot's profile and select **Add** to connect an available contact method. Texting is rolling out in beta to ChatGPT Pro users in the U.S., Canada, and Mexico. See how to [set up texting](dots/channels.md#texting) with iMessage or RCS on Android. See [Message your dot](dots/channels.md) for other ways to reach it.
+Open your dot's profile and select **Add** to connect an available contact method. Texting is rolling out in beta to ChatGPT Pro users in the U.S., Canada, and Mexico. See how to [set up texting](dots/channels.md) with iMessage or RCS on Android. See [Message your dot](dots/channels.md) for other ways to reach it.
 
-In Slack, you can DM your dot or mention it in a channel you’ve added it to. By default, it responds to you; you can instruct it to engage with others. Existing permissions and safeguards still apply to what it shares and does. Tell it which channels and events to watch for. Adding it to a channel alone doesn’t start monitoring. See [Message your dot in Slack](dots/channels.md#section-7) for setup instructions.
+In Slack, you can DM your dot or mention it in a channel you’ve added it to. By default, it responds to you; you can instruct it to engage with others. Existing permissions and safeguards still apply to what it shares and does. Tell it which channels and events to watch for. Adding it to a channel alone doesn’t start monitoring. See [Message your dot in Slack](dots/channels.md#slack) for setup instructions.
 
-<a name="section-349"></a>
+<a name="section-397"></a>
 
 #### How dots work
 
@@ -5337,7 +5429,7 @@ Your dot can decide when to pause and wake up to continue work; you don’t need
 
 For example, if your dot is helping organize an offsite, it can update the headcount as people confirm and ask before sending a request for revised pricing.
 
-<a name="section-350"></a>
+<a name="section-398"></a>
 
 #### Memory and context
 
@@ -5345,13 +5437,13 @@ Your dot draws on the conversation, relevant ChatGPT memory, and its own saved n
 
 It can also research connected information and keep private notes to identify useful next steps. That research is read-only; follow-up actions require the applicable permissions. See [Tasks and memory](dots/tasks-and-memory.md).
 
-<a name="section-351"></a>
+<a name="section-399"></a>
 
 #### Its computer and yours
 
 Your dot has its own computer and browser in the cloud for research, files, and running software. Cloud work can continue while your devices are off. When you need to inspect the browser or do a step yourself, open its computer and select **Take over**. Select **Return control** when you’re ready for your dot to continue. See [computers and apps](dots/computers-and-apps.md) for connection details.
 
-Connect your computer once through your dot’s profile to make its local files, code, and apps available for your dot’s work. You can [connect more than one computer](dots/computers-and-apps.md#connect-your-computer) and tell your dot which one to use for a task. The connection stays in place between tasks. Your computer must be online with the ChatGPT app open for your dot to use it. This permission is separate from connecting your computer to Codex or enabling Work Sync.
+Connect your computer once through your dot’s profile to make its local files, code, and apps available for your dot’s work. You can [connect more than one computer](dots/computers-and-apps.md) and tell your dot which one to use for a task. The connection stays in place between tasks. Your computer must be online with the ChatGPT app open for your dot to use it. This permission is separate from connecting your computer to Codex or enabling Work Sync.
 
 Your dot can use supported [plugins](plugins.md) installed and enabled for your account, with their connected accounts and existing permissions. For example, use Gmail to find relevant email, Google Drive to work with documents, and GitHub to investigate code and prepare changes. Each plugin must be connected and permitted to perform the actions you request. Local skills require a connected computer. Connecting a messaging channel doesn’t automatically grant access to your apps or computer.
 
@@ -5367,13 +5459,13 @@ Connecting a messaging channel doesn't also connect your inbox, other apps,
 or local computer. Your dot's cloud computer is separate from your devices
 and their signed-in browser sessions.
 
-<a name="section-352"></a>
+<a name="section-400"></a>
 
 #### Signing in to websites
 
-When your dot needs to sign in to a website, it sends you a request. You can [sign in with 1Password or enter your credentials securely](browser.md#web-sign-in-to-a-website).
+When your dot needs to sign in to a website, it sends you a request. You can [sign in with 1Password or enter your credentials securely](browser.md).
 
-<a name="section-353"></a>
+<a name="section-401"></a>
 
 #### Tasks and conversations
 
@@ -5381,11 +5473,11 @@ Your dot can use background agents, start new cloud threads, and create ChatGPT 
 
 Cloud threads appear as separate conversations in the desktop, web, and mobile apps, where you can review results and give further instructions. Local Codex tasks appear on the connected computer. You can keep talking to your dot while these tasks run.
 
-[Activity](dots/controls.md#review-work) shows recent progress and requests for input across your dot’s work. Open the original task to review its files and results. Your dot can check results and send follow-up instructions to tasks it created. See [Tasks and memory](dots/tasks-and-memory.md#assigned-work) for where tasks run and how to continue them.
+[Activity](dots/controls.md) shows recent progress and requests for input across your dot’s work. Open the original task to review its files and results. Your dot can check results and send follow-up instructions to tasks it created. See [Tasks and memory](dots/tasks-and-memory.md) for where tasks run and how to continue them.
 
 Connecting your computer lets your dot work with its tasks and files. It doesn't give your dot access to every conversation in every app.
 
-<a name="section-354"></a>
+<a name="section-402"></a>
 
 #### Permissions and approvals
 
@@ -5393,7 +5485,7 @@ Built-in safeguards, your existing ChatGPT app permissions, and automatic approv
 
 You can add instructions for how you want your dot to work, such as asking it to show you drafts before sending them. Custom rules are optional controls for more specific ongoing boundaries. Neither instructions nor custom rules override built-in safety requirements. See [Control your dot](dots/controls.md).
 
-<a name="section-355"></a>
+<a name="section-403"></a>
 
 #### When to use ChatGPT, Codex, or a dot
 
@@ -5403,13 +5495,13 @@ You can add instructions for how you want your dot to work, such as asking it to
 | Codex      | When you want to build, debug, test, or review software and work directly with code and developer tools.                                                                                                                            |
 | Your dot   | When you want an agent to keep track of an ongoing responsibility, figure out next steps as things change, and follow up between conversations. It can keep you updated in ChatGPT or Slack and delegate tasks to ChatGPT or Codex. |
 
-<a name="section-356"></a>
+<a name="section-404"></a>
 
 #### Work with your dot
 
 Start with work you regularly need to check or update. Describe the responsibility and share the source material it needs, then review its work and explain what needs to change.
 
-<a name="section-357"></a>
+<a name="section-405"></a>
 
 #### Give it a responsibility
 
@@ -5417,25 +5509,25 @@ For an offsite, share the plan and venue emails, then ask your dot to identify u
 
 Review the first result and correct any missing details before expanding the responsibility.
 
-<a name="section-358"></a>
+<a name="section-406"></a>
 
 #### Choose when and where to hear from it
 
 Tell your dot what to keep current and which changes deserve your attention. It can decide when to follow up. If you want an update at a specific time, include a time zone and a duration or end date, and ask it to confirm the schedule.
 
-<a name="section-359"></a>
+<a name="section-407"></a>
 
 #### Review and redirect
 
 When priorities change, tell your dot what to change in the work already underway.
 
-Open [Activity](dots/controls.md#review-work) to catch up on your dot’s one-off tasks and ongoing work. You can also ask your dot what it’s working on, what needs your input, and what’s scheduled.
+Open [Activity](dots/controls.md) to catch up on your dot’s one-off tasks and ongoing work. You can also ask your dot what it’s working on, what needs your input, and what’s scheduled.
 
-Use **Pause** to stop your dot’s current main task. Stop delegated work in the original task and cancel recurring tasks in **Scheduled** separately. Ending a voice call doesn’t necessarily stop assigned work. See [Stop work](dots/controls.md#stop-work).
+Use **Pause** to stop your dot’s current main task. Stop delegated work in the original task and cancel recurring tasks in **Scheduled** separately. Ending a voice call doesn’t necessarily stop assigned work. See [Stop work](dots/controls.md).
 
 Review important results and their sources. Your dot can make mistakes, and stopping a task doesn't undo actions it has already completed.
 
-<a name="section-360"></a>
+<a name="section-408"></a>
 
 #### Ways to work with your dot
 
@@ -5447,7 +5539,7 @@ Give your dot access to the relevant sources and tell it what to keep track of. 
 - **Update a study as results arrive.** Share the study and new measurements. Have your dot update the comparison chart, explain where repeat results differ from the first batch, and draft a findings summary and proposed next tests for review.
 - **Follow up on software feedback.** Connect the feedback source and code project. Ask your dot to investigate reported problems, such as a missing item in a sidebar, and prepare a fix for code review before merging.
 
-<a name="section-361"></a>
+<a name="section-409"></a>
 
 #### Access
 
@@ -5461,9 +5553,11 @@ Access depends on your plan, region, and workspace settings.
 - **Business Standard:** Dots are available to eligible ChatGPT Business Standard members in supported regions. Each member can create one personal dot in their Business workspace. Usage limits apply.
 - **Enterprise, Edu, and Healthcare:** Generally available in eligible workspaces. For current workspace eligibility and regional availability, see [Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) and [Data residency and inference residency for ChatGPT](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt). During the admin preview, your admin can enable access for your role. Starting November 18, 2026, access is on by default unless your workspace opts out.
 
-For Pro and Business Premium, conversations with your dot don’t count toward your ChatGPT usage limits. Tasks your dot starts or manages in ChatGPT or Codex count toward those products’ usage limits as usual. Your plan includes an allowance for deeper work. For Enterprise pricing and delegated task charges, see [Enterprise preview and billing](enterprise/dots-admin-guide.md#enterprise-preview-and-billing).
+For Pro and Business Premium, conversations with your dot don’t count toward your ChatGPT usage limits. Tasks your dot starts or manages in ChatGPT or Codex count toward those products’ usage limits as usual. Your plan includes an allowance for deeper work. For Enterprise pricing and delegated task charges, see [Enterprise preview and billing](enterprise/dots-admin-guide.md).
 
 You can create your dot in the ChatGPT mobile app, desktop app, or a desktop browser. Use the latest version of the mobile app for mobile setup. Mobile web is not supported.
+
+<a name="section-410"></a>
 
 #### Reference
 
@@ -5476,17 +5570,17 @@ You can create your dot in the ChatGPT mobile app, desktop app, or a desktop bro
 | [Computers and apps](dots/computers-and-apps.md) | Cloud work, local access, plugins, and website sign-in.          |
 | [Controls](dots/controls.md)                     | Review activity, manage permissions, and stop work.              |
 
-<a name="section-362"></a>
+<a name="section-411"></a>
 
 ### Message your dot
 
 Source: [Message your dot](dots/channels.md)
 
-You reach the same dot through each connected contact method. Changing channels doesn’t reset its memory. Slack conversations show the messages exchanged there; they don’t mirror every message from other channels. Your dot can use relevant context across those conversations. Before sharing information from a private conversation with other people, it checks that you’ve allowed it. See [Context and memory](dots/tasks-and-memory.md#context-and-memory).
+You reach the same dot through each connected contact method. Changing channels doesn’t reset its memory. Slack conversations show the messages exchanged there; they don’t mirror every message from other channels. Your dot can use relevant context across those conversations. Before sharing information from a private conversation with other people, it checks that you’ve allowed it. See [Context and memory](dots/tasks-and-memory.md).
 
 Open your dot's profile and select **Add** to see and connect the contact methods available to you. Connect apps and your computer separately to make them available for your dot’s work.
 
-<a name="section-363"></a>
+<a name="section-412"></a>
 
 #### ChatGPT and voice
 
@@ -5494,13 +5588,15 @@ Create, message, or call your dot in the ChatGPT mobile app, desktop app, or a d
 
 To call your dot, open its conversation and select the phone button. In the desktop app, you can also select **Call** in its profile. Talk through a request, clarify a decision, or ask for a progress update. You can type messages while you’re talking, and your dot can also message you with progress or a question. Ending a call ends the voice conversation; work you've assigned can continue. Calls initiated by your dot are planned for after launch.
 
+<a name="section-413"></a>
+
 #### Use your dot on Apple Watch
 
 Use watchOS 26 or later and the latest ChatGPT app on your paired iPhone. Only your dot is available on Apple Watch.
 
-You need Plus, Pro, or Business and must be 18 or older in a [supported region](dots.md#access). Advanced Account Security and workspaces requiring single sign-on aren’t supported.
+You need Plus, Pro, or Business and must be 18 or older in a [supported region](dots.md). Advanced Account Security and workspaces requiring single sign-on aren’t supported.
 
-<a name="section-364"></a>
+<a name="section-414"></a>
 
 #### Set up your watch
 
@@ -5512,7 +5608,7 @@ If your watch asks for extra verification, complete it on your iPhone and sign i
 
 Tap the chat button to read messages. Tap the microphone and speak. Tap Send to send your message or Cancel to discard it. To call, tap the phone button if available.
 
-<a name="section-365"></a>
+<a name="section-415"></a>
 
 #### Add your dot to your watch face
 
@@ -5524,13 +5620,13 @@ Add one or more shortcuts (complications) to a supported watch face.
 
 On faces with labels, **Start Dictation** appears as **Message**. Dictation works even when calls are unavailable.
 
-<a name="section-366"></a>
+<a name="section-416"></a>
 
 #### Notifications
 
 Your watch works over Wi-Fi or cellular. For alerts, keep your iPhone online. Notifications usually go to your unlocked watch when your iPhone is locked or asleep. Manage alerts in **Watch** > **My Watch** > **Notifications**.
 
-<a name="section-367"></a>
+<a name="section-417"></a>
 
 #### Email your dot
 
@@ -5548,7 +5644,7 @@ On Plus, Pro, and Business, if your dot can email other people, it may reply to 
 
 To keep the whole exchange private, forward the thread to your dot alone. Other recipients you include still receive your original message, even if your dot replies only to you.
 
-<a name="section-368"></a>
+<a name="section-418"></a>
 
 #### Slack
 
@@ -5560,7 +5656,7 @@ Tell your dot where you want different updates. For example, keep routine progre
 
 For monitoring, specify which channels to check, what to watch for, and when to notify you. Ask your dot to confirm the recurring task. Adding it to a channel doesn't establish a monitoring schedule.
 
-<a name="section-369"></a>
+<a name="section-419"></a>
 
 #### Use your dot from the Mac menu bar
 
@@ -5578,7 +5674,7 @@ If the shortcut doesn’t work, check **Open your dot** under **Settings** > **K
 
 If your dot disappears from the menu bar after you open Mini, turn **Show in menu bar** back on in your dot’s settings.
 
-<a name="section-370"></a>
+<a name="section-420"></a>
 
 #### Reply and share on iOS
 
@@ -5586,13 +5682,13 @@ To reply from a notification, touch and hold the notification from your dot, typ
 
 To share a photo with your dot, open the photo, tap **Share**, and choose your dot. Review the photo in the composer, add a message if you want, and tap **Send**. You can also share content from other apps that use the iOS share sheet.
 
-<a name="section-371"></a>
+<a name="section-421"></a>
 
 #### iOS widgets and shortcuts
 
-Open your dot from your iPhone Home Screen, or use Apple Shortcuts to choose how to start a conversation. Use the latest ChatGPT iOS app and sign in to the account where you set up your dot. These features are rolling out with ChatGPT for iOS 1.2026.279 and require [dot access](dots.md#access).
+Open your dot from your iPhone Home Screen, or use Apple Shortcuts to choose how to start a conversation. Use the latest ChatGPT iOS app and sign in to the account where you set up your dot. These features are rolling out with ChatGPT for iOS 1.2026.279 and require [dot access](dots.md).
 
-<a name="section-372"></a>
+<a name="section-422"></a>
 
 #### Add the Your dot widget
 
@@ -5608,7 +5704,7 @@ To add message and call controls, touch and hold the widget, select **Edit Widge
 
 If the widget asks you to sign in or set up your dot, open ChatGPT and complete that step. Adding a widget doesn't grant dot access to an account that doesn't have it.
 
-<a name="section-373"></a>
+<a name="section-423"></a>
 
 #### Create an Apple shortcut
 
@@ -5631,7 +5727,7 @@ On an iPhone with an Action button, open **Settings** > **Action Button**, choos
 
 The action opens ChatGPT and requires authentication. If you switch accounts and a saved shortcut says the dot is no longer available, sign in to the account that owns it.
 
-<a name="section-374"></a>
+<a name="section-424"></a>
 
 #### Texting
 
@@ -5639,7 +5735,7 @@ Reach your dot through iMessage or RCS on Android. Texting supports one-to-one c
 
 Your dot can use relevant context from your conversations in ChatGPT and other connected channels, along with the plugins you’ve connected.
 
-<a name="section-375"></a>
+<a name="section-425"></a>
 
 #### Set up texting
 
@@ -5657,7 +5753,7 @@ Your dot can only text you, and you’re the only one who can text your dot. Set
 
 Group chats, phone calls, and FaceTime aren’t currently supported through texting. You can call your dot in ChatGPT.
 
-<a name="section-376"></a>
+<a name="section-426"></a>
 
 ### Model selection
 
@@ -5668,7 +5764,7 @@ ModelOverview,
 ModelRecommender,
 } from "@components/react/models/ModelSelection.react";
 
-<a name="section-377"></a>
+<a name="section-427"></a>
 
 #### Meet the models
 
@@ -5676,7 +5772,7 @@ Availability, tools, reasoning settings, and usage limits differ by product and
 model version. Check the [models available in ChatGPT](models.md) or the
 [API model catalog](https://developers.openai.com/api/docs/models).
 
-<a name="section-378"></a>
+<a name="section-428"></a>
 
 #### How to think about models and reasoning effort
 
@@ -5696,13 +5792,13 @@ If your picker shows **Light**, use it for the **Low** effort suggestions below.
 
 You can find more details on recommended tasks per model and reasoning effort below.
 
-<a name="section-379"></a>
+<a name="section-429"></a>
 
 #### Find the right model for your workflow
 
 Choose a task and a priority to see a suggested model and reasoning effort.
 
-<a name="section-380"></a>
+<a name="section-430"></a>
 
 #### Experiment
 
@@ -5730,13 +5826,13 @@ checking and editing it?
 
 Whenever a new model comes out, try revisiting your previous settings.
 
-<a name="section-381"></a>
+<a name="section-431"></a>
 
 ### Prompting
 
 Source: [Prompting](prompting.md)
 
-<a name="section-382"></a>
+<a name="section-432"></a>
 
 #### Prompting overview
 
@@ -5757,7 +5853,7 @@ parts that matter:
 Use only the parts that help. You don't need to fill in every item or follow a
 required format.
 
-<a name="section-383"></a>
+<a name="section-433"></a>
 
 #### Describe the result you need
 
@@ -5773,7 +5869,7 @@ This prompt explains what to create and who will read it. Describe a process whe
 the process itself matters. Otherwise, leave ChatGPT room to search, compare
 information, and adjust its approach.
 
-<a name="section-384"></a>
+<a name="section-434"></a>
 
 #### Add useful context
 
@@ -5790,7 +5886,7 @@ matter, and explain what ChatGPT should take from each one.
 - Use a [project](projects.md) when related chats should share files,
   sources, or a local folder.
 
-<a name="section-385"></a>
+<a name="section-435"></a>
 
 #### Use connected sources
 
@@ -5805,7 +5901,7 @@ the project's Slack channel to prepare a status update.
 Connected sources require the matching plugin, and availability can depend on
 your plan and workspace settings.
 
-<a name="section-386"></a>
+<a name="section-436"></a>
 
 #### Use plugins
 
@@ -5821,7 +5917,7 @@ in the composer to choose a specific plugin.
 
 ](/codex/plugins)
 
-<a name="section-387"></a>
+<a name="section-437"></a>
 
 #### Personalize ChatGPT
 
@@ -5835,7 +5931,7 @@ prompt.
 
 ](/codex/app/settings#personalization)
 
-<a name="section-388"></a>
+<a name="section-438"></a>
 
 #### Set boundaries that prevent real problems
 
@@ -5851,6 +5947,8 @@ affects other people.
 
 Focus on the one or two boundaries that matter most. You don't need to control
 every step ChatGPT takes.
+
+<a name="section-439"></a>
 
 #### Make the result ready to use
 
@@ -5868,7 +5966,7 @@ For important work, ask ChatGPT for a final check, such as confirming every
 action item has an owner and due date or flagging information it couldn't
 verify. Then review the result yourself before you use or share it.
 
-<a name="section-389"></a>
+<a name="section-440"></a>
 
 #### Improve the result with follow-up messages
 
@@ -5883,7 +5981,7 @@ above the background section.
 You can add a missing source, correct the direction, ask for another option, or
 change the level of detail without starting over.
 
-<a name="section-390"></a>
+<a name="section-441"></a>
 
 #### Steering and queuing
 
@@ -5896,17 +5994,17 @@ the current run to finish:
   wait until the current work finishes.
 
 In the ChatGPT desktop app, choose the default under
-[**Settings > General > Follow-up behavior**](reference/settings.md#section-1).
+[**Settings > General > Follow-up behavior**](reference/settings.md#general).
 Queued messages appear above the composer, where you can edit, reorder, send, or
 delete them. The setting also shows the shortcut for using the other behavior
 for one message without changing your default.
 
 In Codex CLI, press Enter while Codex is working to steer the current
 turn, or press Tab to queue the message for the next turn. See the
-[interactive shortcuts](developer-commands--cli.md#cli-interactive-shortcuts)
+[interactive shortcuts](developer-commands--cli.md)
 for details.
 
-<a name="section-391"></a>
+<a name="section-442"></a>
 
 #### Put the pieces together
 
@@ -5929,7 +6027,7 @@ Before you finish, check that every next step has an owner and due date.
 This prompt covers the **Goal**, **Context**, **Output**, and **Boundaries**, then
 asks for a final check without spelling out every step.
 
-<a name="section-392"></a>
+<a name="section-443"></a>
 
 #### Use voice dictation
 
@@ -5937,14 +6035,14 @@ In the ChatGPT desktop app, select **Dictate** in the composer, then start
 talking. ChatGPT transcribes your speech into the composer
 so you can review and edit it before sending the prompt.
 
-<a name="section-393"></a>
+<a name="section-444"></a>
 
 #### Ask for a quick answer
 
 Use **Instant** for questions, ideas, drafts, and everyday decisions. Start with the
 outcome you want, then add detail only when it changes the answer.
 
-<a name="section-394"></a>
+<a name="section-445"></a>
 
 #### Understand a topic
 
@@ -5953,7 +6051,7 @@ Explain how compound interest works for someone who has never invested.
 Use one concrete example and define any financial terms you introduce.
 ```
 
-<a name="section-395"></a>
+<a name="section-446"></a>
 
 #### Draft and refine writing
 
@@ -5962,7 +6060,7 @@ Draft a friendly email declining this invitation because I will be traveling.
 Keep it under 120 words and leave the door open for a future event.
 ```
 
-<a name="section-396"></a>
+<a name="section-447"></a>
 
 #### Compare options
 
@@ -5972,7 +6070,7 @@ a year. Show the important differences in a table, then recommend one and explai
 the tradeoff.
 ```
 
-<a name="section-397"></a>
+<a name="section-448"></a>
 
 #### Make a practical plan
 
@@ -5981,11 +6079,11 @@ Plan five weekday dinners that take less than 30 minutes. Avoid peanuts, reuse
 ingredients across meals, and finish with one consolidated shopping list.
 ```
 
-<a name="section-398"></a>
+<a name="section-449"></a>
 
 #### Give ChatGPT a multi-step task
 
-Consider a higher [reasoning setting](get-started-with-chatgpt.md#choose-how-you-want-to-work)
+Consider a higher [reasoning setting](get-started-with-chatgpt.md)
 for tasks that draw on different sources or tools, involve a
 sequence of steps, or produce a file you want to use.
 
@@ -5993,7 +6091,7 @@ Describe the result you need, provide the source material, name
 the audience, and explain how you'll review the work. Ask ChatGPT to plan,
 gather the needed information, create files, and check them before it finishes.
 
-<a name="section-399"></a>
+<a name="section-450"></a>
 
 #### Scope the task
 
@@ -6013,7 +6111,7 @@ Start with one result you can review:
 Review the first result, refine the instructions, and reuse the workflow when
 it works.
 
-<a name="section-400"></a>
+<a name="section-451"></a>
 
 #### Turn source material into finished files
 
@@ -6026,7 +6124,7 @@ make, distinguish reported facts from your analysis, cite each number to its
 source file, and check that the brief and slides agree before you finish.
 ```
 
-<a name="section-401"></a>
+<a name="section-452"></a>
 
 #### Research a decision
 
@@ -6037,7 +6135,7 @@ Deliver a recommendation memo with links, assumptions, and the questions we
 should answer before signing a contract.
 ```
 
-<a name="section-402"></a>
+<a name="section-453"></a>
 
 #### Coordinate a launch
 
@@ -6052,7 +6150,7 @@ reliable, [schedule a task inside that chat](automations.md#schedule-a-task-insi
 Create a standalone scheduled task instead when each scheduled run should start
 a new chat.
 
-<a name="section-403"></a>
+<a name="section-454"></a>
 
 #### Prompting Codex
 
@@ -6061,8 +6159,8 @@ A useful Codex prompt names the behavior you want, points to the relevant code o
 reproduction steps, preserves important constraints, and says how to verify the
 change.
 
-Start with [GPT-6.2 Sol](models.md#app-gpt-62-sol) for everyday coding.
-For a bug that spans several services, try [GPT-6.3 Astra](models.md#app-gpt-63-astra)
+Start with [GPT-6.2 Sol](models.md) for everyday coding.
+For a bug that spans several services, try [GPT-6.3 Astra](models.md)
 and ask it to trace the failure, fix it, and verify the result.
 
 For a multi-step task, enter `/plan` in the app composer when you want Codex to
@@ -6071,7 +6169,7 @@ is available, use `/goal` after the plan to set a persistent goal. See the [app 
 commands](https://learn.chatgpt.com/docs/reference/slash-commands)
 for the current command list.
 
-<a name="section-404"></a>
+<a name="section-455"></a>
 
 #### How to read these examples
 
@@ -6088,13 +6186,13 @@ Codex runs local commands inside a [sandbox](sandboxing.md)
 that limits file and network access. If a task needs to cross that boundary,
 Codex follows your approval policy before continuing.
 
-<a name="section-405"></a>
+<a name="section-456"></a>
 
 #### Explain a codebase
 
 Use this when you are onboarding, inheriting a service, or trying to reason about a protocol, data model, or request flow.
 
-<a name="section-406"></a>
+<a name="section-457"></a>
 
 #### Recipe: explain a codebase in IDE
 
@@ -6119,7 +6217,7 @@ Verification:
 Summarize the request flow as a numbered list of steps. Then list the files involved.
 ```
 
-<a name="section-407"></a>
+<a name="section-458"></a>
 
 #### Recipe: explain a codebase in CLI
 
@@ -6139,13 +6237,13 @@ Context notes:
 
 - You can use `@` in the composer to insert file paths from the workspace, or `/mention` to attach a specific file.
 
-<a name="section-408"></a>
+<a name="section-459"></a>
 
 #### Fix a bug
 
 Use this when you have a failing behavior you can reproduce locally.
 
-<a name="section-409"></a>
+<a name="section-460"></a>
 
 #### Recipe: fix a bug in CLI
 
@@ -6188,7 +6286,7 @@ Verification:
 After the fix, run lint + the smallest relevant test suite. Report the commands and results.
 ```
 
-<a name="section-410"></a>
+<a name="section-461"></a>
 
 #### Recipe: fix a bug in IDE
 
@@ -6199,13 +6297,13 @@ After the fix, run lint + the smallest relevant test suite. Report the commands 
    Find the bug causing "Saved" to show without persisting changes. After proposing the fix, tell me how to verify it in the UI.
    ```
 
-<a name="section-411"></a>
+<a name="section-462"></a>
 
 #### Write a test
 
 Use this when you want to define the exact scope to test.
 
-<a name="section-412"></a>
+<a name="section-463"></a>
 
 #### Recipe: write a test in IDE
 
@@ -6221,7 +6319,7 @@ Context notes:
 
 - Supplied by "Add to Codex Thread" command: the selected lines (this is the "line number" scope), plus open files.
 
-<a name="section-413"></a>
+<a name="section-464"></a>
 
 #### Recipe: write a test in CLI
 
@@ -6237,13 +6335,13 @@ Context notes:
    Add a test for the invert_list function in @transform.ts. Cover the happy path plus edge cases.
    ```
 
-<a name="section-414"></a>
+<a name="section-465"></a>
 
 #### Prototype from a screenshot
 
 Use this when you want to turn a design mock, screenshot, or UI reference into a working prototype.
 
-<a name="section-415"></a>
+<a name="section-466"></a>
 
 #### CLI workflow (image + prompt)
 
@@ -6284,7 +6382,7 @@ Verification:
 Start the dev server and tell me the local URL/route to view the prototype.
 ```
 
-<a name="section-416"></a>
+<a name="section-467"></a>
 
 #### IDE extension workflow (image + existing files)
 
@@ -6296,13 +6394,13 @@ Start the dev server and tell me the local URL/route to view the prototype.
    Follow design and visual patterns from other files in this project.
    ```
 
-<a name="section-417"></a>
+<a name="section-468"></a>
 
 #### Iterate on UI with live updates
 
 Use this when you want a tight "design → tweak → refresh → tweak" loop while Codex edits code.
 
-<a name="section-418"></a>
+<a name="section-469"></a>
 
 #### CLI workflow (run Vite, then iterate with small prompts)
 
@@ -6348,13 +6446,13 @@ Verification:
 - Commit changes that you like and revert those that you don't.
 - If you revert or change an edit, tell Codex so it doesn't overwrite your edit when it works on the next prompt.
 
-<a name="section-419"></a>
+<a name="section-470"></a>
 
 #### Delegate refactor to the cloud
 
 Use this when you want to design an approach with local context, then delegate the long implementation to a cloud chat that can run in parallel.
 
-<a name="section-420"></a>
+<a name="section-471"></a>
 
 #### Local planning (IDE)
 
@@ -6387,7 +6485,7 @@ Context notes:
 
 - Planning works best when Codex can scan the current code locally (entrypoints, module boundaries, dependency graph hints).
 
-<a name="section-421"></a>
+<a name="section-472"></a>
 
 #### Cloud delegation (IDE → Cloud)
 
@@ -6409,13 +6507,13 @@ Tasks delegated to the cloud run in isolated environments. Internet access is
 off during the agent phase unless you enable it for the environment. Learn more
 about [cloud internet access](cloud/internet-access.md).
 
-<a name="section-422"></a>
+<a name="section-473"></a>
 
 #### Do a local code review
 
 Use this when you want a second set of eyes before committing or creating a PR.
 
-<a name="section-423"></a>
+<a name="section-474"></a>
 
 #### CLI workflow (review your working tree)
 
@@ -6441,7 +6539,7 @@ Verification:
 
 - Apply fixes based on review feedback, then rerun `/review` to confirm you resolved the issues.
 
-<a name="section-424"></a>
+<a name="section-475"></a>
 
 #### Review a GitHub pull request
 
@@ -6449,7 +6547,7 @@ Use this when you want review feedback without pulling the branch locally.
 
 Before you can use this, enable Codex **Code review** on your repository. See [Code review](third-party/github.md).
 
-<a name="section-425"></a>
+<a name="section-476"></a>
 
 #### GitHub workflow (comment-driven)
 
@@ -6466,13 +6564,13 @@ Before you can use this, enable Codex **Code review** on your repository. See [C
    @codex review for security vulnerabilities and security concerns
    ```
 
-<a name="section-426"></a>
+<a name="section-477"></a>
 
 #### Update documentation
 
 Use this when you need an accurate, clear documentation change.
 
-<a name="section-427"></a>
+<a name="section-478"></a>
 
 #### IDE or CLI workflow (local edits + local validation)
 
@@ -6489,7 +6587,7 @@ Verification:
 
 - Read the rendered page.
 
-<a name="section-428"></a>
+<a name="section-479"></a>
 
 ### Take meeting notes with your dot
 
@@ -6499,15 +6597,15 @@ Your personal dot can take notes and track decisions so you can focus on the con
 
 Your dot listens through your Mac. It doesn’t join the call, appear in the participant list, or notify anyone. When you start recording, the ChatGPT app sends audio from your microphone and computer to OpenAI for transcription. Your dot follows the live transcript.
 
-<a name="section-429"></a>
+<a name="section-480"></a>
 
 #### Before you start
 
 You need a personal dot in an eligible ChatGPT Business or Enterprise workspace and the ChatGPT app for macOS (version 26.1218.0 or later). There’s no extra charge for taking meeting notes.
 
-**Using ChatGPT Enterprise?** Meeting notes must be enabled for your workspace or role before you can use this feature. See the [admin guide to managing access](enterprise/dots-admin-guide.md#manage-access-to-dots-in-meetings).
+**Using ChatGPT Enterprise?** Meeting notes must be enabled for your workspace or role before you can use this feature. See the [admin guide to managing access](enterprise/dots-admin-guide.md).
 
-<a name="section-430"></a>
+<a name="section-481"></a>
 
 #### Set up meetings
 
@@ -6516,7 +6614,7 @@ You need a personal dot in an eligible ChatGPT Business or Enterprise workspace 
 3. For a scheduled meeting, use the reminder notification. If everyone has already agreed to recording, select **Join & take notes**. Otherwise, join the call first, ask permission, then select **Take notes**.
 4. For an ad-hoc meeting, open your dot, select **Meetings** (the calendar icon in the top-right corner), and select **Take notes** after everyone agrees.
 
-<a name="section-431"></a>
+<a name="section-482"></a>
 
 #### Take notes during a meeting
 
@@ -6530,7 +6628,7 @@ Join the call as usual. If you use the reminder on your Mac, select **Join** fro
 
 If you don’t see the option to take notes, check that you’re in the right workspace and using your personal dot. Update the desktop app and check access with your admin. If recording won’t start, check the app’s microphone and audio permissions. For more help, see the Help Center article on [Dots in meetings](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot#get-permission-to-listen-to-a-meeting).
 
-<a name="section-432"></a>
+<a name="section-483"></a>
 
 #### What’s next
 
@@ -6538,7 +6636,7 @@ You can revisit past notes in **Space** > **Meetings**. To follow up, open a cha
 
 Only you can see your notes unless you share them. Review them and remove sensitive details before sharing.
 
-<a name="section-433"></a>
+<a name="section-484"></a>
 
 ### Tasks and memory
 
@@ -6549,7 +6647,7 @@ tasks, add a detail, or change priorities in the same conversation. Describe
 the result you need and the sources it should use. Built-in safeguards and app
 permissions apply automatically; you can add more specific instructions.
 
-<a name="section-434"></a>
+<a name="section-485"></a>
 
 #### Assigned work
 
@@ -6570,7 +6668,7 @@ For cloud coding work, create the environment in Codex first, including its
 repository and setup configuration. Changing your dot's selected computer
 doesn't move an existing task to that computer.
 
-Use [Activity](dots/controls.md#review-work) to follow recent progress and
+Use [Activity](dots/controls.md) to follow recent progress and
 requests for input across your dot's work. Open the original delegated task to
 review its files and results or give instructions directly. Your dot can
 continue coordinating the task when you step away.
@@ -6582,9 +6680,9 @@ existing ChatGPT or Codex conversation.
 
 Review the output and any reported errors even after a run completes. A
 completed run doesn't by itself confirm that the requested result was achieved
-or delivered. See [Review work](dots/controls.md#review-work).
+or delivered. See [Review work](dots/controls.md).
 
-<a name="section-435"></a>
+<a name="section-486"></a>
 
 #### Recurring tasks
 
@@ -6602,7 +6700,7 @@ For example:
 > Message me in ChatGPT only if a deadline is at risk or you need a decision.
 > Confirm the schedule.
 
-Ask your dot to confirm what it saved. [Activity](dots/controls.md#review-work)
+Ask your dot to confirm what it saved. [Activity](dots/controls.md)
 can show updates from scheduled tasks. Open **Scheduled** to review or change a
 schedule and its completion notifications. You can also ask your dot to list,
 change, or cancel its scheduled tasks.
@@ -6612,9 +6710,9 @@ to review what's scheduled or change a recurring task's instructions or timing.
 Identify the automation you want to change and ask it to confirm the update.
 
 Stopping active work and canceling a schedule are separate actions. See
-[Controls](dots/controls.md#stop-work).
+[Controls](dots/controls.md).
 
-<a name="section-436"></a>
+<a name="section-487"></a>
 
 #### Event monitoring
 
@@ -6625,7 +6723,7 @@ Tell it which events to watch for and when to notify you. Ask it to confirm
 which events it can follow. Connecting Slack or another source alone doesn't
 create a monitoring task.
 
-<a name="section-437"></a>
+<a name="section-488"></a>
 
 #### Context and memory
 
@@ -6633,7 +6731,7 @@ Your dot uses the conversation it is working in, relevant ChatGPT memory, and
 its own saved notes to keep track of your preferences and ongoing responsibilities.
 These serve different purposes.
 
-<a name="section-438"></a>
+<a name="section-489"></a>
 
 #### Conversation context
 
@@ -6652,7 +6750,7 @@ The context available for an interaction is a selection of this information.
 Calls use selected conversation context, which can differ from the information
 available to a task working in the background.
 
-<a name="section-439"></a>
+<a name="section-490"></a>
 
 #### Persistent memory
 
@@ -6665,7 +6763,7 @@ As you work together, your dot can update these notes to reflect new decisions
 and changing priorities. Changing a ChatGPT saved-memory setting doesn't
 necessarily change the notes your dot has already made.
 
-<a name="section-440"></a>
+<a name="section-491"></a>
 
 #### Across messaging channels
 
@@ -6684,7 +6782,7 @@ This continuity applies to conversations with your dot. Connecting a computer
 doesn't make every conversation in every app available to it. See
 [Message your dot](dots/channels.md) for contact methods and availability.
 
-<a name="section-441"></a>
+<a name="section-492"></a>
 
 #### Proactive research
 
@@ -6701,7 +6799,7 @@ is subject to the permissions and approvals that apply to that work.
 Assigned recurring tasks can include actions you've authorized. Their
 permissions and schedule are separate from proactive research.
 
-<a name="section-442"></a>
+<a name="section-493"></a>
 
 ### Use ChatGPT for work
 
@@ -6719,7 +6817,7 @@ Connect your apps and try a prompt with a project of your own.
 
 ](/training/walkthroughs/getting-started)
 
-<a name="section-443"></a>
+<a name="section-494"></a>
 
 #### What to try first
 
@@ -6734,7 +6832,7 @@ Try it with notes from a meeting you attended. Even a few rough bullet points wi
 
 Here are a few more things to try. You can edit any of the prompts to fit your own project.
 
-<a name="section-444"></a>
+<a name="section-495"></a>
 
 #### Create a presentation
 
@@ -6746,7 +6844,7 @@ Have a report you need to present? Attach it and tell ChatGPT who’ll be in the
 I have five minutes to walk my team through this report. Make three slides about what changed this quarter. Include the figures that explain the biggest change and put the source page in the speaker notes.
 ```
 
-<a name="section-445"></a>
+<a name="section-496"></a>
 
 #### Create a comparison spreadsheet
 
@@ -6758,11 +6856,11 @@ When quotes arrive in different formats, it can be hard to see what each one inc
 Make a spreadsheet comparing these quotes. Give each vendor a row and show the upfront cost, monthly cost, and cancellation terms. If a quote leaves something out, mark it “Not specified” so I know what to ask.
 ```
 
-<a name="section-446"></a>
+<a name="section-497"></a>
 
 #### Set up a recurring update
 
-If you pull together the same update every week, tell ChatGPT when you need it and where to look. For this example, [connect Slack and Google Drive](codex-manual.md#section-448) first.
+If you pull together the same update every week, tell ChatGPT when you need it and where to look. For this example, [connect Slack and Google Drive](codex-manual.md#section-499) first.
 
 **Example prompt:**
 
@@ -6772,7 +6870,7 @@ Every Monday morning, review new updates from @Slack and @Google Drive for [proj
 
 Learn more about [scheduled tasks](automations.md).
 
-<a name="section-447"></a>
+<a name="section-498"></a>
 
 #### Best practices for using ChatGPT
 
@@ -6784,7 +6882,7 @@ Learn more about [scheduled tasks](automations.md).
 
 See more [prompting examples](prompting.md#prompting-for-work).
 
-<a name="section-448"></a>
+<a name="section-499"></a>
 
 #### Connect the apps you use
 
@@ -6795,6 +6893,8 @@ With a [plugin](plugins.md), ChatGPT can find a file in Google Drive or look up 
 3. Type `@` in the chat and select the plugin. For example, ask “Can you find the latest project brief in @Google Drive?”
 
 You can also [create your own plugin](build-plugins.md) for a task you repeat.
+
+<a name="section-500"></a>
 
 #### Choose how long ChatGPT thinks
 
@@ -6809,9 +6909,9 @@ a working app. See [Models](models.md) for more options and
 [Pricing](pricing.md) for how they count toward your plan’s usage.
 
 If a task pauses for a safety review, follow the notice and review any available
-findings before continuing. See [safety monitoring and paused tasks](agent-approvals-security.md#safety-monitoring-and-paused-tasks).
+findings before continuing. See [safety monitoring and paused tasks](agent-approvals-security.md).
 
-<a name="section-449"></a>
+<a name="section-501"></a>
 
 #### Continue a chat across devices
 
@@ -6829,14 +6929,14 @@ enable **Allow local computer access** under **Work Cloud**. If you only have
 **Work Local**, your tasks stay on your computer.
 
 If a task loses access to your files, see what to do when
-[your computer goes offline](reference/troubleshooting.md#a-synced-task-cannot-use-the-computers-files-or-tools)
+[your computer goes offline](reference/troubleshooting.md)
 or [your admin turns off access](reference/troubleshooting.md#a-turn-stopped-after-local-computer-access-was-turned-off).
 
-<a name="section-450"></a>
+<a name="section-502"></a>
 
 #### More use cases
 
-<a name="section-451"></a>
+<a name="section-503"></a>
 
 ### Working with agents
 
@@ -6856,7 +6956,7 @@ That can take some getting used to. As you delegate more of the execution, your 
 
 The teammate analogy describes a way to delegate. An agent does not share a colleague's lived experience of your organization or responsibility for the outcome. You may need to explain context that a colleague would already know. You remain responsible for deciding whether the work is ready to use.
 
-<a name="section-452"></a>
+<a name="section-504"></a>
 
 #### Chat and agents
 
@@ -6871,7 +6971,7 @@ The main shift is how much of the next-step planning you delegate.
 
 Chat and agents overlap. Chat can use tools, and you can steer an agent through conversation. These are patterns of working with AI, rather than separate interfaces.
 
-<a name="section-453"></a>
+<a name="section-505"></a>
 
 #### OpenAI products with agentic capabilities
 
@@ -6886,7 +6986,7 @@ You'll find these capabilities in several OpenAI products and features. They dif
 
 These experiences overlap: research can be part of a larger assignment, and an ongoing agent can coordinate individual tasks. Availability and supported actions depend on your plan, region, workspace settings, and connected tools. Use the linked product guidance to check what applies to you.
 
-<a name="section-454"></a>
+<a name="section-506"></a>
 
 #### Decide when to delegate
 
@@ -6911,7 +7011,7 @@ Define how deep the work should go, which sources matter, and when to stop. Mode
 
 Judge the value of the whole task: the quality of the result, the time you spend briefing the agent and reviewing its work, the wait, any corrections, and the cost. A slower result may still save hands-on time. More time or spending does not, by itself, guarantee a better result.
 
-<a name="section-455"></a>
+<a name="section-507"></a>
 
 #### Give the agent a clear assignment
 
@@ -6930,7 +7030,7 @@ Choose the amount of independence to fit the task. You might ask for a plan befo
 
 Instructions communicate intent; permissions control access. Use the [permission controls](permission-modes.md) available in your product as well as stating boundaries in the brief.
 
-<a name="section-456"></a>
+<a name="section-508"></a>
 
 #### Review and guide the work
 
@@ -6958,7 +7058,7 @@ Resolve missing access, an open decision, or an action requiring approval before
 
 Use the relevant controls to interrupt or stop work when needed. Changing an instruction does not undo an action already completed. If an agent reports updating another system, inspect the saved result there.
 
-<a name="section-457"></a>
+<a name="section-509"></a>
 
 #### Reuse what works
 
@@ -6968,7 +7068,7 @@ Expand the scope as you gather evidence of reliable performance on comparable ta
 
 If you want work to continue over time, define when it should run, what deserves an update, and when it should stop. Review whether that work still serves its purpose, and pause or retire it when it no longer does. Use the guidance for [long-running work](long-running-work.md) and [tasks and memory](dots/tasks-and-memory.md) to configure the behavior available to you.
 
-<a name="section-458"></a>
+<a name="section-510"></a>
 
 #### Keep learning
 

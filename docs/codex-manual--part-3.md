@@ -5,11 +5,11 @@
 <details>
 <summary>本章目录</summary>
 
-- [Configuration, Authentication, and Models](#section-892)
+- [Configuration, Authentication, and Models](#section-965)
 
 </details>
 
-<a name="section-892"></a>
+<a name="section-965"></a>
 
 ## Configuration, Authentication, and Models
 
@@ -17,7 +17,7 @@
 
 Config files, auth flows, model selection, and configuration reference material.
 
-<a name="section-893"></a>
+<a name="section-966"></a>
 
 ### Configuration Reference
 
@@ -25,7 +25,7 @@ Source: [Configuration Reference](config-file/config-reference.md)
 
 Use this page as a searchable reference for Codex configuration files. For conceptual guidance and examples, start with [Config basics](config-file/config-basic.md) and [Advanced Config](config-file/config-advanced.md).
 
-<a name="section-894"></a>
+<a name="section-967"></a>
 
 #### Settings for Local computer access with Work Cloud
 
@@ -43,13 +43,13 @@ Use the policy API to manage Global settings. To manage Local or Codex Cloud set
 | Proxy listener addresses, ports, and process settings               | Not portable environment policy                                                                                                  | Managed HTTP/SOCKS listener ports and non-loopback proxy listeners are unsupported by the cloud runtime; socket-rule support depends on the execution path. Custom proxy configuration is separate from supported destination restrictions.                                                                                                                                                                                                         |
 | App-only settings and ordinary local defaults                       | Not necessarily consumed by cloud coordination                                                                                   | App-enforced controls can remain effective even when Local computer access with Work Cloud does not consume them. Cloud delivery and cloud-browser behavior need separate validation.                                                                                                                                                                                                                                                               |
 
-<a name="section-895"></a>
+<a name="section-968"></a>
 
 #### Agent Security requirements for Local computer access with Work Cloud
 
 For Work with local access and dots, supported Global policy applies to the shared cloud orchestrator when managed policy is enabled. Local execution requirements govern the connected computer. Work cloud containers and dots cloud computers use their own execution configuration and requirements. Test local and cloud controls separately.
 
-<a name="section-896"></a>
+<a name="section-969"></a>
 
 #### Exposed in the Agent Security UI
 
@@ -57,7 +57,7 @@ For Work with local access and dots, supported Global policy applies to the shar
 - Allowed approval reviewers (`allowed_approvals_reviewers`)
 - Allowed web search modes
 
-<a name="section-897"></a>
+<a name="section-970"></a>
 
 #### Configured through TOML
 
@@ -70,7 +70,7 @@ For Work with local access and dots, supported Global policy applies to the shar
 
 These orchestrator requirements stay in Global. They do not configure shared cloud capability permissions or make local execution settings portable to Work cloud containers or dots cloud computers.
 
-<a name="section-898"></a>
+<a name="section-971"></a>
 
 #### Local computer access with Work Cloud compatibility limits
 
@@ -93,7 +93,7 @@ For local execution, MDM and legacy managed-device requirements take precedence 
 
 The configuration schema includes keys that may not work with Local computer access with Work Cloud or support environment overrides. See [Managed configuration](enterprise/managed-configuration.md) for the global baseline and precedence.
 
-<a name="section-899"></a>
+<a name="section-972"></a>
 
 #### `config.toml`
 
@@ -106,20 +106,20 @@ or telemetry routing keys. Codex ignores `openai_base_url`,
 `model_providers`, `notify`, `profile`, `profiles`,
 `experimental_realtime_ws_base_url`, and `otel` when they appear in a
 project-local `.codex/config.toml`; put provider, notification, and telemetry
-keys in user-level config instead. Config [profile files](config-file/config-advanced.md#profiles) live next to
+keys in user-level config instead. Config [profile files](config-file/config-advanced.md) live next to
 `config.toml` as `$CODEX_HOME/profile-name.config.toml`; select one with
 `--profile profile-name`.
 
-For sandbox and approval keys (`approval_policy`, `sandbox_mode`, and `sandbox_workspace_write.*`), pair this reference with [Sandbox and approvals](agent-approvals-security.md#sandbox-and-approvals), [Protected paths in writable roots](agent-approvals-security.md#protected-paths-in-writable-roots), and [Network access](agent-approvals-security.md#network-access). For beta permission profiles, see [Permissions](permissions.md).
+For sandbox and approval keys (`approval_policy`, `sandbox_mode`, and `sandbox_workspace_write.*`), pair this reference with [Sandbox and approvals](agent-approvals-security.md), [Protected paths in writable roots](agent-approvals-security.md), and [Network access](agent-approvals-security.md). For beta permission profiles, see [Permissions](permissions.md).
 
 Codex and ChatGPT no longer support `approval_policy = "untrusted"`.
 Remove the setting or choose a supported policy. Project entries with
 `trust_level = "untrusted"` in user-level `~/.codex/config.toml` remain supported. See
-[Migrate from the retired `untrusted` approval policy](agent-approvals-security.md#migrate-from-the-retired-untrusted-approval-policy)
+[Migrate from the retired `untrusted` approval policy](agent-approvals-security.md)
 for examples and approval tradeoffs.
 
 Set `model` to one available to your signed-in account or workspace. See
-[model availability by plan](pricing.md#feature-availability) before using the example value.
+[model availability by plan](pricing.md) before using the example value.
 
 You can find the latest JSON schema for `config.toml` [here](https://learn.chatgpt.com/docs/config-schema.json).
 
@@ -131,11 +131,11 @@ To get autocompletion and diagnostics when editing `config.toml` in VS Code or C
 
 Note: Rename `experimental_instructions_file` to `model_instructions_file`. Codex deprecates the old key; update existing configs to the new name.
 
-<a name="section-900"></a>
+<a name="section-973"></a>
 
 #### `requirements.toml`
 
-`requirements.toml` is an admin-enforced configuration file that constrains security-sensitive settings users can't override. For details, locations, and examples, see [Admin-enforced requirements](enterprise/managed-configuration.md#admin-enforced-requirements-requirementstoml).
+`requirements.toml` is an admin-enforced configuration file that constrains security-sensitive settings users can't override. For details, locations, and examples, see [Admin-enforced requirements](enterprise/managed-configuration.md).
 
 For ChatGPT Business and Enterprise users, Codex can also apply cloud-fetched
 requirements. See the security page for precedence details. To serve CLI policy from your own HTTPS endpoint, see [Self-host Codex configuration for your team](enterprise/configuration-server.md).
@@ -297,8 +297,8 @@ from either one wins.
 | `hooks`                                                      | `table`                                     |         | Admin-enforced managed lifecycle hooks. Requires a managed hook directory and uses the same event schema as inline `[hooks]` in `config.toml`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `hooks.`                                                     | `array`                                     |         | Matcher groups for a hook event such as `PreModelRequest`, `PostModelRequest`, `PreToolUse`, `PermissionRequest`, `PostToolUse`, `PreCompact`, `PostCompact`, `SessionStart`, `SessionEnd`, `SubagentStart`, `SubagentStop`, `UserPromptSubmit`, or `Stop`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | `hooks.[].hooks`                                             | `array`                                     |         | Hook handlers for a matcher group. Command and MCP tool hooks are supported while prompt and agent hook handlers are parsed but skipped.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `hooks.[].hooks[].additionalContextLimit`                    | `integer`                                   |         | Approximate per-handler token threshold for saving oversized `additionalContext` to disk and showing the model a shorter preview. Defaults to `2500`; `0` passes the full context directly to the model. See [Large hook output](hooks.md#large-hook-output).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `hooks.[].hooks[].async`                                     | `boolean`                                   |         | Run a command hook in the background without delaying the triggering operation. Defaults to `false`; `SessionEnd` always runs synchronously. See [Run hooks in the background](hooks.md#run-hooks-in-the-background).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `hooks.[].hooks[].additionalContextLimit`                    | `integer`                                   |         | Approximate per-handler token threshold for saving oversized `additionalContext` to disk and showing the model a shorter preview. Defaults to `2500`; `0` passes the full context directly to the model. See [Large hook output](hooks.md).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `hooks.[].hooks[].async`                                     | `boolean`                                   |         | Run a command hook in the background without delaying the triggering operation. Defaults to `false`; `SessionEnd` always runs synchronously. See [Run hooks in the background](hooks.md).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `hooks.[].hooks[].commandWindows`                            | `string`                                    |         | Windows-only command override for command hooks. The TOML alias `command_windows` is also accepted.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `hooks.managed_dir`                                          | `string (absolute path)`                    |         | Directory containing managed hook scripts on macOS and Linux. Codex validates that it is absolute and exists before loading managed hooks.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `hooks.windows_managed_dir`                                  | `string (absolute path)`                    |         | Directory containing managed hook scripts on Windows. Codex validates that it is absolute and exists before loading managed hooks.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
@@ -399,7 +399,7 @@ from either one wins.
 | `windows.allowed_sandbox_implementations`                    | `array`                                     |         | Allowed legacy native Windows sandbox implementations (`elevated` and `unelevated`). The list must not be empty. When both are allowed and no mode is selected, Codex prefers `elevated`. This list does not restrict the `mxc` sandbox when it is available.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `windows.require_mxc`                                        | `boolean`                                   |         | On Windows, set to `true` to reject any effective sandbox implementation other than MXC. Select MXC separately. If Codex cannot use it, configuration fails instead of falling back to a legacy sandbox.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 
-<a name="section-901"></a>
+<a name="section-974"></a>
 
 ### Environment variables
 
@@ -411,9 +411,9 @@ shell-scoped overrides, automation secrets, installer behavior, or diagnostics.
 This page lists stable public environment variables that Codex reads directly.
 It does not list internal development variables, test variables, or
 provider-specific secret names you choose yourself with
-[`env_key`](config-file/config-advanced.md#custom-model-providers).
+[`env_key`](config-file/config-advanced.md).
 
-<a name="section-902"></a>
+<a name="section-975"></a>
 
 #### Core locations
 
@@ -423,10 +423,10 @@ provider-specific secret names you choose yourself with
 | `CODEX_SQLITE_HOME` | CLI and app-server state                   | `CODEX_HOME` | Sets where SQLite-backed state is stored. The `sqlite_home` config option takes precedence. Relative paths resolve from the current working directory.           |
 
 For more about the files stored under `CODEX_HOME`, see
-[Config and state locations](config-file/config-advanced.md#config-and-state-locations).
+[Config and state locations](config-file/config-advanced.md).
 If multiple Linux hosts open the same databases, see [Run Codex with an NFS home directory](environments/network-file-systems.md).
 
-<a name="section-903"></a>
+<a name="section-976"></a>
 
 #### Installer variables
 
@@ -450,7 +450,7 @@ curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh
 $env:CODEX_NON_INTERACTIVE=1; irm https://chatgpt.com/codex/install.ps1 | iex
 ```
 
-<a name="section-904"></a>
+<a name="section-977"></a>
 
 #### Authentication and network
 
@@ -465,15 +465,15 @@ $env:CODEX_NON_INTERACTIVE=1; irm https://chatgpt.com/codex/install.ps1 | iex
 | `SSL_CERT_FILE`                    | HTTPS, login, and WebSocket clients              | Fallback PEM CA bundle path when `CODEX_CA_CERTIFICATE` is unset.                                                                               |
 
 For provider API keys, set
-[`env_key`](config-file/config-advanced.md#custom-model-providers) in the model provider
+[`env_key`](config-file/config-advanced.md) in the model provider
 configuration. Codex reads the variable named by that config, so the variable
 name itself is not a fixed Codex environment variable.
 
 For automation secret handling, see
-[Use API key auth](non-interactive-mode.md#use-api-key-auth).
+[Use API key auth](non-interactive-mode.md).
 For access token setup, see [Access tokens](enterprise/access-tokens.md).
 
-<a name="section-905"></a>
+<a name="section-978"></a>
 
 #### Diagnostics
 
@@ -497,7 +497,7 @@ tail -F ./.codex-log/codex-tui.log
 In non-interactive mode, `codex exec` prints messages inline instead of writing
 to a separate TUI log file.
 
-<a name="section-906"></a>
+<a name="section-979"></a>
 
 ### Advanced Configuration
 
@@ -507,7 +507,7 @@ Use these options when you need more control over providers, policies, and integ
 
 For background on project guidance, reusable capabilities, custom slash commands, subagent workflows, and integrations, see [Customization](customization/overview.md). For configuration keys, see [Configuration Reference](config-file/config-reference.md).
 
-<a name="section-907"></a>
+<a name="section-980"></a>
 
 #### Applying these examples to Local computer access with Work Cloud
 
@@ -521,7 +521,7 @@ These examples describe Codex configuration. Check the [Configuration Reference]
 
 See [Hooks](hooks.md) for support scope and setup guidance.
 
-<a name="section-908"></a>
+<a name="section-981"></a>
 
 #### Profiles
 
@@ -533,7 +533,7 @@ Profile names can contain letters, numbers, hyphens, and underscores.
 Create a separate TOML file for each profile. Use top-level config keys in the
 profile file; don't nest them under `[profiles.profile-name]`.
 
-The example uses [GPT-6.1 Sol](models.md#gpt-6.1-sol), which requires access
+The example uses [GPT-6.1 Sol](models.md), which requires access
 for your signed-in account or workspace. If it isn't available, choose a model
 you can use.
 
@@ -562,7 +562,7 @@ longer supported. Move legacy profile settings into
 `[profiles.profile-name]` table and `profile = "profile-name"` selector from
 `config.toml`.
 
-<a name="section-909"></a>
+<a name="section-982"></a>
 
 #### One-off overrides from the CLI
 
@@ -571,7 +571,7 @@ You can edit `~/.codex/config.toml` or override configuration for a single run f
 - Prefer dedicated flags when they exist (for example, `--model`).
 - Use `-c` / `--config` when you need to override an arbitrary key.
 
-The model overrides below also require [GPT-6.1 Sol access](models.md#gpt-6.1-sol).
+The model overrides below also require [GPT-6.1 Sol access](models.md).
 If you don't have access, substitute a model available to you:
 
 ```shell
@@ -589,7 +589,7 @@ Notes:
 - `--config` values are parsed as TOML. When in doubt, quote the value so your shell doesn't split it on spaces.
 - If the value can't be parsed as TOML, Codex treats it as a string.
 
-<a name="section-910"></a>
+<a name="section-983"></a>
 
 #### Config and state locations
 
@@ -612,7 +612,7 @@ If you just need to point the built-in OpenAI provider at an LLM proxy, router, 
 openai_base_url = "https://us.api.openai.com/v1"
 ```
 
-<a name="section-911"></a>
+<a name="section-984"></a>
 
 #### Project config files (`.codex/config.toml`)
 
@@ -633,7 +633,7 @@ provider, notification, and telemetry keys in your user-level
 `~/.codex/config.toml`; select config profiles with `--profile profile-name`
 and `~/.codex/profile-name.config.toml`.
 
-<a name="section-912"></a>
+<a name="section-985"></a>
 
 #### Hooks
 
@@ -669,13 +669,13 @@ both and warns. Prefer one representation per layer.
 For the current event list, input fields, output behavior, and limitations, see
 [Hooks](hooks.md).
 
-<a name="section-913"></a>
+<a name="section-986"></a>
 
 #### Agent roles (`[agents]` in `config.toml`)
 
 For subagent role configuration (`[agents]` in `config.toml`), see [Subagents](agent-configuration/subagents.md).
 
-<a name="section-914"></a>
+<a name="section-987"></a>
 
 #### Project root detection
 
@@ -690,7 +690,7 @@ project_root_markers = [".git", ".hg", ".sl"]
 
 Set `project_root_markers = []` to skip searching parent directories and treat the current working directory as the project root.
 
-<a name="section-915"></a>
+<a name="section-988"></a>
 
 #### Custom model providers
 
@@ -746,7 +746,7 @@ env_http_headers = { "X-Example-Features" = "EXAMPLE_FEATURES" }
 ```
 
 To sign in through your organization's identity provider, use
-[native gateway OAuth](enterprise/connect-to-a-gateway.md#use-native-gateway-oauth).
+[native gateway OAuth](enterprise/connect-to-a-gateway.md).
 Configure `[model_providers..gateway_oauth]` with the authorization and token
 URLs and the public client ID. If the gateway supports device-code sign-in,
 set `device_authorization_url` so CLI users can sign in over SSH.
@@ -768,7 +768,7 @@ refresh_interval_ms = 300000
 
 The auth command receives no `stdin` and must print the token to stdout. Codex trims surrounding whitespace, treats an empty token as an error, and refreshes proactively at `refresh_interval_ms`; set `refresh_interval_ms = 0` to refresh only after an authentication retry. Don't combine `[model_providers..auth]` with `env_key`, `experimental_bearer_token`, or `requires_openai_auth`.
 
-<a name="section-916"></a>
+<a name="section-989"></a>
 
 #### Amazon Bedrock provider
 
@@ -792,7 +792,7 @@ For the full setup flow, authentication options, supported models, and feature
 availability, see [Use ChatGPT and Codex with Amazon
 Bedrock](https://learn.chatgpt.com/docs/amazon-bedrock).
 
-<a name="section-917"></a>
+<a name="section-990"></a>
 
 #### Google Cloud Vertex AI provider
 
@@ -822,7 +822,7 @@ If your deployment uses a different endpoint, token command, or static
 headers, configure `base_url`, `auth`, or `http_headers` under
 `[model_providers.gcp]`.
 
-<a name="section-918"></a>
+<a name="section-991"></a>
 
 #### OSS mode (local providers)
 
@@ -836,7 +836,7 @@ interactive CLI prompts you to choose; `codex exec` exits with an error.
 oss_provider = "ollama" # or "lmstudio"
 ```
 
-<a name="section-919"></a>
+<a name="section-992"></a>
 
 #### Azure provider and per-provider tuning
 
@@ -854,7 +854,7 @@ stream_idle_timeout_ms = 300000
 
 To change the base URL for the built-in OpenAI provider, use `openai_base_url`; don't create `[model_providers.openai]`, because you can't override built-in provider IDs.
 
-<a name="section-920"></a>
+<a name="section-993"></a>
 
 #### API organizations using data residency
 
@@ -867,7 +867,7 @@ name = "OpenAI Data Residency"
 base_url = "https://us.api.openai.com/v1" # Replace 'us' with domain prefix
 ```
 
-<a name="section-921"></a>
+<a name="section-994"></a>
 
 #### Model reasoning, verbosity, and limits
 
@@ -879,16 +879,16 @@ model_context_window = 128000    # Context window size
 
 `model_verbosity` applies only to providers using the Responses API. Chat Completions providers will ignore the setting.
 
-<a name="section-922"></a>
+<a name="section-995"></a>
 
 #### Approval policies and sandbox modes
 
 Pick approval strictness (affects when Codex pauses) and sandbox level (affects file/network access).
 
-For guidance on editing `config.toml`, see [Common sandbox and approval combinations](agent-approvals-security.md#common-sandbox-and-approval-combinations), [Protected paths in writable roots](agent-approvals-security.md#protected-paths-in-writable-roots), and [Network access](agent-approvals-security.md#network-access).
+For guidance on editing `config.toml`, see [Common sandbox and approval combinations](agent-approvals-security.md), [Protected paths in writable roots](agent-approvals-security.md), and [Network access](agent-approvals-security.md).
 
 Codex and ChatGPT no longer support `approval_policy = "untrusted"`. See
-[Migrate from the retired `untrusted` approval policy](agent-approvals-security.md#migrate-from-the-retired-untrusted-approval-policy)
+[Migrate from the retired `untrusted` approval policy](agent-approvals-security.md)
 for supported settings and stricter project-derived approvals.
 
 For beta permission profiles that configure filesystem and network access together, see [Permissions](permissions.md).
@@ -897,7 +897,7 @@ You can also use a granular approval policy (`approval_policy = { granular = { .
 
 Set `approvals_reviewer = "auto_review"` to route eligible interactive approval
 requests through Auto-review. To replace the reviewer policy, see
-[Auto-review configuration](sandboxing/auto-review.md#configuration).
+[Auto-review configuration](sandboxing/auto-review.md).
 
 ```toml
 approval_policy = "on-request"  # Other options: never or { granular = { ... } }
@@ -921,7 +921,7 @@ writable_roots = ["/Users/YOU/.pyenv/shims"]
 network_access = false          # Opt in to outbound network
 ```
 
-<a name="section-923"></a>
+<a name="section-996"></a>
 
 #### Named permission profiles
 
@@ -945,7 +945,7 @@ Disable sandboxing entirely (use only if your environment already isolates proce
 sandbox_mode = "danger-full-access"
 ```
 
-<a name="section-924"></a>
+<a name="section-997"></a>
 
 #### Shell environment policy
 
@@ -985,13 +985,13 @@ configurations. Don't combine either array with
 `[shell_environment_policy.filters]` in the same configuration layer; Codex
 rejects that combination.
 
-<a name="section-925"></a>
+<a name="section-998"></a>
 
 #### MCP servers
 
 See the dedicated [MCP documentation](extend/mcp.md) for configuration details.
 
-<a name="section-926"></a>
+<a name="section-999"></a>
 
 #### Observability and telemetry
 
@@ -1005,7 +1005,7 @@ log_user_prompt = false   # redact user prompts unless explicitly enabled
 ```
 
 Administrators can enforce the exporters and individual logging settings in
-[`requirements.toml`](enterprise/managed-configuration.md#enforce-opentelemetry-settings).
+[`requirements.toml`](enterprise/managed-configuration.md).
 
 Choose an exporter:
 
@@ -1028,7 +1028,7 @@ exporter = { otlp-grpc = {
 
 If `exporter = "none"` Codex records events but sends nothing. Exporters batch asynchronously and flush on shutdown. Event metadata includes service name, CLI version, env tag, conversation id, model, sandbox/approval settings, and per-event fields (see [Config Reference](config-file/config-reference.md)).
 
-<a name="section-927"></a>
+<a name="section-1000"></a>
 
 #### Refresh collector credentials
 
@@ -1051,10 +1051,10 @@ pause until the helper succeeds.
 
 The helper supports OTLP/HTTP logs, traces, and metrics. It can't be set in
 project configuration or modify managed exporters. See
-[Managed collector credentials](enterprise/managed-configuration.md#managed-collector-credentials)
+[Managed collector credentials](enterprise/managed-configuration.md)
 for system and MDM deployment.
 
-<a name="section-928"></a>
+<a name="section-1001"></a>
 
 #### What gets emitted
 
@@ -1070,7 +1070,7 @@ Codex emits structured log events for runs and tool usage. Representative event 
 - `codex.tool_decision` (approved/denied and whether the decision came from config vs user)
 - `codex.tool_result` (duration, success, output snippet)
 
-<a name="section-929"></a>
+<a name="section-1002"></a>
 
 #### OTel metrics emitted
 
@@ -1091,9 +1091,9 @@ Each metric below also includes default metadata tags: `auth_mode`, `originator`
 | `codex.tool.call`                     | counter   | `tool`, `success`   | Tool invocation count by tool name and success/failure.           |
 | `codex.tool.call.duration_ms`         | histogram | `tool`, `success`   | Tool execution duration in milliseconds by tool name and outcome. |
 
-For more security and privacy guidance around telemetry, see [Security](agent-approvals-security.md#monitoring-and-telemetry).
+For more security and privacy guidance around telemetry, see [Security](agent-approvals-security.md).
 
-<a name="section-930"></a>
+<a name="section-1003"></a>
 
 #### Metrics
 
@@ -1110,7 +1110,7 @@ To disable a custom OTLP metrics exporter as well, set `otel.metrics_exporter = 
 
 Each metric includes its own fields plus the default context fields below.
 
-<a name="section-931"></a>
+<a name="section-1004"></a>
 
 #### Default context fields (applies to every event/metric)
 
@@ -1118,7 +1118,7 @@ Each metric includes its own fields plus the default context fields below.
 - `model`: name of the model used.
 - `app.version`: Codex version.
 
-<a name="section-932"></a>
+<a name="section-1005"></a>
 
 #### Metrics catalog
 
@@ -1126,7 +1126,7 @@ Each metric includes the required fields plus the default context fields above. 
 Most metric names are centralized in `codex-rs/otel/src/metrics/names.rs`; feature-specific metrics emitted outside that file are included here too.
 If a metric includes the `tool` field, it reflects the internal tool used (for example, `apply_patch` or `shell`) and doesn't contain the actual shell command or patch `codex` is trying to apply.
 
-<a name="section-933"></a>
+<a name="section-1006"></a>
 
 #### Runtime and model transport
 
@@ -1158,7 +1158,7 @@ If a metric includes the `tool` field, it reflects the internal tool used (for e
 
 The `cloud_requirements.fetch_attempt` metric includes `trigger`, `attempt`, `outcome`, and `status_code` fields. The `cloud_requirements.fetch_final` metric includes `trigger`, `outcome`, `reason`, `attempt_count`, and `status_code` fields.
 
-<a name="section-934"></a>
+<a name="section-1007"></a>
 
 #### Turn and tool activity
 
@@ -1185,7 +1185,7 @@ The `cloud_requirements.fetch_attempt` metric includes `trigger`, `attempt`, `ou
 
 The `mcp.call` and `mcp.call.duration_ms` metrics include `status`; normal tool-call emissions also include `tool`, plus `connector_id` and `connector_name` when available. Blocked Codex Apps MCP calls may emit `mcp.call` with only `status`.
 
-<a name="section-935"></a>
+<a name="section-1008"></a>
 
 #### Threads, tasks, and features
 
@@ -1217,7 +1217,7 @@ The `mcp.call` and `mcp.call.duration_ms` metrics include `status`; normal tool-
 
 The `shell_snapshot` metric includes `success` and, on failures, `failure_reason`.
 
-<a name="section-936"></a>
+<a name="section-1009"></a>
 
 #### Memory and local state
 
@@ -1240,7 +1240,7 @@ The `shell_snapshot` metric includes `success` and, on failures, `failure_reason
 
 The `external_agent_config.detect` and `external_agent_config.import` metrics include `migration_type`; skills migrations also include `skills_count`.
 
-<a name="section-937"></a>
+<a name="section-1010"></a>
 
 #### Windows sandbox
 
@@ -1267,7 +1267,7 @@ The `external_agent_config.detect` and `external_agent_config.import` metrics in
 
 The elevated setup failure metrics include `code` and `message` when Windows setup failure details are available, and may include `originator` when emitted from the shared setup path. The `windows_sandbox.legacy_setup_preflight_failed` metric includes `originator` when emitted from the shared setup path, but fallback-prompt preflight failures may not include any fields.
 
-<a name="section-938"></a>
+<a name="section-1011"></a>
 
 #### Feedback controls
 
@@ -1280,7 +1280,7 @@ enabled = false
 
 If your local app server supports diagnostic archives, press Ctrl+&nbsp;S&nbsp; in the CLI `/feedback` editor to save a ZIP locally, even when uploads are off.
 
-<a name="section-939"></a>
+<a name="section-1012"></a>
 
 #### Hide or surface reasoning events
 
@@ -1297,6 +1297,8 @@ show_raw_agent_reasoning = true
 ```
 
 Enable raw reasoning only if it's acceptable for your workflow. Some models/providers (like `gpt-oss`) don't emit raw reasoning; in that case, this setting has no visible effect.
+
+<a name="section-1013"></a>
 
 #### Notifications
 
@@ -1581,7 +1583,7 @@ The script receives a single JSON argument. Common fields include:
 
 Place the script somewhere on disk and point `notify` to it.
 
-<a name="section-940"></a>
+<a name="section-1014"></a>
 
 #### `notify` vs `tui.notifications`
 
@@ -1595,7 +1597,7 @@ In `auto` mode, Codex prefers OSC 9 notifications (a terminal escape sequence so
 
 See [Configuration Reference](config-file/config-reference.md) for the exact keys.
 
-<a name="section-941"></a>
+<a name="section-1015"></a>
 
 #### History persistence
 
@@ -1613,7 +1615,7 @@ To cap the history file size, set `history.max_bytes`. When the file exceeds the
 max_bytes = 104857600 # 100 MiB
 ```
 
-<a name="section-942"></a>
+<a name="section-1016"></a>
 
 #### Clickable citations
 
@@ -1625,7 +1627,7 @@ file_opener = "vscode" # or cursor, windsurf, vscode-insiders, none
 
 Example: a citation like `/home/user/project/main.py:42` can be rewritten into a clickable `vscode://file/...:42` link.
 
-<a name="section-943"></a>
+<a name="section-1017"></a>
 
 #### Project instructions discovery
 
@@ -1636,13 +1638,13 @@ Codex reads `AGENTS.md` (and related files) and includes a limited amount of pro
 
 For a detailed walkthrough, see [Custom instructions with AGENTS.md](agent-configuration/agents-md.md).
 
-<a name="section-944"></a>
+<a name="section-1018"></a>
 
 #### Desktop
 
 Options in this section apply only to the ChatGPT desktop app.
 
-<a name="section-945"></a>
+<a name="section-1019"></a>
 
 #### Add custom file handlers
 
@@ -1728,7 +1730,7 @@ specific source location:
 Selecting a custom handler as the preferred editor persists the choice the same
 way as selecting a built-in editor, including per-project preferences.
 
-<a name="section-946"></a>
+<a name="section-1020"></a>
 
 #### TUI options
 
@@ -1740,14 +1742,14 @@ Running `codex` with no subcommand launches the interactive terminal UI (TUI). C
   notifications fire
 - `tui.animations`: enable/disable ASCII animations and shimmer effects
 - `tui.alternate_screen`: control alternate screen usage (set to `never` to keep terminal scrollback)
-- `tui.max_conversation_width`: limit the [conversation width](cli-customization.md#conversation-width) in wide terminals
+- `tui.max_conversation_width`: limit the [conversation width](cli-customization.md) in wide terminals
 - `tui.show_tooltips`: show or hide onboarding tooltips on the welcome screen
 
 `tui.notification_method` defaults to `auto`. In `auto` mode, Codex prefers OSC 9 notifications (a terminal escape sequence some terminals interpret as a desktop notification) when the terminal appears to support them, and falls back to BEL (`\x07`) otherwise.
 
 See [Configuration Reference](config-file/config-reference.md) for the full key list.
 
-<a name="section-947"></a>
+<a name="section-1021"></a>
 
 ### Authentication and sessions
 
@@ -1755,9 +1757,9 @@ Source: [Authentication](auth.md)
 
 To connect a local client to your organization's gateway with or without ChatGPT sign-in, see [Connect to a gateway](enterprise/connect-to-a-gateway.md).
 Direct Bedrock access uses the
-[Amazon Bedrock authentication options](amazon-bedrock.md#authentication-options).
+[Amazon Bedrock authentication options](amazon-bedrock.md).
 
-<a name="section-948"></a>
+<a name="section-1022"></a>
 
 #### OpenAI authentication
 
@@ -1786,6 +1788,8 @@ permission profiles constrain what the agent can do on the device. See
 and [Roles and workspace permissions](enterprise/roles-and-workspace-permissions.md)
 to plan those controls.
 
+<a name="section-1023"></a>
+
 #### Sign in with ChatGPT
 
 To use Local computer access with Work Cloud across desktop, mobile, and web:
@@ -1798,44 +1802,48 @@ API keys and Codex access tokens do not enable Local computer access with Work C
 
 When you sign in with ChatGPT from the ChatGPT desktop app, Codex CLI, or IDE extension, the sign-in flow opens a browser window. After you sign in, the browser returns your credentials to Codex.
 
-<a name="section-949"></a>
+<a name="section-1024"></a>
 
 #### ChatGPT web
 
 Open [ChatGPT](https://chatgpt.com), sign in, and choose the workspace where you
 want to work. ChatGPT web keeps the authenticated session in your browser.
 
-<a name="section-950"></a>
+<a name="section-1025"></a>
 
 #### ChatGPT desktop app
 
 On the signed-out screen, select **Continue to sign in**, then complete the
 browser flow.
 
-<a name="section-951"></a>
+<a name="section-1026"></a>
 
 #### Codex CLI
 
 Run `codex login`, then complete the browser flow. This is the default
 authentication path when no valid session is available.
 
-<a name="section-952"></a>
+<a name="section-1027"></a>
 
 #### IDE extension
 
 On the signed-out screen, select **Sign in with ChatGPT**, then complete the
 browser flow.
 
-<a name="section-953"></a>
+<a name="section-1028"></a>
 
 #### Sign in with an API key
 
 You can also sign in to the ChatGPT desktop app, Codex CLI, or IDE extension with an API key. Get your API key from the [OpenAI dashboard](https://platform.openai.com/api-keys).
 
+<a name="section-1029"></a>
+
 #### ChatGPT desktop app
 
 On the signed-out screen, select **Sign in another way**, enter your key, then
 select **Continue**.
+
+<a name="section-1030"></a>
 
 #### Codex CLI
 
@@ -1844,6 +1852,8 @@ Pipe the key to `codex login` through stdin:
 ```shell
 printenv OPENAI_API_KEY | codex login --with-api-key
 ```
+
+<a name="section-1031"></a>
 
 #### IDE extension
 
@@ -1855,7 +1865,7 @@ OpenAI bills API key usage through your OpenAI Platform account at standard API 
 API key authentication supports local Codex workflows, but some features that
 rely on ChatGPT workspace access or cloud services are limited or unavailable.
 Compare support by plan in
-[Feature availability](pricing.md#feature-availability).
+[Feature availability](pricing.md).
 
 In Codex CLI and Codex in the ChatGPT desktop app, API key authentication
 includes access to supported OpenAI-curated plugins. Some plugins aren't
@@ -1868,7 +1878,7 @@ included ChatGPT plan credits.
 Use API key authentication for programmatic Codex CLI workflows, such as CI/CD
 jobs. Don't expose Codex execution in untrusted or public environments.
 
-<a name="section-954"></a>
+<a name="section-1032"></a>
 
 #### Check authentication or sign out
 
@@ -1886,7 +1896,7 @@ the process selects workload identity, Codex rejects `codex login` and
 Open the profile menu to see the active account or API key status. Select
 **Log out** to clear the current credentials.
 
-<a name="section-955"></a>
+<a name="section-1033"></a>
 
 #### Use Codex access tokens for enterprise automation
 
@@ -1908,7 +1918,7 @@ If your environment already provides a Codex access token, pipe it to the CLI:
 printenv CODEX_ACCESS_TOKEN | codex login --with-access-token
 ```
 
-<a name="section-956"></a>
+<a name="section-1034"></a>
 
 #### Secure your Codex cloud account
 
@@ -1928,7 +1938,7 @@ If you log in using an email and password, you must set up MFA on your account b
 
 If your account supports more than one login method and one of them is email and password, you must set up MFA before accessing Codex, even if you sign in another way.
 
-<a name="section-957"></a>
+<a name="section-1035"></a>
 
 #### Login caching
 
@@ -1938,7 +1948,7 @@ Codex caches login details locally in a plaintext file at `~/.codex/auth.json` o
 
 For sign in with ChatGPT sessions, Codex refreshes tokens automatically during use before they expire, so active sessions usually continue without requiring another browser login.
 
-<a name="section-958"></a>
+<a name="section-1036"></a>
 
 #### Credential storage
 
@@ -1958,14 +1968,14 @@ See the [configuration reference](config-file/config-reference.md) for the compl
 `config.toml` schema.
 
 Admins can enforce `cli_auth_credentials_store` and `chatgpt_base_url` through
-[local authentication requirements](enterprise/managed-configuration.md#manage-authentication-locally).
+[local authentication requirements](enterprise/managed-configuration.md).
 Users can't override those requirements through `config.toml` or CLI overrides.
 
 If you use file-based storage, treat `~/.codex/auth.json` like a password: it
 contains access tokens. Don't commit it, paste it into tickets, or share it in
 chat.
 
-<a name="section-959"></a>
+<a name="section-1037"></a>
 
 #### Enforce a login method or workspace
 
@@ -1983,9 +1993,9 @@ If the active credentials don't match the configured restrictions, Codex logs th
 
 These settings can also be supplied through legacy managed configuration.
 For admin-enforced login restrictions, see
-[Manage authentication locally](enterprise/managed-configuration.md#manage-authentication-locally).
+[Manage authentication locally](enterprise/managed-configuration.md).
 
-<a name="section-960"></a>
+<a name="section-1038"></a>
 
 #### Login diagnostics
 
@@ -1993,7 +2003,7 @@ Direct `codex login` runs write a dedicated `codex-login.log` file under
 your configured log directory. Use it when you need to debug browser-login or
 device-code failures, or when support asks for login-specific logs.
 
-<a name="section-961"></a>
+<a name="section-1039"></a>
 
 #### Custom CA bundles
 
@@ -2008,7 +2018,7 @@ export CODEX_CA_CERTIFICATE=/path/to/corporate-root-ca.pem
 codex login
 ```
 
-<a name="section-962"></a>
+<a name="section-1040"></a>
 
 #### Login on headless devices
 
@@ -2019,7 +2029,7 @@ If you are signing in to ChatGPT with the Codex CLI, there are some situations w
 
 In these situations, prefer device code authentication (beta). In the interactive login UI, choose **Sign in with Device Code**, or run `codex login --device-auth` directly. If device code authentication doesn't work in your environment, use one of the fallback methods.
 
-<a name="section-963"></a>
+<a name="section-1041"></a>
 
 #### Preferred: Device code authentication (beta)
 
@@ -2032,7 +2042,7 @@ In these situations, prefer device code authentication (beta). In the interactiv
 If device code login isn't available in your environment, use one of the
 fallback methods below.
 
-<a name="section-964"></a>
+<a name="section-1042"></a>
 
 #### Fallback: Authenticate locally and copy your auth cache
 
@@ -2075,7 +2085,7 @@ That guide explains how to let Codex refresh `auth.json` during normal runs and
 then keep the updated file for the next job. API keys are still the recommended
 default for automation.
 
-<a name="section-965"></a>
+<a name="section-1043"></a>
 
 #### Fallback: Forward the localhost callback over SSH
 
@@ -2089,19 +2099,19 @@ ssh -L 1455:localhost:1455 user@remote
 
 2. In that SSH session, run `codex login` and follow the printed address on your local machine.
 
-<a name="section-966"></a>
+<a name="section-1044"></a>
 
 #### Alternative model providers
 
-When you define a [custom model provider](config-file/config-advanced.md#custom-model-providers) in your configuration file, you can choose one of these authentication methods:
+When you define a [custom model provider](config-file/config-advanced.md) in your configuration file, you can choose one of these authentication methods:
 
 - **OpenAI authentication**: Set `requires_openai_auth = true` to use OpenAI authentication. You can then sign in with ChatGPT or an API key. This is useful when you access OpenAI models through an LLM proxy server. Credentials from `env_key` or `experimental_bearer_token` take precedence over ChatGPT sign-in.
 - **Environment variable authentication**: Set `env_key = "<ENV_VARIABLE_NAME>"` to use a provider-specific API key from the local environment variable named `<ENV_VARIABLE_NAME>`.
-- **Native gateway OAuth**: Configure `[model_providers..gateway_oauth]` for browser sign-in through your organization's identity provider. It works with or without ChatGPT sign-in. See [Native gateway OAuth](enterprise/connect-to-a-gateway.md#use-native-gateway-oauth) for the gateway requirements and configuration.
-- **Command-backed authentication**: Configure `[model_providers..auth]` to obtain a token from an installed [credential helper](config-file/config-advanced.md#custom-model-providers).
+- **Native gateway OAuth**: Configure `[model_providers..gateway_oauth]` for browser sign-in through your organization's identity provider. It works with or without ChatGPT sign-in. See [Native gateway OAuth](enterprise/connect-to-a-gateway.md) for the gateway requirements and configuration.
+- **Command-backed authentication**: Configure `[model_providers..auth]` to obtain a token from an installed [credential helper](config-file/config-advanced.md).
 - **No authentication**: For a local model that doesn't require credentials, leave `requires_openai_auth` unset or `false` and omit credential settings, including `env_key`, `experimental_bearer_token`, `auth`, and `gateway_oauth`.
 
-<a name="section-967"></a>
+<a name="section-1045"></a>
 
 ### Config basics
 
@@ -2109,7 +2119,7 @@ Source: [Config basics](config-file/config-basic.md)
 
 Codex reads configuration details from more than one location. Your personal defaults live in `~/.codex/config.toml`, and you can add project overrides with `.codex/config.toml` files. For security, Codex loads project `.codex/` layers only when you trust the project.
 
-<a name="section-968"></a>
+<a name="section-1046"></a>
 
 #### Codex configuration file
 
@@ -2120,10 +2130,10 @@ To open the configuration file from the Codex IDE extension, select the gear ico
 The CLI and IDE extension share the same configuration layers. You can use them to:
 
 - Set the default model and provider.
-- Configure [approval policies and sandbox settings](agent-approvals-security.md#sandbox-and-approvals).
+- Configure [approval policies and sandbox settings](agent-approvals-security.md).
 - Configure [MCP servers](extend/mcp.md).
 
-<a name="section-969"></a>
+<a name="section-1047"></a>
 
 #### Configuration precedence
 
@@ -2140,21 +2150,21 @@ Codex resolves values in this order (highest precedence first):
 
 1. CLI flags and `--config` overrides
 2. Project config files: `.codex/config.toml`, ordered from the project root down to your current working directory (closest wins; trusted projects only)
-3. [Profile](config-file/config-advanced.md#profiles) files selected with `--profile profile-name` (`~/.codex/profile-name.config.toml`)
+3. [Profile](config-file/config-advanced.md) files selected with `--profile profile-name` (`~/.codex/profile-name.config.toml`)
 4. User config: `~/.codex/config.toml`
 5. Cloud-managed `config.toml` defaults, when delivered for the signed-in workspace
 6. System config (if present): `/etc/codex/config.toml` on Unix
 7. Built-in defaults
 
-Use that precedence to set shared defaults in `config.toml` and keep [profile files](config-file/config-advanced.md#profiles) focused on the values that differ.
+Use that precedence to set shared defaults in `config.toml` and keep [profile files](config-file/config-advanced.md) focused on the values that differ.
 
 Cloud-managed and system configuration can define plugin marketplaces and set
 whether plugins are enabled by default. These are separate from enforced `requirements.toml`
-policies. See [Configure plugin marketplaces and defaults](enterprise/managed-configuration.md#configure-plugin-marketplaces-and-defaults).
+policies. See [Configure plugin marketplaces and defaults](enterprise/managed-configuration.md).
 
 If you mark a project as untrusted, Codex skips project-scoped `.codex/` layers, including project-local config, hooks, and rules. User and system config still load, including user/global hooks and rules.
 
-For one-off overrides via `-c`/`--config` (including TOML quoting rules), see [Advanced Config](config-file/config-advanced.md#one-off-overrides-from-the-cli).
+For one-off overrides via `-c`/`--config` (including TOML quoting rules), see [Advanced Config](config-file/config-advanced.md).
 
 On managed machines, your organization may also enforce constraints via
 `requirements.toml` (for example, disallowing `approval_policy = "never"` or
@@ -2162,13 +2172,13 @@ On managed machines, your organization may also enforce constraints via
 configuration](https://learn.chatgpt.com/docs/enterprise/managed-configuration) and [Admin-enforced
 requirements](https://learn.chatgpt.com/docs/enterprise/managed-configuration#admin-enforced-requirements-requirementstoml).
 
-<a name="section-970"></a>
+<a name="section-1048"></a>
 
 #### Common configuration options
 
 Here are a few options people change most often:
 
-<a name="section-971"></a>
+<a name="section-1049"></a>
 
 #### Default model
 
@@ -2178,7 +2188,7 @@ Choose the model Codex uses by default in the CLI and IDE.
 model = "gpt-6.1-sol"
 ```
 
-<a name="section-972"></a>
+<a name="section-1050"></a>
 
 #### Approval prompts
 
@@ -2188,9 +2198,9 @@ Control when Codex pauses to ask before running generated commands.
 approval_policy = "on-request"
 ```
 
-For behavior differences between `on-request` and `never`, see [Run without approval prompts](agent-approvals-security.md#run-without-approval-prompts) and [Common sandbox and approval combinations](agent-approvals-security.md#common-sandbox-and-approval-combinations). If an existing configuration uses `approval_policy = "untrusted"`, see [Migrate from the retired `untrusted` approval policy](agent-approvals-security.md#migrate-from-the-retired-untrusted-approval-policy).
+For behavior differences between `on-request` and `never`, see [Run without approval prompts](agent-approvals-security.md) and [Common sandbox and approval combinations](agent-approvals-security.md). If an existing configuration uses `approval_policy = "untrusted"`, see [Migrate from the retired `untrusted` approval policy](agent-approvals-security.md).
 
-<a name="section-973"></a>
+<a name="section-1051"></a>
 
 #### Sandbox level
 
@@ -2200,9 +2210,9 @@ Adjust how much filesystem and network access Codex has while executing commands
 sandbox_mode = "workspace-write"
 ```
 
-For mode-by-mode behavior (including protected `.git`, `.agents`, `.codex`, and `.aws` paths and network defaults), see [Sandbox and approvals](agent-approvals-security.md#sandbox-and-approvals), [Protected paths in writable roots](agent-approvals-security.md#protected-paths-in-writable-roots), and [Network access](agent-approvals-security.md#network-access).
+For mode-by-mode behavior (including protected `.git`, `.agents`, `.codex`, and `.aws` paths and network defaults), see [Sandbox and approvals](agent-approvals-security.md), [Protected paths in writable roots](agent-approvals-security.md), and [Network access](agent-approvals-security.md).
 
-<a name="section-974"></a>
+<a name="section-1052"></a>
 
 #### Permission profiles
 
@@ -2211,7 +2221,7 @@ network policies. Built-in profiles are `:read-only`, `:workspace`, and
 `:danger-full-access`. Custom profiles use `[permissions.]` tables and a
 matching `default_permissions` value. See [Permissions](permissions.md).
 
-<a name="section-975"></a>
+<a name="section-1053"></a>
 
 #### Windows sandbox mode
 
@@ -2225,13 +2235,13 @@ sandbox = "elevated" # Legacy fallback
 prefer_mxc = true
 ```
 
-Use `unelevated` only when elevated setup is unavailable and your organization's policy permits it. See the [Windows sandbox guide](windows/windows-sandbox.md#enable-mxc) for compatibility limits and rollout controls.
+Use `unelevated` only when elevated setup is unavailable and your organization's policy permits it. See the [Windows sandbox guide](windows/windows-sandbox.md) for compatibility limits and rollout controls.
 
-<a name="section-976"></a>
+<a name="section-1054"></a>
 
 #### Web search mode
 
-Codex enables web search by default for local chats and serves results from a web search cache. The cache is an OpenAI-maintained index of web results, so cached mode returns pre-indexed results instead of fetching live pages. This reduces exposure to prompt injection from arbitrary live content. Treat web results as untrusted. If you are using `--yolo` or another [full access sandbox setting](agent-approvals-security.md#common-sandbox-and-approval-combinations), web search defaults to live results. Choose a mode with `web_search`:
+Codex enables web search by default for local chats and serves results from a web search cache. The cache is an OpenAI-maintained index of web results, so cached mode returns pre-indexed results instead of fetching live pages. This reduces exposure to prompt injection from arbitrary live content. Treat web results as untrusted. If you are using `--yolo` or another [full access sandbox setting](agent-approvals-security.md), web search defaults to live results. Choose a mode with `web_search`:
 
 - `"cached"` (default) serves results from the web search cache.
 - `"indexed"` permits external web access only when the search index gates the request.
@@ -2245,7 +2255,7 @@ web_search = "cached"  # default; serves results from the web search cache
 # web_search = "disabled"
 ```
 
-<a name="section-977"></a>
+<a name="section-1055"></a>
 
 #### Reasoning effort
 
@@ -2255,7 +2265,7 @@ Tune how much reasoning effort the model applies when supported.
 model_reasoning_effort = "medium"
 ```
 
-<a name="section-978"></a>
+<a name="section-1056"></a>
 
 #### Communication style
 
@@ -2270,7 +2280,7 @@ It doesn't change explicit custom base instructions. The older `friendly` and
 `pragmatic` values no longer select a style. Codex no longer provides the
 `/personality` command.
 
-<a name="section-979"></a>
+<a name="section-1057"></a>
 
 #### TUI keymap
 
@@ -2287,7 +2297,7 @@ submit = ["enter", "ctrl-m"]
 interrupt_turn = "f12"
 ```
 
-<a name="section-980"></a>
+<a name="section-1058"></a>
 
 #### Command environment
 
@@ -2309,7 +2319,7 @@ when you want that automatic filtering. For exclusion rules, precedence, and
 legacy configuration, see [Shell environment
 policy](https://learn.chatgpt.com/docs/config-file/config-advanced#shell-environment-policy).
 
-<a name="section-981"></a>
+<a name="section-1059"></a>
 
 #### Log directory
 
@@ -2326,13 +2336,13 @@ For one-off runs, you can also set it from the CLI:
 codex -c log_dir=./.codex-log
 ```
 
-<a name="section-982"></a>
+<a name="section-1060"></a>
 
 #### Feature flags
 
 Use the `[features]` table in `config.toml` to toggle optional and experimental capabilities.
 
-<a name="section-983"></a>
+<a name="section-1061"></a>
 
 #### Common feature flags
 
@@ -2361,7 +2371,7 @@ Omit feature keys to keep their defaults.
 
 For lifecycle hook configuration, see [Hooks](hooks.md).
 
-<a name="section-984"></a>
+<a name="section-1062"></a>
 
 #### Enabling features
 
@@ -2369,6 +2379,8 @@ For lifecycle hook configuration, see [Hooks](hooks.md).
 - From the CLI, run `codex --enable feature_name`.
 - To enable more than one feature, run `codex --enable feature_a --enable feature_b`.
 - To disable a feature, set the key to `false` in `config.toml`.
+
+<a name="section-1063"></a>
 
 ### Model selection
 
@@ -2381,9 +2393,9 @@ models, shows where each one shines, and helps you find a starting point for
 your work.
 
 See the replacement models for [GPT-5.6 Sol and
-Terra](#gpt-56-sol-and-terra-retirement) and [GPT-5.5](codex-manual--part-3.md#section-994).
+Terra](#gpt-56-sol-and-terra-retirement) and [GPT-5.5](codex-manual--part-3.md#section-1076).
 
-<a name="section-985"></a>
+<a name="section-1064"></a>
 
 #### Choose a model
 
@@ -2396,12 +2408,16 @@ a specific model or reasoning effort.
 
 In Codex, **Ultra** mode uses [subagents](agent-configuration/subagents.md)
 to work on different parts of a task in parallel. With GPT-6.3 Astra, use
-[Persistent mode](long-running-work.md#app-use-persistent-mode)
+[Persistent mode](long-running-work.md)
 when you want Codex to work through several stages of a task on its own.
+
+<a name="section-1065"></a>
 
 #### Choose a model
 
 On the web, open the model or reasoning control in the message box.
+
+<a name="section-1066"></a>
 
 #### Choose a model
 
@@ -2432,6 +2448,8 @@ beyond a single-agent run. It uses
 [subagents](agent-configuration/subagents.md) to accelerate complex work,
 making it useful for larger tasks that can be split across subagents.
 
+<a name="section-1067"></a>
+
 #### Choose a model
 
 Use the model switcher below the composer to choose an available model and
@@ -2460,7 +2478,7 @@ GPT-6.3 Astra. On Plus, the Astra options are **Light** and **Medium**.
 The models and settings you see depend on your plan, workspace, and rollout.
 You can adjust the effort again before sending a follow-up.
 
-<a name="section-986"></a>
+<a name="section-1068"></a>
 
 #### Recommended models
 
@@ -2474,19 +2492,19 @@ computer use. Luna suits focused, repeatable tasks.
 
 For more about model availability, see [models in ChatGPT](https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt) in the Help Center.
 
-<a name="section-987"></a>
+<a name="section-1069"></a>
 
 #### Additional models
 
 To increase the context window for GPT-6.3 Astra or GPT-6.2 Sol in Codex,
 set `model_context_window` in
-[`config.toml`](config-file/config-advanced.md#model-reasoning-verbosity-and-limits).
+[`config.toml`](config-file/config-advanced.md).
 The setting supports up to 872,000 tokens for either model.
 
-See [supported plans and clients](pricing.md#feature-availability),
-[credit rates](pricing.md#token-rates), and [ChatGPT and Codex](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex) in the Help Center.
+See [supported plans and clients](pricing.md),
+[credit rates](pricing.md), and [ChatGPT and Codex](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex) in the Help Center.
 
-<a name="section-988"></a>
+<a name="section-1070"></a>
 
 #### Choosing a model
 
@@ -2495,7 +2513,7 @@ Consider how long you're willing to wait, how much usage the task requires,
 and the level of detail or judgment involved. You can change models as your
 work changes.
 
-<a name="section-989"></a>
+<a name="section-1071"></a>
 
 #### Where each model shines
 
@@ -2513,7 +2531,7 @@ work changes.
   tasks when you know what a good result looks like, such as extraction,
   classification, transformation, and structured summaries.
 
-<a name="section-990"></a>
+<a name="section-1072"></a>
 
 #### Try an example
 
@@ -2532,7 +2550,7 @@ and details taken from images. For tasks on websites or in desktop apps, check
 the [browser use](browser.md) and [computer use](computer-use.md) setup
 requirements first.
 
-<a name="section-991"></a>
+<a name="section-1073"></a>
 
 #### Pick a reasoning effort
 
@@ -2541,7 +2559,7 @@ effort to compare several proposals with competing requirements.
 
 For GPT-6.3 Astra, try **Light** (`low` in configuration) for a quick first pass.
 To generate tokens faster at the same effort, switch from Standard to
-[Fast mode](agent-configuration/speed.md#fast-mode).
+[Fast mode](agent-configuration/speed.md).
 
 For GPT-6.2 Sol, start with the effort your client selects and adjust it based
 on the task. For Luna, start with **High**. For GPT-6
@@ -2556,7 +2574,7 @@ tasks that need more planning, analysis, or checking.
 
 Learn more in our Model selection guide
 
-<a name="section-992"></a>
+<a name="section-1074"></a>
 
 #### Know when to use Max or Ultra
 
@@ -2576,7 +2594,7 @@ In Codex, if your model supports Ultra but it doesn't appear in the desktop app'
 slider, go to **Settings** > **Configuration**, then turn on
 **Ultra in model picker slider**.
 
-<a name="section-993"></a>
+<a name="section-1075"></a>
 
 #### GPT-5.6 Sol and Terra retirement
 
@@ -2589,7 +2607,7 @@ switch models the next time you send a message in an affected thread.
 
 The [Model Release Notes](https://help.openai.com/en/articles/9624314-model-release-notes) list exceptions for Daybreak Blue and workspaces with UAE inference residency.
 
-<a name="section-994"></a>
+<a name="section-1076"></a>
 
 #### GPT-5.5 retirement
 
@@ -2607,10 +2625,10 @@ For Codex with ChatGPT sign-in, choose an available replacement:
 Replace `gpt-5.5` in workspace defaults, saved model settings, managed
 configurations, custom agents, scheduled tasks, and scripts that select a model.
 
-See [workspace model availability](enterprise/workspace-model-availability.md#prepare-for-the-gpt-55-retirement)
+See [workspace model availability](enterprise/workspace-model-availability.md)
 for administrator guidance.
 
-<a name="section-995"></a>
+<a name="section-1077"></a>
 
 #### Other models
 
@@ -2619,25 +2637,25 @@ and project. GPT-5.5 remains available through the OpenAI API and in Codex
 sessions authenticated with an API key. See the [API model catalog](https://developers.openai.com/api/docs/models).
 
 For a custom model provider or gateway, use a compatible Responses API endpoint.
-See [Custom model providers](config-file/config-advanced.md#custom-model-providers)
+See [Custom model providers](config-file/config-advanced.md)
 for configuration and [Gateway compatibility](enterprise/gateway-compatibility.md)
 for streaming, tool, and conversation requirements. Current Codex releases don't
 support `wire_api = "chat"` or a Chat Completions-only endpoint.
 
-<a name="section-996"></a>
+<a name="section-1078"></a>
 
 #### Deprecated Codex models
 
 GPT-5.3-Codex-Spark retired on September 14, 2026, and is no longer available
 in the ChatGPT desktop app, Codex CLI, or IDE extension. Update saved
 configurations, custom agents, and scripts that select `gpt-5.3-codex-spark`
-to use an [available model](models.md#recommended-models). See the
-[Spark retirement notice](changelog.md#codex-2026-09-14-codex-spark-deprecation).
+to use an [available model](models.md). See the
+[Spark retirement notice](changelog.md).
 
 GPT-5.5 retired from Codex with ChatGPT sign-in on October 14, 2026, at noon
 PDT (19:00 UTC). Replace `gpt-5.5` with a model available to your account and
 client. API-key sessions aren't affected. See
-[GPT-5.5 retirement](models.md#gpt-55-retirement) for plan-specific
+[GPT-5.5 retirement](models.md) for plan-specific
 replacements and the migration checklist.
 
 The `gpt-5.4` and `gpt-5.4-mini` models retired from Codex with ChatGPT sign-in
@@ -2655,7 +2673,7 @@ The OpenAI API and Codex authenticated with your own API key aren't affected
 by the GPT-5.4 retirement. For current API model availability, see the
 [API models page](https://developers.openai.com/api/docs/models).
 
-<a name="section-997"></a>
+<a name="section-1079"></a>
 
 #### Configure your default local model
 
@@ -2670,7 +2688,7 @@ the IDE extension, choose a model available in every client you use.
 model = "gpt-6.2-sol"
 ```
 
-<a name="section-998"></a>
+<a name="section-1080"></a>
 
 ### Sample Configuration
 
@@ -2693,12 +2711,12 @@ For explanations and guidance, see:
 - [Config basics](config-file/config-basic.md)
 - [Advanced Config](config-file/config-advanced.md)
 - [Config Reference](config-file/config-reference.md)
-- [Sandbox and approvals](agent-approvals-security.md#sandbox-and-approvals)
+- [Sandbox and approvals](agent-approvals-security.md)
 - [Managed configuration](enterprise/managed-configuration.md)
 
 Use the snippet below as a reference. Copy only the keys and sections you need into `~/.codex/config.toml` (or into a project-scoped `.codex/config.toml`), then adjust values for your setup.
 
-The sample selects [GPT-6.1 Sol](models.md#gpt-6.1-sol), which requires
+The sample selects [GPT-6.1 Sol](models.md), which requires
 access for your signed-in account or workspace. If it isn't available, replace
 it with a model you can use.
 
@@ -4038,6 +4056,8 @@ metrics_exporter = "statsig"
 sandbox = "elevated"
 ```
 
+<a name="section-1081"></a>
+
 ### Configuration
 
 Source: [Configuration](configuration.md)
@@ -4048,7 +4068,7 @@ Configuration shapes how ChatGPT and Codex developer tools behave across chats, 
 
 [Explore customization](customization/overview.md)
 
-<a name="section-999"></a>
+<a name="section-1082"></a>
 
 #### Customization
 
@@ -4060,7 +4080,7 @@ Adapt the experience and carry useful context between chats.
 
 - [Computer History](customization/computer-history.md): Use recent computer activity as context and manage what is included.
 
-<a name="section-1000"></a>
+<a name="section-1083"></a>
 
 #### Config file
 
@@ -4076,7 +4096,7 @@ Control models, tools, environments, and defaults with configuration files and v
 
 - [Sample config](config-file/config-sample.md): Start from a complete, annotated configuration example.
 
-<a name="section-1001"></a>
+<a name="section-1084"></a>
 
 #### Agent configuration
 
@@ -4090,7 +4110,7 @@ Shape how agents collaborate and follow project guidance.
 
 - [Rules](agent-configuration/rules.md): Define commands Codex can run automatically.
 
-<a name="section-1002"></a>
+<a name="section-1085"></a>
 
 #### Extend ChatGPT and Codex
 
@@ -4100,7 +4120,7 @@ Package knowledge, connect services, and add capabilities.
 
 - [MCP](extend/mcp.md): Connect Codex developer tools to external tools and context.
 
-<a name="section-1003"></a>
+<a name="section-1086"></a>
 
 #### Linux
 
@@ -4108,7 +4128,7 @@ Install and update ChatGPT on a supported Linux desktop.
 
 - [ChatGPT desktop app](linux/linux-app.md): Install the Linux preview on Ubuntu, Debian, Fedora, or Arch Linux.
 
-<a name="section-1004"></a>
+<a name="section-1087"></a>
 
 #### Windows
 
@@ -4120,6 +4140,8 @@ Run Codex natively on Windows or inside WSL.
 
 - [WSL](windows/wsl.md): Use Codex in a Linux environment managed by Windows.
 
+<a name="section-1088"></a>
+
 ### Personalize ChatGPT
 
 Source: [Personalize ChatGPT](personalize.md)
@@ -4128,7 +4150,7 @@ Personalize ChatGPT so its responses and working style better match your
 preferences. You control which personalization features are enabled and can
 change them in settings. Available controls vary between web and desktop.
 
-<a name="section-1005"></a>
+<a name="section-1089"></a>
 
 #### Choose a personality on the web
 
@@ -4136,7 +4158,7 @@ On ChatGPT web, open **Settings > Personalization > Base style and tone** to
 choose how ChatGPT responds. A personality changes its style and tone; it
 doesn't change its capabilities.
 
-<a name="section-1006"></a>
+<a name="section-1090"></a>
 
 #### Add custom instructions
 
@@ -4147,7 +4169,7 @@ repositories can also provide their own instructions.
 
 [Learn how `AGENTS.md` instructions work](agent-configuration/agents-md.md).
 
-<a name="section-1007"></a>
+<a name="section-1091"></a>
 
 #### Match your writing style
 
@@ -4165,7 +4187,7 @@ To turn it off, open **Settings > Personalization > Writing** on the web and
 disable **Reference my writing style**. You can return to setup from the same
 section.
 
-<a name="section-1008"></a>
+<a name="section-1092"></a>
 
 #### Carry context forward with memories
 
@@ -4176,7 +4198,7 @@ project conventions, and other context you would otherwise need to repeat.
 Memories are separate from required project guidance. Keep instructions that
 must always apply in `AGENTS.md` or checked-in project documentation.
 
-<a name="section-1009"></a>
+<a name="section-1093"></a>
 
 #### Add recent activity with Computer History
 
@@ -4190,7 +4212,7 @@ Review what Computer History includes before enabling it. You can pause it,
 exclude apps and websites, inspect or delete individual timeline items, and
 clear recent or all history at any time.
 
-<a name="section-1010"></a>
+<a name="section-1094"></a>
 
 #### Manage personalization
 
@@ -4198,6 +4220,8 @@ Open [**Settings**](codex://settings) to update your personal instructions,
 memories, and other available personalization controls. See
 [ChatGPT desktop app settings](reference/settings.md) for an overview of
 everyday preferences.
+
+<a name="section-1095"></a>
 
 ### Sign in with ChatGPT
 
@@ -4210,7 +4234,7 @@ subscribers can also choose to use their ChatGPT plan for AI requests.
 Signing in and using your plan are separate permissions. You review what an app
 can access before you connect it.
 
-<a name="section-1011"></a>
+<a name="section-1096"></a>
 
 #### Partners
 
@@ -4282,7 +4306,7 @@ Open-source integrations:
 You can also link ChatGPT to an existing account in a participating app. Sign in
 to the app, then look for the ChatGPT option in its account or billing settings.
 
-<a name="section-1012"></a>
+<a name="section-1097"></a>
 
 #### Use your ChatGPT plan
 
@@ -4299,7 +4323,7 @@ a new allowance, and the app may have its own fees.
 Using your plan does not give the app access to your ChatGPT conversations or
 memories. Review any other permissions the app requests separately.
 
-<a name="section-1013"></a>
+<a name="section-1098"></a>
 
 #### See and manage usage
 
@@ -4320,7 +4344,7 @@ Settings > Security and login > Sign in with ChatGPT**, select the app, and sele
 
 For help with Sign in with ChatGPT, visit the [OpenAI Help Center](https://help.openai.com/en/articles/20001542).
 
-<a name="section-1014"></a>
+<a name="section-1099"></a>
 
 #### Admin Controls for Business Admins
 
@@ -4328,7 +4352,7 @@ Business admins have granular control over which apps their teams can use and ho
 much of each member's subscription allowance those apps can consume. Set up access
 and usage controls in two steps.
 
-<a name="section-1015"></a>
+<a name="section-1100"></a>
 
 #### Step 1: Enable ChatGPT plan usage
 
@@ -4336,7 +4360,7 @@ Go to [admin.openai.com](https://admin.openai.com), then open **Tenant settings 
 Select an app and set **Use ChatGPT plan** to **Allowed**. Repeat for each app you
 want your team to use.
 
-<a name="section-1016"></a>
+<a name="section-1101"></a>
 
 #### Step 2: Set workspace usage limits, if needed
 
@@ -4348,7 +4372,7 @@ allowance that approved services can use, select **Apply**, then **Save changes*
 Business users can also set their own app limits in **Settings > Usage** or turn
 off ChatGPT plan usage for apps they've connected and used.
 
-<a name="section-1017"></a>
+<a name="section-1102"></a>
 
 #### For developers
 

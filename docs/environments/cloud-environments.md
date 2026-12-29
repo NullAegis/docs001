@@ -5,32 +5,32 @@
 <details>
 <summary>本章目录</summary>
 
-- [在 Codex 云端启动任务](#section-1)
-- [创建并发布环境](#section-3)
-- [自定义安装和启动过程](#section-4)
-- [重用和更新已保存的状态](#section-5)
-- [配置环境变量和网络密钥](#section-6)
-- [在 Enterprise 工作空间内共享环境](#section-8)
-- [智能体安全](#section-9)
-- [连接到服务](#section-10)
-- [专用网络连接（VPN）](#section-13)
-- [使用 OIDC 访问云资源](#section-15)
-- [运行和继续任务](#section-20)
-- [虚拟机规格](#section-24)
-- [当前限制](#section-25)
-- [排查环境配置和运行时访问问题](#section-26)
+- [在 Codex 云端启动任务](#section-18)
+- [创建并发布环境](#section-20)
+- [自定义安装和启动过程](#section-21)
+- [重用和更新已保存的状态](#section-22)
+- [配置环境变量和网络密钥](#section-23)
+- [在 Enterprise 工作空间内共享环境](#section-25)
+- [智能体安全](#section-26)
+- [连接到服务](#section-27)
+- [专用网络连接（VPN）](#section-30)
+- [使用 OIDC 访问云资源](#section-32)
+- [运行和继续任务](#section-37)
+- [虚拟机规格](#section-41)
+- [当前限制](#section-42)
+- [排查环境配置和运行时访问问题](#section-43)
 
 </details>
 
 Codex 云端在云端运行编码任务，即使您的计算机进入睡眠状态，任务也能继续运行。您可以在网页端、移动端或桌面应用中使用 Codex 云端编辑代码、运行命令并查看结果。
 
-每个云任务都在独立的工作空间中运行。如果默认环境可用，您无需选择代码仓库即可启动任务。要在多个任务中使用同一套配置，请选择[**创建环境**](cloud-environments.md#create-and-publish-an-environment)，选择任务所需的代码仓库、依赖项、工具和访问设置，然后发布环境。
+每个云任务都在独立的工作空间中运行。如果默认环境可用，您无需选择代码仓库即可启动任务。要在多个任务中使用同一套配置，请选择[**创建环境**](cloud-environments.md)，选择任务所需的代码仓库、依赖项、工具和访问设置，然后发布环境。
 
 如需了解基本信息，请参阅 [Codex 云端概览](../cloud.md)。
 
 **Codex 云端（旧版）** 仍支持代码审查以及与 Linear 和 GitHub 的集成。我们计划弃用旧版。如需为这些工作流创建和管理环境，请参阅[旧版指南](cloud-environment.md)。
 
-<a name="section-1"></a>
+<a name="section-18"></a>
 
 ## 在 Codex 云端启动任务
 
@@ -41,11 +41,11 @@ Codex 云端在云端运行编码任务，即使您的计算机进入睡眠状�
 - **不使用项目时**，您无需选择代码仓库即可启动任务。例如，可以让 Codex 使用示例数据编写并测试脚本。如果任务后续需要用到现有代码，请告诉 Codex 要克隆哪个代码仓库。
 - **从桌面应用中的项目启动任务时**，如果项目关联的代码仓库托管在 GitHub.com 上，并且您已连接 GitHub 账号，默认环境就可以自动使用这些代码仓库。这种自动配置方式不适用于 GitLab 代码仓库。
 
-向正在运行的任务添加代码仓库是一项独立操作，不依赖于项目的自动配置。您可以让 Codex 克隆环境有权访问的代码仓库，即使任务是在移动端启动的也可以。要通过代码仓库选择器检出 GitLab.com 上的代码仓库，请在网页端或桌面应用中[创建可重复使用的环境](cloud-environments.md#create-and-publish-an-environment)。
+向正在运行的任务添加代码仓库是一项独立操作，不依赖于项目的自动配置。您可以让 Codex 克隆环境有权访问的代码仓库，即使任务是在移动端启动的也可以。要通过代码仓库选择器检出 GitLab.com 上的代码仓库，请在网页端或桌面应用中[创建可重复使用的环境](cloud-environments.md)。
 
-如果要使用您已准备好的配置或他人与您共享的配置，请选择相应的已发布环境。在 Enterprise 工作空间中，请使用您有权访问的已发布环境。管理员可以[检查工作空间访问权限](../enterprise/admin-setup.md#step-5-configure-codex-cloud)。
+如果要使用您已准备好的配置或他人与您共享的配置，请选择相应的已发布环境。在 Enterprise 工作空间中，请使用您有权访问的已发布环境。管理员可以[检查工作空间访问权限](../enterprise/admin-setup.md)。
 
-<a name="section-2"></a>
+<a name="section-19"></a>
 
 ### 复用正在运行的任务的设置
 
@@ -57,9 +57,9 @@ Codex 云端在云端运行编码任务，即使您的计算机进入睡眠状�
 
 启动其他任务时，选择刚刚命名的环境。要继续处理原任务中的文件，请重新打开原来的聊天。
 
-要查看正在运行的任务可以使用哪些插件工具，请参阅[在现有 Codex 云端聊天中检查插件](../plugins.md#check-a-plugin-in-an-existing-codex-cloud-chat)。
+要查看正在运行的任务可以使用哪些插件工具，请参阅[在现有 Codex 云端聊天中检查插件](../plugins.md)。
 
-<a name="section-3"></a>
+<a name="section-20"></a>
 
 ## 创建并发布环境
 
@@ -82,7 +82,7 @@ Codex 云端在云端运行编码任务，即使您的计算机进入睡眠状�
 <a id="automatic-setup"></a>
 <a id="manual-setup"></a>
 
-<a name="section-4"></a>
+<a name="section-21"></a>
 
 ## 自定义安装和启动过程
 
@@ -93,15 +93,15 @@ Codex 可以将测试过的配置记录在以下两个字段中：
 - **安装脚本：** 用于安装依赖项和准备开发资源的命令。
 - **启动技能：** 用于启动服务并检查服务是否就绪的指令。
 
-如果可以使用[浏览器或计算机使用](../browser.md#use-the-cloud-browser-or-computer)功能，您可以让 Codex 在云端计算机上操作网站或应用。使用这两种工具都无需安装 Playwright。
+如果可以使用[浏览器或计算机使用](../browser.md)功能，您可以让 Codex 在云端计算机上操作网站或应用。使用这两种工具都无需安装 Playwright。
 
-如果需要重复执行浏览器测试，您也可以[运行 Playwright 测试](../browser.md#run-playwright-tests)。如果选择 Playwright，请安装 Playwright、配套的浏览器二进制文件、所需的系统依赖项以及应用自身的依赖项。
+如果需要重复执行浏览器测试，您也可以[运行 Playwright 测试](../browser.md)。如果选择 Playwright，请安装 Playwright、配套的浏览器二进制文件、所需的系统依赖项以及应用自身的依赖项。
 
 > Illustration: 云端环境配置对话，旁边是代码仓库、脚本、网络、密钥、变量、隐私和高级设置，以及“保存草稿”和“发布”按钮
 
 <a id="container-caching"></a>
 
-<a name="section-5"></a>
+<a name="section-22"></a>
 
 ## 重用和更新已保存的状态
 
@@ -119,7 +119,7 @@ Codex 可以将测试过的配置记录在以下两个字段中：
 <a id="prepare-access-to-dependencies-and-services"></a>
 <a id="environment-variables-and-secrets"></a>
 
-<a name="section-6"></a>
+<a name="section-23"></a>
 
 ## 配置环境变量和网络密钥
 
@@ -132,11 +132,11 @@ Codex 会识别缺少的配置，并请您提供它无法推断的值。在环�
 
 对于网络密钥，请设置**键**、**值**和**允许的域名**。网络密钥的键不能与任何直接传递的环境变量同名。在配置环境和运行任务期间，代理都会对符合条件的 443 端口 HTTPS 请求执行替换，原始凭据不会出现在本地进程或文件中。
 
-保存归环境所有的网络密钥时，其目标域名会加入受限互联网访问的允许列表。直接传递的环境变量和个人值不会添加目标域名。测试前，请检查[已保存的网络策略](cloud-environments.md#connect-to-services)。有关工作空间的要求，请参阅[智能体安全](cloud-environments.md#agent-security)。
+保存归环境所有的网络密钥时，其目标域名会加入受限互联网访问的允许列表。直接传递的环境变量和个人值不会添加目标域名。测试前，请检查[已保存的网络策略](cloud-environments.md)。有关工作空间的要求，请参阅[智能体安全](cloud-environments.md)。
 
 > Illustration: “管理密钥”对话框中显示了一个已遮蔽的软件包注册表令牌，归属为“环境”，允许的目标为 packages.example.com
 
-<a name="section-7"></a>
+<a name="section-24"></a>
 
 ### 提供个人值
 
@@ -158,7 +158,7 @@ Codex 会识别缺少的配置，并请您提供它无法推断的值。在环�
 
 <a id="share-an-environment-with-your-workspace"></a>
 
-<a name="section-8"></a>
+<a name="section-25"></a>
 
 ## 在 Enterprise 工作空间内共享环境
 
@@ -172,19 +172,19 @@ Codex 会识别缺少的配置，并请您提供它无法推断的值。在环�
 
 共享前，请检查准备好的文件以及归环境所有的凭据。云身份和 VPN 连接也可能让使用者共同访问某些服务。代码仓库的访问权限和可用的个人连接取决于运行任务的账号。
 
-**在云端使用 Codex** 权限决定谁可以访问任务。**管理工作空间环境**权限决定谁可以创建和编辑与工作空间共享的环境。请参阅[角色和工作空间权限](../enterprise/roles-and-workspace-permissions.md#review-codex-cloud-access-and-environment-administration)。
+**在云端使用 Codex** 权限决定谁可以访问任务。**管理工作空间环境**权限决定谁可以创建和编辑与工作空间共享的环境。请参阅[角色和工作空间权限](../enterprise/roles-and-workspace-permissions.md)。
 
-<a name="section-9"></a>
+<a name="section-26"></a>
 
 ## 智能体安全
 
-环境的[互联网访问设置](cloud-environments.md#connect-to-services)决定其虚拟机可以访问哪些公共互联网目标。VPN 设置独立生效，用于将该虚拟机连接到专用网络上的服务。
+环境的[互联网访问设置](cloud-environments.md)决定其虚拟机可以访问哪些公共互联网目标。VPN 设置独立生效，用于将该虚拟机连接到专用网络上的服务。
 
 在 Enterprise 工作空间中，管理员通过[智能体安全](../enterprise/agent-security.md)设置工作空间对智能体行为、托管执行环境的网络访问以及受支持工具的使用要求。这些要求与各环境保存的域名设置同时生效。有关全局策略以及 Codex 云端支持覆盖的设置，请参阅智能体安全文档。
 
 <a id="internet-access-and-network-proxy"></a>
 
-<a name="section-10"></a>
+<a name="section-27"></a>
 
 ## 连接到服务
 
@@ -193,14 +193,14 @@ Codex 会识别缺少的配置，并请您提供它无法推断的值。在环�
 1. 在环境配置中，前往**网络访问**。
 2. 选择允许访问的公共互联网范围。
    - 要允许完全访问，请开启**允许不受限制地访问互联网**。这会允许访问所有公共互联网目标，并禁用域名控制选项。
-   - 要限制访问，请关闭**允许不受限制地访问互联网**。根据需要开启**允许访问软件包管理器域名**，或在**其他允许的域名**下添加主机。您还可以[限制对 GitHub 代码仓库的访问](cloud-environments.md#limit-github-repository-access)。
+   - 要限制访问，请关闭**允许不受限制地访问互联网**。根据需要开启**允许访问软件包管理器域名**，或在**其他允许的域名**下添加主机。您还可以[限制对 GitHub 代码仓库的访问](cloud-environments.md)。
 3. 保存配置，并在配置环境期间测试服务。发布或重新发布环境，然后在新任务中验证访问是否正常。
 
-公共互联网访问和 [VPN 访问](cloud-environments.md#private-networking-vpn)彼此独立。您可以只使用其中一种，也可以同时使用两种。公共互联网设置适用于 Tailscale 之外的连接，即使 Tailscale 子网路由使用公共 IP 地址也是如此。限制公共互联网访问不会禁用已配置的 VPN。
+公共互联网访问和 [VPN 访问](cloud-environments.md)彼此独立。您可以只使用其中一种，也可以同时使用两种。公共互联网设置适用于 Tailscale 之外的连接，即使 Tailscale 子网路由使用公共 IP 地址也是如此。限制公共互联网访问不会禁用已配置的 VPN。
 
-有关工作空间的要求，请参阅[智能体安全](cloud-environments.md#agent-security)。允许访问某个目标不会自动提供凭据，也不会授予该服务中的权限。
+有关工作空间的要求，请参阅[智能体安全](cloud-environments.md)。允许访问某个目标不会自动提供凭据，也不会授予该服务中的权限。
 
-<a name="section-11"></a>
+<a name="section-28"></a>
 
 ### “软件包管理器”预设包含的域名
 
@@ -223,7 +223,7 @@ Codex 会识别缺少的配置，并请您提供它无法推断的值。在环�
 
 如果您通过公共互联网访问某项服务，并且在配置该服务的 IP 允许列表时需要帮助，请联系您的 OpenAI 客户团队。如果您没有专属客户团队，请联系 [OpenAI 支持团队](https://help.openai.com/en/articles/6614161-how-can-i-contact-support)。请保留该服务的身份验证和授权控制。
 
-<a name="section-12"></a>
+<a name="section-29"></a>
 
 ### 限制对 GitHub 代码仓库的访问
 
@@ -237,7 +237,7 @@ Codex 会识别缺少的配置，并请您提供它无法推断的值。在环�
 
 <a id="connect-to-private-services-with-tailscale"></a>
 
-<a name="section-13"></a>
+<a name="section-30"></a>
 
 ## 专用网络连接（VPN）
 
@@ -256,13 +256,13 @@ Codex 会识别缺少的配置，并请您提供它无法推断的值。在环�
 
 共享环境中的任务使用该环境配置的 VPN 身份。
 
-<a name="section-14"></a>
+<a name="section-31"></a>
 
 ### 连接到 TCP 服务
 
 使用 VPN 可以连接到数据库或 SSH 等 TCP 服务。TCP 目标必须使用通过 Tailscale 路由的 IPv4 地址。如果使用主机名，解析出的每个 IPv4 地址都必须经由这些路由访问。平台保护的地址仍会被阻止访问。
 
-TCP 客户端必须通过环境中地址为 `proxy:8088` 的 HTTP CONNECT 代理建立连接，可以直接连接代理，也可以使用本地转发工具。如果目标使用主机名，请保留主机名，让代理执行 DNS 解析。TCP 隧道不会拦截 TLS 或注入网络密钥。客户端必须提供服务凭据，并在适用时验证服务的 TLS 证书。需要[替换网络密钥](cloud-environments.md#configure-environment-variables-and-network-secrets)的请求必须使用已配置的 HTTPS 代理，并符合该密钥的允许域名规则。替换仅在 443 端口生效。
+TCP 客户端必须通过环境中地址为 `proxy:8088` 的 HTTP CONNECT 代理建立连接，可以直接连接代理，也可以使用本地转发工具。如果目标使用主机名，请保留主机名，让代理执行 DNS 解析。TCP 隧道不会拦截 TLS 或注入网络密钥。客户端必须提供服务凭据，并在适用时验证服务的 TLS 证书。需要[替换网络密钥](cloud-environments.md)的请求必须使用已配置的 HTTPS 代理，并符合该密钥的允许域名规则。替换仅在 443 端口生效。
 
 更改 VPN 配置后，请保存更改，然后发布或重新发布环境。要让正在运行的环境使用更新后的 VPN 配置，请替换这些环境。启动新任务并测试访问是否正常。从草稿中移除 VPN 不会撤销已有连接。要撤销访问权限，请替换或终止受影响的环境。
 
@@ -270,7 +270,7 @@ TCP 客户端必须通过环境中地址为 `proxy:8088` 的 HTTP CONNECT 代理
 <a id="configure-an-aws-role-connection"></a>
 <a id="attach-an-azure-connection"></a>
 
-<a name="section-15"></a>
+<a name="section-32"></a>
 
 ## 使用 OIDC 访问云资源
 
@@ -288,13 +288,13 @@ TCP 客户端必须通过环境中地址为 `proxy:8088` 的 HTTP CONNECT 代理
 
 <a id="oidc-compatibility"></a>
 
-<a name="section-16"></a>
+<a name="section-33"></a>
 
 ### 各提供商的 OIDC 兼容性
 
 兼容性取决于您使用的服务、操作和客户端。支持范围限于下表列出的操作和客户端。
 
-<a name="section-17"></a>
+<a name="section-34"></a>
 
 ### AWS
 
@@ -309,7 +309,7 @@ TCP 客户端必须通过环境中地址为 `proxy:8088` 的 HTTP CONNECT 代理
 | Amazon Bedrock | 支持 | Nova Micro 文本推理和流式输出。支持范围不包括其他模型。 |
 | 使用 IAM 登录 Amazon RDS 数据库 | 暂不支持 | PostgreSQL 和 MySQL 的 IAM 数据库身份验证。 |
 
-<a name="section-18"></a>
+<a name="section-35"></a>
 
 ### Google Cloud
 
@@ -322,7 +322,7 @@ TCP 客户端必须通过环境中地址为 `proxy:8088` 的 HTTP CONNECT 代理
 | IAM、Secret Manager 和 Cloud KMS | 支持 | 服务账号管理、密钥操作，以及 KMS 加密和签名。不包括服务账号密钥导出。 |
 | 使用 IAM 登录 Cloud SQL 数据库 | 暂不支持 | IAM 数据库身份验证。 |
 
-<a name="section-19"></a>
+<a name="section-36"></a>
 
 ### Azure
 
@@ -336,13 +336,13 @@ TCP 客户端必须通过环境中地址为 `proxy:8088` 的 HTTP CONNECT 代理
 <a id="how-codex-cloud-tasks-run"></a>
 <a id="how-codex-cloud-chats-run"></a>
 
-<a name="section-20"></a>
+<a name="section-37"></a>
 
 ## 运行和继续任务
 
 在聊天中描述您的目标。Codex 可以编辑文件、运行命令并检查结果。在提交更改或创建 pull request 前，请检查更改和测试结果。
 
-<a name="section-21"></a>
+<a name="section-38"></a>
 
 ### 在网页端或移动端继续任务
 
@@ -350,11 +350,11 @@ TCP 客户端必须通过环境中地址为 `proxy:8088` 的 HTTP CONNECT 代理
 
 重新打开同一个任务，即可在不同设备上继续该任务。每个新任务都在独立的工作空间中启动。即使您的计算机进入睡眠状态，Codex 云端任务也能继续运行。
 
-<a name="section-22"></a>
+<a name="section-39"></a>
 
 ### 预览应用或通过 SSH 连接
 
-可用控件取决于您的应用版本、工作空间和环境。要[观看 Codex 操作应用](../browser.md#use-the-cloud-browser-or-computer)，请打开**桌面**。如果 **HTTP 预览**可用，您可以在自己的浏览器中试用应用：
+可用控件取决于您的应用版本、工作空间和环境。要[观看 Codex 操作应用](../browser.md)，请打开**桌面**。如果 **HTTP 预览**可用，您可以在自己的浏览器中试用应用：
 
 1. 请 Codex 启动服务器并告诉您它使用的端口。
 2. 如果列表中没有该端口，请编辑任务的环境。在 **HTTP 预览**下添加端口，按 Enter 键，选择**应用**，然后选择**应用到此聊天**。
@@ -364,19 +364,19 @@ TCP 客户端必须通过环境中地址为 `proxy:8088` 的 HTTP CONNECT 代理
 
 <a id="start-work-from-a-team-conversation"></a>
 
-<a name="section-23"></a>
+<a name="section-40"></a>
 
 ### 从 Slack 或 Microsoft Teams 启动任务
 
 如果您的 Enterprise 工作空间已启用云端任务委派，您可以在 Slack 或 Microsoft Teams 中请 `@ChatGPT` 处理某个代码仓库中的工作。Codex 会根据对话上下文选择一个环境，该环境必须已与工作空间共享，并且运行任务的账号有权使用。您可以在提示词中指定首选环境或补充说明。
 
-对于 Slack，如果工作空间启用了 Codex 云端基于角色的访问控制，则必须同时向部署所用的服务账号和发起请求的用户授予 Codex 云端访问权限。有关管理员配置步骤，请参阅[为 Slack 启用 Codex 云端](../enterprise/chatgpt-slack-and-teams.md#enable-codex-cloud-for-slack)。
+对于 Slack，如果工作空间启用了 Codex 云端基于角色的访问控制，则必须同时向部署所用的服务账号和发起请求的用户授予 Codex 云端访问权限。有关管理员配置步骤，请参阅[为 Slack 启用 Codex 云端](../enterprise/chatgpt-slack-and-teams.md)。
 
 按提示完成连接和审批，然后在对话中查看结果。请使用同一个已连接的账号发送后续请求以继续任务。其他参与者发起的请求不会自动继续您的任务。
 
-有关工作空间配置，请参阅[在 Slack 和 Teams 中管理 ChatGPT](../enterprise/chatgpt-slack-and-teams.md#before-you-start)。有关如何在 Slack 中控制任务，请参阅[在 Slack 中使用 ChatGPT](../third-party/slack.md#review-approvals-and-results)。
+有关工作空间配置，请参阅[在 Slack 和 Teams 中管理 ChatGPT](../enterprise/chatgpt-slack-and-teams.md)。有关如何在 Slack 中控制任务，请参阅[在 Slack 中使用 ChatGPT](../third-party/slack.md)。
 
-<a name="section-24"></a>
+<a name="section-41"></a>
 
 ## 虚拟机规格
 
@@ -392,21 +392,21 @@ TCP 客户端必须通过环境中地址为 `proxy:8088` 的 HTTP CONNECT 代理
 
 Enterprise 客户可以使用更大规格的虚拟机，也可以自定义规格。请联系您的 OpenAI 客户团队，了解可用配置和价格。
 
-<a name="section-25"></a>
+<a name="section-42"></a>
 
 ## 当前限制
 
-只有部分云任务支持[浏览器和计算机使用](../browser.md#use-the-cloud-browser-or-computer)功能。能否打开**桌面**查看器也取决于应用版本和工作空间。
+只有部分云任务支持[浏览器和计算机使用](../browser.md)功能。能否打开**桌面**查看器也取决于应用版本和工作空间。
 
 云端环境不支持自行托管的 GitHub Enterprise Server。
 
 云任务可以使用存储在代码仓库中的技能。本地计算机上的个人技能不会同步到云端环境。
 
-<a name="section-26"></a>
+<a name="section-43"></a>
 
 ## 排查环境配置和运行时访问问题
 
-<a name="section-27"></a>
+<a name="section-44"></a>
 
 ### 环境配置失败或缺少必需的工具
 
@@ -417,20 +417,20 @@ Enterprise 客户可以使用更大规格的虚拟机，也可以自定义规格
 
 Codex 验证配置后，请发布或重新发布环境。
 
-<a name="section-28"></a>
+<a name="section-45"></a>
 
 ### 软件包下载或 HTTPS 请求失败
 
 请分别检查目标主机名和身份验证配置：
 
-1. 确认环境的[互联网访问设置](cloud-environments.md#connect-to-services)允许访问该主机。如果私有注册表位于 `packages.example.com`，请检查允许列表中是否包含这个确切的主机名。如果下载时还会用到 `downloads.example.com`，也需要允许访问该主机。
+1. 确认环境的[互联网访问设置](cloud-environments.md)允许访问该主机。如果私有注册表位于 `packages.example.com`，请检查允许列表中是否包含这个确切的主机名。如果下载时还会用到 `downloads.example.com`，也需要允许访问该主机。
 2. 检查软件包管理器或客户端配置的 URL 和凭据。允许访问域名不会授予服务的访问权限。
 3. 如果使用网络密钥进行身份验证，请确认其**允许的域名**包含目标域名，并确认请求通过 443 端口使用 HTTPS。
 4. 在 Enterprise 工作空间中，请管理员同时检查适用的[智能体安全](../enterprise/agent-security.md)要求和环境设置。
 
 保存所有配置更改，并在配置环境期间测试请求。发布或重新发布环境，然后在新任务中验证访问是否正常。
 
-<a name="section-29"></a>
+<a name="section-46"></a>
 
 ### 缺少必填值或无法使用该值
 
@@ -441,9 +441,9 @@ Codex 验证配置后，请发布或重新发布环境。
 
 如果使用个人值，请检查其**键**是否与环境请求的键匹配，并确认**适用于**的范围包含该环境。为特定环境设置的值优先于通用默认值。
 
-有关设置步骤，请参阅[环境变量和网络密钥](cloud-environments.md#configure-environment-variables-and-network-secrets)。
+有关设置步骤，请参阅[环境变量和网络密钥](cloud-environments.md)。
 
-<a name="section-30"></a>
+<a name="section-47"></a>
 
 ### VPN 已连接，但无法访问 HTTP 或 HTTPS 服务
 
@@ -451,9 +451,9 @@ Codex 验证配置后，请发布或重新发布环境。
 2. 对于 Tailscale 目标，请检查 VPN 的路由和访问规则。对于公共互联网目标，请检查环境允许的域名。
 3. 如果可以通过 IP 地址访问服务，但无法通过主机名访问，请检查 Tailscale DNS 设置。对于公司内部域名，请确认分流 DNS 指向正确的 DNS 服务器，并且可以通过您的 Tailscale 网络访问该服务器。使用服务的完全限定主机名，并确认它能解析为 IPv4 地址。
 
-有关连接配置，请参阅[专用网络连接](cloud-environments.md#private-networking-vpn)。
+有关连接配置，请参阅[专用网络连接](cloud-environments.md)。
 
-<a name="section-31"></a>
+<a name="section-48"></a>
 
 ### 任务无法使用某个环境或其更新
 

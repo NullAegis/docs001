@@ -16,7 +16,7 @@
 
 ChatGPT 语音由 GPT-Live 提供支持。您可以在桌面端的 ChatGPT 和 Codex 中通过语音讨论想法、协调任务。您可以直接开口启动任务、查看进度或调整方向，无需切回键盘输入。
 
-使用 ChatGPT Plus、Pro、Business、Edu 或 Enterprise 套餐的用户可以在 ChatGPT 桌面应用中使用 ChatGPT 语音。Enterprise 和 Edu 套餐先提供为期两周的抢先体验，之后默认开放这项功能。将手机与桌面主机配对后，您也可以通过 [iOS 版 Codex](../remote-connections.md#set-up-mobile-access) 使用 ChatGPT 语音。能否使用该功能还取决于推出进度和工作空间设置。请参阅[功能可用性](../pricing.md#feature-availability)。
+使用 ChatGPT Plus、Pro、Business、Edu 或 Enterprise 套餐的用户可以在 ChatGPT 桌面应用中使用 ChatGPT 语音。Enterprise 和 Edu 套餐先提供为期两周的抢先体验，之后默认开放这项功能。将手机与桌面主机配对后，您也可以通过 [iOS 版 Codex](../remote-connections.md) 使用 ChatGPT 语音。能否使用该功能还取决于推出进度和工作空间设置。请参阅[功能可用性](../pricing.md)。
 
 > Illustration: 交互式 ChatGPT 语音对话，带有麦克风和扬声器控件。
 
@@ -31,7 +31,7 @@ ChatGPT 语音由 GPT-Live 提供支持。您可以在桌面端的 ChatGPT 和 C
 
 已有 Codex 任务的语音功能正在逐步推出。功能开放后，即使任务最初是通过键盘输入消息启动的，您也可以在该任务中开始语音对话。ChatGPT 语音会根据任务中的对话，使用为该任务选定的模型执行您的请求。您可以讨论进度或调整方向，无需另建任务。
 
-如果已有任务中没有**开始语音聊天**选项，请更新桌面应用和运行该任务的 Codex 主机。能否使用该功能还取决于您的账户和工作空间。您仍可以在支持语音聊天的地方开始新的语音聊天，或使用[语音听写](../prompting.md#use-voice-dictation)输入提示词。要继续之前的语音聊天，请打开该聊天并选择**开始语音聊天**。
+如果已有任务中没有**开始语音聊天**选项，请更新桌面应用和运行该任务的 Codex 主机。能否使用该功能还取决于您的账户和工作空间。您仍可以在支持语音聊天的地方开始新的语音聊天，或使用[语音听写](../prompting.md)输入提示词。要继续之前的语音聊天，请打开该聊天并选择**开始语音聊天**。
 
 您可以在**设置 > 语音 > 语音聊天快捷键**中设置快捷键。
 
@@ -61,7 +61,7 @@ ChatGPT 语音由 GPT-Live 提供支持。您可以在桌面端的 ChatGPT 和 C
 
 ## 让 ChatGPT 看看您看到的内容
 
-在 macOS 上，先开启**屏幕上下文**（位于**设置 > 语音**），然后说：“看看这个。”ChatGPT 可以截取最前方窗口的[应用窗口快照](../appshots.md#permissions-and-safety)，并将其用作上下文。您的组织可以停用此功能。
+在 macOS 上，先开启**屏幕上下文**（位于**设置 > 语音**），然后说：“看看这个。”ChatGPT 可以截取最前方窗口的[应用窗口快照](../appshots.md)，并将其用作上下文。您的组织可以停用此功能。
 
 应用窗口快照可能包含窗口图像和可通过辅助功能读取的文本，包括可见滚动区域以外的内容。macOS 可能会请求**屏幕与系统音频录制**和**辅助功能**权限。请避免共享含有敏感信息的窗口，也请留意可见滚动区域以外的文本是否包含敏感信息。
 
@@ -69,7 +69,7 @@ ChatGPT 语音由 GPT-Live 提供支持。您可以在桌面端的 ChatGPT 和 C
 
 ## ChatGPT 语音和语音听写
 
-您可以使用 ChatGPT 语音与 ChatGPT 实时对话。如果您只想在发送提示词之前将语音转换为文本，请使用[语音听写](../prompting.md#use-voice-dictation)。
+您可以使用 ChatGPT 语音与 ChatGPT 实时对话。如果您只想在发送提示词之前将语音转换为文本，请使用[语音听写](../prompting.md)。
 
 <a name="section-6"></a>
 

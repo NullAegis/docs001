@@ -5,15 +5,15 @@
 <details>
 <summary>本章目录</summary>
 
-- [概述](#section-1)
-- [在现有的 Codex 云端聊天中检查插件是否可用](#section-3)
-- [使用和安装插件](#section-4)
-- [构建自己的插件](#section-16)
-- [插件指南](#section-17)
+- [概述](#section-6)
+- [在现有的 Codex 云端聊天中检查插件是否可用](#section-8)
+- [使用和安装插件](#section-9)
+- [构建自己的插件](#section-21)
+- [插件指南](#section-22)
 
 </details>
 
-<a name="section-1"></a>
+<a name="section-6"></a>
 
 ## 概述
 
@@ -47,7 +47,7 @@ ChatGPT 网页版、桌面版和移动版均支持插件，ChatGPT 桌面应用�
 
 <a id="plugin-directory-in-the-ide-extension"></a>
 
-<a name="section-2"></a>
+<a name="section-7"></a>
 
 ### 在支持插件的界面中使用插件
 
@@ -59,7 +59,7 @@ IDE 扩展程序不支持插件。要浏览和安装适用于 Codex 的插件，
 - 安装 Gmail 插件，在 Gmail 中处理邮件。
 - 安装 Google 云端硬盘插件，在云端硬盘、文档、表格和幻灯片之间协同处理任务。
 - 安装 Slack 插件，总结频道内容或起草回复。
-- 在桌面应用中使用 Capture，[直观演示代码的运行效果](code-review.md#app-show-a-visual-change-with-capture)。
+- 在桌面应用中使用 Capture，[直观演示代码的运行效果](code-review.md)。
 - 使用 SVG 与 3D 设计插件[创建可编辑的 SVG 图形和 3D 场景](https://learn.chatgpt.com/zh-Hans/guides/svg-3d-design)。
 
 一个插件可以包含以下一个或多个部分：
@@ -67,13 +67,13 @@ IDE 扩展程序不支持插件。要浏览和安装适用于 Codex 的插件，
 - **技能**：针对特定类型任务的可复用指令。ChatGPT 和 Codex 可以按需加载技能，以便按正确的步骤执行任务，并使用合适的参考资料或辅助脚本。
 - **MCP 服务器**：将 ChatGPT 和 Codex 连接到 GitHub、Slack 或 Google 云端硬盘等系统中的工具和信息的服务。MCP 服务器定义工具、强制执行身份验证、返回结构化数据，并在外部系统中执行操作。它们还可以提供自定义界面。
 - **浏览器扩展程序**：为插件的工作流提供所需的浏览器功能。
-- **钩子**：在 Codex 运行时生命周期的指定节点执行的命令。由云端协调的 ChatGPT 任务不支持插件钩子。启用同步后，工作模式仅支持由管理员定义并在“智能体安全”中配置的 MCP 钩子，详见[工作模式对话同步兼容性](enterprise/cloud-local-access.md#check-compatibility-and-data-requirements)。钩子脚本必须在执行环境中可用。在网页版中安装插件不会部署这些脚本。企业管理员可以通过移动设备管理（MDM）部署所需脚本。请在运行插件钩子前审查钩子，并确认其可信。有关配置方法和托管钩子策略，请参阅[钩子](hooks.md)。
+- **钩子**：在 Codex 运行时生命周期的指定节点执行的命令。由云端协调的 ChatGPT 任务不支持插件钩子。启用同步后，工作模式仅支持由管理员定义并在“智能体安全”中配置的 MCP 钩子，详见[工作模式对话同步兼容性](enterprise/cloud-local-access.md)。钩子脚本必须在执行环境中可用。在网页版中安装插件不会部署这些脚本。企业管理员可以通过移动设备管理（MDM）部署所需脚本。请在运行插件钩子前审查钩子，并确认其可信。有关配置方法和托管钩子策略，请参阅[钩子](hooks.md)。
 
 您可以通过市场发布插件，与他人共享，例如发布到项目或团队的代码仓库市场。有关市场配置、插件打包和分发的说明，请参阅[构建插件](https://developers.openai.com/zh-Hans/plugins/build/plugins)。
 
 如果您正在开发集成，请先参阅[构建 MCP 服务器](https://developers.openai.com/zh-Hans/plugins/build/mcp-server)。如果插件需要自定义界面，请参阅[可选界面开发指南](https://developers.openai.com/zh-Hans/plugins/build/chatgpt-ui)。
 
-<a name="section-3"></a>
+<a name="section-8"></a>
 
 ## 在现有的 Codex 云端聊天中检查插件是否可用
 
@@ -94,9 +94,9 @@ IDE 扩展程序不支持插件。要浏览和安装适用于 Codex 的插件，
 - 如果插件出现在**已安装**一栏，请检查它是否已启用。
 - 如果您的工作空间阻止使用该插件或执行该操作，请让管理员检查[插件控制设置](enterprise/apps-and-connectors.md)。
 - 即使 Codex 列出了该工具，也请确认所连接的账户有权执行该任务。
-- 如果工具在云端运行，请检查[云端环境的权限](enterprise/apps-and-connectors.md#review-permissions-for-the-computer-or-cloud-environment)。
+- 如果工具在云端运行，请检查[云端环境的权限](enterprise/apps-and-connectors.md)。
 
-<a name="section-4"></a>
+<a name="section-9"></a>
 
 ## 使用和安装插件
 
@@ -104,7 +104,7 @@ IDE 扩展程序不支持插件。要浏览和安装适用于 Codex 的插件，
 
 **app,web**
 
-<a name="section-5"></a>
+<a name="section-10"></a>
 
 ### 通用插件目录
 
@@ -122,7 +122,7 @@ ChatGPT 和 Codex 共用同一个公开插件目录。在 ChatGPT 网页版或�
 
 工作空间管理员可以为团队导入并同步 GitHub 市场。有关配置和访问要求，请参阅[从 GitHub 导入并同步插件](enterprise/plugin-management.md)。
 
-<a name="section-6"></a>
+<a name="section-11"></a>
 
 ### 安装和使用插件
 
@@ -133,7 +133,7 @@ ChatGPT 和 Codex 共用同一个公开插件目录。在 ChatGPT 网页版或�
 3. 如果插件需要连接 MCP 服务器，请按提示连接。有些插件会在安装时要求您进行身份验证，另一些则会在首次使用时要求验证。
 4. 安装后，开始新聊天，让 ChatGPT 或 Codex 使用该插件。
 
-<a name="section-7"></a>
+<a name="section-12"></a>
 
 ### 使用 ChatGPT 登录并连接支持此功能的合作伙伴服务
 
@@ -145,7 +145,7 @@ ChatGPT 和 Codex 共用同一个公开插件目录。在 ChatGPT 网页版或�
 
 **app,web**
 
-<a name="section-8"></a>
+<a name="section-13"></a>
 
 #### 直接描述任务
 
@@ -153,7 +153,7 @@ ChatGPT 和 Codex 共用同一个公开插件目录。在 ChatGPT 网页版或�
 
 如果您希望 ChatGPT 自行从已安装的工具中选择适合任务的工具，可以使用这种方式。
 
-<a name="section-9"></a>
+<a name="section-14"></a>
 
 #### 选择特定插件
 
@@ -163,15 +163,15 @@ ChatGPT 和 Codex 共用同一个公开插件目录。在 ChatGPT 网页版或�
 
 <a id="bring-your-own-plugins-in-sites"></a>
 
-<a name="section-10"></a>
+<a name="section-15"></a>
 
 ### 在站点中使用插件
 
-您可以在站点中使用插件，让构建的站点使用每位访客自己连接的账户及其权限。有关配置和访客访问要求，请参阅[通过插件将用户数据引入您的站点](sites/data-and-connections.md#bring-user-data-to-your-site-with-plugins)。
+您可以在站点中使用插件，让构建的站点使用每位访客自己连接的账户及其权限。有关配置和访客访问要求，请参阅[通过插件将用户数据引入您的站点](sites/data-and-connections.md)。
 
 **app**
 
-<a name="section-11"></a>
+<a name="section-16"></a>
 
 ### 在 Codex 中使用 Apple 信息
 
@@ -200,7 +200,7 @@ Apple 信息在您的 Mac 上运行。您无法直接在 ChatGPT 网页版或移
 
 <a id="plugin-directory-in-codex-cli"></a>
 
-<a name="section-12"></a>
+<a name="section-17"></a>
 
 ### Codex CLI 中的插件浏览器
 
@@ -217,13 +217,13 @@ CLI 插件浏览器按市场对插件分组。您可以通过市场选项卡切�
 
 **app,cli**
 
-<a name="section-13"></a>
+<a name="section-18"></a>
 
 ### 使用 API 密钥时可用的插件
 
 如果您[使用 OpenAI API 密钥登录 Codex](auth.md#sign-in-with-an-api-key)，就可以在 Codex CLI 和 ChatGPT 桌面应用中的 Codex 里浏览、安装和管理由 OpenAI 精选且支持此登录方式的插件。有些插件的连接流程需要用到此登录方式不支持的 OAuth 功能，因此无法通过 API 密钥身份验证使用这些插件。您可以在[平台用量页面](https://platform.openai.com/usage)查看插件用量。
 
-<a name="section-14"></a>
+<a name="section-19"></a>
 
 ### 权限和数据共享的运作方式
 
@@ -239,7 +239,7 @@ CLI 插件浏览器按市场对插件分组。您可以通过市场选项卡切�
 - 如果插件包含 MCP 服务器，您可能需要先完成额外配置或身份验证才能使用这些服务器。
 - 当 ChatGPT 通过 MCP 服务器发送数据时，适用相应服务的条款和隐私政策。
 
-<a name="section-15"></a>
+<a name="section-20"></a>
 
 ### 移除插件
 
@@ -247,7 +247,7 @@ CLI 插件浏览器按市场对插件分组。您可以通过市场选项卡切�
 
 卸载插件会从相应的 ChatGPT 或 Codex 环境中移除插件包。单独连接的 MCP 服务器集成仍会在 ChatGPT 中保持连接，直到您在 ChatGPT 中断开连接。
 
-<a name="section-16"></a>
+<a name="section-21"></a>
 
 ## 构建自己的插件
 
@@ -259,7 +259,7 @@ CLI 插件浏览器按市场对插件分组。您可以通过市场选项卡切�
 
 当您的插件准备好接受审核时，请参阅[提交插件](https://developers.openai.com/zh-Hans/plugins/deploy/submission)，了解 OpenAI 平台的提交流程、所需权限、审核材料、MCP 检查和测试用例要求。
 
-<a name="section-17"></a>
+<a name="section-22"></a>
 
 ## 插件指南
 

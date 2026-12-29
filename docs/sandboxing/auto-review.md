@@ -28,11 +28,11 @@
 
 在桌面应用中，打开编辑器下方的权限控件，查看当前聊天的权限模式。选择**代我审批**以使用自动审查，或选择**请求审批**以自行审查请求。采用标准工作空间设置时，这两种模式使用相同的沙盒。
 
-如果找不到**代我审批**，请按照[权限故障排查步骤](../reference/troubleshooting.md#approve-for-me-is-missing-or-disabled)进行排查。
+如果找不到**代我审批**，请按照[权限故障排查步骤](../reference/troubleshooting.md)进行排查。
 
 如果看到**是否允许 Codex 审批请求？**，请选择 **Yes, allow** 以使用自动审查，或选择**取消**以继续自行审查请求。
 
-工作空间管理员可以[设置默认选项、指定必须使用的审查方，或自定义审查方的规则](../enterprise/managed-configuration.md#configure-auto-review-policy)。
+工作空间管理员可以[设置默认选项、指定必须使用的审查方，或自定义审查方的规则](../enterprise/managed-configuration.md)。
 
 除非您的配置或托管策略指定了其他审查方，否则 CLI 会要求您自行审查请求。要使用自动审查，请设置 `approvals_reviewer = "auto_review"`，并选用符合条件的交互式审批策略，例如 `approval_policy = "on-request"`。细粒度审批策略也可以发送其允许的类别的请求。如果设置了 `approval_policy = "never"`，Codex 就不会向审查智能体发送交互式审批请求。
 
@@ -69,7 +69,7 @@
 - 削弱整个系统的安全防护，或让防护措施一直处于停用状态。
 - 进行可能造成不可逆损害的破坏性更改。
 
-有关默认规则及其自定义方法，请参阅[配置](auto-review.md#configuration)。
+有关默认规则及其自定义方法，请参阅[配置](auto-review.md)。
 
 <a name="section-5"></a>
 
@@ -99,7 +99,7 @@
 
 托管的 `guardian_policy_config` 优先于本地的 `[auto_review].policy`。Codex 会忽略空白的策略值。
 
-有关如何为整个组织进行设置，请参阅[配置自动审查策略](../enterprise/managed-configuration.md#configure-auto-review-policy)。
+有关如何为整个组织进行设置，请参阅[配置自动审查策略](../enterprise/managed-configuration.md)。
 
 <a name="section-8"></a>
 
@@ -107,7 +107,7 @@
 
 在 ChatGPT 桌面应用中选择 Daybreak 专用安全模型时，如果您的账号可以使用**代我审批**模式，且组织策略允许，权限控件就会自动切换到该模式。通过桌面应用的 `/model` 命令选择模型时也是如此。如果该模式不可用，当前权限模式将保持不变。无论选择哪个模型，都必须遵守组织的托管要求。
 
-为专用安全模型启用**完全访问权限**之前，ChatGPT 桌面应用会针对该模型显示危险操作警告。警告会建议您改用**代我审批**，并提供[审查策略配置](auto-review.md#configuration)链接。这条警告不会恢复沙盒边界，也不会覆盖组织策略。
+为专用安全模型启用**完全访问权限**之前，ChatGPT 桌面应用会针对该模型显示危险操作警告。警告会建议您改用**代我审批**，并提供[审查策略配置](auto-review.md)链接。这条警告不会恢复沙盒边界，也不会覆盖组织策略。
 
 对于已获授权的安全工作，请结合使用自动审查、书面界定的项目范围，以及遵循最小权限原则的[权限配置文件](../permissions.md)。请使用获准的实验环境目标，记录获准执行的操作及项目起止时间。除非明确获得授权，否则生产系统、无关主机、凭据和持久性更改均不在项目范围内。
 
@@ -147,7 +147,7 @@ default_permissions = ":workspace"
 
 如果日常任务反复需要审批，请检查这些任务使用了哪些文件和命令。只调整完成这些任务所需的访问权限。
 
-- 添加范围尽可能小的 [`writable_roots`](../config-file/config-advanced.md#approval-policies-and-sandbox-modes)，涵盖临时工作目录或您明确需要使用的相邻代码仓库。
+- 添加范围尽可能小的 [`writable_roots`](../config-file/config-advanced.md)，涵盖临时工作目录或您明确需要使用的相邻代码仓库。
 - 添加范围明确的[前缀规则](../agent-configuration/rules.md)。优先使用 `["cargo", "test"]` 或 `["pnpm", "run", "lint"]` 这类精确的命令前缀，避免使用 `["python"]` 或 `["curl"]` 这类宽泛的匹配模式。过于宽泛的规则往往会让自动审查所要守护的边界失效。对于网络安全模型，CLI 会忽略 `allow` 前缀规则，但仍会执行 `prompt` 和 `forbidden` 规则。
 
 自动审查的会话记录默认保存在 `~/.codex/sessions` 中。更改策略或权限之前，您可以让 Codex 分析其中的历史请求。

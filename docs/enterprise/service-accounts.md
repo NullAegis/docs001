@@ -5,15 +5,15 @@
 <details>
 <summary>本章目录</summary>
 
-- [创建并设置服务账号](#section-1)
-- [连接插件](#section-4)
-- [创建访问令牌](#section-5)
-- [分配角色和群组](#section-6)
-- [无需登录即可运行 Codex](#section-7)
-- [使用 SCIM 预配服务账号](#section-8)
-- [使用管理 API 管理服务账号](#section-9)
-- [保护和管理服务账号](#section-12)
-- [相关文档](#section-13)
+- [创建并设置服务账号](#section-12)
+- [连接插件](#section-15)
+- [创建访问令牌](#section-16)
+- [分配角色和群组](#section-17)
+- [无需登录即可运行 Codex](#section-18)
+- [使用 SCIM 预配服务账号](#section-19)
+- [使用管理 API 管理服务账号](#section-20)
+- [保护和管理服务账号](#section-23)
+- [相关文档](#section-24)
 
 </details>
 
@@ -23,15 +23,17 @@
 
 只有按量付费方案支持服务账号。 
 
-服务账号代表工作空间中的非个人身份。[个人访问令牌](access-tokens.md)代表创建该令牌的工作空间成员。API 平台的项目服务账号和 API 密钥使用独立的项目访问权限和计费机制。
+服务账号代表工作空间中的非个人身份。[个人访问令牌](access-tokens.md) 代表创建该令牌的工作空间成员。API 平台的项目服务账号和 API 密钥使用独立的项目访问权限和计费机制。
 
-<a name="section-1"></a>
+<a name="创建并设置服务账号"></a>
+
+<a name="section-12"></a>
 
 ## 创建并设置服务账号
 
 以下交互式演示以 GitHub 为例，展示如何创建账号、配置插件、创建令牌，以及分配群组和角色。
 
-<a name="section-2"></a>
+<a name="section-13"></a>
 
 ### Interactive walkthrough
 
@@ -39,7 +41,7 @@ Select the plus button, name your service account, and select Create.
 
 Codex 企业版
 
-<a name="section-3"></a>
+<a name="section-14"></a>
 
 ### Service accounts
 
@@ -53,11 +55,13 @@ Create workspace-owned accounts for automated workflows that need their own acce
 
 1/1
 
-1. 在工作空间设置中打开[服务账号](https://chatgpt.com/admin/service-accounts)。 
+1. 在工作空间设置中打开[服务账号](https://chatgpt.com/admin/service-accounts) 。 
 1. 选择加号（+）按钮，然后输入能说明账号用途的名称，例如 `release-automation`。 
 1. 选择创建。 
 
-<a name="section-4"></a>
+<a name="连接插件"></a>
+
+<a name="section-15"></a>
 
 ## 连接插件
 
@@ -68,7 +72,9 @@ Create workspace-owned accounts for automated workflows that need their own acce
 
 具有配置或管理者角色的人员可以设置插件。具有用户角色的人员没有此权限。
 
-<a name="section-5"></a>
+<a name="创建访问令牌"></a>
+
+<a name="section-16"></a>
 
 ## 创建访问令牌
 
@@ -80,7 +86,9 @@ Create workspace-owned accounts for automated workflows that need their own acce
 
 完整令牌只显示一次。可选的有效期由工作空间策略决定。
 
-<a name="section-6"></a>
+<a name="分配角色和群组"></a>
+
+<a name="section-17"></a>
 
 ## 分配角色和群组
 
@@ -98,9 +106,11 @@ Create workspace-owned accounts for automated workflows that need their own acce
 
 具有配置或管理者角色的人员可以启用或停用账号。只有工作空间所有者和管理员可以创建、删除或共享账号。操作人员使用自己的 ChatGPT 账号登录后管理共享账号。
 
-有关工作空间权限的更多信息，请参阅[角色和工作空间权限](roles-and-workspace-permissions.md)。
+有关工作空间权限的更多信息，请参阅[角色和工作空间权限](roles-and-workspace-permissions.md) 。
 
-<a name="section-7"></a>
+<a name="无需登录即可运行-codex"></a>
+
+<a name="section-18"></a>
 
 ## 无需登录即可运行 Codex
 
@@ -122,7 +132,9 @@ codex exec "Summarize the changes in the current branch."
 
 这样会将凭据保存在本地。在共享或临时运行器上，请使用 `CODEX_ACCESS_TOKEN`，不要保存登录凭据。
 
-<a name="section-8"></a>
+<a name="使用-scim-预配服务账号"></a>
+
+<a name="section-19"></a>
 
 ## 使用 SCIM 预配服务账号
 
@@ -138,17 +150,21 @@ codex exec "Summarize the changes in the current branch."
 }
 ````
 
-将该身份分配到工作空间和所需群组，然后执行同步。身份提供商负责管理账号名称、群组成员资格和账号生命周期。您无法在 ChatGPT 中重命名或删除由 SCIM 管理的账号。请参阅[群组和预配](groups-and-provisioning.md)。
+将该身份分配到工作空间和所需群组，然后执行同步。身份提供商负责管理账号名称、群组成员资格和账号生命周期。您无法在 ChatGPT 中重命名或删除由 SCIM 管理的账号。请参阅[群组和预配](groups-and-provisioning.md) 。
 
-<a name="section-9"></a>
+<a name="使用管理-api-管理服务账号"></a>
+
+<a name="section-20"></a>
 
 ## 使用管理 API 管理服务账号
 
 如果您的工作空间有权使用 ChatGPT 管理 API，您可以使用该 API 的密钥管理账号、令牌和共享权限。读取操作需要 `chatgpt.enterprise.service_account.read` 权限，更改操作需要 `chatgpt.enterprise.service_account.write` 权限。服务账号令牌不能用于管理 API 请求的身份验证。
 
-请查阅[管理 API 参考文档](https://chatgpt.com/public/admin/api-reference)，了解可用操作和当前的请求路径。
+请查阅[管理 API 参考文档](https://chatgpt.com/public/admin/api-reference) ，了解可用操作和当前的请求路径。
 
-<a name="section-10"></a>
+<a name="账号"></a>
+
+<a name="section-21"></a>
 
 ### 账号
 
@@ -162,7 +178,9 @@ codex exec "Summarize the changes in the current branch."
 
 使用 `POST /v1/manage/workspaces/{workspace_id}/service-accounts` 创建账号。更新账号时只能更改 `enabled`。
 
-<a name="section-11"></a>
+<a name="令牌"></a>
+
+<a name="section-22"></a>
 
 ### 令牌
 
@@ -186,7 +204,9 @@ codex exec "Summarize the changes in the current branch."
 
 管理 API 还可以列出、添加、更新和移除共享账号的访问权限。角色值为 `manager`、`configurer` 和 `user`。其中，`configurer` 在 ChatGPT 中显示为配置。
 
-<a name="section-12"></a>
+<a name="保护和管理服务账号"></a>
+
+<a name="section-23"></a>
 
 ## 保护和管理服务账号
 
@@ -198,18 +218,20 @@ codex exec "Summarize the changes in the current branch."
 - 立即撤销已泄露的令牌，并调查账号的近期活动。 
 - 在工作空间中或通过管理 API 停用或删除不再使用的账号。这两种操作都会撤销该账号所有仍然有效的令牌。停用的账号可以重新启用并使用新令牌。删除操作无法撤销。 
 
-运行记录归属于服务账号。您还可以通过工作空间中可用的分析数据和审计记录，确定谁创建了令牌或更改了账号设置。请查阅[管理 API 参考文档](https://chatgpt.com/public/admin/api-reference)，确认涵盖哪些事件。
+运行记录归属于服务账号。您还可以通过工作空间中可用的分析数据和审计记录，确定谁创建了令牌或更改了账号设置。请查阅[管理 API 参考文档](https://chatgpt.com/public/admin/api-reference) ，确认涵盖哪些事件。
 
-<a name="section-13"></a>
+<a name="相关文档"></a>
+
+<a name="section-24"></a>
 
 ## 相关文档
 
-- [身份验证](../auth.md) 
-- [个人访问令牌](access-tokens.md) 
-- [角色和工作空间权限](roles-and-workspace-permissions.md) 
-- [群组和预配](groups-and-provisioning.md) 
-- [治理](governance.md) 
-- [合规 API 和审计事件](compliance-api.md) 
+- [身份验证](../auth.md)  
+- [个人访问令牌](access-tokens.md)  
+- [角色和工作空间权限](roles-and-workspace-permissions.md)  
+- [群组和预配](groups-and-provisioning.md)  
+- [治理](governance.md)  
+- [合规 API 和审计事件](compliance-api.md)  
 - [非交互模式](../non-interactive-mode.md)
 
 ---

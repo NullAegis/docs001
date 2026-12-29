@@ -5,22 +5,22 @@
 <details>
 <summary>本章目录</summary>
 
-- [Keyboard shortcuts](#section-1)
-- [Search past chats and find in a chat](#section-5)
-- [Deep links](#section-6)
-- [See also](#section-18)
+- [Keyboard shortcuts](#section-4)
+- [Search past chats and find in a chat](#section-8)
+- [Deep links](#section-9)
+- [See also](#section-21)
 
 </details>
 
 Use these commands and keyboard shortcuts to navigate the app.
 
-<a name="section-1"></a>
+<a name="section-4"></a>
 
 ## Keyboard shortcuts
 
 Choose your platform to see its default shortcuts. Some shortcuts appear only when the corresponding feature or view is available.
 
-<a name="section-2"></a>
+<a name="section-5"></a>
 
 ### macOS
 
@@ -102,7 +102,7 @@ Choose your platform to see its default shortcuts. Some shortcuts appear only wh
 | Copy working directory (Codex only) | **⌘+⇧+C** |
 | Take an Appshot (press both keys simultaneously) | **⌘+⌘** |
 
-<a name="section-3"></a>
+<a name="section-6"></a>
 
 ### Windows
 
@@ -182,7 +182,7 @@ Choose your platform to see its default shortcuts. Some shortcuts appear only wh
 | Copy chat deep link | **Ctrl+Alt+L** |
 | Copy working directory (Codex only) | **Ctrl+Shift+C** |
 
-<a name="section-4"></a>
+<a name="section-7"></a>
 
 ### Linux
 
@@ -268,11 +268,11 @@ and press the shortcut you want to find. Appshots use a separate global shortcut
 under **Settings > Appshots**.
 
 On Linux, experimental native Wayland can affect shortcut support. See the
-[Linux desktop app guide](../linux/linux-app.md#wayland-support).
+[Linux desktop app guide](../linux/linux-app.md).
 
 <a id="search-past-tasks-and-find-in-a-task"></a>
 
-<a name="section-5"></a>
+<a name="section-8"></a>
 
 ## Search past chats and find in a chat
 
@@ -287,7 +287,7 @@ search across other chats.
 
 For actions that start with `/`, see [Slash commands](https://learn.chatgpt.com/docs/reference/slash-commands).
 
-<a name="section-6"></a>
+<a name="section-9"></a>
 
 ## Deep links
 
@@ -295,7 +295,7 @@ The ChatGPT desktop app keeps the `codex://` URL scheme for compatibility, so
 links can open specific parts of the app directly. Encode query string values
 before adding them to a URL.
 
-<a name="section-7"></a>
+<a name="section-10"></a>
 
 ### Supported links
 
@@ -318,7 +318,7 @@ Use these canonical forms when you create links. The sections below list the ful
 
 <a id="tasks"></a>
 
-<a name="section-8"></a>
+<a name="section-11"></a>
 
 ### Chats
 
@@ -343,7 +343,7 @@ Example: [Show me some fun stats about how I've been using Codex](codex://thread
 
 <a id="start-a-task-with-a-plugin"></a>
 
-<a name="section-9"></a>
+<a name="section-12"></a>
 
 #### Start a chat with a plugin
 
@@ -369,7 +369,7 @@ After setup, the user can select **Continue** to resume the same chat. Workspace
 settings can limit which plugins a user can install. For plugin installation
 and permission details, see [Plugins](../plugins.md).
 
-<a name="section-10"></a>
+<a name="section-13"></a>
 
 ### Settings
 
@@ -392,7 +392,7 @@ opens SSH connection settings and shows an error.
 
 Unsupported `codex://settings/...` paths open the main Settings page.
 
-<a name="section-11"></a>
+<a name="section-14"></a>
 
 ### Skills
 
@@ -402,7 +402,7 @@ Use these links when you need to open Skills.
 | ---------------- | ------- |
 | `codex://skills` | Skills. |
 
-<a name="section-12"></a>
+<a name="section-15"></a>
 
 ### Scheduled
 
@@ -412,13 +412,13 @@ Use these links when you need to open **Scheduled**.
 | --------------------- | ------------------------------------ |
 | `codex://automations` | Scheduled with the create flow open. |
 
-<a name="section-13"></a>
+<a name="section-16"></a>
 
 ### Plugins
 
 Plugin links use different forms depending on whether you are installing from a marketplace, opening a plugin, or working from a local `marketplace.json`. For plugin basics, see [Plugins](../plugins.md). For local or repo marketplace setup, see [Build plugins](https://developers.openai.com/plugins/build/plugins#build-your-own-curated-plugin-list).
 
-<a name="section-14"></a>
+<a name="section-17"></a>
 
 #### Plugin install
 
@@ -434,7 +434,7 @@ Use this form to open the install flow for a plugin from a marketplace that Code
 
 The install link accepts only the `marketplace` query parameter. If Codex can't find the requested marketplace or plugin, it opens the Plugins page instead.
 
-<a name="section-15"></a>
+<a name="section-18"></a>
 
 #### Plugin detail
 
@@ -453,7 +453,7 @@ Codex-generated plugin links can also include these query parameters. Omit both 
 
 Example: [Open the OpenAI Developers plugin](codex://plugins/openai-developers@openai-curated)
 
-<a name="section-16"></a>
+<a name="section-19"></a>
 
 #### Local plugin
 
@@ -468,7 +468,7 @@ For local or repo marketplace setup, see [Build plugins](https://developers.open
 | `marketplacePath=<absolute-marketplace-path>` | Yes      | Absolute path to the local `marketplace.json`, for example `/Users/alex/.agents/plugins/marketplace.json`. |
 | `mode=share`                                  | No       | Opens the share flow for that local plugin.                                                                |
 
-<a name="section-17"></a>
+<a name="section-20"></a>
 
 ### Pets
 
@@ -489,7 +489,7 @@ The install link accepts only these query parameters. Invalid names, non-HTTPS
 image URLs, unsupported sprite versions, or extra path segments cause the link
 to do nothing.
 
-<a name="section-18"></a>
+<a name="section-21"></a>
 
 ## See also
 

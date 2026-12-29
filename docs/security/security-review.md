@@ -5,12 +5,12 @@
 <details>
 <summary>本章目录</summary>
 
-- [开始之前](#section-1)
-- [在 Daybreak 中启用 PR 审查](#section-2)
-- [配置 Codex Security 审查](#section-3)
-- [添加威胁模型上下文](#section-4)
-- [设置报告阈值](#section-5)
-- [请求 Codex Security 审查](#section-6)
+- [开始之前](#section-3)
+- [在 Daybreak 中启用 PR 审查](#section-4)
+- [配置 Codex Security 审查](#section-5)
+- [添加威胁模型上下文](#section-6)
+- [设置报告阈值](#section-7)
+- [请求 Codex Security 审查](#section-8)
 
 </details>
 
@@ -20,7 +20,7 @@ ChatGPT Enterprise、Business、Edu 和 Pro 客户可以使用 Codex Security �
 
 [代码审查](../third-party/github.md)在常规审查中也可能报告安全问题，因此两种审查可能会报告同一个问题。
 
-<a name="section-1"></a>
+<a name="section-3"></a>
 
 ## 开始之前
 
@@ -32,7 +32,7 @@ ChatGPT Enterprise、Business、Edu 和 Pro 客户可以使用 Codex Security �
 
 您可以在扫描代码仓库之前启用审查。
 
-<a name="section-2"></a>
+<a name="section-4"></a>
 
 ## 在 Daybreak 中启用 PR 审查
 
@@ -44,7 +44,7 @@ ChatGPT Enterprise、Business、Edu 和 Pro 客户可以使用 Codex Security �
 
 <a id="configure-security-review"></a>
 
-<a name="section-3"></a>
+<a name="section-5"></a>
 
 ## 配置 Codex Security 审查
 
@@ -63,13 +63,13 @@ ChatGPT Enterprise、Business、Edu 和 Pro 客户可以使用 Codex Security �
 
 连接其他贡献者的 GitHub 账户或为其启用个人审查，都不会对您的 pull requests 额外触发一次审查。根据**触发条件**的设置，后续推送可能会再次触发审查。您也可以手动请求审查。
 
-<a name="section-4"></a>
+<a name="section-6"></a>
 
 ## 添加威胁模型上下文
 
 您可以配置威胁模型，让 Codex 了解应用的资产、信任边界、安全假设以及该代码仓库特有的风险。如果代码仓库已有 Codex Security 扫描配置，您可以使用其中的[威胁模型](threat-model.md)。否则，请提供已提交到代码仓库的威胁模型文件的路径。如果您未指定来源，Codex 会在每次审查时重新生成威胁模型。
 
-<a name="section-5"></a>
+<a name="section-7"></a>
 
 ## 设置报告阈值
 
@@ -79,7 +79,7 @@ ChatGPT Enterprise、Business、Edu 和 Pro 客户可以使用 Codex Security �
 
 <a id="request-a-security-review"></a>
 
-<a name="section-6"></a>
+<a name="section-8"></a>
 
 ## 请求 Codex Security 审查
 

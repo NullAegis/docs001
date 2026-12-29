@@ -7,16 +7,16 @@
 
 - [工作原理](#section-1)
 - [设置连接](#section-2)
-- [选择并测试连接](#section-20)
-- [使用工作空间连接](#section-27)
-- [管理连接和排查问题](#section-30)
-- [相关指南](#section-33)
+- [选择并测试连接](#section-22)
+- [使用工作空间连接](#section-29)
+- [管理连接和排查问题](#section-32)
+- [相关指南](#section-35)
 
 </details>
 
 通过工作空间连接，符合条件的团队任务或 @ChatGPT 界面可以使用由公司管理的应用账号，无需每位参与者各自连接个人账号。
 
-如需了解背景，请参阅[插件权限和数据共享的工作原理](../plugins.md#how-permissions-and-data-sharing-work)。
+如需了解背景，请参阅[插件权限和数据共享的工作原理](../plugins.md)。
 
 工作空间管理员负责授权受支持的应用账号、管理已保存的连接，并控制谁可以找到和使用这些连接。每个账号可以访问哪些数据、执行哪些操作，由服务提供方控制。
 
@@ -26,7 +26,7 @@
 
 ## 工作原理
 
-如果 [@ChatGPT](chatgpt-slack-and-teams.md) 或[团队任务](teams.md#create-a-team-task)需要使用由公司管理的账号，请使用工作空间连接。管理员审批访问权限，团队所有者可在权限允许时选择可用的连接。符合条件的多个团队和工作流可以重复使用同一连接。
+如果 [@ChatGPT](chatgpt-slack-and-teams.md) 或[团队任务](teams.md)需要使用由公司管理的账号，请使用工作空间连接。管理员审批访问权限，团队所有者可在权限允许时选择可用的连接。符合条件的多个团队和工作流可以重复使用同一连接。
 
 通过**连接**，应用可以使用指定账号完成身份验证。
 
@@ -40,7 +40,7 @@
 
 确认您的工作空间支持所需的应用和身份验证方式，然后明确以下职责：
 
-**工作空间管理员**：具有[插件管理权限](apps-and-connectors.md#step-1-enable-plugin-availability)的工作空间所有者或管理员负责创建连接并完成授权，同时配置谁可以找到、使用和管理该连接。
+**工作空间管理员**：具有[插件管理权限](apps-and-connectors.md)的工作空间所有者或管理员负责创建连接并完成授权，同时配置谁可以找到、使用和管理该连接。
 
 **服务提供方管理员**：负责开设账号并批准对源服务的访问。对于 Notion 和 Linear，请让相应服务的管理员参与设置。管理员使用的账号可能与连接进行身份验证时使用的账号不同。
 
@@ -102,7 +102,7 @@
 
 如果找不到文件，请检查文件是否已共享给服务账号的电子邮件地址，以及 ChatGPT 允许该应用执行哪些操作。共享文件夹不会授予对整个 Google Workspace 网域的访问权限。
 
-如果云端硬盘提供全域委派，请按照[下文的委派访问步骤](shared-connections.md#google-workspace-domain-wide-delegation)操作。
+如果云端硬盘提供全域委派，请按照[下文的委派访问步骤](shared-connections.md)操作。
 
 <a name="section-9"></a>
 
@@ -124,7 +124,7 @@ Google 群组不是邮箱。已连接的邮箱如果订阅了某个群组，就�
 
 #### 设置全域委派
 
-使用委派时，必须验证发起请求的员工身份，并使用该员工委派的 Google 权限。在无人值守的情况下运行工作流前，请确认所用功能能够验证请求者的身份。[使用服务账号直接访问云端硬盘](shared-connections.md#google-drive-use-a-google-service-account)采用不同的机制。
+使用委派时，必须验证发起请求的员工身份，并使用该员工委派的 Google 权限。在无人值守的情况下运行工作流前，请确认所用功能能够验证请求者的身份。[使用服务账号直接访问云端硬盘](shared-connections.md)采用不同的机制。
 
 仅在提供委派选项时使用此方式。您需要获得 Google Workspace 超级管理员的批准，并准备经批准的 Google Cloud 服务账号、该账号的数字 OAuth 客户端 ID 以及完整的 JSON 密钥。
 
@@ -156,7 +156,7 @@ Google 群组不是邮箱。已连接的邮箱如果订阅了某个群组，就�
 
 如果找不到代码仓库，请检查指定账号在 GitHub 中的访问权限，以及 ChatGPT 允许该应用执行哪些操作。
 
-Daybreak Defense Factory 使用个人 GitHub 连接。请参阅[设置 Daybreak](../security/setup.md#open-daybreak-and-connect-github)。
+Daybreak Defense Factory 使用个人 GitHub 连接。请参阅[设置 Daybreak](../security/setup.md)。
 
 <a name="section-14"></a>
 
@@ -206,6 +206,8 @@ Daybreak Defense Factory 使用个人 GitHub 连接。请参阅[设置 Daybreak]
 
 - 仅让该账号加入目标团队。访客在这些团队中拥有普通成员的权限。请参阅[Linear 角色说明](https://linear.app/docs/members-roles)。
 
+<a name="section-19"></a>
+
 #### 配置工作空间连接
 
 1. 在“管理控制台”→“工作空间连接”中添加 Linear 插件。
@@ -214,23 +216,25 @@ Daybreak Defense Factory 使用个人 GitHub 连接。请参阅[设置 Daybreak]
 
 该连接使用此账号在 Linear 中的访问权限。在实际使用该连接的任务或界面中，确认连接可以读取目标团队中的一条议题。请单独测试所需的写入操作。
 
-<a name="section-19"></a>
+<a name="section-20"></a>
 
 ### Slack
 
+<a name="section-21"></a>
+
 #### 配置工作空间连接
 
-确认所需的 Slack 工作空间和频道，核实应用安装情况及管理员批准情况。请使用[供 Slack 中的 ChatGPT 使用的共享连接](chatgpt-slack-and-teams.md#configure-company-access)。个人 Slack 连接和 [dot 的“添加到 Slack”连接](../dots/channels.md#section-7)均独立于该共享连接。
+确认所需的 Slack 工作空间和频道，核实应用安装情况及管理员批准情况。请使用[供 Slack 中的 ChatGPT 使用的共享连接](chatgpt-slack-and-teams.md)。个人 Slack 连接和 [dot 的“添加到 Slack”连接](../dots/channels.md#slack)均独立于该共享连接。
 
 在获准的频道中测试发帖，并核实帖子所在的工作空间和发帖人。请分别测试读取和搜索功能。成功发帖无法验证这两项功能。
 
 团队和工作流所有者
 
-<a name="section-20"></a>
+<a name="section-22"></a>
 
 ## 选择并测试连接
 
-<a name="section-21"></a>
+<a name="section-23"></a>
 
 ### 配置访问权限并选择连接
 
@@ -238,7 +242,7 @@ Daybreak Defense Factory 使用个人 GitHub 连接。请参阅[设置 Daybreak]
 
 **团队或工作流所有者**：在权限允许时选择并保存可用的连接，然后在目标工作流中测试。如果找不到连接，请工作空间管理员检查访问权限和可用范围。
 
-<a name="section-22"></a>
+<a name="section-24"></a>
 
 ### 各项设置控制的内容
 
@@ -251,25 +255,25 @@ Daybreak Defense Factory 使用个人 GitHub 连接。请参阅[设置 Daybreak]
 | 可用范围 | 目标用户、团队或服务账号能否找到该连接？请检查配置的适用对象。 |
 | 团队或工作流的连接选择 | 使用该连接的团队或工作流是否已选中并保存该连接？ |
 
-<a name="section-23"></a>
+<a name="section-25"></a>
 
 ### 团队和工作流的连接
 
-<a name="section-24"></a>
+<a name="section-26"></a>
 
 #### 检查团队的连接
 
 与连接所有者一起核对每个插件的连接昵称、所用账号和资源访问权限。
 
-<a name="section-25"></a>
+<a name="section-27"></a>
 
 #### 为工作流选择连接
 
-对于 **@ChatGPT**，请打开[相应界面的插件设置](chatgpt-slack-and-teams.md#configure-company-access)并选择连接。保存后重新打开设置，核实所选连接。
+对于 **@ChatGPT**，请打开[相应界面的插件设置](chatgpt-slack-and-teams.md)并选择连接。保存后重新打开设置，核实所选连接。
 
-对于[团队任务](teams.md#create-a-team-task)，请确认每个应用所选的连接。任务由团队服务账号运行，各应用所用的外部账号则由其身份验证方式决定。请确认该身份验证方式支持任务的运行类型，尤其是在需要验证员工身份的情况下。
+对于[团队任务](teams.md)，请确认每个应用所选的连接。任务由团队服务账号运行，各应用所用的外部账号则由其身份验证方式决定。请确认该身份验证方式支持任务的运行类型，尤其是在需要验证员工身份的情况下。
 
-<a name="section-26"></a>
+<a name="section-28"></a>
 
 ### 在工作流中测试连接
 
@@ -281,17 +285,17 @@ Daybreak Defense Factory 使用个人 GitHub 连接。请参阅[设置 Daybreak]
 
 连接用户
 
-<a name="section-27"></a>
+<a name="section-29"></a>
 
 ## 使用工作空间连接
 
-<a name="section-28"></a>
+<a name="section-30"></a>
 
 ### 了解已连接账号的权限
 
-执行操作时使用的是已连接账号的权限，这些权限可能超出您个人的访问权限。OAuth 使用已授权的账号，直接通过服务账号访问时则使用该服务账号的身份。部分方式要求验证请求者身份，请参阅 [Google Workspace 委派](shared-connections.md#google-workspace-domain-wide-delegation)。
+执行操作时使用的是已连接账号的权限，这些权限可能超出您个人的访问权限。OAuth 使用已授权的账号，直接通过服务账号访问时则使用该服务账号的身份。部分方式要求验证请求者身份，请参阅 [Google Workspace 委派](shared-connections.md)。
 
-<a name="section-29"></a>
+<a name="section-31"></a>
 
 ### 使用可用的工作空间连接
 
@@ -303,11 +307,11 @@ Daybreak Defense Factory 使用个人 GitHub 连接。请参阅[设置 Daybreak]
 
 连接所有者和用户
 
-<a name="section-30"></a>
+<a name="section-32"></a>
 
 ## 管理连接和排查问题
 
-<a name="section-31"></a>
+<a name="section-33"></a>
 
 ### 管理变更和移除访问权限
 
@@ -319,11 +323,11 @@ Daybreak Defense Factory 使用个人 GitHub 连接。请参阅[设置 Daybreak]
 
 请另行撤销服务提供方的授权。即使已禁用 ChatGPT 连接，仍需完成此步骤。
 
-<a name="section-32"></a>
+<a name="section-34"></a>
 
 ### 排查访问问题
 
-如果找不到连接，请先核实工作空间，然后查看[访问问题排查表](shared-connections.md#find-the-right-person-to-resolve-access)，确定应由谁检查角色访问权限和连接的适用对象。
+如果找不到连接，请先核实工作空间，然后查看[访问问题排查表](shared-connections.md)，确定应由谁检查角色访问权限和连接的适用对象。
 
 | **问题** | **可以提供帮助的人** |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
@@ -335,7 +339,7 @@ Daybreak Defense Factory 使用个人 GitHub 连接。请参阅[设置 Daybreak]
 
 重试失败的写入或发送操作前，请先检查目标位置。即使出现报错，操作也可能已经完成，重试可能会生成重复内容。
 
-<a name="section-33"></a>
+<a name="section-35"></a>
 
 ## 相关指南
 

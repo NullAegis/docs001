@@ -5,14 +5,14 @@
 <details>
 <summary>本章目录</summary>
 
-- [ChatGPT 和 Codex 如何使用技能](#section-1)
-- [创建技能](#section-4)
-- [Codex 从哪些位置加载本地技能](#section-5)
-- [通过插件分发技能](#section-6)
-- [安装精选技能供本地使用](#section-7)
-- [启用或禁用本地 Codex 技能](#section-8)
-- [可选元数据](#section-9)
-- [最佳实践](#section-10)
+- [ChatGPT 和 Codex 如何使用技能](#section-3)
+- [创建技能](#section-6)
+- [Codex 从哪些位置加载本地技能](#section-7)
+- [通过插件分发技能](#section-8)
+- [安装精选技能供本地使用](#section-9)
+- [启用或禁用本地 Codex 技能](#section-10)
+- [可选元数据](#section-11)
+- [最佳实践](#section-12)
 
 </details>
 
@@ -28,7 +28,7 @@
 
 技能采用**渐进式披露**。ChatGPT 和 Codex 先读取可用技能列表，选中某项技能后，再读取其 `SKILL.md` 文件中的完整指令。
 
-从 0.176.0 版开始，Codex CLI 默认会在提供给模型的初始技能列表中省略技能描述。[了解详情](build-skills.md#section-2)
+从 0.176.0 版开始，Codex CLI 默认会在提供给模型的初始技能列表中省略技能描述。[了解详情](build-skills.md#section-4)
 
 每项技能对应一个目录，其中包含一个 `SKILL.md` 文件，也可以包含脚本和参考资料。`SKILL.md` 文件必须包含 `name` 和 `description`。
 
@@ -44,7 +44,7 @@ my-skill/
 
 <a id="how-codex-uses-skills"></a>
 
-<a name="section-1"></a>
+<a name="section-3"></a>
 
 ## ChatGPT 和 Codex 如何使用技能
 
@@ -53,7 +53,7 @@ ChatGPT 和 Codex 可以通过两种方式调用技能：
 1. **显式调用：** 在提示词中直接指定技能。在 ChatGPT 中，输入 `@` 即可选择技能。在 Codex CLI 或 IDE 扩展程序中，运行 `/skills`，或输入 `$` 来提及某项技能。
 2. **隐式调用：** 默认情况下，当某项技能的 `name` 与您的任务匹配时，模型可以自行选择该技能。
 
-<a name="section-2"></a>
+<a name="section-4"></a>
 
 ### Codex CLI 中的技能描述
 
@@ -65,7 +65,7 @@ ChatGPT 和 Codex 可以通过两种方式调用技能：
 
 要让初始列表重新包含技能描述，请将 `omit_skill_descriptions = false` 添加到 `[features]` 节下（位于 `~/.codex/config.toml` 中），然后重启 Codex。
 
-<a name="section-3"></a>
+<a name="section-5"></a>
 
 ### 初始技能列表的上下文预算
 
@@ -73,7 +73,7 @@ ChatGPT 和 Codex 可以通过两种方式调用技能：
 
 如果列表超出上限，Codex 会先缩短列表中的技能描述。如果列表仍然超出上限，Codex 会省略部分技能，并显示警告。Codex 选中某项技能后读取的 `SKILL.md` 指令不受此上限约束。
 
-<a name="section-4"></a>
+<a name="section-6"></a>
 
 ## 创建技能
 
@@ -102,7 +102,7 @@ Codex 会自动检测技能的变化。如果更新未显示，请重启 Codex�
 
 <a id="where-to-save-skills"></a>
 
-<a name="section-5"></a>
+<a name="section-7"></a>
 
 ## Codex 从哪些位置加载本地技能
 
@@ -121,7 +121,7 @@ Codex 支持通过符号链接引用的技能文件夹。扫描上述位置时�
 
 您可以在这些位置编写技能，供 Codex 在本地发现。如果您希望在单个代码仓库之外分发可复用的技能，或希望将技能与连接器一起打包，请使用[插件](https://developers.openai.com/zh-Hans/plugins/build/plugins)。
 
-<a name="section-6"></a>
+<a name="section-8"></a>
 
 ## 通过插件分发技能
 
@@ -129,7 +129,7 @@ Codex 支持通过符号链接引用的技能文件夹。扫描上述位置时�
 
 一个插件可以包含一项或多项技能。您还可以选择将已注册的 MCP 服务器连接、随插件提供的 MCP 服务器配置和用于界面展示的资源放在同一个包中。
 
-<a name="section-7"></a>
+<a name="section-9"></a>
 
 ## 安装精选技能供本地使用
 
@@ -143,7 +143,7 @@ $skill-installer linear
 
 这种安装方式适合本地配置和试用。如果要分发自己编写的技能供他人复用，建议使用插件。
 
-<a name="section-8"></a>
+<a name="section-10"></a>
 
 ## 启用或禁用本地 Codex 技能
 
@@ -166,7 +166,7 @@ enabled = false
 
 修改配置后，请重启 Codex。
 
-<a name="section-9"></a>
+<a name="section-11"></a>
 
 ## 可选元数据
 
@@ -195,7 +195,7 @@ dependencies:
 
 `allow_implicit_invocation`（默认值为 `true`）：设为 `false` 时，Codex 不会根据用户提示词隐式调用该技能，但您仍可使用 `$skill` 显式调用它。
 
-<a name="section-10"></a>
+<a name="section-12"></a>
 
 ## 最佳实践
 

@@ -5,31 +5,39 @@
 <details>
 <summary>本章目录</summary>
 
-- [快速入门](#section-1)
-- [探索站点的用途](#section-2)
-- [了解限制和不支持的用途](#section-10)
+- [快速入门](#section-17)
+- [探索站点的用途](#section-18)
+- [了解限制和不支持的用途](#section-31)
 
 </details>
 
 在 ChatGPT 或 Codex 中描述您想要的网站、Web 应用或游戏，然后使用站点功能发布它。您可以从一个想法入手，使用 Remix 在同事的站点基础上创建自己的版本，也可以使用自己已构建的兼容项目。
 
-<a name="section-1"></a>
+<a name="快速入门"></a>
+
+<a name="section-17"></a>
 
 ## 快速入门
 
-- 使用提示词[创建站点](sites/creating-a-site.md)，或[使用 Remix 从现有站点开始构建](sites/creating-a-site.md#start-from-an-existing-site-with-remix)。 
-- [添加数据和连接](sites/data-and-connections.md)，以便保存记录、连接应用或让访客登录。 
-- [发布站点并分享给目标受众](sites/publishing-and-sharing.md)，或邀请他人编辑站点。 
-- [管理站点](sites/managing-a-site.md)，查看分析数据、更改域名或检查已保存的版本。 
-- 参阅[用量与费用](sites/usage-and-cost.md)，了解您的托管额度、费率和预计每月费用。 
+- 使用提示词[创建站点](sites/creating-a-site.md) ，或[使用 Remix 从现有站点开始构建](sites/creating-a-site.md) 。 
+- [添加数据和连接](sites/data-and-connections.md) ，以便保存记录、连接应用或让访客登录。 
+- [发布站点并分享给目标受众](sites/publishing-and-sharing.md) ，或邀请他人编辑站点。 
+- [管理站点](sites/managing-a-site.md) ，查看分析数据、更改域名或检查已保存的版本。 
+- 参阅[用量与费用](sites/usage-and-cost.md) ，了解您的托管额度、费率和预计每月费用。 
 
-<a name="section-2"></a>
+<a name="探索站点的用途"></a>
+
+<a name="section-18"></a>
 
 ## 探索站点的用途
 
  第 1 个示例，共 6 个 
 
-<a name="section-3"></a>
+<a name="sites-example-panel-hub"></a>
+
+<a name="resource-hub"></a>
+
+<a name="section-19"></a>
 
 ###  资源中心 
 
@@ -45,7 +53,7 @@
 
 Scroll or swipe to explore. Select Fit image to see the whole screenshot.
 
-<a name="section-4"></a>
+<a name="section-20"></a>
 
 ####  如何搭建 
 
@@ -53,7 +61,11 @@ Scroll or swipe to explore. Select Fit image to see the whole screenshot.
 1.  提出哪些要求 要求用卡片展示资源，支持在标题和简介中搜索，也支持按类别筛选。说明每张卡片展示哪些信息，点击后打开原始链接还是资源中心内的页面，以及资源列表应如何更新。指定搜索无结果时访客应看到的内容。 
 1.  检查哪些内容 搜索一项已知资源，再为搜索添加筛选条件，并尝试一次没有匹配结果的搜索。确认目标访客能打开链接指向的资源，也能用手机浏览资源中心。  
 
-<a name="section-5"></a>
+<a name="sites-example-panel-dashboard"></a>
+
+<a name="dashboard"></a>
+
+<a name="section-21"></a>
 
 ###  仪表板 
 
@@ -69,13 +81,19 @@ Scroll or swipe to explore. Select Fit image to see the whole screenshot.
 
 Scroll or swipe to explore. Select Fit image to see the whole screenshot.
 
+<a name="section-22"></a>
+
 ####  如何搭建 
 
 1.  提供哪些材料 提供电子表格或数据样本。说明每行和每列代表什么，并给出各项指标的定义和单位。 
 1.  提出哪些要求 要求展示汇总数据、图表和明细表，并支持按日期或类别筛选。指定哪些视图应同步更新，以及如何添加或刷新数据。说明筛选无结果时应显示什么。区分缺失值和零。如果计算比率时分母为零，应将该比率显示为“不可用”。 
 1.  检查哪些内容 在筛选前后分别对照原始数据，核对合计值和计算结果。测试筛选无结果、数值缺失和计算比率时分母为零这三种情况，确认每种情况都按您指定的规则处理。  
 
-<a name="section-6"></a>
+<a name="sites-example-panel-tracker"></a>
+
+<a name="tracker"></a>
+
+<a name="section-23"></a>
 
 ###  跟踪表 
 
@@ -91,13 +109,19 @@ Scroll or swipe to explore. Select Fit image to see the whole screenshot.
 
 Scroll or swipe to explore. Select Fit image to see the whole screenshot.
 
+<a name="section-24"></a>
+
 ####  如何搭建 
 
 1.  提供哪些材料 提供示例事项，列出名称、负责人、日期和状态等字段。说明各状态标签的含义，以及事项之间有哪些依赖关系。 
 1.  提出哪些要求 要求用表格或看板展示事项，支持按负责人和状态筛选，并能添加或编辑事项。说明何时应将事项标记为“逾期”或“受阻”。指定更新后的内容应保存在哪里，以及谁可以查看或修改这些内容。 
 1.  检查哪些内容 添加或编辑一个事项，然后重新加载页面，确认更改已保存。逐一测试各个状态，并将截止日期设为过去的某一天。如果权限因人而异，请使用不同账号核对谁可以查看事项、谁可以编辑事项。  
 
-<a name="section-7"></a>
+<a name="sites-example-panel-intake"></a>
+
+<a name="request-intake"></a>
+
+<a name="section-25"></a>
 
 ###  申请表 
 
@@ -113,13 +137,19 @@ Scroll or swipe to explore. Select Fit image to see the whole screenshot.
 
 Scroll or swipe to explore. Select Fit image to see the whole screenshot.
 
+<a name="section-26"></a>
+
 ####  如何搭建 
 
 1.  提供哪些材料 提供表单模板，或列出要收集的信息。标明必填字段，列出可选答案和允许上传的附件。 
 1.  提出哪些要求 要求表单检查必填项是否已填写、输入格式是否符合要求，并提示哪些内容需要修改。指定哪些答案会触发后续问题。说明提交内容和附件应保存在哪里、谁可以审核，以及确认消息应告知提交者哪些信息。 
 1.  检查哪些内容 提交一份填写完整的表单，确认指定的审核人员能查看已保存的申请。测试必填项留空和输入内容无效这两种情况，检查表单是否提示需要修改的地方。如果表单支持上传文件，请确认审核人员能打开已保存的附件。  
 
-<a name="section-8"></a>
+<a name="sites-example-panel-calculator"></a>
+
+<a name="calculator-or-scenario-tool"></a>
+
+<a name="section-27"></a>
 
 ###  计算器 
 
@@ -135,13 +165,19 @@ Scroll or swipe to explore. Select Fit image to see the whole screenshot.
 
 Scroll or swipe to explore. Select Fit image to see the whole screenshot.
 
+<a name="section-28"></a>
+
 ####  如何搭建 
 
 1.  提供哪些材料 提供公式、单位和假设条件，并附上一个包含计算过程和预期结果的算例。说明用户可以调整哪些输入值，以及哪些数值应保持固定。 
 1.  提出哪些要求 要求使用带标签的输入框或滑块，并设置初始值和允许范围。在结果旁显示单位和假设条件。说明输入值为零、留空或超出范围时应如何处理，包括何时提示错误、何时显示结果不可用。如果用户需要比较方案，请指定哪些结果应并排展示。 
 1.  检查哪些内容 输入算例中的数值，将计算结果与预期结果对照。更改一个输入值，检查结果是否正确更新。分别测试零值、空值和超出范围的数值，确认每种情况下计算器都按您的要求响应。  
 
-<a name="section-9"></a>
+<a name="sites-example-panel-process"></a>
+
+<a name="guided-process"></a>
+
+<a name="section-29"></a>
 
 ###  分步引导流程 
 
@@ -157,6 +193,8 @@ Scroll or swipe to explore. Select Fit image to see the whole screenshot.
 
 Scroll or swipe to explore. Select Fit image to see the whole screenshot.
 
+<a name="section-30"></a>
+
 ####  如何搭建 
 
 1.  提供哪些材料 提供流程清单或提纲。按顺序列出步骤，标明必答问题，并说明在哪些步骤中，不同选择会引出不同的后续问题。附上最终成果的示例。 
@@ -165,7 +203,9 @@ Scroll or swipe to explore. Select Fit image to see the whole screenshot.
 
 示例配有插图，内容均为虚构。
 
-<a name="section-10"></a>
+<a name="了解限制和不支持的用途"></a>
+
+<a name="section-31"></a>
 
 ## 了解限制和不支持的用途
 
@@ -178,17 +218,17 @@ Scroll or swipe to explore. Select Fit image to see the whole screenshot.
 | D1 数据库 | 10 GB |
 | R2 对象存储 | 无固定存储上限 |
 
-如需了解目前支持的数据驻留地区及工作空间要求，请参阅帮助中心的[管理工作空间的 ChatGPT 站点](https://help.openai.com/en/articles/20001338-managing-chatgpt-sites-for-your-workspace)。
+如需了解目前支持的数据驻留地区及工作空间要求，请参阅帮助中心的[管理工作空间的 ChatGPT 站点](https://help.openai.com/en/articles/20001338-managing-chatgpt-sites-for-your-workspace) 。
 
-您可以销售商品或服务，并通过第三方支付服务商收款。只有该服务商可以收集和处理支付卡数据，您的站点和 OpenAI 均不得收集或处理这些数据。其他金融交易仍属禁止范围。您负责支付服务的集成、订单履约、退款、客户支持及适用税费。具体要求请参阅[站点条款](https://openai.com/policies/chatgpt-sites-terms/)。
+您可以销售商品或服务，并通过第三方支付服务商收款。只有该服务商可以收集和处理支付卡数据，您的站点和 OpenAI 均不得收集或处理这些数据。其他金融交易仍属禁止范围。您负责支付服务的集成、订单履约、退款、客户支持及适用税费。具体要求请参阅[站点条款](https://openai.com/policies/chatgpt-sites-terms/) 。
 
 不得使用站点处理受保护的健康信息、分发恶意软件、为网络钓鱼提供便利、冒充他人或组织，或以其他方式违反 OpenAI 政策。
 
 如果您的站点或其内容以未满 13 岁或未达到适用数字同意年龄的儿童为目标受众，或主要为这些儿童设计，您必须将站点保持为私密状态，且仅可将其用于个人非商业用途。
 
-如需了解开放范围和使用限制，请参阅帮助中心的[创建和管理 ChatGPT 站点](https://help.openai.com/en/articles/20001339)。
+<a name="availability-and-usage-limits"></a>
 
-[](sites/usage-and-cost.md)[](sites/usage-and-cost.md#monthly-hosting-allowances)[](sites/usage-and-cost.md#hosting-usage-rates)[](sites/usage-and-cost.md#estimate-your-monthly-cost)[](sites/creating-a-site.md#guided-projects)[](sites/creating-a-site.md#get-started-with-sites)[](sites/creating-a-site.md#build-on-and-edit-your-site)[](sites/creating-a-site.md#tips-for-building-your-site)[](sites/creating-a-site.md#example-prompts)[](sites/creating-a-site.md#tips-for-building-your-site)[](sites/creating-a-site.md#describe-your-site)[](sites/creating-a-site.md#save-records-and-progress)[](sites/data-and-connections.md#bring-user-data-to-your-site-with-plugins)[](sites/data-and-connections.md#build-a-site-with-connected-data)[](sites/data-and-connections.md#data-loading)[](sites/data-and-connections.md#write-to-an-app)[](sites/data-and-connections.md#let-visitors-choose-their-connections)[](sites/data-and-connections.md#add-sign-in-with-chatgpt)[](sites/data-and-connections.md#choose-storage-and-sign-in-features)[](sites/data-and-connections.md#load-visitor-data-via-plugins)[](sites/data-and-connections.md#choose-a-supported-site-shape)[](sites/publishing-and-sharing.md#review-before-you-share)[](sites/publishing-and-sharing.md#review-before-you-share)[](sites/publishing-and-sharing.md#review-before-you-share)[](sites/publishing-and-sharing.md#review-before-you-share)[](sites/publishing-and-sharing.md#publish-an-update)[](sites/publishing-and-sharing.md#choose-who-can-visit)[](sites/publishing-and-sharing.md#invite-people-outside-your-workspace)[](sites/publishing-and-sharing.md#collaborate-on-a-site)[](sites/publishing-and-sharing.md#review-and-share-your-site)[](sites/publishing-and-sharing.md#control-access-and-secrets)[](sites/publishing-and-sharing.md#update-your-site)[](sites/managing-a-site.md#review-site-analytics)[](sites/managing-a-site.md#change-a-site-url)[](sites/managing-a-site.md#connect-a-custom-domain)[](sites/managing-a-site.md#configure-runtime-environment-values)[](sites/managing-a-site.md#take-down-or-delete-a-site)[](sites/managing-a-site.md#understand-projects-versions-and-deployments)[](sites/data-and-connections.md)
+如需了解开放范围和使用限制，请参阅帮助中心的[创建和管理 ChatGPT 站点](https://help.openai.com/en/articles/20001339) 。
 
 ---
 

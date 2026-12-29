@@ -31,7 +31,7 @@
 
 ## 创建可重复使用的操作
 
-如果您经常运行某个命令，可以在[本地环境](environments/local-environment.md#actions)中将其定义为一项操作。这些操作会以快捷方式显示在 ChatGPT 桌面应用中，并在集成终端中运行。
+如果您经常运行某个命令，可以在[本地环境](environments/local-environment.md)中将其定义为一项操作。这些操作会以快捷方式显示在 ChatGPT 桌面应用中，并在集成终端中运行。
 
 按 <kbd>Cmd</kbd>+<kbd>K</kbd> 会打开应用的命令面板，不会清空终端。要清空终端，请按 <kbd>Ctrl</kbd>+<kbd>L</kbd>。
 

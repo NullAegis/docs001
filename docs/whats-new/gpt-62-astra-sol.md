@@ -10,7 +10,7 @@
 
 </details>
 
-[返回更新动态](../whats-new.md#november-17-2026)
+[返回更新动态](../whats-new.md)
 
 2026 年 11 月 17 日
 
@@ -26,7 +26,7 @@ GPT-6.2 Astra 和 Sol 现已在 ChatGPT 工作、Codex 和 API 中推出。处�
 
 本发布说明介绍的是早期版本中的“聊天”和“工作”选项。如果您只看到一个消息输入框，请[在该输入框中选择模型](../models.md)。
 
-Plus、Pro、Business、Enterprise 或 Edu 用户可以在网页版、桌面端或移动端的工作模式中使用 Astra 或 Sol。Enterprise 和 Edu 管理员必须先[在工作空间设置中启用这些模型](../enterprise/workspace-model-availability.md#gpt-62-astra-and-gpt-62-sol-in-enterprise-and-edu)。
+Plus、Pro、Business、Enterprise 或 Edu 用户可以在网页版、桌面端或移动端的工作模式中使用 Astra 或 Sol。Enterprise 和 Edu 管理员必须先[在工作空间设置中启用这些模型](../enterprise/workspace-model-availability.md)。
 
 在支持此功能的个人套餐中，工作模式下的新对话默认使用 Sol，推理强度为**轻度**。拥有模型访问权限的 Enterprise 工作空间默认使用 Sol，推理强度为**中**。如果界面上显示算力滑块，请打开**高级**以[选择模型和推理强度](../models.md)。
 
@@ -36,7 +36,7 @@ Plus、Pro、Business、Enterprise 或 Edu 用户可以在网页版、桌面端�
 
 在 Codex 应用和 CLI 中，可选择 Astra 来追踪跨服务的 bug、修复问题并测试受影响的工作流。可选择 Sol 来审查 pull request，或根据反馈修改代码。请在应用中使用模型选择器，或在 CLI 中使用 `/model`。
 
-Codex 和工作模式共用用量额度。200 美元档的 Pro 订阅用户可为 Sol 启用 Ultrafast。500 美元档的 Pro 订阅用户可在使用任一模型时启用 Ultrafast。符合条件的 Enterprise 和 Edu 工作空间在所有者启用 Ultrafast 后，也可在使用任一模型时使用此功能。请参阅[速度选项](../agent-configuration/speed.md#gpt-62-speed-options)和[各套餐和客户端的功能可用性](../pricing.md#feature-availability)。
+Codex 和工作模式共用用量额度。200 美元档的 Pro 订阅用户可为 Sol 启用 Ultrafast。500 美元档的 Pro 订阅用户可在使用任一模型时启用 Ultrafast。符合条件的 Enterprise 和 Edu 工作空间在所有者启用 Ultrafast 后，也可在使用任一模型时使用此功能。请参阅[速度选项](../agent-configuration/speed.md)和[各套餐和客户端的功能可用性](../pricing.md)。
 
 <a name="section-4"></a>
 
@@ -77,6 +77,8 @@ Astra 更擅长复杂推理。它可以综合多个来源分析研究问题，�
 ### GPT-6.2 Sol
 
 Sol 适合日常编程、写作和需要分多步完成的工作。与 GPT-6.1 Sol 相比，使用 GPT-6.2 Sol 可以在同一个付费套餐下完成更多任务。
+
+<a name="section-10"></a>
 
 #### 使用示例
 

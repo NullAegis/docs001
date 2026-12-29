@@ -50,8 +50,8 @@ uname -m
 | Ubuntu 或 Debian | ARM64 | [下载适用于 ARM64 的 `.deb` 软件包](https://persistent.oaistatic.com/codex-app-prod/linux/deb/latest/chatgpt_arm64.deb) |
 | Fedora | x64 | [下载适用于 x64 的 `.rpm` 软件包](https://persistent.oaistatic.com/codex-app-prod/linux/rpm/latest/chatgpt.x86_64.rpm) |
 | Fedora | ARM64 | [下载适用于 ARM64 的 `.rpm` 软件包](https://persistent.oaistatic.com/codex-app-prod/linux/rpm/latest/chatgpt.aarch64.rpm) |
-| Arch Linux | x64 | [使用脚本安装](linux-app.md#install-on-arch-linux) |
-| Arch Linux | ARM64 | [使用脚本安装](linux-app.md#install-on-arch-linux) |
+| Arch Linux | x64 | [使用脚本安装](linux-app.md) |
+| Arch Linux | ARM64 | [使用脚本安装](linux-app.md) |
 
 <a name="section-3"></a>
 

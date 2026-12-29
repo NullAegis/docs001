@@ -12,9 +12,9 @@
 
 在 ChatGPT 中，成员可以在团队里共同安排工作、开展协作。成员可以设置团队任务，让任务按计划运行，或在特定事件发生时运行，例如编写周报或汇总项目的最新进展。
 
-首先，了解如何[设置团队](teams.md#set-up-a-team)和[创建团队任务](teams.md#create-a-team-task)。
+首先，了解如何[设置团队](teams.md)和[创建团队任务](teams.md)。
 
-企业管理员通过[“创建团队”和“创建和管理团队自动化”](roles-and-workspace-permissions.md#set-the-workspace-default-then-create-targeted-custom-roles)这两项权限，控制谁可以创建团队、管理团队任务。管理员还可以向团队提供[工作空间连接](shared-connections.md#create-a-workspace-connection)。各团队的服务账号和已配置的连接决定了其任务使用哪些外部账号。
+企业管理员通过[“创建团队”和“创建和管理团队自动化”](roles-and-workspace-permissions.md)这两项权限，控制谁可以创建团队、管理团队任务。管理员还可以向团队提供[工作空间连接](shared-connections.md)。各团队的服务账号和已配置的连接决定了其任务使用哪些外部账号。
 
 有关团队成员资格和任务的更多信息，请参阅帮助中心的[《ChatGPT 中的团队》](https://help.openai.com/articles/20001541)和[《在 ChatGPT 中创建和管理团队任务》](https://help.openai.com/articles/20001540)。
 
@@ -24,7 +24,7 @@
 
 通过[工作空间连接](shared-connections.md)，团队任务可以使用由公司管理的应用账号，无需每位成员分别连接自己的账号。
 
-有共同目标的同事可以组成团队，成员既可以来自同一部门，也可以来自不同职能部门。ChatGPT 中的团队独立于[手动创建或通过 SCIM 同步的工作空间群组](groups-and-provisioning.md#compare-membership-sources)。
+有共同目标的同事可以组成团队，成员既可以来自同一部门，也可以来自不同职能部门。ChatGPT 中的团队独立于[手动创建或通过 SCIM 同步的工作空间群组](groups-and-provisioning.md)。
 
 以下示例展示了按计划运行或由事件触发的团队任务：
 
@@ -43,13 +43,13 @@
 
 在设置团队或团队任务前，工作空间所有者应通过工作空间设置或自定义角色，为需要执行相应操作的用户启用以下权限：
 
-- [创建团队](roles-and-workspace-permissions.md#set-the-workspace-default-then-create-targeted-custom-roles)：创建团队所需的权限。
+- [创建团队](roles-and-workspace-permissions.md)：创建团队所需的权限。
 
-- [创建和管理团队任务](roles-and-workspace-permissions.md#set-the-workspace-default-then-create-targeted-custom-roles)：创建或编辑团队任务所需的权限。
+- [创建和管理团队任务](roles-and-workspace-permissions.md)：创建或编辑团队任务所需的权限。
 
-请参阅[角色和工作空间权限](roles-and-workspace-permissions.md#set-the-workspace-default-then-create-targeted-custom-roles)。
+请参阅[角色和工作空间权限](roles-and-workspace-permissions.md)。
 
-- **工作空间管理员**：设置已获批准的工作空间连接，完成授权，并指定谁可以找到和使用这些连接。检查外部账号可以访问哪些数据、执行哪些操作。请参阅[工作空间连接](shared-connections.md#create-a-workspace-connection)。
+- **工作空间管理员**：设置已获批准的工作空间连接，完成授权，并指定谁可以找到和使用这些连接。检查外部账号可以访问哪些数据、执行哪些操作。请参阅[工作空间连接](shared-connections.md)。
 
 - **团队所有者**：创建团队后，在您有权使用的连接中，选择团队需要的连接。在为团队任务安排运行时间前，请确认每个连接使用的是哪个外部账号。
 
@@ -61,7 +61,7 @@
 
 2. **检查访问权限并邀请同事**。邀请同事前，请检查他们对以往运行记录和生成文件的访问权限。单个任务或单次运行无法单独设置访问限制。选择“邀请”，按姓名或电子邮箱搜索，然后选择“添加成员”或“添加多位成员”。成员可以邀请同事，也可以移除所有者以外的成员。同一工作空间的用户通过链接加入团队时，无需所有者批准。
 
-3. **添加团队所需的连接**。工作空间连接使用集中管理的账号；团队连接则让团队共享某位成员自行连接的账号。作为团队所有者，请选择您有权使用的连接，检查该连接可以访问哪些数据、执行哪些操作，并在任务无人值守运行前完成必要的登录。成为团队所有者并不会获得工作空间管理员权限。有关管理员的设置步骤，请参阅[工作空间连接](shared-connections.md#create-a-workspace-connection)。
+3. **添加团队所需的连接**。工作空间连接使用集中管理的账号；团队连接则让团队共享某位成员自行连接的账号。作为团队所有者，请选择您有权使用的连接，检查该连接可以访问哪些数据、执行哪些操作，并在任务无人值守运行前完成必要的登录。成为团队所有者并不会获得工作空间管理员权限。有关管理员的设置步骤，请参阅[工作空间连接](shared-connections.md)。
 
 <a name="section-4"></a>
 
@@ -87,7 +87,7 @@
 
 **谁可以创建团队、变更成员和管理团队任务？**
 
-[工作空间权限](roles-and-workspace-permissions.md#set-the-workspace-default-then-create-targeted-custom-roles)决定谁可以创建团队，以及谁可以创建或更新任务。团队创建者会成为团队所有者，但不会因此获得工作空间管理员权限。成员可以邀请同事，也可以移除所有者以外的成员。同一工作空间的用户通过链接加入团队时，无需所有者批准。
+[工作空间权限](roles-and-workspace-permissions.md)决定谁可以创建团队，以及谁可以创建或更新任务。团队创建者会成为团队所有者，但不会因此获得工作空间管理员权限。成员可以邀请同事，也可以移除所有者以外的成员。同一工作空间的用户通过链接加入团队时，无需所有者批准。
 
 只有团队所有者可以删除团队。工作空间管理员负责管理已获批准的连接，并决定谁可以使用这些连接。
 
@@ -97,19 +97,19 @@
 
 **加入团队后可以访问哪些内容？**
 
-新成员可以查看团队以往的所有运行记录和生成的文件。单个任务或单次运行无法单独设置访问限制。[页面和 ChatGPT 资料空间保留各自的共享权限](../space/collaboration.md#share-a-page-or-space)。加入团队后，您就可以访问已与团队共享的所有页面和资料空间。加入团队不会共享您的个人聊天或连接。工作空间成员打开加入链接后，可以在加入前查看团队名称和成员名单。
+新成员可以查看团队以往的所有运行记录和生成的文件。单个任务或单次运行无法单独设置访问限制。[页面和 ChatGPT 资料空间保留各自的共享权限](../space/collaboration.md)。加入团队后，您就可以访问已与团队共享的所有页面和资料空间。加入团队不会共享您的个人聊天或连接。工作空间成员打开加入链接后，可以在加入前查看团队名称和成员名单。
 
 **工作空间管理员如何在不加入团队的情况下查看团队活动？**
 
-管理员可以通过[合规 API](compliance-api.md#get-started)查看活动，并按角色限制访问权限。
+管理员可以通过[合规 API](compliance-api.md)查看活动，并按角色限制访问权限。
 
 **团队任务使用谁的账号？**
 
-团队任务使用团队的服务账号和[已配置的应用连接](shared-connections.md#understand-the-connected-accounts-permissions)。每个连接所用的账号决定了该连接可以访问哪些数据、执行哪些操作，这些权限可能与任务创建者或编辑者的个人权限不同。请参阅[《连接和管理应用账号》](https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt)。
+团队任务使用团队的服务账号和[已配置的应用连接](shared-connections.md)。每个连接所用的账号决定了该连接可以访问哪些数据、执行哪些操作，这些权限可能与任务创建者或编辑者的个人权限不同。请参阅[《连接和管理应用账号》](https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt)。
 
 **插件和连接如何配合使用？**
 
-[团队插件和连接](shared-connections.md#connections-for-teams-and-workflows)各有用途：插件提供工具或技能，连接提供应用访问权限。成员无需各自连接同一个账号。
+[团队插件和连接](shared-connections.md)各有用途：插件提供工具或技能，连接提供应用访问权限。成员无需各自连接同一个账号。
 
 **工作空间连接能否让成员看到其个人权限范围以外的信息？**
 
@@ -121,7 +121,7 @@
 
 **任务创建者或团队所有者离开后会怎样？**
 
-有权限的团队成员可以编辑、暂停或恢复共享任务。在[为创建者或所有者办理离职手续](user-lifecycle.md#remove-a-departing-employee)前，请检查团队归属和所需的连接。
+有权限的团队成员可以编辑、暂停或恢复共享任务。在[为创建者或所有者办理离职手续](user-lifecycle.md)前，请检查团队归属和所需的连接。
 
 按设计，团队拥有的任务会在创建者离开后保留，但任务所需的连接可能会失去访问权限。
 
@@ -135,7 +135,7 @@
 
 团队的“活动”视图会记录变更。有权限的成员可以查看每次运行的记录和结果。
 
-您可以使用[合规 API](compliance-api.md#confirm-the-administration-boundaries)支持的记录调查团队活动。在使用这些记录进行审计前，请确认可以获取哪些团队、任务和连接记录。
+您可以使用[合规 API](compliance-api.md)支持的记录调查团队活动。在使用这些记录进行审计前，请确认可以获取哪些团队、任务和连接记录。
 
 有关各类事件的具体字段和支持范围，请查阅最新版[管理 API 参考文档](https://chatgpt.com/public/admin/api-reference)。
 

@@ -22,7 +22,7 @@
 
 在 ChatGPT Enterprise 和 ChatGPT Edu 工作空间中，管理员必须通过工作空间策略允许**自定义站点批注**。
 
-您的网站无需更改代码即可使用[浏览器批注](browser.md#app-comment-on-the-page)。用户可以选择页面中的部分内容，添加评论，然后通过“上下文”将批注发送给 Codex 或 ChatGPT。
+您的网站无需更改代码即可使用[浏览器批注](browser.md)。用户可以选择页面中的部分内容，添加评论，然后通过“上下文”将批注发送给 Codex 或 ChatGPT。
 
 作为开发者，您可以使用浏览器批注 API 提供应用特有的上下文或控件。例如，在展示设计系统时，您可以为组件的不同变体附上预览，让开发者了解如何更新网站上的组件。
 
@@ -51,7 +51,7 @@ npx esbuild annotations.ts --format=esm --outfile=annotations.js
 
 1. 在 ChatGPT 的内置浏览器中打开本页。
 2. 卡片中出现推荐提示词后，试着打开它。
-3. 进入[批注模式](browser.md#app-comment-on-the-page)，然后选择下方的表格或代码示例，即可切换预设布局和主题。
+3. 进入[批注模式](browser.md)，然后选择下方的表格或代码示例，即可切换预设布局和主题。
 4. 您仍然可以为页面上的任意项目添加批注，查看默认的批注行为。
 
   [在 ChatGPT 浏览器中打开](https://chatgpt.com/codex/deeplink?url=https%3A%2F%2Flearn.chatgpt.com%2Fdocs%2Fannotations-extensibility)
@@ -64,15 +64,15 @@ npx esbuild annotations.ts --format=esm --outfile=annotations.js
 
 | 目标 | 集成方式 |
 | --- | --- |
-| 让用户可以将卡片或其他一组元素作为一个对象选中 | [选择目标](annotations-extensibility.md#customize-selection-targets) |
-| 让用户可以选中短语或句子 | [文本选择容器](annotations-extensibility.md#enable-text-selection) |
-| 为选中的内容附加上下文 | [选择目标的元数据](annotations-extensibility.md#add-context-to-a-selection) |
-| 通过网站自己的按钮打开批注，并提供建议评论 | [批注请求](annotations-extensibility.md#open-an-annotation-from-your-website) |
-| 通过网站自己的界面请求用户对指定文本提供反馈 | [文本范围请求](annotations-extensibility.md#request-an-annotation-for-a-text-range) |
-| 打开批注时显示高级控件 | [编辑器默认设置](annotations-extensibility.md#choose-the-editors-default-mode) |
-| 预览应用属性或收集用户的选择 | [自定义控件](annotations-extensibility.md#add-custom-controls) |
-| 单独选中画布上绘制的对象 | [批注表面](annotations-extensibility.md#make-canvas-objects-selectable) |
-| 通过网站开启或关闭批注模式 | [批注模式控制](annotations-extensibility.md#control-annotation-mode) |
+| 让用户可以将卡片或其他一组元素作为一个对象选中 | [选择目标](annotations-extensibility.md) |
+| 让用户可以选中短语或句子 | [文本选择容器](annotations-extensibility.md) |
+| 为选中的内容附加上下文 | [选择目标的元数据](annotations-extensibility.md) |
+| 通过网站自己的按钮打开批注，并提供建议评论 | [批注请求](annotations-extensibility.md) |
+| 通过网站自己的界面请求用户对指定文本提供反馈 | [文本范围请求](annotations-extensibility.md) |
+| 打开批注时显示高级控件 | [编辑器默认设置](annotations-extensibility.md) |
+| 预览应用属性或收集用户的选择 | [自定义控件](annotations-extensibility.md) |
+| 单独选中画布上绘制的对象 | [批注表面](annotations-extensibility.md) |
+| 通过网站开启或关闭批注模式 | [批注模式控制](annotations-extensibility.md) |
 
 本指南适用于 DevDay 2026 发布的 ChatGPT 桌面应用及更高版本。在应用的内置浏览器中，安全的顶层页面（例如通过 HTTPS 或 localhost 打开的页面）可以通过 `document.oai.annotation` 访问 JavaScript API。启用后，浏览器会在页面脚本运行前安装该 API。为兼容旧版浏览器或不支持该 API 的浏览器，请分别检测所需方法是否可用，然后在相关 DOM 元素创建后初始化集成。无需等待就绪事件或轮询。
 
@@ -177,7 +177,7 @@ API 方法同步返回，注册句柄可立即使用。浏览器可以在此之�
 
 ## 从网站打开批注
 
-在用户交互期间（例如用户按下按钮时）直接调用 `document.oai.annotation.request(target, options)`。目标可以是当前文档可视区域内已连接到文档的 HTML 元素，也可以是 [DOM `Range`](annotations-extensibility.md#request-an-annotation-for-a-text-range)。目标无需具备批注属性。不支持使用虚拟对象 ID。
+在用户交互期间（例如用户按下按钮时）直接调用 `document.oai.annotation.request(target, options)`。目标可以是当前文档可视区域内已连接到文档的 HTML 元素，也可以是 [DOM `Range`](annotations-extensibility.md)。目标无需具备批注属性。不支持使用虚拟对象 ID。
 
 站点发起的请求可能需要用户授权。用户可以在**站点工具 > 批注功能**中重新启用已被阻止的批注功能。
 
@@ -240,7 +240,7 @@ button.addEventListener("click", () => {
 
 | 选项 | 行为 |
 | --- | --- |
-| `mode` | 使用 `"advanced"` 打开元素的高级控件，或使用 `"default"` 采用编辑器的默认行为。默认值为 `"default"`。使用 `"default"` 时仍可能打开自定义控件，详见[编辑器默认设置](annotations-extensibility.md#choose-the-editors-default-mode)。文本范围仅支持 `"default"`。 |
+| `mode` | 使用 `"advanced"` 打开元素的高级控件，或使用 `"default"` 采用编辑器的默认行为。默认值为 `"default"`。使用 `"default"` 时仍可能打开自定义控件，详见[编辑器默认设置](annotations-extensibility.md)。文本范围仅支持 `"default"`。 |
 | `enterAnnotationMode` | 设为 `true` 可进入批注模式，并在取消或发送批注后继续停留在该模式。 |
 | `omitScreenshot` | 设为 `true` 可省略本条批注的自动截图。默认值为 `false`，浏览器会按常规方式截图。此选项适用于元素请求和文本范围请求。 |
 | `metadata` | 对于本次请求，有效且非空的元数据会替换目标的 HTML 元数据。如果目标是文本范围，或目标元素位于影子 DOM 内，则忽略此选项。 |

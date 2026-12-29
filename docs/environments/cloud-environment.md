@@ -5,14 +5,14 @@
 <details>
 <summary>本章目录</summary>
 
-- [Codex 云端聊天的运行方式](#section-1)
-- [默认通用镜像](#section-2)
-- [环境变量和密钥](#section-3)
-- [自动设置](#section-4)
-- [手动设置](#section-5)
-- [容器缓存](#section-6)
-- [互联网访问和网络代理](#section-7)
-- [智能体安全对命令网络访问的要求](#section-8)
+- [Codex 云端聊天的运行方式](#section-2)
+- [默认通用镜像](#section-3)
+- [环境变量和密钥](#section-4)
+- [自动设置](#section-5)
+- [手动设置](#section-6)
+- [容器缓存](#section-7)
+- [互联网访问和网络代理](#section-8)
+- [智能体安全对命令网络访问的要求](#section-9)
 
 </details>
 
@@ -26,7 +26,7 @@
 
 <a id="how-codex-cloud-tasks-run"></a>
 
-<a name="section-1"></a>
+<a name="section-2"></a>
 
 ## Codex 云端聊天的运行方式
 
@@ -38,7 +38,7 @@
 4. 智能体循环执行终端命令，修改代码、运行检查，并尝试验证结果。如果您的代码仓库中有 `AGENTS.md`，智能体会从中查找项目专用的代码检查和测试命令。
 5. 智能体完成任务后，会显示答复，并列出所修改文件的具体差异。您可以发起 PR，也可以继续提问。
 
-<a name="section-2"></a>
+<a name="section-3"></a>
 
 ## 默认通用镜像
 
@@ -48,9 +48,9 @@ Codex 智能体在名为 `universal` 的默认容器镜像中运行。该镜像�
 
 要查看预装内容，请参阅 [openai/codex-universal](https://github.com/openai/codex-universal)。其中提供了可供参考的 Dockerfile，以及可拉取到本地进行测试的镜像。
 
-为方便快速使用，`codex-universal` 预装了多种编程语言。您也可以通过[设置脚本](cloud-environment.md#section-5)在容器中安装其他软件包。
+为方便快速使用，`codex-universal` 预装了多种编程语言。您也可以通过[设置脚本](cloud-environment.md#section-6)在容器中安装其他软件包。
 
-<a name="section-3"></a>
+<a name="section-4"></a>
 
 ## 环境变量和密钥
 
@@ -61,13 +61,13 @@ Codex 智能体在名为 `universal` 的默认容器镜像中运行。该镜像�
 - 密钥在存储时会多加一层加密，仅在执行任务时解密。
 - 只有设置脚本可以访问密钥。出于安全考虑，Codex 会在智能体开始运行前移除密钥。
 
-<a name="section-4"></a>
+<a name="section-5"></a>
 
 ## 自动设置
 
 对于使用常见包管理器（`npm`、`yarn`、`pnpm`、`pip`、`pipenv` 和 `poetry`）的项目，Codex 可以自动安装依赖项和工具。
 
-<a name="section-5"></a>
+<a name="section-6"></a>
 
 ## 手动设置
 
@@ -84,7 +84,7 @@ pnpm install
 
 设置脚本和智能体在不同的 Bash 会话中运行，因此 `export` 等命令的效果不会延续到智能体运行阶段。要让环境变量持续生效，请将其添加到 `~/.bashrc`，或在环境设置中配置。
 
-<a name="section-6"></a>
+<a name="section-7"></a>
 
 ## 容器缓存
 
@@ -104,7 +104,7 @@ Codex 最多会将容器状态缓存 12 小时，以便更快地开始新聊天�
 
 对于 Business 和 Enterprise 用户，所有有权访问同一环境的用户共享该环境的缓存。使缓存失效会影响工作空间中使用该环境的所有用户。
 
-<a name="section-7"></a>
+<a name="section-8"></a>
 
 ## 互联网访问和网络代理
 
@@ -112,11 +112,11 @@ Codex 最多会将容器状态缓存 12 小时，以便更快地开始新聊天�
 
 为保障安全并防止滥用，环境在 HTTP/HTTPS 网络代理后运行。所有发往互联网的流量都经过该代理。
 
-<a name="section-8"></a>
+<a name="section-9"></a>
 
 ## 智能体安全对命令网络访问的要求
 
-如果您的工作空间通过智能体安全功能管理命令的网络访问，请同时检查环境的互联网访问设置和托管策略。要了解这些控制措施如何应用于命令，请参阅[网络隔离](../agent-approvals-security.md#network-isolation)。
+如果您的工作空间通过智能体安全功能管理命令的网络访问，请同时检查环境的互联网访问设置和托管策略。要了解这些控制措施如何应用于命令，请参阅[网络隔离](../agent-approvals-security.md)。
 
 ---
 

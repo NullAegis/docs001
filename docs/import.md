@@ -51,7 +51,7 @@
 3. 选择您要导入的受支持配置、项目文件和近期聊天。
 4. 检查导入的配置，然后在 Codex 中继续工作。
 
-Codex CLI 最多可导入最近 30 天内的 50 个聊天。连接到本地守护进程或远程服务器时，Codex 会在所连接的服务器上查找用户设置和近期聊天。如果当前项目目录可用，Codex 也会检查该目录。请参阅 [CLI 斜杠命令](developer-commands--cli.md#cli-import-claude-code-or-cursor-setup-with-import)。
+Codex CLI 最多可导入最近 30 天内的 50 个聊天。连接到本地守护进程或远程服务器时，Codex 会在所连接的服务器上查找用户设置和近期聊天。如果当前项目目录可用，Codex 也会检查该目录。请参阅 [CLI 斜杠命令](developer-commands--cli.md)。
 
 > Illustration: ChatGPT 导入界面，可在此选择要导入的配置、项目和近期聊天。
 

@@ -5,23 +5,23 @@
 <details>
 <summary>本章目录</summary>
 
-- [提示词概览](#section-1)
-- [描述您需要的结果](#section-2)
-- [补充有用的上下文](#section-3)
-- [设定限制条件，避免实际问题](#section-7)
-- [让结果可以直接使用](#section-8)
-- [通过后续消息改进结果](#section-9)
-- [将各项要点写成完整的提示词](#section-11)
-- [使用语音听写](#section-12)
-- [快速获取答案](#section-13)
-- [让 ChatGPT 完成多步骤任务](#section-18)
-- [为 Codex 编写提示词](#section-23)
+- [提示词概览](#section-14)
+- [描述您需要的结果](#section-15)
+- [补充有用的上下文](#section-16)
+- [设定限制条件，避免实际问题](#section-20)
+- [让结果可以直接使用](#section-21)
+- [通过后续消息改进结果](#section-22)
+- [将各项要点写成完整的提示词](#section-24)
+- [使用语音听写](#section-25)
+- [快速获取答案](#section-26)
+- [让 ChatGPT 完成多步骤任务](#section-31)
+- [为 Codex 编写提示词](#section-36)
 
 </details>
 
 <a id="prompts"></a>
 
-<a name="section-1"></a>
+<a name="section-14"></a>
 
 ## 提示词概览
 
@@ -36,7 +36,7 @@
 
 只写对任务有帮助的部分即可，无需逐项填写或遵循固定格式。
 
-<a name="section-2"></a>
+<a name="section-15"></a>
 
 ## 描述您需要的结果
 
@@ -51,7 +51,7 @@
 
 <a id="context"></a>
 
-<a name="section-3"></a>
+<a name="section-16"></a>
 
 ## 补充有用的上下文
 
@@ -62,7 +62,7 @@
 - 如果答案取决于最新信息，请让 ChatGPT 使用[网页搜索](web-search.md)。如果您需要核对结果，请让它注明来源。
 - 如果多个相关聊天需要共用文件、信息来源或本地文件夹，请使用[项目](projects.md)。
 
-<a name="section-4"></a>
+<a name="section-17"></a>
 
 ### 使用已连接的信息来源
 
@@ -74,7 +74,7 @@
 
 访问已连接的信息来源需要相应的插件。具体可用的来源可能取决于您的套餐和工作空间设置。
 
-<a name="section-5"></a>
+<a name="section-18"></a>
 
 ### 使用插件
 
@@ -84,17 +84,17 @@
 
 在 ChatGPT 和 Codex 中查找、安装和使用插件。
 
-<a name="section-6"></a>
+<a name="section-19"></a>
 
 ### 自定义 ChatGPT 偏好
 
 如果您希望某些偏好适用于所有聊天，请在**设置 > 个性化**中将其写为自定义指令。仅与当前聊天有关的细节写在提示词中即可。
 
-[查看个性化设置](reference/settings.md#section-9)
+[查看个性化设置](reference/settings.md#personalization)
 
 设置默认个性、自定义指令和其他应用偏好。
 
-<a name="section-7"></a>
+<a name="section-20"></a>
 
 ## 设定限制条件，避免实际问题
 
@@ -107,7 +107,7 @@
 
 重点写明最重要的一两个限制条件即可，无需控制 ChatGPT 执行的每一步。
 
-<a name="section-8"></a>
+<a name="section-21"></a>
 
 ## 让结果可以直接使用
 
@@ -119,7 +119,7 @@
 
 对于重要任务，请让 ChatGPT 在完成前做一次检查，例如确认每个待办事项都有负责人和截止日期，或标出无法核实的信息。使用或分享结果之前，再亲自审阅一遍。
 
-<a name="section-9"></a>
+<a name="section-22"></a>
 
 ## 通过后续消息改进结果
 
@@ -131,7 +131,7 @@
 
 您可以补充遗漏的来源、纠正方向、要求提供其他方案或调整详细程度，无需从头开始。
 
-<a name="section-10"></a>
+<a name="section-23"></a>
 
 ### 调整方向与消息排队
 
@@ -140,11 +140,11 @@ Codex 正在处理任务时，您可以继续发送消息，无需等待本次�
 - **调整方向**会将消息加入本次运行。您可以用它来改变方向、补充遗漏的细节或提供新信息。
 - **排队**会将消息留到下次运行。如果后续要求需要等当前工作完成后再处理，可以将消息加入队列。
 
-在 ChatGPT 桌面应用中，您可以在[**设置 > 常规 > 跟进处理方式**](reference/settings.md#section-1)中选择默认方式。排队的消息会显示在编辑器上方，您可以编辑、调整顺序、发送或删除这些消息。该设置还会显示快捷键，方便您针对单条消息临时使用另一种方式，无需更改默认设置。
+在 ChatGPT 桌面应用中，您可以在[**设置 > 常规 > 跟进处理方式**](reference/settings.md#general)中选择默认方式。排队的消息会显示在编辑器上方，您可以编辑、调整顺序、发送或删除这些消息。该设置还会显示快捷键，方便您针对单条消息临时使用另一种方式，无需更改默认设置。
 
-在 Codex CLI 中，当 Codex 正在工作时，按 <kbd>Enter</kbd> 可以用这条消息调整当前轮次的方向，按 <kbd>Tab</kbd> 可以将消息加入队列，留到下一轮处理。详情请参阅[交互式快捷键](developer-commands--cli.md#cli-interactive-shortcuts)。
+在 Codex CLI 中，当 Codex 正在工作时，按 <kbd>Enter</kbd> 可以用这条消息调整当前轮次的方向，按 <kbd>Tab</kbd> 可以将消息加入队列，留到下一轮处理。详情请参阅[交互式快捷键](developer-commands--cli.md)。
 
-<a name="section-11"></a>
+<a name="section-24"></a>
 
 ## 将各项要点写成完整的提示词
 
@@ -160,7 +160,7 @@ Codex 正在处理任务时，您可以继续发送消息，无需等待本次�
 
 这条提示词涵盖了**目标**、**上下文**、**输出**和**限制条件**，并要求在完成前做一次检查，无需逐步指定做法。
 
-<a name="section-12"></a>
+<a name="section-25"></a>
 
 ## 使用语音听写
 
@@ -173,13 +173,13 @@ Codex 正在处理任务时，您可以继续发送消息，无需等待本次�
 
 <a id="prompting-examples-for-chat"></a>
 
-<a name="section-13"></a>
+<a name="section-26"></a>
 
 ## 快速获取答案
 
 您可以使用**即时**来提问、构思、起草内容或做出日常决定。先说明您想得到什么结果，再补充会影响答案的细节。
 
-<a name="section-14"></a>
+<a name="section-27"></a>
 
 ### 了解一个主题
 
@@ -188,7 +188,7 @@ Codex 正在处理任务时，您可以继续发送消息，无需等待本次�
 举一个具体的例子，并解释用到的每个金融术语。
 ```
 
-<a name="section-15"></a>
+<a name="section-28"></a>
 
 ### 起草和润色文字
 
@@ -197,7 +197,7 @@ Codex 正在处理任务时，您可以继续发送消息，无需等待本次�
 全文少于 120 个词，并表达今后有机会参加活动的意愿。
 ```
 
-<a name="section-16"></a>
+<a name="section-29"></a>
 
 ### 比较选项
 
@@ -205,7 +205,7 @@ Codex 正在处理任务时，您可以继续发送消息，无需等待本次�
 帮一位每年出国旅行两次的人比较这两款手机套餐。用表格列出主要区别，再推荐一款，并说明选择它需要做哪些取舍。
 ```
 
-<a name="section-17"></a>
+<a name="section-30"></a>
 
 ### 制订可行的计划
 
@@ -218,11 +218,11 @@ Codex 正在处理任务时，您可以继续发送消息，无需等待本次�
 
 <a id="prompting-for-chatgpt-work"></a>
 
-<a name="section-18"></a>
+<a name="section-31"></a>
 
 ## 让 ChatGPT 完成多步骤任务
 
-如果任务需要综合不同来源的信息或使用多种工具、按顺序执行多个步骤，或生成您要使用的文件，可以考虑选择更高的[推理级别](get-started-with-chatgpt.md#choose-how-you-want-to-work)。
+如果任务需要综合不同来源的信息或使用多种工具、按顺序执行多个步骤，或生成您要使用的文件，可以考虑选择更高的[推理级别](get-started-with-chatgpt.md)。
 
 请描述所需结果，提供原始材料，指明受众，并说明您会如何审阅成果。请让 ChatGPT 制订计划、收集必要信息、创建文件，并在完成前检查文件。
 
@@ -231,7 +231,7 @@ Codex 正在处理任务时，您可以继续发送消息，无需等待本次�
 
 <a id="use-chatgpt-work-efficiently"></a>
 
-<a name="section-19"></a>
+<a name="section-32"></a>
 
 ### 确定任务范围
 
@@ -247,7 +247,7 @@ Codex 正在处理任务时，您可以继续发送消息，无需等待本次�
 
 审阅初次结果，调整指令，等这套流程能满足需求后再重复使用。
 
-<a name="section-20"></a>
+<a name="section-33"></a>
 
 ### 根据原始材料制作成品文件
 
@@ -257,7 +257,7 @@ Codex 正在处理任务时，您可以继续发送消息，无需等待本次�
 受众是高管团队。开头先列出需要他们做决定的三件事，把报告中的事实和自己的分析区分开，并为每个数字注明来源文件。完成前，核对简报和幻灯片的内容是否一致。
 ```
 
-<a name="section-21"></a>
+<a name="section-34"></a>
 
 ### 为决策做调研
 
@@ -266,7 +266,7 @@ Codex 正在处理任务时，您可以继续发送消息，无需等待本次�
 提交一份选型建议备忘录，附上资料链接，列明所依据的假设，以及我们在签合同前需要弄清楚的问题。
 ```
 
-<a name="section-22"></a>
+<a name="section-35"></a>
 
 ### 协调产品发布
 
@@ -278,19 +278,19 @@ Codex 正在处理任务时，您可以继续发送消息，无需等待本次�
 
 <a id="use-editor-context"></a>
 
-<a name="section-23"></a>
+<a name="section-36"></a>
 
 ## 为 Codex 编写提示词
 
 如果您希望 ChatGPT 处理代码、使用代码库或操作开发者工具，请使用 Codex。实用的 Codex 提示词会说明期望的行为，指出相关代码或复现步骤，列明必须遵守的限制条件，并说明如何验证更改。
 
-日常编程可以先使用 [GPT-6.2 Sol](models.md#app-gpt-62-sol)。如果缺陷涉及多个服务，可以试试 [GPT-6.3 Astra](models.md#app-gpt-63-astra)，让它追踪故障原因、修复缺陷并验证结果。
+日常编程可以先使用 [GPT-6.2 Sol](models.md)。如果缺陷涉及多个服务，可以试试 [GPT-6.3 Astra](models.md)，让它追踪故障原因、修复缺陷并验证结果。
 
 <a id="goal-mode"></a>
 
 对于多步骤任务，如果您希望 Codex 先调查并提出方案，再开始编辑，请在应用的编辑器中输入 `/plan`。如果可以使用[目标模式](long-running-work.md)，请在制订计划后使用 `/goal` 设定持续有效的目标。当前命令列表请参阅[应用中的斜杠命令](https://learn.chatgpt.com/zh-Hans/docs/reference/slash-commands)。
 
-<a name="section-24"></a>
+<a name="section-37"></a>
 
 ### 如何阅读这些示例
 
@@ -305,13 +305,13 @@ Codex 正在处理任务时，您可以继续发送消息，无需等待本次�
 
 Codex 在[沙盒](sandboxing.md)中运行本地命令，文件和网络访问均受到限制。如果任务需要超出这些限制，Codex 会先按您的审批策略处理，再继续执行。
 
-<a name="section-25"></a>
+<a name="section-38"></a>
 
 ### 理解代码库
 
 如果您刚加入项目、正在接手某项服务，或想理清协议、数据模型或请求流程，可以使用这个工作流。
 
-<a name="section-26"></a>
+<a name="section-39"></a>
 
 #### IDE 扩展程序工作流（最快的本地探索方式）
 
@@ -336,7 +336,7 @@ Codex 在[沙盒](sandboxing.md)中运行本地命令，文件和网络访问均
 按处理顺序把请求流程整理成编号列表，再列出涉及的文件。
 ```
 
-<a name="section-27"></a>
+<a name="section-40"></a>
 
 #### CLI 工作流（适合需要会话记录和 shell 命令的情况）
 
@@ -356,13 +356,13 @@ Codex 在[沙盒](sandboxing.md)中运行本地命令，文件和网络访问均
 
 - 您可以在编辑器中使用 `@` 插入工作空间中的文件路径，也可以使用 `/mention` 附加特定文件。
 
-<a name="section-28"></a>
+<a name="section-41"></a>
 
 ### 修复缺陷
 
 如果您遇到可以在本地复现的异常行为，可以使用这个工作流。
 
-<a name="section-29"></a>
+<a name="section-42"></a>
 
 #### CLI 工作流（快速复现并验证修复）
 
@@ -405,7 +405,7 @@ Codex 在[沙盒](sandboxing.md)中运行本地命令，文件和网络访问均
 修复后，运行 lint 检查和能覆盖此次改动的最小测试套件。列出执行的命令和检查结果。
 ```
 
-<a name="section-30"></a>
+<a name="section-43"></a>
 
 #### IDE 扩展程序工作流
 
@@ -416,13 +416,13 @@ Codex 在[沙盒](sandboxing.md)中运行本地命令，文件和网络访问均
    找出为什么界面显示“Saved”，但更改没有实际保存。提出修复方案后，告诉我如何在界面中验证修复效果。
    ```
 
-<a name="section-31"></a>
+<a name="section-44"></a>
 
 ### 编写测试
 
 如果您想精确指定测试范围，可以使用这个工作流。
 
-<a name="section-32"></a>
+<a name="section-45"></a>
 
 #### IDE 扩展程序工作流（根据选中的代码编写测试）
 
@@ -438,7 +438,7 @@ Codex 在[沙盒](sandboxing.md)中运行本地命令，文件和网络访问均
 
 - “Add to Codex Thread”命令会提供选中的代码行（即按行号界定的范围）以及已打开的文件。
 
-<a name="section-33"></a>
+<a name="section-46"></a>
 
 #### CLI 工作流（在提示词中说明路径和行号范围）
 
@@ -454,13 +454,13 @@ Codex 在[沙盒](sandboxing.md)中运行本地命令，文件和网络访问均
    请为 invert_list 函数添加测试，函数位于 @transform.ts 中。覆盖正常流程和边界情况。
    ```
 
-<a name="section-34"></a>
+<a name="section-47"></a>
 
 ### 根据截图制作原型
 
 如果您想把设计稿、截图或界面参考图做成可运行的原型，可以使用这个工作流。
 
-<a name="section-35"></a>
+<a name="section-48"></a>
 
 #### CLI 工作流（图片和提示词）
 
@@ -501,7 +501,7 @@ Codex 在[沙盒](sandboxing.md)中运行本地命令，文件和网络访问均
 启动开发服务器，告诉我在哪个本地 URL 或路由可以查看原型。
 ```
 
-<a name="section-36"></a>
+<a name="section-49"></a>
 
 #### IDE 扩展程序工作流（图片和现有文件）
 
@@ -513,13 +513,13 @@ Codex 在[沙盒](sandboxing.md)中运行本地命令，文件和网络访问均
    沿用项目中其他文件的设计方式和视觉风格。
    ```
 
-<a name="section-37"></a>
+<a name="section-50"></a>
 
 ### 实时查看更新并调整界面
 
 如果您希望在 Codex 编辑代码时，按“设计 → 微调 → 刷新 → 再微调”的方式快速迭代，可以使用这个工作流。
 
-<a name="section-38"></a>
+<a name="section-51"></a>
 
 #### CLI 工作流（运行 Vite，再用简短提示词逐步调整）
 
@@ -565,13 +565,13 @@ Codex 在[沙盒](sandboxing.md)中运行本地命令，文件和网络访问均
 - 提交您满意的更改，撤销不满意的更改。
 - 如果您撤销或调整了某处改动，请告诉 Codex，以免它处理下一条提示词时覆盖您的编辑。
 
-<a name="section-39"></a>
+<a name="section-52"></a>
 
 ### 将重构任务交给云端
 
 如果您希望先根据本地上下文设计方案，再将耗时的实现工作交给可以并行运行的云端聊天，可以使用这个工作流。
 
-<a name="section-40"></a>
+<a name="section-53"></a>
 
 #### 在本地制订计划（IDE）
 
@@ -604,7 +604,7 @@ Codex 在[沙盒](sandboxing.md)中运行本地命令，文件和网络访问均
 
 - 如果 Codex 能在本地查看当前代码，包括入口点、模块边界和有助于理清依赖关系的线索，制订计划的效果最好。
 
-<a name="section-41"></a>
+<a name="section-54"></a>
 
 #### 将任务交给云端（IDE → 云端）
 
@@ -624,13 +624,13 @@ Codex 在[沙盒](sandboxing.md)中运行本地命令，文件和网络访问均
 
 交给云端的任务会在隔离环境中运行。除非您为该环境启用互联网访问，否则在智能体执行任务期间无法访问互联网。详情请参阅[云端互联网访问](cloud/internet-access.md)。
 
-<a name="section-42"></a>
+<a name="section-55"></a>
 
 ### 在本地审查代码
 
 如果您希望在提交更改或创建 PR 前再请 Codex 检查一遍代码，可以使用这个工作流。
 
-<a name="section-43"></a>
+<a name="section-56"></a>
 
 #### CLI 工作流（审查工作树）
 
@@ -656,7 +656,7 @@ Codex 在[沙盒](sandboxing.md)中运行本地命令，文件和网络访问均
 
 - 根据审查反馈修复问题，然后重新运行 `/review`，确认问题已解决。
 
-<a name="section-44"></a>
+<a name="section-57"></a>
 
 ### 审查 GitHub pull request
 
@@ -664,7 +664,7 @@ Codex 在[沙盒](sandboxing.md)中运行本地命令，文件和网络访问均
 
 开始前，请为您的代码仓库启用 Codex **代码审查**。详情请参阅[代码审查](third-party/github.md)。
 
-<a name="section-45"></a>
+<a name="section-58"></a>
 
 #### GitHub 工作流（通过评论发起审查）
 
@@ -681,13 +681,13 @@ Codex 在[沙盒](sandboxing.md)中运行本地命令，文件和网络访问均
    @codex review 重点检查安全漏洞和其他安全隐患
    ```
 
-<a name="section-46"></a>
+<a name="section-59"></a>
 
 ### 更新文档
 
 如果您需要准确、清晰地修改文档，可以使用这个工作流。
 
-<a name="section-47"></a>
+<a name="section-60"></a>
 
 #### IDE 或 CLI 工作流（在本地编辑和验证）
 

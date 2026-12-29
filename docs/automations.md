@@ -5,15 +5,15 @@
 <details>
 <summary>本章目录</summary>
 
-- [在网页版中管理计划任务](#section-1)
-- [通过应用事件触发任务](#section-2)
-- [管理计划任务](#section-3)
-- [让 ChatGPT 创建或更新计划任务](#section-4)
-- [在聊天中设置计划任务](#section-5)
-- [测试计划任务](#section-6)
-- [清理计划任务的工作树](#section-7)
-- [权限和安全模型](#section-8)
-- [示例](#section-9)
+- [在网页版中管理计划任务](#section-19)
+- [通过应用事件触发任务](#section-20)
+- [管理计划任务](#section-21)
+- [让 ChatGPT 创建或更新计划任务](#section-22)
+- [在聊天中设置计划任务](#section-23)
+- [测试计划任务](#section-24)
+- [清理计划任务的工作树](#section-25)
+- [权限和安全模型](#section-26)
+- [示例](#section-27)
 
 </details>
 
@@ -23,7 +23,7 @@
 
 **app,web**
 
-自 2026 年 10 月 14 日太平洋夏令时间中午 12:00（UTC 19:00）起，通过 ChatGPT 登录 Codex 的用户已无法再使用 GPT-5.5。请检查在 Codex 中使用 GPT-5.5 的计划任务。如果您的套餐和工作空间支持，请改用 `gpt-6.2-sol`（GPT-6.2 Sol）。OpenAI API 和通过 API 密钥进行身份验证的 Codex 会话不受影响。有关各套餐可用的替代模型，请参阅 [GPT-5.5 停用说明](models.md#gpt-55-retirement)。
+自 2026 年 10 月 14 日太平洋夏令时间中午 12:00（UTC 19:00）起，通过 ChatGPT 登录 Codex 的用户已无法再使用 GPT-5.5。请检查在 Codex 中使用 GPT-5.5 的计划任务。如果您的套餐和工作空间支持，请改用 `gpt-6.2-sol`（GPT-6.2 Sol）。OpenAI API 和通过 API 密钥进行身份验证的 Codex 会话不受影响。有关各套餐可用的替代模型，请参阅 [GPT-5.5 停用说明](models.md)。
 
 [Watch: 使用 ChatGPT 设置计划任务](https://www.youtube.com/watch?v=CToxp125mhc)
 
@@ -64,7 +64,7 @@ IDE 扩展程序不提供“计划任务”管理界面。请使用 ChatGPT 网�
 
 **web**
 
-<a name="section-1"></a>
+<a name="section-19"></a>
 
 ## 在网页版中管理计划任务
 
@@ -74,7 +74,7 @@ IDE 扩展程序不提供“计划任务”管理界面。请使用 ChatGPT 网�
 
 设置计划任务前，请先在网页版的普通聊天中测试提示词。检查前几次运行的结果。如果结果范围过大，或任务需要更多上下文，请调整提示词、工具或运行频率。
 
-<a name="section-2"></a>
+<a name="section-20"></a>
 
 ## 通过应用事件触发任务
 
@@ -104,11 +104,11 @@ IDE 扩展程序不提供“计划任务”管理界面。请使用 ChatGPT 网�
 
 您可以保留默认的模型和推理强度。如果希望更细致地控制计划任务的运行方式，也可以自行指定这两项设置。
 
-如果计划任务使用的模型已停用，请改用可用的替代模型。请参阅[模型迁移指南](models.md#deprecated-codex-models)。
+如果计划任务使用的模型已停用，请改用可用的替代模型。请参阅[模型迁移指南](models.md)。
 
 计划任务使用您的默认沙盒设置，在无人值守的情况下运行。请先授予完成任务所需的最小权限，仅在必要时才授予网络访问权限或扩大文件访问范围。[了解沙盒](sandboxing.md)。
 
-<a name="section-3"></a>
+<a name="section-21"></a>
 
 ## 管理计划任务
 
@@ -124,7 +124,7 @@ IDE 扩展程序不提供“计划任务”管理界面。请使用 ChatGPT 网�
 
 通过 ChatGPT 网页版创建的计划任务，以及通过桌面应用中的 ChatGPT 或 Codex 创建的计划任务，都可以使用插件。计划任务也可以使用技能。为了方便各团队维护和共享计划任务，请使用[技能](build-skills.md)来定义操作，并提供所需的工具和上下文。如果工作流不应依赖自动选择工具，请在任务提示词中选择或调用特定技能。
 
-<a name="section-4"></a>
+<a name="section-22"></a>
 
 ## 让 ChatGPT 创建或更新计划任务
 
@@ -134,7 +134,7 @@ IDE 扩展程序不提供“计划任务”管理界面。请使用 ChatGPT 网�
 
 技能也可以创建或更新计划任务。例如，用于持续跟进 pull request 的技能可以设置一个计划任务，通过 GitHub 插件检查 PR 状态，并根据新的审查反馈进行修复。
 
-<a name="section-5"></a>
+<a name="section-23"></a>
 
 ## 在聊天中设置计划任务
 
@@ -154,7 +154,7 @@ IDE 扩展程序不提供“计划任务”管理界面。请使用 ChatGPT 网�
 
 在聊天中设置计划任务时，请编写可反复使用的提示词。提示词应说明 ChatGPT 在每次按计划运行时要做什么、如何判断是否有重要情况需要报告，以及何时应停止或征询您的意见。
 
-<a name="section-6"></a>
+<a name="section-24"></a>
 
 ## 测试计划任务
 
@@ -170,13 +170,13 @@ IDE 扩展程序不提供“计划任务”管理界面。请使用 ChatGPT 网�
 
 在 ChatGPT 桌面应用中，您可以在计划任务的提示词中使用 `$skill-name` 显式调用技能。
 
-<a name="section-7"></a>
+<a name="section-25"></a>
 
 ## 清理计划任务的工作树
 
 如果您选择让任务在 Git 代码仓库的工作树中运行，频繁运行的任务可能会逐渐累积大量工作树。请归档不再需要的运行记录。仅在打算保留对应工作树时才置顶运行记录。
 
-<a name="section-8"></a>
+<a name="section-26"></a>
 
 ## 权限和安全模型
 
@@ -189,15 +189,15 @@ IDE 扩展程序不提供“计划任务”管理界面。请使用 ChatGPT 网�
 - 如果沙盒模式为**完全访问权限**，后台计划任务的风险较高，因为 ChatGPT 可能会在未询问您的情况下更改文件、运行命令和访问网络。您可以考虑将沙盒设置改为工作空间可写，并使用[规则](agent-configuration/rules.md)指定智能体可以在完全访问权限下运行哪些命令。
 
 在受管理的环境中，管理员可以通过强制执行的要求限制这些行为。例如，管理员可以禁止使用 `approval_policy =
-"never"`，或限制允许使用的沙盒模式。请参阅[管理员强制执行的要求（`requirements.toml`）](enterprise/managed-configuration.md#admin-enforced-requirements-requirementstoml)。
+"never"`，或限制允许使用的沙盒模式。请参阅[管理员强制执行的要求（`requirements.toml`）](enterprise/managed-configuration.md)。
 
 如果组织策略允许，计划任务会使用 `approval_policy = "never"`。如果管理员的要求禁止使用 `approval_policy = "never"`，计划任务会改为遵循您所选权限模式的审批方式。
 
-<a name="section-9"></a>
+<a name="section-27"></a>
 
 ## 示例
 
-<a name="section-10"></a>
+<a name="section-28"></a>
 
 ### 自动创建新技能
 
@@ -211,7 +211,7 @@ IDE 扩展程序不提供“计划任务”管理界面。请使用 ChatGPT 网�
 如果创建或更新了技能，请告诉我。
 ```
 
-<a name="section-11"></a>
+<a name="section-29"></a>
 
 ### 了解项目的最新进展
 
@@ -242,7 +242,7 @@ IDE 扩展程序不提供“计划任务”管理界面。请使用 ChatGPT 网�
   也可以获取 PR 的审查记录和评论。
 ```
 
-<a name="section-12"></a>
+<a name="section-30"></a>
 
 ### 结合计划任务与技能修复自己引入的错误
 

@@ -20,13 +20,13 @@
 
 </details>
 
-[返回最新动态](../whats-new.md#september-28october-2-2026)
+[返回最新动态](../whats-new.md)
 
 <a name="section-1"></a>
 
 ## 选择 GPT-6.1 Sol 处理复杂任务
 
-[GPT-6.1 Sol](../models.md#gpt-61-sol) 的性能接近 Astra，成本也比 Astra 更低。如果您需要反复执行涉及代码、应用和文档的长时间任务，可以考虑使用它。您能否使用该模型取决于您的套餐、客户端和工作空间设置。详情请参阅[发布公告](../changelog.md#codex-2026-09-29-gpt-61-sol)和[定价说明](../pricing.md)。
+[GPT-6.1 Sol](../models.md) 的性能接近 Astra，成本也比 Astra 更低。如果您需要反复执行涉及代码、应用和文档的长时间任务，可以考虑使用它。您能否使用该模型取决于您的套餐、客户端和工作空间设置。详情请参阅[发布公告](../changelog.md)和[定价说明](../pricing.md)。
 
 <a name="section-2"></a>
 
@@ -34,13 +34,13 @@
 
 [dot](../dots.md) 是 ChatGPT 中始终在线的智能体，可以长期负责一项工作。您可以为 dot 设定目标，例如准备会前简报或跟踪项目进展，并指定它可以自行执行哪些操作。即使在两次对话之间，它也会继续推进工作，使用已连接的应用、创建文件，并将任务委派给 ChatGPT 工作或 Codex。
 
-您可以先从一个 dot 开始，为它取名，并按自己的需要进行设置。您的 dot 有自己的云端计算机和浏览器。它会将结果交给您审阅，遇到需要您做决定的事项时，会通过支持的联系方式与您联系。您可以随时查看它的工作或调整方向。dot 正在逐步推出。有关支持的套餐、地区和设置要求，请参阅[可用范围](../dots.md#access)。
+您可以先从一个 dot 开始，为它取名，并按自己的需要进行设置。您的 dot 有自己的云端计算机和浏览器。它会将结果交给您审阅，遇到需要您做决定的事项时，会通过支持的联系方式与您联系。您可以随时查看它的工作或调整方向。dot 正在逐步推出。有关支持的套餐、地区和设置要求，请参阅[可用范围](../dots.md)。
 
 <a name="section-3"></a>
 
 ## 使用 GPT-6 Astra 超快模式
 
-如果您使用每月 500 美元的 Pro 套餐，或符合条件的 Enterprise 或 Edu 套餐，即可在 Codex 和 ChatGPT 工作中使用[超快模式](../agent-configuration/speed.md#ultrafast-mode)。使用 Pro 套餐时，该模式会消耗套餐内用量或可用额度。Enterprise 的用量按工作空间协议结算，具体方式为扣除额度或按实际用量以美元计费。
+如果您使用每月 500 美元的 Pro 套餐，或符合条件的 Enterprise 或 Edu 套餐，即可在 Codex 和 ChatGPT 工作中使用[超快模式](../agent-configuration/speed.md)。使用 Pro 套餐时，该模式会消耗套餐内用量或可用额度。Enterprise 的用量按工作空间协议结算，具体方式为扣除额度或按实际用量以美元计费。
 
 Enterprise 工作空间默认关闭此功能。工作空间所有者可以为指定用户或整个工作空间启用它。如果工作空间要求在美国境外执行推理，则无法使用超快模式。
 
@@ -62,7 +62,7 @@ Enterprise 工作空间默认关闭此功能。工作空间所有者可以为指
 
 如果您的工作空间已允许工作模式的云端任务访问本地计算机，您可以在桌面端启动新的 ChatGPT 工作任务，然后在网页端或移动端继续对话。任务可以使用已连接计算机上获准使用的文件和工具。执行需要使用该计算机的步骤时，请让计算机保持在线。现有任务会继续使用原来的模式。
 
-请参阅[跨设备使用工作模式](../use-chatgpt-for-work.md#continue-work-across-devices)和[管理员设置指南](../enterprise/cloud-local-access.md)。
+请参阅[跨设备使用工作模式](../use-chatgpt-for-work.md)和[管理员设置指南](../enterprise/cloud-local-access.md)。
 
 <a name="section-7"></a>
 

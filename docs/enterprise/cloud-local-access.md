@@ -8,7 +8,7 @@
 - [启用本地计算机访问权限的好处](#section-1)
 - [为云端工作模式启用本地计算机访问权限前后的变化](#section-4)
 - [如何设置本地计算机访问权限](#section-5)
-- [最终用户体验](#section-17)
+- [最终用户体验](#section-19)
 
 </details>
 
@@ -30,7 +30,7 @@
 
 ### 工作模式
 
-成员可以[跨设备继续工作模式中的任务](../use-chatgpt-for-work.md#continue-work-across-devices)，并通过已连接的计算机使用获准访问的本地资源。管理员可以在“智能体安全”中管理本地执行要求，并单独审查云端执行情况。
+成员可以[跨设备继续工作模式中的任务](../use-chatgpt-for-work.md)，并通过已连接的计算机使用获准访问的本地资源。管理员可以在“智能体安全”中管理本地执行要求，并单独审查云端执行情况。
 
 <a name="section-3"></a>
 
@@ -71,7 +71,7 @@
 
 打开“管理控制台”→“智能体安全”。“智能体安全”取代了“策略与配置”。它与工作模式和 dot 的本地计算机访问功能分别推出。
 
-- **策略设置：** 审查全局基准策略和所有本地覆盖设置。编排器控制项（包括审批和网页搜索）必须保留在全局设置中，各环境无法覆盖这些设置。如果界面提供专用控件，请使用这些控件，例如**允许的审批策略**和**允许的网页搜索模式**。对于其他受支持的字段，请使用 TOML。有关各项设置的适用范围，请参阅[编排器和执行器控制项](agent-security.md#choose-controls-and-configuration-fields)。
+- **策略设置：** 审查全局基准策略和所有本地覆盖设置。编排器控制项（包括审批和网页搜索）必须保留在全局设置中，各环境无法覆盖这些设置。如果界面提供专用控件，请使用这些控件，例如**允许的审批策略**和**允许的网页搜索模式**。对于其他受支持的字段，请使用 TOML。有关各项设置的适用范围，请参阅[编排器和执行器控制项](agent-security.md)。
 
 - **要求和默认值：** 要求规定了用户无法覆盖的限制。默认值是在这些限制范围内提供的初始值，不能覆盖要求。
 
@@ -127,7 +127,7 @@
 
 当前的使用条件、支持的地区和数据要求以帮助中心的说明为准。
 
-- **工作模式：** 请参阅[ChatGPT 的数据驻留和推理驻留](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt)以及[工作模式的云端安全](chatgpt-work-cloud-security.md#data-handling-and-retention)。
+- **工作模式：** 请参阅[ChatGPT 的数据驻留和推理驻留](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt)以及[工作模式的云端安全](chatgpt-work-cloud-security.md)。
 - **dot：** 请参阅[开始使用您的 dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) 和[ChatGPT 的数据驻留和推理驻留](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt)，并查看设置过程中显示的工作空间通知。
 
 启用访问权限前，请确认工作空间配置、协议以及计划使用的工作流均符合组织要求。
@@ -148,11 +148,11 @@
 
 #### 检查钩子和网络兼容性
 
-- **钩子兼容性：** 启用本地访问前，请查看工作空间设置和“智能体安全”中是否有兼容性警告。对照[云端编排支持的钩子](../hooks.md#hooks-with-cloud-orchestration)，检查工作流所需的钩子是否受支持。如果工作流依赖本地命令钩子或插件钩子，请继续仅在本地运行该工作流。
+- **钩子兼容性：** 启用本地访问前，请查看工作空间设置和“智能体安全”中是否有兼容性警告。对照[云端编排支持的钩子](../hooks.md)，检查工作流所需的钩子是否受支持。如果工作流依赖本地命令钩子或插件钩子，请继续仅在本地运行该工作流。
 
-- **故障和审计覆盖范围：** 请测试回调连接、工作流所需的事件以及回调出错或超时后工具的行为。如果 `PreToolUse` 钩子执行失败，工具仍有可能运行。钩子无法覆盖内部子智能体的每条执行路径。请单独查看[可用的审计记录](compliance-api.md#audit-records-for-local-computer-access-with-work-cloud)。
+- **故障和审计覆盖范围：** 请测试回调连接、工作流所需的事件以及回调出错或超时后工具的行为。如果 `PreToolUse` 钩子执行失败，工具仍有可能运行。钩子无法覆盖内部子智能体的每条执行路径。请单独查看[可用的审计记录](compliance-api.md)。
 
-- **网络和应用控制：** 请在[配置参考](../config-file/config-reference.md)中核实字段、下发途径以及设置在哪个执行环境中生效。即使云端编排器不读取某项设置，应用或设备仍可能强制执行相应的控制措施。云端运行时不支持托管的 HTTP/SOCKS 监听端口，也不支持监听非回环地址的代理监听器。套接字规则是否受支持取决于执行路径。请查看[网络策略优先级和运行时限制](managed-configuration.md#network-policy-precedence-and-runtime-limits)，然后测试允许和禁止的操作，并验证所需连接是否可用。
+- **网络和应用控制：** 请在[配置参考](../config-file/config-reference.md)中核实字段、下发途径以及设置在哪个执行环境中生效。即使云端编排器不读取某项设置，应用或设备仍可能强制执行相应的控制措施。云端运行时不支持托管的 HTTP/SOCKS 监听端口，也不支持监听非回环地址的代理监听器。套接字规则是否受支持取决于执行路径。请查看[网络策略优先级和运行时限制](managed-configuration.md)，然后测试允许和禁止的操作，并验证所需连接是否可用。
 
 有关本地文件、云端执行或策略优先级的问题，请参阅[工作模式管理员常见问题](work-admin-faq.md)、[工作模式的本地安全](chatgpt-work-local-security.md)和[工作模式的云端安全](chatgpt-work-cloud-security.md)。
 
@@ -164,6 +164,8 @@
 
 推出前，请审查上述策略和兼容性要求。建议您在“智能体安全”中审查或创建策略，但在确认启用访问权限时，系统不会要求您先创建策略。迁移策略不会授予本地计算机访问权限。
 
+<a name="section-16"></a>
+
 #### 工作模式
 
 在聊天与工作模式合并后的预览版中，同时拥有云端工作模式和本地工作模式权限的成员在桌面应用中新建任务时，任务会在云端启动。仅有本地工作模式权限并不能让这些任务访问已连接计算机上的文件。
@@ -172,13 +174,15 @@
 
 1. 确认已为指定用户启用**云端工作模式**。您无需启用**在 ChatGPT 桌面应用中本地使用 Codex**。
 
-1. 开启**允许访问本地计算机**。该选项位于**云端工作模式**下，或位于合并后的**聊天**部分的**云端**下。请参阅[各视图中的权限标签](roles-and-workspace-permissions.md#review-work-local-and-work-cloud-permissions)。查看确认对话框，然后打开**智能体安全**以审查或设置策略，也可以直接确认开启访问权限。
+1. 开启**允许访问本地计算机**。该选项位于**云端工作模式**下，或位于合并后的**聊天**部分的**云端**下。请参阅[各视图中的权限标签](roles-and-workspace-permissions.md)。查看确认对话框，然后打开**智能体安全**以审查或设置策略，也可以直接确认开启访问权限。
 
 1. 请用户将 ChatGPT 桌面应用更新到 26.929 或更高版本。只有达到此版本要求，**云端工作模式**的本地计算机访问权限才会生效。
 
 1. 请一位已获相应权限的成员在桌面应用中发起新聊天，并选择一个获准使用的文件夹。请该成员在另一台受支持的设备上继续该任务，并在计算机保持连接时验证 ChatGPT 能否使用该文件夹中的文件。
 
-启用本地计算机访问权限不会启用 SSH。要处理远程项目，请[使用 Codex 连接到 SSH 主机](../remote-connections.md#connect-to-an-ssh-host)。
+启用本地计算机访问权限不会启用 SSH。要处理远程项目，请[使用 Codex 连接到 SSH 主机](../remote-connections.md)。
+
+<a name="section-17"></a>
 
 #### dot
 
@@ -188,27 +192,29 @@
 
 1. 请用户将 ChatGPT 桌面应用更新到 26.929 或更高版本。只有达到此版本要求，本地计算机访问权限才会生效。
 
-1. 请用户按照下文的 [dot 最终用户操作步骤](cloud-local-access.md#dots-end-user-steps)连接计算机。
+1. 请用户按照下文的 [dot 最终用户操作步骤](cloud-local-access.md)连接计算机。
 
 1. 请一位已获相应权限且已连接计算机的成员使用自己的 dot 测试一项本地任务。
 
-<a name="section-16"></a>
+<a name="section-18"></a>
 
 ### 审查 OpenTelemetry 和审计覆盖范围
 
 对于启用本地访问的工作模式以及 dot，审查 OpenTelemetry（OTel）覆盖范围时，请区分本地执行遥测数据和云端审计记录。本地执行器仍可导出受支持的执行事件。云端编排事件不会发送到您现有的 OpenTelemetry 收集器。
 
-使用[合规 API](compliance-api.md#audit-records-for-local-computer-access-with-work-cloud) 获取受支持的云端记录。更改收集器端点无法恢复云端编排事件的传输。合规 API 记录无法替代先前 OpenTelemetry 事件流中的所有事件。
+使用[合规 API](compliance-api.md) 获取受支持的云端记录。更改收集器端点无法恢复云端编排事件的传输。合规 API 记录无法替代先前 OpenTelemetry 事件流中的所有事件。
 
 对于 dot，请使用[分析 API](analytics-api.md) 获取使用情况，通过[合规 API](compliance-api.md) 获取受支持的审计记录。请验证能否获取工作流所需的记录，同时确认本地收集器能否收到遥测数据。MCP 钩子无法替代审计机制。
 
-有关云端审计的覆盖范围，请参阅[工作模式的云端安全](chatgpt-work-cloud-security.md#audit-and-compliance-visibility)。
+有关云端审计的覆盖范围，请参阅[工作模式的云端安全](chatgpt-work-cloud-security.md)。
 
-<a name="section-17"></a>
+<a name="section-19"></a>
 
 ## 最终用户体验
 
 无论使用工作模式还是 dot，需要在本地执行步骤时，相应的计算机都必须在线并保持连接，ChatGPT 桌面应用必须正在运行，并已登录相应的账号和工作空间。
+
+<a name="section-20"></a>
 
 ### 工作模式
 
@@ -216,7 +222,9 @@
 
 同时启用**云端工作模式**和**本地工作模式**后，新任务将在云端运行。成员不再逐一选择每项任务的运行位置。要让这些任务使用已连接计算机上的文件，请启用**云端工作模式**下的**允许访问本地计算机**。仅启用了**本地工作模式**的成员仍在本地运行任务。现有任务保留原来的设置。
 
-如果计算机离线，请参阅[同步任务故障排查指南](../reference/troubleshooting.md#a-synced-task-cannot-use-the-computers-files-or-tools)。停用此功能前，请先查看[回退说明](admin-setup.md#if-you-need-to-turn-local-computer-access-off)。
+如果计算机离线，请参阅[同步任务故障排查指南](../reference/troubleshooting.md)。停用此功能前，请先查看[回退说明](admin-setup.md)。
+
+<a name="section-21"></a>
 
 ### dot
 

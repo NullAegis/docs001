@@ -18,7 +18,7 @@
 
 ## 安装插件
 
-您的 ChatGPT 账户和工作空间都需要具备 [Daybreak Red 访问权限](../cyber-safety.md#trusted-access-for-cyber)。
+您的 ChatGPT 账户和工作空间都需要具备 [Daybreak Red 访问权限](../cyber-safety.md)。
 
 **Daybreak Red Team 需要搭配 Daybreak 插件使用。** 在 [Codex 桌面应用](../app.md)中使用 ChatGPT 登录，然后安装并启用以下两个插件。
 

@@ -27,7 +27,7 @@
 
 ### Start here
 
-- [设置移动端访问](mobile.md#set-up-remote)
+- [设置移动端访问](mobile.md)
 - [远程连接指南](remote-connections.md)
 
 <a name="section-3"></a>

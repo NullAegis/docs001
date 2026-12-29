@@ -5,18 +5,18 @@
 <details>
 <summary>本章目录</summary>
 
-- [根据团队任务选择插件](#section-1)
-- [了解各项设置的作用](#section-2)
-- [设置成员可以对插件执行的操作](#section-3)
-- [选择安装设置](#section-4)
-- [管理应用访问权限和操作](#section-6)
-- [检查成员的实际使用体验](#section-14)
-- [维护已获批的工作流程](#section-16)
-- [导出公共插件目录以供审核](#section-17)
-- [限制公司应用账户只能连接到获授权的工作空间](#section-18)
-- [检查计算机或云端环境的权限](#section-19)
-- [了解数据流向和安全机制](#section-20)
-- [延伸阅读](#section-21)
+- [根据团队任务选择插件](#section-22)
+- [了解各项设置的作用](#section-23)
+- [设置成员可以对插件执行的操作](#section-24)
+- [选择安装设置](#section-25)
+- [管理应用访问权限和操作](#section-27)
+- [检查成员的实际使用体验](#section-35)
+- [维护已获批的工作流程](#section-37)
+- [导出公共插件目录以供审核](#section-38)
+- [限制公司应用账户只能连接到获授权的工作空间](#section-39)
+- [检查计算机或云端环境的权限](#section-40)
+- [了解数据流向和安全机制](#section-41)
+- [延伸阅读](#section-42)
 
 </details>
 
@@ -24,11 +24,13 @@
 
 作为管理员，您可以决定谁能使用每个插件，以及插件中的应用能执行哪些操作。本指南介绍如何选择设置、测试访问权限，以及在遇到问题时帮助成员排查原因。
 
-有关设置方法、可用性和数据处理的信息，请参阅[帮助中心的插件管理指南](https://help.openai.com/articles/11509118)。
+有关设置方法、可用性和数据处理的信息，请参阅[帮助中心的插件管理指南](https://help.openai.com/articles/11509118) 。
 
 观看视频，了解插件可用性设置、角色和群组如何共同决定成员的访问权限。
 
-<a name="section-1"></a>
+<a name="根据团队任务选择插件"></a>
+
+<a name="section-22"></a>
 
 ## 根据团队任务选择插件
 
@@ -39,15 +41,17 @@
 
 以编写周报为例，技能提供撰写指令和模板，应用则检索已连接账户有权访问的项目文档。
 
-您可以在插件预览中查看它包含的技能，判断是否适合当前任务。如果您对某个个人插件或工作空间插件有编辑权限，可以使用[插件编辑器](../build-plugins.md#edit-an-existing-plugin)更新该插件。在可视化编辑器中，您可以修改插件的名称和描述，添加或移除随插件提供的技能，也可以编辑这些技能的指令和文件。保存后，更改会立即对所有有权访问该插件的人生效，因此请在保存前检查更改内容。
+您可以在插件预览中查看它包含的技能，判断是否适合当前任务。如果您对某个个人插件或工作空间插件有编辑权限，可以使用[插件编辑器](../build-plugins.md) 更新该插件。在可视化编辑器中，您可以修改插件的名称和描述，添加或移除随插件提供的技能，也可以编辑这些技能的指令和文件。保存后，更改会立即对所有有权访问该插件的人生效，因此请在保存前检查更改内容。
 
-在预览中查看技能不会授予您编辑权限，也无法让您脱离插件单独选择该技能。更多说明请参阅[技能管理设置](skills.md)。
+在预览中查看技能不会授予您编辑权限，也无法让您脱离插件单独选择该技能。更多说明请参阅[技能管理设置](skills.md) 。
 
 选择设置前，请先确定哪些人需要使用插件，以及他们的任务需要读取信息、修改信息，还是两者都需要。某个部门每周都会用到的插件，对其他部门来说可能只是可选项。
 
 针对每个获批的插件，请向成员简要说明何时使用，并提供一个请求示例。
 
-<a name="section-2"></a>
+<a name="了解各项设置的作用"></a>
+
+<a name="section-23"></a>
 
 ## 了解各项设置的作用
 
@@ -55,18 +59,20 @@
 
 | 您希望控制的事项 | 查看位置 |
 | --- | --- |
-| 谁可以使用、上传、共享或发布插件。 | [成员权限](apps-and-connectors.md#choose-what-members-can-do-with-plugins)。 |
-| 谁可以自行安装某个插件，以及系统会为哪些成员默认安装该插件。 | [安装设置](apps-and-connectors.md#choose-installation-settings)。 |
-| 谁可以使用某个应用，以及该应用允许哪些操作。 | [应用访问权限和操作](apps-and-connectors.md#manage-app-access-and-actions)。 |
-| 谁可以使用自己的工作账户自动登录。 | [托管授权](apps-and-connectors.md#managed-authorization-for-plugins)。 |
+| 谁可以使用、上传、共享或发布插件。 | [成员权限](apps-and-connectors.md) 。 |
+| 谁可以自行安装某个插件，以及系统会为哪些成员默认安装该插件。 | [安装设置](apps-and-connectors.md) 。 |
+| 谁可以使用某个应用，以及该应用允许哪些操作。 | [应用访问权限和操作](apps-and-connectors.md) 。 |
+| 谁可以使用自己的工作账户自动登录。 | [托管授权](apps-and-connectors.md#managed-authorization-for-plugins) 。 |
 | ChatGPT 在什么情况下会在使用应用前询问用户。 | 应用的权限设置。 |
 | 账户可以访问哪些文件和记录，以及可以执行哪些操作。 | 已连接服务（如 Google Drive 或 Slack）中的权限设置。 |
-| 对 ChatGPT 可访问的内容施加哪些额外限制。 | [内容限制](apps-and-connectors.md#review-content-access)（如支持）。 |
-| 智能体可以在计算机或云端环境中执行哪些操作。 | [环境权限](apps-and-connectors.md#review-runtime-controls-and-hooks)。 |
+| 对 ChatGPT 可访问的内容施加哪些额外限制。 | [内容限制](apps-and-connectors.md) （如支持）。 |
+| 智能体可以在计算机或云端环境中执行哪些操作。 | [环境权限](apps-and-connectors.md) 。 |
 
-如需了解插件安全方面的背景信息，请阅读[《应用安全白皮书》（PDF，2026 年 6 月）](https://cdn.openai.com/business-guides-and-resources/app-security-whitepaper.pdf)。
+如需了解插件安全方面的背景信息，请阅读[《应用安全白皮书》（PDF，2026 年 6 月）](https://cdn.openai.com/business-guides-and-resources/app-security-whitepaper.pdf) 。
 
-<a name="section-3"></a>
+<a name="设置成员可以对插件执行的操作"></a>
+
+<a name="section-24"></a>
 
 ## 设置成员可以对插件执行的操作
 
@@ -83,13 +89,15 @@
 
 在支持基于角色的访问控制 (RBAC) 的工作空间中，每个角色对应一组权限。工作空间所有者可以为群组分配角色，使群组成员获得相应权限。例如，可以让整个团队使用获批的插件，同时只允许负责维护插件的人员上传或发布插件。
 
-这些权限与各插件的安装设置相互独立。接下来，请选择哪些插件可由成员自行安装，哪些插件默认安装。有关分配角色和群组的更多说明，请参阅[角色与工作空间权限](roles-and-workspace-permissions.md)。
+这些权限与各插件的安装设置相互独立。接下来，请选择哪些插件可由成员自行安装，哪些插件默认安装。有关分配角色和群组的更多说明，请参阅[角色与工作空间权限](roles-and-workspace-permissions.md) 。
 
-<a name="section-4"></a>
+<a name="选择安装设置"></a>
+
+<a name="section-25"></a>
 
 ## 选择安装设置
 
-打开[管理控制台](https://admin.openai.com)，选择您的工作空间，然后打开插件。批量编辑菜单提供以下安装设置：
+打开[管理控制台](https://admin.openai.com) ，选择您的工作空间，然后打开插件。批量编辑菜单提供以下安装设置：
 
 | 设置 | 作用 | 适用场景 |
 | --- | --- | --- |
@@ -102,17 +110,21 @@
 
 例如，您可以允许成员在需要时自行安装研究插件。如果支持按角色设置，您可以为负责编写周报的人员所对应的角色安装周报插件。在请他们使用插件之前，请先检查他们是否有权使用所需的应用。
 
-<a name="section-5"></a>
+<a name="批量管理插件"></a>
+
+<a name="section-26"></a>
 
 ### 批量管理插件
 
 要一次更改多个插件的设置，请选中这些插件，然后选择编辑。仅在这些插件需要相同安装设置时使用批量编辑。确认前，请检查更改会影响哪些人，以及每个插件需要哪些应用。如果更改失败，或您不确定是否已保存，请先检查相应插件的设置，再重试。
 
-有关当前限制和操作说明，请参阅[帮助中心的插件管理指南](https://help.openai.com/en/articles/11509118-admin-controls-security-and-compliance-for-plugins-and-apps)。
+有关当前限制和操作说明，请参阅[帮助中心的插件管理指南](https://help.openai.com/en/articles/11509118-admin-controls-security-and-compliance-for-plugins-and-apps) 。
 
-要通过代码仓库管理工作空间插件，请参阅[从 GitHub 导入并同步插件](plugin-management.md)。要了解如何在其他版本的 ChatGPT 和 Codex 中安装插件，请参阅[插件](../plugins.md)。
+要通过代码仓库管理工作空间插件，请参阅[从 GitHub 导入并同步插件](plugin-management.md) 。要了解如何在其他版本的 ChatGPT 和 Codex 中安装插件，请参阅[插件](../plugins.md) 。
 
-<a name="section-6"></a>
+<a name="管理应用访问权限和操作"></a>
+
+<a name="section-27"></a>
 
 ## 管理应用访问权限和操作
 
@@ -127,11 +139,13 @@
 
 例如，总结文档可能只需要读取操作，而更新项目记录则需要写入操作。在允许写入操作之前，请确认这些操作可以更改哪些内容，以及成员如何检查或更正结果。即使要求用户确认，也仍需限制应用或已连接账户可以访问的内容。
 
-如果您使用[工作空间连接](shared-connections.md)，成员需要有权使用该共享账户。为所有人安装插件不会创建共享账户。请选择具备任务所需权限的账户，并告知成员他们使用的是哪个账户。
+如果您使用[工作空间连接](shared-connections.md) ，成员需要有权使用该共享账户。为所有人安装插件不会创建共享账户。请选择具备任务所需权限的账户，并告知成员他们使用的是哪个账户。
 
-站点中的插件使用每位访问者各自连接的账户。在站点中使用插件有单独的权限设置。有关默认设置和配置方法，请参阅[站点中的插件访问权限](sites.md#enable-plugin-use-in-sites)。
+站点中的插件使用每位访问者各自连接的账户。在站点中使用插件有单独的权限设置。有关默认设置和配置方法，请参阅[站点中的插件访问权限](sites.md) 。
 
-<a name="section-7"></a>
+<a name="managed-authorization-for-plugins"></a>
+
+<a name="section-28"></a>
 
 ### 插件托管授权（测试版）
 
@@ -151,9 +165,9 @@ OpenAI 或受支持的身份提供商会验证员工的身份，ChatGPT 即可�
 
 插件使用员工本人的工作账户和现有权限。
 
-员工需要在已连接的服务中拥有有效的工作账户，并且有权在 ChatGPT 中使用该插件及其应用。您设置的[应用权限](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt)决定 ChatGPT 何时会请求员工批准某项操作。
+员工需要在已连接的服务中拥有有效的工作账户，并且有权在 ChatGPT 中使用该插件及其应用。您设置的[应用权限](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt) 决定 ChatGPT 何时会请求员工批准某项操作。
 
-如果团队需要使用同一个由公司管理的账户来执行任务，可以考虑使用[工作空间连接](shared-connections.md)。
+如果团队需要使用同一个由公司管理的账户来执行任务，可以考虑使用[工作空间连接](shared-connections.md) 。
 
 在 ChatGPT Business 中，自动登录适用于所有有权使用该插件的人员。在 ChatGPT Enterprise 中，您还可以将自动登录限定为仅对特定角色开放。
 
@@ -162,9 +176,9 @@ OpenAI 或受支持的身份提供商会验证员工的身份，ChatGPT 即可�
 - OpenAI 签发的身份凭证让您无需为 ChatGPT 配置外部身份提供商或单点登录（SSO）即可开启自动登录。 
 - Okta 签发的身份凭证通过 Okta Cross App Access 使用您已为 ChatGPT 配置的 Okta SAML SSO 设置。 
 
-即将支持 Microsoft Entra Agent ID。届时，使用 Microsoft Entra Agent ID 的组织将能集中管理受支持的 ChatGPT 插件的授权。员工可以使用现有工作账户建立连接，在各应用中仍只能执行原有权限允许的操作。[加入候补名单](https://openai.com/form/microsoft-entra-waitlist/)。
+即将支持 Microsoft Entra Agent ID。届时，使用 Microsoft Entra Agent ID 的组织将能集中管理受支持的 ChatGPT 插件的授权。员工可以使用现有工作账户建立连接，在各应用中仍只能执行原有权限允许的操作。[加入候补名单](https://openai.com/form/microsoft-entra-waitlist/) 。
 
-请先选择一个团队已在使用的插件。前往工作空间设置 → 插件，打开一个支持托管授权的插件，然后在托管授权下选择设置。按照提示配置身份来源、测试连接，并选择哪些人可以自动连接。您还可以选择[默认安装该插件](apps-and-connectors.md#choose-installation-settings)。
+请先选择一个团队已在使用的插件。前往工作空间设置 → 插件，打开一个支持托管授权的插件，然后在托管授权下选择设置。按照提示配置身份来源、测试连接，并选择哪些人可以自动连接。您还可以选择[默认安装该插件](apps-and-connectors.md) 。
 
 Illustrative walkthroughExplore an example Enterprise workspace. Your settings won’t change.Workspace settingsNNorthstarGeneralWorkspace settingsIdentity & accessMembersGroups & rolesIdentity & provisioningPolicy & securityPermissionsModelsTrusted AccessAgent securityAudit logsFeaturesDotsWorkspace agentsSitesPluginsPluginsWorkspace connectionsSkillsMarketplacesPluginsSearch pluginsAvailabilityCategoryFiltersCreateAllPublicNorthstar5 plugins support managed authorizationSet up managed authorization for Linear, Notion, Slack, and 2 more plugins so members can automatically connect to the tools they use.
 
@@ -176,21 +190,27 @@ Illustrative walkthroughExplore an example Enterprise workspace. Your settings w
 | Canva | Dec 11, 2026 | Public | Canva | Enabled |
 | HubSpot | Dec 9, 2026 | Public | HubSpot | Enabled |
 
-有关支持的插件、身份来源和设置步骤，请参阅帮助中心的[为 ChatGPT 插件设置自动登录](https://help.openai.com/articles/20001751)。
+有关支持的插件、身份来源和设置步骤，请参阅帮助中心的[为 ChatGPT 插件设置自动登录](https://help.openai.com/articles/20001751) 。
 
-<a name="section-8"></a>
+<a name="chatgpt-是否支持-ema-和-id-jag"></a>
+
+<a name="section-29"></a>
 
 #### ChatGPT 是否支持 EMA 和 ID-JAG？
 
 支持。ChatGPT 通过身份断言 JWT 授权许可（ID-JAG）为插件提供企业托管授权（EMA）支持。
 
-<a name="section-9"></a>
+<a name="管理动态工具"></a>
+
+<a name="section-30"></a>
 
 ### 管理动态工具
 
 为工作空间创建自定义 MCP 插件时，动态工具默认开启。现有插件会沿用当前设置，直到管理员更改设置。开启动态工具后，ChatGPT 会通过每位成员各自的连接发现工具。成员只能使用其账户提供且工作空间允许的工具。
 
-<a name="section-10"></a>
+<a name="开启或关闭动态工具"></a>
+
+<a name="section-31"></a>
 
 #### 开启或关闭动态工具
 
@@ -200,7 +220,9 @@ Illustrative walkthroughExplore an example Enterprise workspace. Your settings w
 
 要恢复使用共享工具列表，请先在 ChatGPT 中将您自己的账户连接到插件，然后关闭动态工具。ChatGPT 会将通过您的连接发现的工具列为工作空间的共享工具。如果无法获取列表，动态工具会保持开启。切换模式会保留您对各个工具明确设置的开启或关闭状态。
 
-<a name="section-11"></a>
+<a name="选择成员可以使用的工具"></a>
+
+<a name="section-32"></a>
 
 #### 选择成员可以使用的工具
 
@@ -214,13 +236,17 @@ Illustrative walkthroughExplore an example Enterprise workspace. Your settings w
 
 您可以按名称搜索，也可以展开读取工具或写入工具。开启或关闭某个工具后，选择保存更改。该设置适用于整个工作空间内所有同名工具。如果同一工具在一个连接上只能读取信息，在另一个连接上却可以写入信息，它会列在写入工具下。要在不更改任何设置的情况下完成审核，请选择将所有工具标记为已审核（如有此选项）。
 
-<a name="section-12"></a>
+<a name="服务器发生变更后刷新工具"></a>
+
+<a name="section-33"></a>
 
 #### 服务器发生变更后刷新工具
 
 在工具中，选择搜索旁边的刷新。刷新请求到达某位成员的连接后，ChatGPT 会在该成员下次使用该连接时获取最新的工具列表。新发现的工具遵循您设置的新增工具策略。即使某位成员失去了某个工具的访问权限，该工具仍可能出现在管理员的工具列表中。
 
-<a name="section-13"></a>
+<a name="检查内容访问权限"></a>
+
+<a name="section-34"></a>
 
 ### 检查内容访问权限
 
@@ -228,9 +254,11 @@ Illustrative walkthroughExplore an example Enterprise workspace. Your settings w
 
 例如，成员可能可以在 Google Drive 中打开某个文件，但工作空间的内容限制不允许 ChatGPT 访问该文件。设置限制后，请分别针对一项允许访问的内容和一项受限内容发送新请求，确认 ChatGPT 可以访问前者，但无法访问后者。
 
-有关支持的应用和设置方法，请参阅[帮助中心的插件管理指南](https://help.openai.com/en/articles/11509118-admin-controls-security-and-compliance-for-plugins-and-apps)。
+有关支持的应用和设置方法，请参阅[帮助中心的插件管理指南](https://help.openai.com/en/articles/11509118-admin-controls-security-and-compliance-for-plugins-and-apps) 。
 
-<a name="section-14"></a>
+<a name="检查成员的实际使用体验"></a>
+
+<a name="section-35"></a>
 
 ## 检查成员的实际使用体验
 
@@ -244,24 +272,28 @@ Illustrative walkthroughExplore an example Enterprise workspace. Your settings w
 | 测试内容限制 | 发送新请求时，可以访问允许访问的内容，但无法访问受限内容。 |
 | 测试写入操作 | 如果已启用写入操作，请使用一条用后即可丢弃的测试记录，并在已连接的服务中检查结果。 |
 
-如果插件已安装，但任务执行失败，请先检查应用连接、允许的操作、内容限制和已连接账户的权限，再考虑重新安装插件。有关其他检查方法，请参阅[排查 ChatGPT 中的插件和应用问题](https://help.openai.com/en/articles/20001497-troubleshooting-plugins-and-apps-in-chatgpt)。
+如果插件已安装，但任务执行失败，请先检查应用连接、允许的操作、内容限制和已连接账户的权限，再考虑重新安装插件。有关其他检查方法，请参阅[排查 ChatGPT 中的插件和应用问题](https://help.openai.com/en/articles/20001497-troubleshooting-plugins-and-apps-in-chatgpt) 。
 
-<a name="section-15"></a>
+<a name="排查管理员已禁用问题"></a>
+
+<a name="section-36"></a>
 
 ### 排查“管理员已禁用”问题
 
 如果您是工作空间所有者，且插件在网页版或桌面版中显示“管理员已禁用”，请检查以下设置：
 
-1. 打开[管理控制台](https://admin.openai.com)，选择工作空间，然后打开插件（在 FedRAMP 工作空间中为应用）。检查该插件在工作空间中的可用性设置，以及工作空间支持的角色设置。ChatGPT Business 在整个工作空间内统一设置插件的可用性。 
+1. 打开[管理控制台](https://admin.openai.com) ，选择工作空间，然后打开插件（在 FedRAMP 工作空间中为应用）。检查该插件在工作空间中的可用性设置，以及工作空间支持的角色设置。ChatGPT Business 在整个工作空间内统一设置插件的可用性。 
 1. 如果工作空间支持 RBAC，请打开权限与角色。检查工作空间默认设置，以及直接或通过群组分配给该成员的每个角色。必须启用通用的插件使用权限。请查找允许成员使用插件或使用插件。FedRAMP 工作空间可能会显示使用应用。 
 1. 确认成员可以访问插件所需的每个应用，并且任务所需的操作均已启用。 
 1. 如果有锁定模式角色，请检查这些角色是否限制了成员尝试执行的操作。请检查直接分配和通过群组分配的角色。即使普通角色授予了访问权限，锁定模式的限制仍可能生效。这些限制不会自动禁用受管理工作空间中的所有应用。 
 
-对于自助式 ChatGPT Business 账户，请成员检查[锁定模式](https://help.openai.com/en/articles/20001061-lockdown-mode)。如果账户提供此选项，可在设置 > 安全中找到。锁定模式不会影响 Codex 的网络访问。
+对于自助式 ChatGPT Business 账户，请成员检查[锁定模式](https://help.openai.com/en/articles/20001061-lockdown-mode) 。如果账户提供此选项，可在设置 > 安全中找到。锁定模式不会影响 Codex 的网络访问。
 
-请根据组织的安全策略纠正不符合预期的设置或角色分配。角色更改最多可能需要五分钟才能生效，之后请成员重试。详情请参阅[基于角色的访问控制 (RBAC)](https://help.openai.com/en/articles/11750701-rbac)。
+请根据组织的安全策略纠正不符合预期的设置或角色分配。角色更改最多可能需要五分钟才能生效，之后请成员重试。详情请参阅[基于角色的访问控制 (RBAC)](https://help.openai.com/en/articles/11750701-rbac) 。
 
-<a name="section-16"></a>
+<a name="维护已获批的工作流程"></a>
+
+<a name="section-37"></a>
 
 ## 维护已获批的工作流程
 
@@ -269,13 +301,15 @@ Illustrative walkthroughExplore an example Enterprise workspace. Your settings w
 
 停止使用某个插件时，请分别检查插件的安装设置和应用的访问权限。禁用应用不一定会卸载插件，也不一定会移除无需该应用即可运行的技能。请告知成员具体有哪些变化，如果有替代方案，也请一并说明。
 
-<a name="section-17"></a>
+<a name="导出公共插件目录以供审核"></a>
+
+<a name="section-38"></a>
 
 ## 导出公共插件目录以供审核
 
 符合条件的 ChatGPT Enterprise 工作空间所有者和管理员可以下载 CSV 文件，其中列出了其工作空间可用的公共插件。在更改可用性设置前，您可以使用导出文件查看插件说明及其包含的应用和技能。应用通过模型上下文协议（MCP）连接服务，因此导出文件将应用列为 MCP 服务器。导出文件不显示每位成员实际可以访问哪些内容。要验证这一点，请按上文的步骤检查成员的实际使用体验。
 
-1. 打开[管理控制台](https://admin.openai.com)，选择目标工作空间。 
+1. 打开[管理控制台](https://admin.openai.com) ，选择目标工作空间。 
 1. 打开插件，选择公共。 
 1. 在页面顶部选择导出 CSV。 
 
@@ -287,7 +321,9 @@ Illustrative walkthroughExplore an example Enterprise workspace. Your settings w
 
 同一单元格中的多个 MCP 服务器或技能以分号分隔。目录数据最多可能滞后 48 小时。目录包含您的工作空间可见的公共插件，不包含专为该工作空间创建的插件。FedRAMP 工作空间不支持导出。
 
-<a name="section-18"></a>
+<a name="限制公司应用账户只能连接到获授权的工作空间"></a>
+
+<a name="section-39"></a>
 
 ## 限制公司应用账户只能连接到获授权的工作空间
 
@@ -295,9 +331,11 @@ Illustrative walkthroughExplore an example Enterprise workspace. Your settings w
 
 验证域名不会启用这项限制。现有的应用连接也不会自动断开。
 
-有关支持的应用、功能可用性和设置方法，请参阅[插件和应用的管理设置、安全与合规](https://help.openai.com/en/articles/11509118)。
+有关支持的应用、功能可用性和设置方法，请参阅[插件和应用的管理设置、安全与合规](https://help.openai.com/en/articles/11509118) 。
 
-<a name="section-19"></a>
+<a name="检查计算机或云端环境的权限"></a>
+
+<a name="section-40"></a>
 
 ## 检查计算机或云端环境的权限
 
@@ -305,9 +343,11 @@ Illustrative walkthroughExplore an example Enterprise workspace. Your settings w
 
 钩子可以在智能体执行任务的特定阶段运行脚本或工具。如果您使用钩子，请确认环境支持它们，并测试钩子执行失败时会发生什么。钩子执行失败不一定会阻止操作。即使使用钩子，也请保留访问限制。
 
-有关各环境的控制措施，请参阅[智能体安全](agent-security.md)。有关支持的事件和配置方法，请参阅[钩子](../hooks.md)。
+有关各环境的控制措施，请参阅[智能体安全](agent-security.md) 。有关支持的事件和配置方法，请参阅[钩子](../hooks.md) 。
 
-<a name="section-20"></a>
+<a name="了解数据流向和安全机制"></a>
+
+<a name="section-41"></a>
 
 ## 了解数据流向和安全机制
 
@@ -315,15 +355,17 @@ Illustrative walkthroughExplore an example Enterprise workspace. Your settings w
 
 在允许访问敏感信息前，请确认任务需要哪些信息、使用哪个账户，以及已连接的服务是否符合您所在组织的要求。
 
-有关数据处理、保留和合规的最新说明，请参阅[插件和应用的管理设置、安全与合规](https://help.openai.com/en/articles/11509118)。 有关本地配置的 MCP 服务器，请参阅 [Codex MCP 配置](../extend/mcp.md)。
+有关数据处理、保留和合规的最新说明，请参阅[插件和应用的管理设置、安全与合规](https://help.openai.com/en/articles/11509118) 。 有关本地配置的 MCP 服务器，请参阅 [Codex MCP 配置](../extend/mcp.md) 。
 
-<a name="section-21"></a>
+<a name="延伸阅读"></a>
+
+<a name="section-42"></a>
 
 ## 延伸阅读
 
-- [安装和使用插件](../plugins.md) 
-- [了解技能和插件](../skills-and-plugins.md) 
-- [从 GitHub 导入并同步插件](plugin-management.md) 
+- [安装和使用插件](../plugins.md)  
+- [了解技能和插件](../skills-and-plugins.md)  
+- [从 GitHub 导入并同步插件](plugin-management.md)  
 - 阅读[《应用安全白皮书》（PDF，2026 年 6 月）](https://cdn.openai.com/business-guides-and-resources/app-security-whitepaper.pdf)
 
 ---

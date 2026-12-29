@@ -35,7 +35,7 @@ npx @openai/codex-security scan . --auth chatgpt
 npx @openai/codex-security scan . --auth api-key
 ```
 
-要让扫描默认使用已保存的凭据，请运行 `unset OPENAI_API_KEY CODEX_API_KEY`。有关所有支持的身份验证模式，请参阅 [CLI 参考](reference.md#select-scan-authentication)。
+要让扫描默认使用已保存的凭据，请运行 `unset OPENAI_API_KEY CODEX_API_KEY`。有关所有支持的身份验证模式，请参阅 [CLI 参考](reference.md)。
 
 <a name="section-3"></a>
 
@@ -74,7 +74,7 @@ npx @openai/codex-security scans list /path/to/repository
 npx @openai/codex-security scans show SCAN_ID
 ```
 
-每次扫描完成后，报告、安全问题、清单和相关产物都会保存在一起。有关完整的目录结构，请参阅[扫描产物](reference.md#scan-artifacts)。
+每次扫描完成后，报告、安全问题、清单和相关产物都会保存在一起。有关完整的目录结构，请参阅[扫描产物](reference.md)。
 
 要查看已保存的扫描事件和工作进程事件，请运行 `scans logs SCAN_ID`。这些日志未经脱敏，可能包含源代码或凭据。
 
@@ -162,7 +162,7 @@ npx @openai/codex-security validate /path/to/original/findings.json \
 
 检查相关证据，确认漏洞利用路径已被阻断，且正常功能仍可使用。如果有原先用于复现问题的程序或回归测试，请运行它。如果无法执行检查，请在结果中注明仍有哪些不确定之处。
 
-[扫描比较](reference.md#match-and-compare-findings)可以显示问题的变化，但仅凭某个问题未再次出现，无法确认修复已生效。
+[扫描比较](reference.md)可以显示问题的变化，但仅凭某个问题未再次出现，无法确认修复已生效。
 
 <a name="section-11"></a>
 
@@ -186,7 +186,7 @@ npx @openai/codex-security scan . --mode deep --max-time 90
 
 默认时限和最长时限均为 5,760 分钟（96 小时）。分钟数可以是小数。达到时限时，扫描会停止发现新问题，报告会汇总已完成的审查结果。查看报告可了解已审查的区域和暂缓执行的工作。
 
-要重复使用同一时限，请设置 `scan.max_time_minutes`，详见[项目配置](reference.md#configure-deep-scans)。批量扫描中的每次扫描尝试都会使用此时限。
+要重复使用同一时限，请设置 `scan.max_time_minutes`，详见[项目配置](reference.md)。批量扫描中的每次扫描尝试都会使用此时限。
 
 <a name="section-14"></a>
 

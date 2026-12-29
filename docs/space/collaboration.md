@@ -5,12 +5,12 @@
 <details>
 <summary>本章目录</summary>
 
-- [选择访问权限](#section-1)
-- [共享页面或资料空间](#section-2)
-- [了解权限继承](#section-3)
-- [共同审阅](#section-4)
-- [协作制作幻灯片](#section-5)
-- [解决访问问题](#section-6)
+- [选择访问权限](#section-2)
+- [共享页面或资料空间](#section-3)
+- [了解权限继承](#section-4)
+- [共同审阅](#section-5)
+- [协作制作幻灯片](#section-6)
+- [解决访问问题](#section-7)
 
 </details>
 
@@ -20,7 +20,7 @@
 
 请查阅[帮助中心的资料空间指南](https://help.openai.com/en/articles/20001549-getting-started-with-space-in-chatgpt)，了解目前哪些用户可以使用资料空间。有关权限和共享内容的详细说明，请参阅[共享、数据与控制指南](https://help.openai.com/en/articles/20001544-chatgpt-space-sharing-data-and-controls)。
 
-<a name="section-1"></a>
+<a name="section-2"></a>
 
 ## 选择访问权限
 
@@ -36,7 +36,7 @@
 
 如需了解工作空间的共享设置，请参阅[管理资料空间的共享设置](collaboration.md#for-workspace-admins)。
 
-<a name="section-2"></a>
+<a name="section-3"></a>
 
 ## 共享页面或资料空间
 
@@ -47,7 +47,7 @@
 
 共享前，请检查哪些人可以访问该页面，以及页面是否包含来自私有来源的信息。
 
-<a name="section-3"></a>
+<a name="section-4"></a>
 
 ## 了解权限继承
 
@@ -61,17 +61,17 @@
 
 **工作空间管理员：** 请参阅[管理 ChatGPT 资料空间](../enterprise/chatgpt-space.md)，了解如何配置工作空间和管理共享权限，以及安全与治理方面的指导。
 
-<a name="section-4"></a>
+<a name="section-5"></a>
 
 ## 共同审阅
 
 您可以通过评论讨论问题或提出修改请求。对于需要直接修改内容的协作者，请授予编辑权限。请智能体修改共享内容时，请指明要修改的部分，并让智能体保留团队已经做出的决定。
 
-发布反馈前，请确认发布这条反馈是否也会请求智能体修改内容。在评论您有权编辑的内容时，部分账号会显示 **Send to ChatGPT** 选项。如需了解这一实验性选项，以及请求智能体修改内容的其他方式，请参阅[选择如何寻求帮助](agents.md#choose-how-to-ask-for-help)。
+发布反馈前，请确认发布这条反馈是否也会请求智能体修改内容。在评论您有权编辑的内容时，部分账号会显示 **Send to ChatGPT** 选项。如需了解这一实验性选项，以及请求智能体修改内容的其他方式，请参阅[选择如何寻求帮助](agents.md)。
 
 请单独检查页面所链接的源材料的访问权限。即使协作者能够阅读您的页面，也可能没有权限打开页面中链接的源材料。
 
-<a name="section-5"></a>
+<a name="section-6"></a>
 
 ## 协作制作幻灯片
 
@@ -79,9 +79,9 @@
 
 只要拥有编辑权限，您和团队成员就可以同时修改同一份演示文稿。您可以在共享评论中讨论反馈、提及团队成员，或提及 ChatGPT 或您的 dot，请其更新内容。如需修改某个特定元素，请选中该元素，然后选择**请求修改**。
 
-如需创建演示文稿、完善内容或导出成品，请参阅[创建和完善幻灯片](getting-started.md#create-and-refine-slides)。
+如需创建演示文稿、完善内容或导出成品，请参阅[创建和完善幻灯片](getting-started.md)。
 
-<a name="section-6"></a>
+<a name="section-7"></a>
 
 ## 解决访问问题
 

@@ -5,15 +5,15 @@
 <details>
 <summary>本章目录</summary>
 
-- [设置 Codex Micro](#section-1)
-- [通过蓝牙配对](#section-2)
-- [使用 Agent 键查看和切换聊天](#section-3)
-- [使用和自定义命令键](#section-4)
-- [使用模拟摇杆和旋钮](#section-5)
-- [调整灯光](#section-6)
-- [添加更多按键层](#section-7)
-- [排查 Codex Micro 问题](#section-8)
-- [购买兼容的 Micro](#section-12)
+- [设置 Codex Micro](#section-2)
+- [通过蓝牙配对](#section-3)
+- [使用 Agent 键查看和切换聊天](#section-4)
+- [使用和自定义命令键](#section-5)
+- [使用模拟摇杆和旋钮](#section-6)
+- [调整灯光](#section-7)
+- [添加更多按键层](#section-8)
+- [排查 Codex Micro 问题](#section-9)
+- [购买兼容的 Micro](#section-13)
 
 </details>
 
@@ -21,13 +21,13 @@ Codex Micro 是 Codex 与 Work Louder 联合推出的限量版键盘。配合 Ch
 
 > Illustration: 可交互的 Codex Micro 键盘，配有带指示灯的 Agent 键、可自定义的命令键、旋钮和模拟摇杆
 
-<a name="section-1"></a>
+<a name="section-2"></a>
 
 ## 设置 Codex Micro
 
 1. 打开 ChatGPT 桌面应用。
 2. 按一下背面的按钮，开启 Codex Micro。
-3. 使用 USB-C 线缆连接设备，或[通过蓝牙配对](codex-micro.md#pair-with-bluetooth)。ChatGPT 检测到设备后，按屏幕提示完成设置。
+3. 使用 USB-C 线缆连接设备，或[通过蓝牙配对](codex-micro.md)。ChatGPT 检测到设备后，按屏幕提示完成设置。
 4. 在 macOS 上，按提示授予**输入监控**权限，以便 ChatGPT 响应按键操作。
 5. 打开**设置 > Codex Micro**，选择 Agent 键要跟踪的聊天或触发的操作，自定义命令键、模拟摇杆和旋钮，并调整灯光和语音控制设置。
 
@@ -35,7 +35,7 @@ Codex Micro 是 Codex 与 Work Louder 联合推出的限量版键盘。配合 Ch
 
 ChatGPT 首次检测到受支持的 Micro 后，您随时都可以打开设备设置。Micro 与 ChatGPT 配合使用时无需安装 Work Louder Input。如果您想为其他应用自定义控件或配置更多按键层，可以使用 Work Louder Input。
 
-<a name="section-2"></a>
+<a name="section-3"></a>
 
 ## 通过蓝牙配对
 
@@ -55,7 +55,7 @@ Codex Micro 提供三个蓝牙通道。
 
 <a id="read-and-switch-tasks-with-agent-keys"></a>
 
-<a name="section-3"></a>
+<a name="section-4"></a>
 
 ## 使用 Agent 键查看和切换聊天
 
@@ -81,7 +81,7 @@ Codex Micro 提供三个蓝牙通道。
 
 跟踪聊天的按键始终使用相同的状态配色。选择**自定义分配**后，您也可以让 Agent 键触发一项操作。
 
-<a name="section-4"></a>
+<a name="section-5"></a>
 
 ## 使用和自定义命令键
 
@@ -106,7 +106,7 @@ Codex Micro 的默认布局提供六项操作：
 
 重新分配按键后，请换上与新操作对应的实体键帽。选择**重置布局**可恢复命令键和模拟摇杆的默认分配，同时保留 Agent 键模式和自定义聊天分配。
 
-<a name="section-5"></a>
+<a name="section-6"></a>
 
 ## 使用模拟摇杆和旋钮
 
@@ -134,7 +134,7 @@ Codex Micro 的默认布局提供六项操作：
 
 在**自定义分配**模式下，长按旋钮会执行分配给长按的操作。在其他模式下，长按旋钮会打开设备设置。
 
-<a name="section-6"></a>
+<a name="section-7"></a>
 
 ## 调整灯光
 
@@ -142,17 +142,17 @@ Codex Micro 的默认布局提供六项操作：
 
 当 Micro 报告电池状态时，您可以在设备设置中或侧边栏的 Micro 图标旁查看该状态。
 
-<a name="section-7"></a>
+<a name="section-8"></a>
 
 ## 添加更多按键层
 
 ChatGPT 使用第 1 层。您可以使用 [Work Louder Input](https://worklouder.cc/micro-setup) 再配置最多五个按键层，为其他应用设置快捷键和操作。
 
-<a name="section-8"></a>
+<a name="section-9"></a>
 
 ## 排查 Codex Micro 问题
 
-<a name="section-9"></a>
+<a name="section-10"></a>
 
 ### 修复 macOS 上的输入监控权限问题
 
@@ -164,7 +164,7 @@ ChatGPT 使用第 1 层。您可以使用 [Work Louder Input](https://worklouder
 
 有关这项 macOS 权限的更多信息，请参阅 [Apple 的输入监控指南](https://support.apple.com/guide/mac-help/mchl4cedafb6/mac)。
 
-<a name="section-10"></a>
+<a name="section-11"></a>
 
 ### 排除连接干扰
 
@@ -172,13 +172,13 @@ ChatGPT 使用第 1 层。您可以使用 [Work Louder Input](https://worklouder
 
 Work Louder 指出，在 macOS 上，如果 Karabiner 或 Logitech Options+ 拥有输入监控权限，就可能干扰与 Micro 的通信。要检查是否存在干扰，请退出键盘工具或暂时关闭其输入监控权限，然后重新连接 Micro。如果您的电脑由组织管理，请联系 IT 管理员检查设备规则。
 
-<a name="section-11"></a>
+<a name="section-12"></a>
 
 ### 获取 Work Louder 的更多帮助
 
 如需了解蓝牙、线缆、供电或重置键盘的相关信息，请参阅 [Work Louder 的 Codex Micro 设置指南](https://worklouder.cc/openai-micro-setup)。如需直接联系支持团队，请发送邮件至 [hello@worklouder.cc](mailto:hello@worklouder.cc)。
 
-<a name="section-12"></a>
+<a name="section-13"></a>
 
 ## 购买兼容的 Micro
 

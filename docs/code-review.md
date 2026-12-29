@@ -5,13 +5,13 @@
 <details>
 <summary>本章目录</summary>
 
-- [审查 Pull Request](#section-1)
-- [审查本地更改](#section-11)
-- [选择审查范围](#section-13)
-- [处理审查结果](#section-16)
-- [使用审查面板](#section-18)
-- [使用行内评论提供反馈](#section-19)
-- [暂存和还原文件](#section-20)
+- [审查 Pull Request](#section-2)
+- [审查本地更改](#section-12)
+- [选择审查范围](#section-14)
+- [处理审查结果](#section-17)
+- [使用审查面板](#section-19)
+- [使用行内评论提供反馈](#section-20)
+- [暂存和还原文件](#section-21)
 
 </details>
 
@@ -19,7 +19,7 @@
 
 **app,web**
 
-<a name="section-1"></a>
+<a name="section-2"></a>
 
 ## 审查 Pull Request
 
@@ -35,7 +35,7 @@ GitHub 代码审查已正式推出。代码审查插件对 GitLab 合并请求�
 
 **app,web**
 
-<a name="section-2"></a>
+<a name="section-3"></a>
 
 ### 查看 Pull Request
 
@@ -46,7 +46,7 @@ GitHub 代码审查已正式推出。代码审查插件对 GitLab 合并请求�
 
 **app**
 
-<a name="section-3"></a>
+<a name="section-4"></a>
 
 ### 使用 Capture 展示界面变化
 
@@ -61,7 +61,7 @@ GitHub 代码审查已正式推出。代码审查插件对 GitLab 合并请求�
 
 分享前，请检查视频或截图中是否含有隐私信息。如果您正在处理某个 Pull Request，可以请 Codex 将视频或截图添加到该 Pull Request 中。
 
-<a name="section-4"></a>
+<a name="section-5"></a>
 
 ### 查找需要关注的审查
 
@@ -69,7 +69,7 @@ GitHub 代码审查已正式推出。代码审查插件对 GitLab 合并请求�
 
 如果想稍后继续审查，请选择工具栏中的图钉。该 Pull Request 会出现在侧边栏的**已固定**列表中。
 
-<a name="section-5"></a>
+<a name="section-6"></a>
 
 ### 查看已更改的文件和相关 Pull Request
 
@@ -79,7 +79,7 @@ GitHub 代码审查已正式推出。代码审查插件对 GitLab 合并请求�
 
 **app,web**
 
-<a name="section-6"></a>
+<a name="section-7"></a>
 
 ### 查看自动云端审查结果
 
@@ -89,7 +89,7 @@ GitHub 代码审查已正式推出。代码审查插件对 GitLab 合并请求�
 
 对照代码差异核实审查中发现的问题。自动云端审查与您在 Pull Request 聊天中发起的审查相互独立。
 
-<a name="section-7"></a>
+<a name="section-8"></a>
 
 ### 针对更改提问
 
@@ -121,7 +121,7 @@ GitHub 代码审查已正式推出。代码审查插件对 GitLab 合并请求�
 
 选择一条审查结果，即可在**更改**中查看问题说明和相关代码行。在判断是否需要修复之前，请对照最新差异、预期行为和测试核实该问题。您可以在审查聊天中停止正在进行的审查。
 
-<a name="section-8"></a>
+<a name="section-9"></a>
 
 ### 自定义审查
 
@@ -139,7 +139,7 @@ GitHub 代码审查已正式推出。代码审查插件对 GitLab 合并请求�
 
 **app,web**
 
-<a name="section-9"></a>
+<a name="section-10"></a>
 
 ### 分享反馈并跟进
 
@@ -161,7 +161,7 @@ GitHub 代码审查已正式推出。代码审查插件对 GitLab 合并请求�
 
 **app**
 
-<a name="section-10"></a>
+<a name="section-11"></a>
 
 ### 在聊天中继续处理
 
@@ -173,7 +173,7 @@ GitHub 代码审查已正式推出。代码审查插件对 GitLab 合并请求�
 
 <a id="start-a-review"></a>
 
-<a name="section-11"></a>
+<a name="section-12"></a>
 
 ## 审查本地更改
 
@@ -185,7 +185,7 @@ Codex 内置的 `/review` 命令可审查您在本地检出的 Git 代码中的�
 
 **app**
 
-<a name="section-12"></a>
+<a name="section-13"></a>
 
 ### 在应用中审查
 
@@ -205,7 +205,7 @@ Codex 内置的 `/review` 命令可审查您在本地检出的 Git 代码中的�
 
 只有当前打开的项目位于 Git 代码仓库中时，才会显示 `/review` 命令。
 
-<a name="section-13"></a>
+<a name="section-14"></a>
 
 ## 选择审查范围
 
@@ -215,7 +215,7 @@ Codex 内置的 `/review` 命令可审查您在本地检出的 Git 代码中的�
 
 **app**
 
-<a name="section-14"></a>
+<a name="section-15"></a>
 
 ### 面板显示哪些更改
 
@@ -223,7 +223,7 @@ Codex 内置的 `/review` 命令可审查您在本地检出的 Git 代码中的�
 
 默认情况下，审查面板显示**未暂存**的更改。选择**已暂存**可查看 Git 索引中的更改，选择**提交**可查看指定提交的更改，选择**分支**可查看相对于基准分支的差异，选择**上一轮**可查看助手在最近一轮对话中所做的更改。
 
-<a name="section-15"></a>
+<a name="section-16"></a>
 
 ### 审查多个代码仓库
 
@@ -247,7 +247,7 @@ Codex 内置的 `/review` 命令可审查您在本地检出的 Git 代码中的�
 - **对照基准分支审查**：将当前分支与您选择的分支进行比较。
 - **审查未提交的更改**：审查工作树中的更改。
 
-<a name="section-16"></a>
+<a name="section-17"></a>
 
 ## 处理审查结果
 
@@ -257,13 +257,13 @@ Codex 内置的 `/review` 命令可审查您在本地检出的 Git 代码中的�
 
 **app**
 
-<a name="section-17"></a>
+<a name="section-18"></a>
 
 ### 代码审查结果
 
 审查中发现的问题会以行内评论的形式显示在审查面板中。
 
-默认情况下，审查在当前聊天中运行。在**设置** > **通用** > **代码审查**中选择**独立**，即可在单独的聊天中发起审查。请参阅[开发者设置](developer-settings.md#app-code-review)。
+默认情况下，审查在当前聊天中运行。在**设置** > **通用** > **代码审查**中选择**独立**，即可在单独的聊天中发起审查。请参阅[开发者设置](developer-settings.md)。
 
 > Illustration: 审查面板中显示的行内代码审查评论
 
@@ -273,7 +273,7 @@ Codex 内置的 `/review` 命令可审查您在本地检出的 Git 代码中的�
 
 **ide**
 
-默认情况下，审查在当前聊天中运行。将 `chatgpt.reviewDelivery` 设置为 `detached`，即可让 `/review` 在单独的聊天中发起审查。请参阅 [IDE 扩展程序设置参考](developer-settings--ide.md#ide-editor-settings-reference)。
+默认情况下，审查在当前聊天中运行。将 `chatgpt.reviewDelivery` 设置为 `detached`，即可让 `/review` 在单独的聊天中发起审查。请参阅 [IDE 扩展程序设置参考](developer-settings--ide.md)。
 
 **web**
 
@@ -285,16 +285,16 @@ Codex 内置的 `/review` 命令可审查您在本地检出的 Git 代码中的�
 
 **app**
 
-<a name="section-18"></a>
+<a name="section-19"></a>
 
 ## 使用审查面板
 
-- 点击文件名通常会在您选择的编辑器中打开该文件。您可以在[开发者设置](developer-settings.md#app-project-and-terminal-behavior)中选择默认编辑器。
+- 点击文件名通常会在您选择的编辑器中打开该文件。您可以在[开发者设置](developer-settings.md)中选择默认编辑器。
 - 点击文件名所在行的背景可展开或折叠差异。
 - 按住 <kbd>Command</kbd> 键并点击某一行，即可在您选择的编辑器中打开该文件并跳转到这一行。
-- 您可以[暂存满意的更改，或还原不需要的更改](code-review.md#staging-and-reverting-files)。
+- 您可以[暂存满意的更改，或还原不需要的更改](code-review.md)。
 
-<a name="section-19"></a>
+<a name="section-20"></a>
 
 ## 使用行内评论提供反馈
 
@@ -312,7 +312,7 @@ Codex 内置的 `/review` 命令可审查您在本地检出的 Git 代码中的�
 
 Codex 会将行内评论作为审查指导。添加评论后，请再发送一条消息，明确您希望它做什么，例如：“请处理行内评论，并尽量缩小更改范围。”
 
-<a name="section-20"></a>
+<a name="section-21"></a>
 
 ## 暂存和还原文件
 
@@ -326,7 +326,7 @@ Codex 会将行内评论作为审查指导。添加评论后，请再发送一�
 
 如果只想接受部分更改，可以暂存相应部分。对于要丢弃的更改，可以执行还原操作。
 
-<a name="section-21"></a>
+<a name="section-22"></a>
 
 ### 已暂存和未暂存状态
 

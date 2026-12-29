@@ -42,7 +42,7 @@ npm install @openai/codex-security
 
 ## 运行扫描
 
-SDK 使用您在本地操作系统中的权限运行，不会暂停等待审批。扫描进程可能会继承您的环境，因此请在开始前移除无关凭据。请参阅[本地扫描权限](cli/reference.md#local-scan-permissions)。
+SDK 使用您在本地操作系统中的权限运行，不会暂停等待审批。扫描进程可能会继承您的环境，因此请在开始前移除无关凭据。请参阅[本地扫描权限](cli/reference.md)。
 
 将以下示例保存为 `scan.mjs`。通过命令行参数依次传入代码仓库路径和结果目录路径。运行标准代码仓库扫描，并在扫描完成后关闭客户端。传入 `outputDir`，将结果保存在代码仓库所在 Git 工作树之外的私有目录中。
 
@@ -459,7 +459,7 @@ await exportArtifact({
 
 结果包含输出路径 `path`。如果将威胁模型导出到文件，结果还包含取自同一份已保存扫描结果的来源信息 `provenance`。这两个字段均为 `null` 时，对应的是通过 `output: "-"` 写入标准输出的情况。导出需要 Python 3.10 或更高版本。
 
-要使用 ServiceNow 的手动 AVIT 导入功能，请设置 `artifact: "findings"` 和 `format: "servicenow-avit"`。[准备应用模板](cli/reference.md#export-findings-for-servicenow)，并将模板路径作为 `avitTemplate` 传入。将 `output` 设为代码仓库外私有目录中的目标 CSV 文件路径。使用 `source.directory` 指定现有的扫描结果目录。
+要使用 ServiceNow 的手动 AVIT 导入功能，请设置 `artifact: "findings"` 和 `format: "servicenow-avit"`。[准备应用模板](cli/reference.md)，并将模板路径作为 `avitTemplate` 传入。将 `output` 设为代码仓库外私有目录中的目标 CSV 文件路径。使用 `source.directory` 指定现有的扫描结果目录。
 
 <a name="section-18"></a>
 
@@ -583,9 +583,9 @@ const security = new CodexSecurity({
 });
 ```
 
-将 `pluginPath` 设为插件目录或 ZIP 文件的路径，即可使用指定插件替代随 SDK 提供的插件。`pythonPath` 指定插件使用的解释器。`codexOverrides` 将支持的配置值合并到隔离的 Codex 配置中。要使用 [Amazon Bedrock](cli/reference.md#use-amazon-bedrock)，请设置 `model_provider` 和 `model`，并将两者放在 `codexOverrides` 中。
+将 `pluginPath` 设为插件目录或 ZIP 文件的路径，即可使用指定插件替代随 SDK 提供的插件。`pythonPath` 指定插件使用的解释器。`codexOverrides` 将支持的配置值合并到隔离的 Codex 配置中。要使用 [Amazon Bedrock](cli/reference.md)，请设置 `model_provider` 和 `model`，并将两者放在 `codexOverrides` 中。
 
-将 `codexOverrides.approval_policy` 设为 `"never"` 可拒绝权限请求。否则，扫描会自动审查审批请求。有关文件系统访问权限和继承的凭据，请参阅[本地扫描权限](cli/reference.md#local-scan-permissions)。
+将 `codexOverrides.approval_policy` 设为 `"never"` 可拒绝权限请求。否则，扫描会自动审查审批请求。有关文件系统访问权限和继承的凭据，请参阅[本地扫描权限](cli/reference.md)。
 
 对于 OpenRouter 或 Fireworks，还需提供相应的 API 密钥，并在 `codexOverrides` 中提供完整的提供商配置。请设置 `OPENROUTER_API_KEY`，并将可用的 OpenRouter 模型 ID 传给以下 TypeScript 函数：
 

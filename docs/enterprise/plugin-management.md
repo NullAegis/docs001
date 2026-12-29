@@ -30,7 +30,7 @@
 - 新插件的安装策略默认为**可用**，成员可以自行安装。如果插件要求身份验证，成员需在安装时完成验证。
 - 导入时会处理所有有效条目。新市场每天自动同步，并添加代码仓库中的所有新插件。
 
-本指南介绍如何将插件导入工作空间。如果您使用本地客户端，请参阅[配置插件市场和默认设置](managed-configuration.md#configure-plugin-marketplaces-and-defaults)，了解云端托管的设置或系统 `config.toml` 设置。如需为特定项目配置插件，请参阅[为代码仓库启用或禁用插件](https://developers.openai.com/zh-Hans/plugins/build/plugins#enable-or-disable-a-plugin-for-a-repo)。
+本指南介绍如何将插件导入工作空间。如果您使用本地客户端，请参阅[配置插件市场和默认设置](managed-configuration.md)，了解云端托管的设置或系统 `config.toml` 设置。如需为特定项目配置插件，请参阅[为代码仓库启用或禁用插件](https://developers.openai.com/zh-Hans/plugins/build/plugins#enable-or-disable-a-plugin-for-a-repo)。
 
 <a name="section-2"></a>
 

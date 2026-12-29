@@ -5,14 +5,14 @@
 <details>
 <summary>本章目录</summary>
 
-- [开始前的准备](#section-1)
-- [关闭应用内更新](#section-2)
-- [验证托管设置](#section-3)
-- [部署已批准的应用版本](#section-4)
-- [重新启用应用内更新](#section-5)
-- [了解安全和支持责任](#section-6)
-- [排查常见问题](#section-7)
-- [相关文档](#section-8)
+- [开始前的准备](#section-9)
+- [关闭应用内更新](#section-10)
+- [验证托管设置](#section-11)
+- [部署已批准的应用版本](#section-12)
+- [重新启用应用内更新](#section-13)
+- [了解安全和支持责任](#section-14)
+- [排查常见问题](#section-15)
+- [相关文档](#section-16)
 
 </details>
 
@@ -20,20 +20,24 @@ ChatGPT 桌面应用通常会自动检查并安装更新。如果您的组织需
 
 应用的内置更新程序默认启用。关闭后，Microsoft Store、Microsoft Intune、移动设备管理（MDM）平台、包管理器和其他外部部署工具仍可安装更新。
 
-<a name="section-1"></a>
+<a name="开始前的准备"></a>
+
+<a name="section-9"></a>
 
 ## 开始前的准备
 
 请确认您具备以下条件：
 
-- 拥有工作空间的 Codex 管理员权限，可以访问[托管配置](https://chatgpt.com/codex/settings/managed-configs)。 
+- 拥有工作空间的 Codex 管理员权限，可以访问[托管配置](https://chatgpt.com/codex/settings/managed-configs) 。 
 - 有适用于 macOS 或 Windows 的 ChatGPT 桌面应用版本，且该版本支持由组织管理更新。 
 - 有可在受管设备上安装已批准应用包的 MDM 平台或软件部署平台。 
 - 已建立测试新版本、部署安全更新和跟踪已安装应用版本的流程。 
 
-如果您尚未在 Windows 上部署应用，请先参阅[部署 Windows 应用](windows-deployment.md)。
+如果您尚未在 Windows 上部署应用，请先参阅[部署 Windows 应用](windows-deployment.md) 。
 
-<a name="section-2"></a>
+<a name="关闭应用内更新"></a>
+
+<a name="section-10"></a>
 
 ## 关闭应用内更新
 
@@ -41,15 +45,15 @@ ChatGPT 桌面应用通常会自动检查并安装更新。如果您的组织需
 
 创建一项托管策略，禁用桌面应用的内置更新程序：
 
-打开[托管配置](https://chatgpt.com/codex/settings/managed-configs)。
+1. 打开[托管配置](https://chatgpt.com/codex/settings/managed-configs) 。
 
-选择添加策略，或打开适用于您要管理的用户、组或平台的现有策略。
+1. 选择添加策略，或打开适用于您要管理的用户、组或平台的现有策略。
 
-在目标下选择添加目标，将策略分配给特定的组、用户或平台。条件允许时，请先选一个小组试点。
+1. 在目标下选择添加目标，将策略分配给特定的组、用户或平台。条件允许时，请先选一个小组试点。
 
-打开原始 TOML，找到 requirements.toml 编辑器。
+1. 打开原始 TOML，找到 requirements.toml 编辑器。
 
-添加以下策略：
+1. 添加以下策略：
 
 ````
 [features]
@@ -58,15 +62,17 @@ in_app_updates = false
 
 如果策略中已有 `[features]` 表，请将 `in_app_updates = false` 添加到该表中。请勿添加第二个 `[features]` 表，也不要将此设置写入 config.toml。
 
-选择保存更改。
+1. 选择保存更改。
 
-请受策略影响的用户完全退出 ChatGPT 桌面应用，然后重新打开。仅关闭应用窗口有时不足以重启应用。
+1. 请受策略影响的用户完全退出 ChatGPT 桌面应用，然后重新打开。仅关闭应用窗口有时不足以重启应用。
 
 部分工作空间显示的是策略列表编辑器，而非原始 TOML 选项卡。在该界面中，将相同的 TOML 代码块直接添加到适用的策略中。如果有组选项，请用它分配策略。最后选择保存。
 
-有关托管策略的下发方式和优先级，请参阅[托管配置](managed-configuration.md)。
+有关托管策略的下发方式和优先级，请参阅[托管配置](managed-configuration.md) 。
 
-<a name="section-3"></a>
+<a name="验证托管设置"></a>
+
+<a name="section-11"></a>
 
 ## 验证托管设置
 
@@ -81,7 +87,9 @@ in_app_updates = false
 
 如果首次重启后未出现该标记，应用可能仍在使用缓存的策略。请等待策略刷新，然后再次完全退出并重新打开应用。在出现已托管标记之前，请勿依赖此策略限制更新。
 
-<a name="section-4"></a>
+<a name="部署已批准的应用版本"></a>
+
+<a name="section-12"></a>
 
 ## 部署已批准的应用版本
 
@@ -95,9 +103,11 @@ in_app_updates = false
 
 如何分阶段部署、如何选择版本，以及部署未完成时如何恢复，都取决于您的管理平台。即使平台允许回滚，恢复到旧版本也不会延长该版本的支持期限，也无法保证它与服务兼容。
 
-对于 macOS，请下载 [ChatGPT 桌面应用安装程序](https://persistent.oaistatic.com/codex-app-prod/ChatGPT.dmg)。有关 Windows 安装方法以及适用于不同架构的安装包，请参阅[部署 Windows 应用](windows-deployment.md)。
+对于 macOS，请下载 [ChatGPT 桌面应用安装程序](https://persistent.oaistatic.com/codex-app-prod/ChatGPT.dmg) 。有关 Windows 安装方法以及适用于不同架构的安装包，请参阅[部署 Windows 应用](windows-deployment.md) 。
 
-<a name="section-5"></a>
+<a name="重新启用应用内更新"></a>
+
+<a name="section-13"></a>
 
 ## 重新启用应用内更新
 
@@ -109,9 +119,11 @@ in_app_updates = false
 1. 请受影响的用户完全退出 ChatGPT 桌面应用，然后重新打开。 
 1. 打开设置 > 通用，确认页面上已不再显示应用内更新这一托管设置项。 
 
-如果适用的策略均未设置 `in_app_updates = false`，应用的内置更新程序就会正常运行。如果仍显示已托管标记，请检查其他工作空间策略、MDM 配置描述文件和系统 `requirements.toml` 文件。有关各托管配置来源的生效顺序，请参阅[位置和优先级](managed-configuration.md#locations-and-precedence)。
+如果适用的策略均未设置 `in_app_updates = false`，应用的内置更新程序就会正常运行。如果仍显示已托管标记，请检查其他工作空间策略、MDM 配置描述文件和系统 `requirements.toml` 文件。有关各托管配置来源的生效顺序，请参阅[位置和优先级](managed-configuration.md) 。
 
-<a name="section-6"></a>
+<a name="了解安全和支持责任"></a>
+
+<a name="section-14"></a>
 
 ## 了解安全和支持责任
 
@@ -121,7 +133,9 @@ in_app_updates = false
 - 不提供由 OpenAI 管理的版本锁定功能或单独的发布渠道，也不保证旧版本与服务兼容。 
 - 适用于受支持的 macOS 和 Windows 版 ChatGPT 桌面应用。该策略不管理移动应用、Codex CLI 或 IDE 扩展程序的更新。 
 
-<a name="section-7"></a>
+<a name="排查常见问题"></a>
+
+<a name="section-15"></a>
 
 ## 排查常见问题
 
@@ -140,13 +154,15 @@ in_app_updates = false
 
 如果禁用应用内更新后应用版本仍发生变化，请检查是否由 Microsoft Store、Intune、MDM 平台、包管理器或其他部署系统安装了更新。该策略仅控制应用的内置更新程序。
 
-<a name="section-8"></a>
+<a name="相关文档"></a>
+
+<a name="section-16"></a>
 
 ## 相关文档
 
-- [托管配置](managed-configuration.md) 
-- [部署 Windows 应用](windows-deployment.md) 
-- [`requirements.toml` 配置参考](../config-file/config-reference.md#section-7) 
+- [托管配置](managed-configuration.md)  
+- [部署 Windows 应用](windows-deployment.md)  
+- [`requirements.toml` 配置参考](../config-file/config-reference.md#requirementstoml)  
 - [管理员部署指南](admin-setup.md)
 
 ---

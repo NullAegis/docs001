@@ -2,7 +2,7 @@
 
 [全书目录](../../CATALOG.md) · [上一章 · GPT-6.2](gpt-62-astra-sol.md) · [下一章 · 在手机创建 dot](dots-october-9-2026.md)
 
-[返回最新动态](../whats-new.md#october-2630-2026)
+[返回最新动态](../whats-new.md)
 
 2026 年 10 月 26 日至 30 日
 
@@ -12,7 +12,7 @@
 
 如果您的 dot 需要您审批，它会给您发送一个链接，供您在 ChatGPT 中查看请求。
 
-请参阅[消息功能的设置方法和可用范围](../dots/channels.md#texting)。
+请参阅[消息功能的设置方法和可用范围](../dots/channels.md)。
 
 ---
 

@@ -17,12 +17,12 @@
 - [配置基础](config-basic.md)
 - [高级配置](config-advanced.md)
 - [配置参考](config-reference.md)
-- [沙盒与审批](../agent-approvals-security.md#sandbox-and-approvals)
+- [沙盒与审批](../agent-approvals-security.md)
 - [托管配置](../enterprise/managed-configuration.md)
 
 请参考下方的代码片段，仅将您需要的配置键和配置节复制到 `~/.codex/config.toml`（或项目级 `.codex/config.toml`），然后根据您的环境调整配置值。
 
-本示例选用 [GPT-6.1 Sol](../models.md#gpt-6.1-sol)。您登录的账号或工作空间需要具备该模型的访问权限。如果该模型不可用，请将其替换为您有权使用的模型。
+本示例选用 [GPT-6.1 Sol](../models.md)。您登录的账号或工作空间需要具备该模型的访问权限。如果该模型不可用，请将其替换为您有权使用的模型。
 
 ```toml
 # Codex example configuration (config.toml)

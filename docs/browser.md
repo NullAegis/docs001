@@ -5,23 +5,23 @@
 <details>
 <summary>本章目录</summary>
 
-- [在 Codex 云端检查 Web 应用](#section-1)
-- [使用桌面应用的内置浏览器](#section-4)
-- [调整标签页和聊天的布局](#section-5)
-- [从地址栏搜索](#section-6)
-- [管理浏览历史记录](#section-7)
-- [浏览器中的计算机使用功能](#section-8)
-- [预览页面](#section-9)
-- [在页面上添加评论](#section-10)
-- [限定浏览器任务的范围](#section-12)
-- [开发者模式](#section-13)
-- [在网上完成任务](#section-14)
-- [云端浏览器的工作原理](#section-15)
-- [登录网站](#section-16)
-- [启动浏览器任务](#section-20)
-- [安全与用户控制](#section-21)
-- [隐私与浏览器数据](#section-22)
-- [限制](#section-23)
+- [在 Codex 云端检查 Web 应用](#section-12)
+- [使用桌面应用的内置浏览器](#section-15)
+- [调整标签页和聊天的布局](#section-16)
+- [从地址栏搜索](#section-17)
+- [管理浏览历史记录](#section-18)
+- [浏览器中的计算机使用功能](#section-19)
+- [预览页面](#section-20)
+- [在页面上添加评论](#section-21)
+- [限定浏览器任务的范围](#section-23)
+- [开发者模式](#section-24)
+- [在网上完成任务](#section-25)
+- [云端浏览器的工作原理](#section-26)
+- [登录网站](#section-27)
+- [启动浏览器任务](#section-31)
+- [安全与用户控制](#section-32)
+- [隐私与浏览器数据](#section-33)
+- [限制](#section-34)
 
 </details>
 
@@ -33,17 +33,17 @@ Codex CLI 和 Codex IDE 扩展程序均不支持浏览器功能。请打开 Chat
 
 ChatGPT 网页版和桌面应用均提供浏览器功能。
 
-如果任务需要进行视觉判断，请在模型选择器中选择 [GPT-6.3 Astra](models.md#recommended-models)。例如，您可以请 ChatGPT 对照截图检查页面，并列出所有差异。
+如果任务需要进行视觉判断，请在模型选择器中选择 [GPT-6.3 Astra](models.md)。例如，您可以请 ChatGPT 对照截图检查页面，并列出所有差异。
 
-在受管理的桌面环境中，管理员可以限制浏览器可访问的源、文件上传和下载，以及开发者访问权限。请参阅[受管理的浏览器控制项](enterprise/managed-configuration.md#control-browser-and-computer-use)。
+在受管理的桌面环境中，管理员可以限制浏览器可访问的源、文件上传和下载，以及开发者访问权限。请参阅[受管理的浏览器控制项](enterprise/managed-configuration.md)。
 
 请将页面内容视为不可信的上下文。在分享敏感信息或允许 ChatGPT 执行操作之前，请先检查网站和拟执行的操作。
 
-<a name="section-1"></a>
+<a name="section-12"></a>
 
 ## 在 Codex 云端检查 Web 应用
 
-<a name="section-2"></a>
+<a name="section-13"></a>
 
 ### 使用云端浏览器或云端计算机
 
@@ -51,25 +51,25 @@ ChatGPT 网页版和桌面应用均提供浏览器功能。
 
 例如，请 Codex 在端口 3000 上启动应用，打开 `http://localhost:3000`，开启电子邮件提醒，然后重新加载页面，检查提醒是否仍处于开启状态。这里的 `localhost` 指该任务的云端计算机。
 
-如果任务侧边面板中显示**桌面**，可以打开它，查看 Codex 的操作过程。选择**接管**即可自行使用鼠标和键盘，操作完毕后选择**交还控制权**。如果只想在自己的浏览器中打开应用，请使用[私有 HTTP 预览](environments/cloud-environments.md#preview-an-app-or-connect-over-ssh)。
+如果任务侧边面板中显示**桌面**，可以打开它，查看 Codex 的操作过程。选择**接管**即可自行使用鼠标和键盘，操作完毕后选择**交还控制权**。如果只想在自己的浏览器中打开应用，请使用[私有 HTTP 预览](environments/cloud-environments.md)。
 
 > Illustration: 桌面面板中，localhost:3000 上的应用已开启电子邮件提醒。浏览器下方的“接管”按钮旁显示“Codex 正在控制”。
 
-在 Enterprise 工作空间中，Codex 云端的浏览器和计算机使用功能会继承适用的全局智能体安全要求。管理员可以在**管理控制台** > **智能体安全** > **Codex 云端**中，通过该策略的 `requirements.toml` 自定义 Codex 云端支持的执行要求，而无需更改全局基准设置。请参阅[智能体安全设置的适用范围](enterprise/agent-security.md#where-settings-apply)。
+在 Enterprise 工作空间中，Codex 云端的浏览器和计算机使用功能会继承适用的全局智能体安全要求。管理员可以在**管理控制台** > **智能体安全** > **Codex 云端**中，通过该策略的 `requirements.toml` 自定义 Codex 云端支持的执行要求，而无需更改全局基准设置。请参阅[智能体安全设置的适用范围](enterprise/agent-security.md)。
 
-<a name="section-3"></a>
+<a name="section-14"></a>
 
 ### 运行 Playwright 测试
 
 如果需要可重复运行的浏览器测试，也可以请 Codex 以无头模式运行 Playwright。这类测试不会打开交互式浏览器窗口，也不会调用浏览器或计算机使用功能。
 
-如果选择 Playwright，请在云端环境中安装 Playwright、它所需的浏览器二进制文件和系统依赖项，以及应用自身的依赖项。如果脚本需要访问外部服务，请[检查环境的网络设置](environments/cloud-environments.md#connect-to-services)，或使用本地测试数据。
+如果选择 Playwright，请在云端环境中安装 Playwright、它所需的浏览器二进制文件和系统依赖项，以及应用自身的依赖项。如果脚本需要访问外部服务，请[检查环境的网络设置](environments/cloud-environments.md)，或使用本地测试数据。
 
 请告诉 Codex 启动应用所需的命令、应用监听的端口，以及要运行的测试命令或要验证的行为。例如，请 Codex 运行一项 Playwright 测试，修改一项设置，重新加载页面，然后检查修改是否仍然有效。
 
 **app,cli,ide**
 
-<a name="section-4"></a>
+<a name="section-15"></a>
 
 ## 使用桌面应用的内置浏览器
 
@@ -85,13 +85,13 @@ ChatGPT 网页版和桌面应用均提供浏览器功能。
 
 > Illustration: ChatGPT 桌面应用中，本地 Web 应用的预览页面上显示了一条浏览器评论
 
-<a name="section-5"></a>
+<a name="section-16"></a>
 
 ## 调整标签页和聊天的布局
 
 选择**进入完整视图**可展开当前标签页，选择**进入分屏视图**可并排显示聊天和标签页。按 <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>（在 Windows 和 Linux 上按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>），可从完整视图返回分屏视图，或在聊天旁显示或隐藏标签页。
 
-<a name="section-6"></a>
+<a name="section-17"></a>
 
 ## 从地址栏搜索
 
@@ -99,7 +99,7 @@ ChatGPT 网页版和桌面应用均提供浏览器功能。
 
 内置浏览器有自己的配置文件和浏览历史记录。搜索结果不会自动包含您常用的 Chrome 配置文件或其他浏览器中的页面。
 
-<a name="section-7"></a>
+<a name="section-18"></a>
 
 ## 管理浏览历史记录
 
@@ -109,7 +109,7 @@ ChatGPT 网页版和桌面应用均提供浏览器功能。
 
 <a id="browser-use"></a>
 
-<a name="section-8"></a>
+<a name="section-19"></a>
 
 ## 浏览器中的计算机使用功能
 
@@ -127,11 +127,11 @@ ChatGPT 网页版和桌面应用均提供浏览器功能。
 
 页面上的指令可能具有误导性，也可能是恶意指令。授予网站权限仅表示允许 ChatGPT 与该网站交互，并不意味着网站内容可信，也不代表您已批准所有操作。
 
-<a name="section-9"></a>
+<a name="section-20"></a>
 
 ## 预览页面
 
-1. 在[集成终端](integrated-terminal.md)中启动应用的开发服务器，或通过[本地环境操作](environments/local-environment.md#actions)启动它。
+1. 在[集成终端](integrated-terminal.md)中启动应用的开发服务器，或通过[本地环境操作](environments/local-environment.md)启动它。
 2. 点击 URL 或在浏览器中手动导航，打开本地路由、从文件加载的页面或公开页面。
 3. 对照代码差异检查页面的渲染效果。
 4. 在需要更改的元素或区域上留下浏览器评论。
@@ -143,7 +143,7 @@ ChatGPT 网页版和桌面应用均提供浏览器功能。
 我已用内置浏览器在定价页面上留下了评论。请修复移动端的布局问题，并保持卡片结构不变。
 ```
 
-<a name="section-10"></a>
+<a name="section-21"></a>
 
 ## 在页面上添加评论
 
@@ -166,7 +166,7 @@ ChatGPT 网页版和桌面应用均提供浏览器功能。
 这个工具提示挡住了光标下的数据点。请调整工具提示的位置，让它始终显示在图表范围内。
 ```
 
-<a name="section-11"></a>
+<a name="section-22"></a>
 
 ### 提供样式反馈
 
@@ -174,7 +174,7 @@ ChatGPT 网页版和桌面应用均提供浏览器功能。
 
 > Illustration: ChatGPT 桌面应用中显示的内置浏览器标注样式控件
 
-<a name="section-12"></a>
+<a name="section-23"></a>
 
 ## 限定浏览器任务的范围
 
@@ -188,13 +188,13 @@ ChatGPT 网页版和桌面应用均提供浏览器功能。
 
 对于代码仓库中的改动，请使用[审查面板](code-review.md)检查更改并留下评论。
 
-<a name="section-13"></a>
+<a name="section-24"></a>
 
 ## 开发者模式
 
 开发者模式可配合 Chrome 和内置浏览器中的计算机使用功能，让 ChatGPT 在受控条件下访问 Chrome DevTools Protocol（CDP）。您可以用它分析 JavaScript 性能、检查控制台输出和网络流量、查看 DOM 和已应用的样式，或在运行中的浏览器里诊断问题。
 
-要启用此功能，请打开[**设置 > 浏览器**](codex://settings/browser-use)，在**开发者模式**下开启**启用完整 CDP 访问权限**。如果您的组织已禁用此设置，您将无法在本地启用它。管理员可以将 `browser_use_full_cdp_access = false` 设置在 `[features]` 配置节中。该配置节位于 [`requirements.toml`](enterprise/managed-configuration.md#pin-feature-flags) 文件中。这样可禁用完整 CDP 访问权限，并阻止用户在 ChatGPT 桌面应用中启用相应设置。
+要启用此功能，请打开[**设置 > 浏览器**](codex://settings/browser-use)，在**开发者模式**下开启**启用完整 CDP 访问权限**。如果您的组织已禁用此设置，您将无法在本地启用它。管理员可以将 `browser_use_full_cdp_access = false` 设置在 `[features]` 配置节中。该配置节位于 [`requirements.toml`](enterprise/managed-configuration.md) 文件中。这样可禁用完整 CDP 访问权限，并阻止用户在 ChatGPT 桌面应用中启用相应设置。
 
 完整 CDP 访问权限可能会暴露浏览器内部的敏感信息。ChatGPT 在使用完整 CDP 访问权限检查网站前，会请求您明确批准。批准前，请检查网站、任务和所请求的访问权限。
 
@@ -212,7 +212,7 @@ ChatGPT 网页版和桌面应用均提供浏览器功能。
 
 <a id="web-use-chatgpt-work-to-get-things-done-across-the-web"></a>
 
-<a name="section-14"></a>
+<a name="section-25"></a>
 
 ## 在网上完成任务
 
@@ -238,7 +238,7 @@ Plus、Pro 和 Business 用户可以在网页版和移动版中使用网站登�
 
 <a id="web-how-chatgpt-works-computer-works"></a>
 
-<a name="section-15"></a>
+<a name="section-26"></a>
 
 ## 云端浏览器的工作原理
 
@@ -246,13 +246,13 @@ Plus、Pro 和 Business 用户可以在网页版和移动版中使用网站登�
 
 默认情况下，ChatGPT 在访问新网站前会询问您。您可以逐一批准请求，也可以调整设置，让 ChatGPT 自动批准访问与任务相关的网站。在执行重要操作前，例如提交您的信息以预约服务或完成付款，ChatGPT 始终会请您确认。
 
-<a name="section-16"></a>
+<a name="section-27"></a>
 
 ## 登录网站
 
 如果网站需要身份验证，ChatGPT 会请您登录。您完成身份验证后，它会在已登录的网站上继续执行任务。登录会话会保留供后续任务使用，因此您无需每次都登录。
 
-<a name="section-17"></a>
+<a name="section-28"></a>
 
 ### 使用 1Password 登录
 
@@ -266,7 +266,7 @@ Plus、Pro 和 Business 用户可以在网页版和移动版中使用网站登�
 
 ChatGPT Plus、Pro 和 Business 均支持使用 1Password。您需要使用最新版 1Password 应用，并拥有[受支持的个人或家庭账号](https://support.1password.com/1password-dots/)。
 
-<a name="section-18"></a>
+<a name="section-29"></a>
 
 ### 使用安全登录表单
 
@@ -278,7 +278,7 @@ ChatGPT 无法看到您的用户名或密码，也不会存储这些凭据。模
 
 > Illustration: iOS 上的安全登录表单，显示网站地址、用户名和已遮蔽的密码。
 
-<a name="section-19"></a>
+<a name="section-30"></a>
 
 ### 在网页上登录
 
@@ -290,7 +290,7 @@ ChatGPT 无法看到您的用户名或密码，也不会存储这些凭据。模
 
 <a id="web-how-to-get-started-with-a-task-in-chatgpt-work"></a>
 
-<a name="section-20"></a>
+<a name="section-31"></a>
 
 ## 启动浏览器任务
 
@@ -308,7 +308,7 @@ ChatGPT 无法看到您的用户名或密码，也不会存储这些凭据。模
 <a id="website-permissions-and-confirmations"></a>
 <a id="web-website-permissions-and-confirmations"></a>
 
-<a name="section-21"></a>
+<a name="section-32"></a>
 
 ## 安全与用户控制
 
@@ -329,7 +329,7 @@ ChatGPT 会显示网站地址和登录表单预览，您还可以在继续之前
 <a id="browser-data"></a>
 <a id="web-browser-data"></a>
 
-<a name="section-22"></a>
+<a name="section-33"></a>
 
 ## 隐私与浏览器数据
 
@@ -341,7 +341,7 @@ ChatGPT 的计算机与您设备上的浏览器分开运行。这台计算机有
 
 > Illustration: 云端浏览器设置中，“浏览器数据”下方显示了 Cookie 控件。
 
-<a name="section-23"></a>
+<a name="section-34"></a>
 
 ## 限制
 

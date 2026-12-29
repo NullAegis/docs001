@@ -52,7 +52,7 @@ Daybreak 可以分析多种语言的源代码。分析结果取决于模型对�
 
 ### 应该使用哪种扫描方式？
 
-要查找代码中已有的问题，请使用代码仓库扫描。要检查默认分支上的新提交，请使用持续监控。要定期审查代码仓库，请使用定时扫描。您还可以通过 [PR 审查](security-review.md#enable-pr-reviews-in-daybreak)在合并前检查更改。
+要查找代码中已有的问题，请使用代码仓库扫描。要检查默认分支上的新提交，请使用持续监控。要定期审查代码仓库，请使用定时扫描。您还可以通过 [PR 审查](security-review.md)在合并前检查更改。
 
 <a name="section-8"></a>
 
@@ -70,7 +70,7 @@ Daybreak 可以分析多种语言的源代码。分析结果取决于模型对�
 
 ### 可以扫描托管在 GitLab 上的代码吗？
 
-云端扫描使用已连接的 GitHub 代码仓库。对于托管在 GitLab 上的代码，您可以扫描[检出到本地的代码](setup.md#scan-your-local-checkout)，也可以[在 GitLab CI/CD 中运行 Codex Security CLI](cli/ci/gitlab.md)。
+云端扫描使用已连接的 GitHub 代码仓库。对于托管在 GitLab 上的代码，您可以扫描[检出到本地的代码](setup.md)，也可以[在 GitLab CI/CD 中运行 Codex Security CLI](cli/ci/gitlab.md)。
 
 <a name="section-11"></a>
 
@@ -102,7 +102,7 @@ Daybreak 可以分析多种语言的源代码。分析结果取决于模型对�
 
 ### Daybreak 会自动应用补丁吗？
 
-Daybreak 会保存建议的补丁，供您审查。选择**使用 Codex 修复**，可以与 Codex 讨论或改进补丁。选择**创建 PR**，即可在 GitHub 上创建草稿 pull request。请参阅[审查建议的修复方案](findings-and-fixes.md#review-a-proposed-fix)。
+Daybreak 会保存建议的补丁，供您审查。选择**使用 Codex 修复**，可以与 Codex 讨论或改进补丁。选择**创建 PR**，即可在 GitHub 上创建草稿 pull request。请参阅[审查建议的修复方案](findings-and-fixes.md)。
 
 <a name="section-17"></a>
 

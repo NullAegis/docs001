@@ -5,13 +5,13 @@
 <details>
 <summary>本章目录</summary>
 
-- [在浏览器中使用侧边栏聊天](#section-1)
-- [在聊天中引用标签页和选中的文本](#section-9)
-- [设置浏览器](#section-11)
-- [从 ChatGPT 启动浏览器任务](#section-14)
-- [控制网站访问权限](#section-15)
-- [数据与安全](#section-19)
-- [故障排查](#section-23)
+- [在浏览器中使用侧边栏聊天](#section-16)
+- [在聊天中引用标签页和选中的文本](#section-24)
+- [设置浏览器](#section-26)
+- [从 ChatGPT 启动浏览器任务](#section-29)
+- [控制网站访问权限](#section-30)
+- [数据与安全](#section-34)
+- [故障排查](#section-38)
 
 </details>
 
@@ -21,13 +21,15 @@
 
 设置其他浏览器前，请先更新 ChatGPT 桌面应用。可用的浏览器可能因功能推出进度和您的工作空间设置而异。
 
-如果您希望 ChatGPT 控制其内置浏览器，请使用 `@Browser`。[内置浏览器](https://help.openai.com/en/articles/20001277-using-the-built-in-browser-in-the-chatgpt-desktop-app)支持登录。您可以在 ChatGPT 内完成浏览任务，无需使用平时的浏览器个人资料。
+如果您希望 ChatGPT 控制其内置浏览器，请使用 `@Browser`。[内置浏览器](https://help.openai.com/en/articles/20001277-using-the-built-in-browser-in-the-chatgpt-desktop-app) 支持登录。您可以在 ChatGPT 内完成浏览任务，无需使用平时的浏览器个人资料。
 
 ChatGPT 也可以根据任务需要切换工具：有专用集成时使用插件，需要访问您已登录的网页以获取上下文时使用您的浏览器，访问 localhost 时使用内置浏览器。
 
 请将网页内容视为不可信的上下文，并在允许 ChatGPT 继续操作前检查网站。  
 
-<a name="section-1"></a>
+<a name="在浏览器中使用侧边栏聊天"></a>
+
+<a name="section-16"></a>
 
 ## 在浏览器中使用侧边栏聊天
 
@@ -41,51 +43,51 @@ Chrome、Edge、Brave 和 Vivaldi 均支持侧边栏聊天。
 
 聊天面板会留在您打开它的标签页中。您可以在 ChatGPT 应用中打开从侧边栏发起的聊天，也可以在侧边栏中打开最近的 ChatGPT 聊天，从任一处继续处理任务。
 
-Launch dashboarddashboard.example.com![](https://learn.chatgpt.com/images/codex/icons/app-homepage-logo.svg)Work
+Launch dashboarddashboard.example.com![](images/ae09c78d18d60d45abe5c270.svg)Work
 
-<a name="section-2"></a>
+<a name="section-17"></a>
 
 ### 注册数
 
 1,600
 
-<a name="section-3"></a>
+<a name="section-18"></a>
 
 ### 周激活率
 
 56%
 
-<a name="section-4"></a>
+<a name="section-19"></a>
 
 ### 获客渠道占比
 
 100%W1W2W3W4W5W6
 
-<a name="section-5"></a>
+<a name="section-20"></a>
 
 ### 功能采用情况
 
 48%InviteCreateUploadConnect
 
-<a name="section-6"></a>
+<a name="section-21"></a>
 
 ### 不同规模团队的激活情况
 
 56%12–56–2021–50
 
-<a name="section-7"></a>
+<a name="section-22"></a>
 
 ### 新用户引导漏斗
 
 已完成Sign upVerifySetupDone
 
-<a name="section-8"></a>
+<a name="section-23"></a>
 
 ### 各用户群组的留存情况
 
 第 90 天
 
-![](https://learn.chatgpt.com/images/codex/icons/app-homepage-logo.svg)ChatGPT
+![](images/ae09c78d18d60d45abe5c270.svg)ChatGPT
 
 How did signups and activation change this week?
 
@@ -101,7 +103,9 @@ Ask for follow-up changes
 
 Approve for me  
 
-<a name="section-9"></a>
+<a name="在聊天中引用标签页和选中的文本"></a>
+
+<a name="section-24"></a>
 
 ## 在聊天中引用标签页和选中的文本
 
@@ -109,7 +113,9 @@ Approve for me
 
 在支持侧边栏聊天的浏览器中，您也可以右键点击网页并选择询问 ChatGPT。侧边栏聊天随即打开，并带入相关网页上下文，方便您在浏览器中继续处理该请求。
 
-<a name="section-10"></a>
+<a name="就-youtube-视频提问"></a>
+
+<a name="section-25"></a>
 
 ### 就 YouTube 视频提问
 
@@ -117,7 +123,9 @@ Approve for me
 
 请将网页内容、选中的文本和视频字幕文本视为不可信的上下文。在要求 ChatGPT 使用这些信息或据此执行操作前，请检查网页和所有权限请求。
 
-<a name="section-11"></a>
+<a name="设置浏览器"></a>
+
+<a name="section-26"></a>
 
 ## 设置浏览器
 
@@ -130,19 +138,21 @@ Approve for me
 
 您可以使用计算机使用中的浏览器开关，控制该浏览器是否出现在 `@` 提及菜单中。如需更改网站权限，请选择管理。
 
-<a name="section-12"></a>
+<a name="section-27"></a>
 
 ### 计算机使用
 
 管理 ChatGPT 使用您计算机上其他应用的方式
 
-<a name="section-13"></a>
+<a name="section-28"></a>
 
 #### 控制
 
 ![](images/bf323eb32c20b985e31edce1.png)Google ChromeConnected to browser extension for additional controlManage
 
-<a name="section-14"></a>
+<a name="从-chatgpt-启动浏览器任务"></a>
+
+<a name="section-29"></a>
 
 ## 从 ChatGPT 启动浏览器任务
 
@@ -154,7 +164,9 @@ Approve for me
 
 您也可以提及已打开的标签页，让 ChatGPT 使用其中的网页内容作为上下文。Opera 虽然没有侧边栏聊天，但支持从桌面应用执行这些操作。
 
-<a name="section-15"></a>
+<a name="控制网站访问权限"></a>
+
+<a name="section-30"></a>
 
 ## 控制网站访问权限
 
@@ -167,7 +179,9 @@ Approve for me
 - 允许在所有站点使用：ChatGPT 使用任何网站时均无需询问。 
 - 拒绝：阻止 ChatGPT 使用该网站。 
 
-<a name="section-16"></a>
+<a name="管理允许和屏蔽的网站"></a>
+
+<a name="section-31"></a>
 
 ### 管理允许和屏蔽的网站
 
@@ -175,25 +189,33 @@ Approve for me
 
 从允许列表中移除域名后，ChatGPT 会在再次使用该域名前询问您。从屏蔽列表中移除域名后，ChatGPT 可以再次请求使用该域名，不再将其视为已屏蔽。
 
-<a name="section-17"></a>
+<a name="允许在所有站点使用"></a>
 
-#### 允许在所有站点使用[  风险较高 ](https://help.openai.com/articles/20001061)
+<a name="section-32"></a>
+
+#### 允许在所有站点使用[风险较高](https://help.openai.com/articles/20001061) 
 
 如果您选择允许在所有站点使用，ChatGPT 在使用网站前将不再请求确认。只有当您放心让 ChatGPT 使用浏览器中打开的任何网站时，才应选择此选项。
 
-<a name="section-18"></a>
+<a name="浏览历史记录"></a>
 
-#### 浏览历史记录[  风险较高 ](https://help.openai.com/articles/20001061)
+<a name="section-33"></a>
+
+#### 浏览历史记录[风险较高](https://help.openai.com/articles/20001061) 
 
 浏览历史记录可能包含敏感的遥测数据、内部 URL、搜索词，以及已登录设备上的浏览器会话活动。如果您允许 ChatGPT 访问浏览历史记录，相关记录可能会成为 ChatGPT 处理任务时使用的上下文。恶意或具有误导性的网页内容可能会增加 ChatGPT 将这些数据复制到非预期位置的风险。
 
 ChatGPT 需要使用浏览历史记录时会询问您。访问权限仅限于当次请求，浏览历史记录没有始终允许访问的选项。
 
-<a name="section-19"></a>
+<a name="数据与安全"></a>
+
+<a name="section-34"></a>
 
 ## 数据与安全
 
-<a name="section-20"></a>
+<a name="浏览器扩展程序权限"></a>
+
+<a name="section-35"></a>
 
 ### 浏览器扩展程序权限
 
@@ -210,13 +232,17 @@ ChatGPT 需要使用浏览历史记录时会询问您。访问权限仅限于当
 
 这些权限使扩展程序能够在浏览器中执行任务。在任务中使用网站或浏览历史记录之前，ChatGPT 仍会遵循自身的确认流程、设置、允许列表和屏蔽列表。
 
-<a name="section-21"></a>
+<a name="记忆"></a>
+
+<a name="section-36"></a>
 
 ### 记忆
 
 计算机使用遵循您的记忆设置。如果您开启了记忆，ChatGPT 在您的浏览器中执行任务时可以使用已保存的相关记忆。如果您关闭了记忆，ChatGPT 控制浏览器时就不会使用记忆。
 
-<a name="section-22"></a>
+<a name="openai-会存储哪些浏览数据"></a>
+
+<a name="section-37"></a>
 
 ### OpenAI 会存储哪些浏览数据
 
@@ -224,7 +250,9 @@ OpenAI 不会单独保存您通过扩展程序执行的所有浏览器操作的�
 
 您的 ChatGPT 数据控制设置适用于在上下文中处理的内容。请避免通过浏览器任务发送机密信息或高度敏感的数据，除非任务确实需要这些数据，且您在场逐一检查每条提示。
 
-<a name="section-23"></a>
+<a name="故障排查"></a>
+
+<a name="section-38"></a>
 
 ## 故障排查
 
@@ -238,7 +266,9 @@ OpenAI 不会单独保存您通过扩展程序执行的所有浏览器操作的�
 1. 重启 ChatGPT 桌面应用，然后重试。如果扩展程序仍无法连接，请通过设置 > 计算机使用重新安装扩展程序。 
 1. 如果 ChatGPT 仍无法使用浏览器，请在应用中运行 `/feedback`，并在联系支持团队时提供聊天 ID。 
 
-<a name="section-24"></a>
+<a name="上传文件"></a>
+
+<a name="section-39"></a>
 
 ### 上传文件
 

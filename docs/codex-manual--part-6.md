@@ -5,18 +5,20 @@
 <details>
 <summary>本章目录</summary>
 
-- [Noninteractive and Programmatic Interfaces](#section-2141)
-- [Platform, Enterprise, and Caveats](#section-2272)
+- [Noninteractive and Programmatic Interfaces](#section-2324)
+- [Platform, Enterprise, and Caveats](#section-2464)
 
 </details>
 
-<a name="section-2141"></a>
+<a name="section-2324"></a>
 
 ## Noninteractive and Programmatic Interfaces
 
 <a id="automation-and-programmatic-interfaces"></a>
 
 Automation paths for CI, SDK usage, app-server, GitHub Actions, and related agents tooling.
+
+<a name="section-2325"></a>
 
 ### Codex App Server
 
@@ -27,7 +29,7 @@ Codex app-server is the interface Codex uses to power rich clients (for example,
 If you are automating jobs or running Codex in CI, use the
 [Codex SDK](codex-sdk.md) instead.
 
-<a name="section-2142"></a>
+<a name="section-2326"></a>
 
 #### Connect the CLI terminal UI
 
@@ -58,7 +60,7 @@ The `--remote` option accepts `ws://`, `wss://`, `unix://`, and
 `unix://PATH` endpoints. Use plain WebSockets only for localhost or an SSH
 port-forwarded connection.
 
-<a name="section-2143"></a>
+<a name="section-2327"></a>
 
 #### Connect a remote Code Mode host
 
@@ -75,7 +77,7 @@ only on loopback or through a secure tunnel. The URL accepts a hostname and
 optional port. Omit credentials, paths, query strings, and fragments. Use
 `--listen` to configure the separate connection from clients to app-server.
 
-<a name="section-2144"></a>
+<a name="section-2328"></a>
 
 #### Protocol
 
@@ -126,14 +128,14 @@ the server rejects new requests with JSON-RPC error code `-32001` and message
 `"Server overloaded; retry later."` Clients should retry with an exponentially
 increasing delay and jitter.
 
-<a name="section-2145"></a>
+<a name="section-2329"></a>
 
 #### Message schema
 
 Requests include `method`, `params`, and `id`.
 
-The request examples use [GPT-6.1 Sol](models.md#gpt-6.1-sol), which requires access
-for the signed-in account or workspace. Use [`model/list`](codex-manual--part-6.md#section-2153)
+The request examples use [GPT-6.1 Sol](models.md), which requires access
+for the signed-in account or workspace. Use [`model/list`](codex-manual--part-6.md#section-2337)
 to select an available model if needed.
 
 ```json
@@ -163,7 +165,7 @@ codex app-server generate-ts --out ./schemas
 codex app-server generate-json-schema --out ./schemas
 ```
 
-<a name="section-2146"></a>
+<a name="section-2330"></a>
 
 #### App-server quickstart
 
@@ -902,7 +904,7 @@ Dir.mktmpdir("codex-app-server-") do |directory|
 end
 ```
 
-<a name="section-2147"></a>
+<a name="section-2331"></a>
 
 #### Core primitives
 
@@ -912,7 +914,7 @@ end
 
 Use the thread APIs to create, list, or archive conversations. Drive a conversation with turn APIs and stream progress via turn notifications.
 
-<a name="section-2148"></a>
+<a name="section-2332"></a>
 
 #### Lifecycle overview
 
@@ -923,7 +925,7 @@ Use the thread APIs to create, list, or archive conversations. Drive a conversat
 - **Stream events**: After `turn/start`, keep reading notifications on stdout: `thread/archived`, `thread/unarchived`, `item/started`, `item/completed`, `item/agentMessage/delta`, tool progress, and other updates.
 - **Finish the turn**: The server emits `turn/completed` with final status when the model finishes or after a `turn/interrupt` cancellation.
 
-<a name="section-2149"></a>
+<a name="section-2333"></a>
 
 #### Initialization
 
@@ -980,7 +982,7 @@ Example with notification opt-out:
 }
 ```
 
-<a name="section-2150"></a>
+<a name="section-2334"></a>
 
 #### Experimental API opt-in
 
@@ -1010,7 +1012,7 @@ If a client sends an experimental method or field without opting in, app-server 
 
 ` requires experimentalApi capability`
 
-<a name="section-2151"></a>
+<a name="section-2335"></a>
 
 #### API overview
 
@@ -1018,7 +1020,7 @@ If a client sends an experimental method or field without opting in, app-server 
 - `thread/resume` - reopen an existing thread by id so later `turn/start` calls append to it.
 - `thread/fork` - fork a thread into a new thread id by copying stored history. Pass `lastTurnId` to copy history through that turn and omit later turns, or `ephemeral: true` to create an in-memory fork. Emits `thread/started` for the new thread; returned threads include `forkedFromId` when available.
 - `thread/read` - read stored thread metadata by id without resuming it. Use `thread/turns/list` and `thread/items/list` to load history. Returned `thread` objects include runtime `status`.
-- `thread/list` - page through stored threads and their runtime status. See [pagination and filters](codex-manual--part-6.md#section-2162).
+- `thread/list` - page through stored threads and their runtime status. See [pagination and filters](codex-manual--part-6.md#section-2346).
 - `thread/turns/list` - page through a stored thread's turn history without resuming it. `itemsView` controls whether turn items are omitted, summarized, or fully loaded.
 - `thread/items/list` - page through persisted thread items, optionally restricted to one `turnId`. The active thread store must support item pagination.
 - `thread/loaded/list` - list the thread ids currently loaded in memory.
@@ -1105,11 +1107,11 @@ entries, `PluginMarketplaceEntry.path` can be `null`; pass
 `remoteMarketplaceName` instead of `marketplacePath` when reading or installing
 those plugins.
 
-<a name="section-2152"></a>
+<a name="section-2336"></a>
 
 #### Models
 
-<a name="section-2153"></a>
+<a name="section-2337"></a>
 
 #### List models (`model/list`)
 
@@ -1160,7 +1162,7 @@ By default, `model/list` returns picker-visible models only. Set `includeHidden:
 
 When `inputModalities` is missing (older model catalogs), treat it as `["text", "image"]` for backward compatibility.
 
-<a name="section-2154"></a>
+<a name="section-2338"></a>
 
 #### List experimental features (`experimentalFeature/list`)
 
@@ -1184,7 +1186,7 @@ Use this endpoint to discover feature flags with metadata and lifecycle stage:
 
 `stage` can be `beta`, `underDevelopment`, `stable`, `deprecated`, or `removed`. For non-beta flags, `displayName`, `description`, and `announcement` may be `null`.
 
-<a name="section-2155"></a>
+<a name="section-2339"></a>
 
 #### Inspect an execution environment (experimental)
 
@@ -1203,7 +1205,7 @@ starting work there. The method requires `capabilities.experimentalApi = true`.
 environment's native path syntax. Unknown environment IDs and connection or
 protocol failures return request errors.
 
-<a name="section-2156"></a>
+<a name="section-2340"></a>
 
 #### App-server threads
 
@@ -1223,7 +1225,7 @@ protocol failures return request errors.
 - `thread/revert` removes a specified turn and every later turn from a persistent paginated thread's history. It doesn't change local files.
 - `thread/inject_items` appends raw Responses API items to a loaded thread's model-visible history without starting a user turn.
 
-<a name="section-2157"></a>
+<a name="section-2341"></a>
 
 #### Start or resume a thread
 
@@ -1298,14 +1300,14 @@ If you mark an enabled MCP server as `required` in config and that server fails 
 
 If the configured model provider differs from the thread's saved provider,
 `thread/resume` and new input return `-32600` with `data.type` set to
-`modelProviderMismatch`. To display the thread's history, [page through its turns](codex-manual--part-6.md#section-2160)
+`modelProviderMismatch`. To display the thread's history, [page through its turns](codex-manual--part-6.md#section-2344)
 with `thread/turns/list`. Switch back to the saved provider to continue the
 thread, or call `thread/fork` to start a new thread from its history with the
 current provider.
 
 If you resume with a different model than the one recorded in the rollout, Codex emits a warning and applies a one-time model-switch instruction on the next turn.
 
-<a name="section-2158"></a>
+<a name="section-2342"></a>
 
 #### Manage a thread goal
 
@@ -1389,7 +1391,7 @@ Ephemeral forks of paginated threads require `excludeTurns: true`.
 
 When a user-facing thread title has been set, app-server hydrates `thread.name` on `thread/list`, `thread/read`, `thread/resume`, and `thread/unarchive` responses. `thread/start` and `thread/fork` may omit `name` (or return `null`) until a title is set later.
 
-<a name="section-2159"></a>
+<a name="section-2343"></a>
 
 #### Read a stored thread (without resuming)
 
@@ -1405,7 +1407,7 @@ Use `thread/read` when you want stored thread data but don't want to resume the 
 
 Unlike `thread/resume`, `thread/read` doesn't load the thread into memory or emit `thread/started`.
 
-<a name="section-2160"></a>
+<a name="section-2344"></a>
 
 #### List thread turns
 
@@ -1431,7 +1433,7 @@ Use `thread/turns/list` to page a stored thread's turn history without resuming 
 } }
 ```
 
-<a name="section-2161"></a>
+<a name="section-2345"></a>
 
 #### List thread items
 
@@ -1466,7 +1468,7 @@ unknown or out-of-scope item returns invalid params (`-32602`). Continue with
 the returned string `nextCursor`. Each result entry contains `turnId`, `item`,
 and optional recorded start and completion timestamps.
 
-<a name="section-2162"></a>
+<a name="section-2346"></a>
 
 #### List threads (with pagination & filters)
 
@@ -1519,7 +1521,7 @@ Example:
 
 When `nextCursor` is `null`, you have reached the final page.
 
-<a name="section-2163"></a>
+<a name="section-2347"></a>
 
 #### Organize threads into sections
 
@@ -1531,7 +1533,7 @@ thread before another thread in the section, or omit it to append. Pass
 and remove custom sections. To pin a thread, move it to the built-in Pinned
 section returned by `threadSection/list`.
 
-<a name="section-2164"></a>
+<a name="section-2348"></a>
 
 #### Manage thread attachments
 
@@ -1543,7 +1545,7 @@ thread. You can manage these references without resuming the thread.
 - `thread/attachment/remove` takes `threadId`, `attachmentType`, and `identityKey`. The underlying resource stays available.
 - `thread/attachment/updated` reports a `created` or `deleted` operation when the association changes.
 
-<a name="section-2165"></a>
+<a name="section-2349"></a>
 
 #### Update stored thread metadata
 
@@ -1564,7 +1566,7 @@ to keep its value or pass `null` to clear it.
 } }
 ```
 
-<a name="section-2166"></a>
+<a name="section-2350"></a>
 
 #### Track thread status changes
 
@@ -1580,7 +1582,7 @@ to keep its value or pass `null` to clear it.
 }
 ```
 
-<a name="section-2167"></a>
+<a name="section-2351"></a>
 
 #### List loaded threads
 
@@ -1591,7 +1593,7 @@ to keep its value or pass `null` to clear it.
 { "id": 21, "result": { "data": ["thr_123", "thr_456"] } }
 ```
 
-<a name="section-2168"></a>
+<a name="section-2352"></a>
 
 #### Unsubscribe from a loaded thread
 
@@ -1622,7 +1624,7 @@ If the thread later expires:
 { "method": "thread/closed", "params": { "threadId": "thr_123" } }
 ```
 
-<a name="section-2169"></a>
+<a name="section-2353"></a>
 
 #### Archive a thread
 
@@ -1637,7 +1639,7 @@ Use `thread/archive` to move the persisted thread log (stored as a JSONL file on
 
 Archived threads won't appear in future calls to `thread/list` unless you pass `archived: true`. The server emits one `thread/archived` notification for each thread it actually archives; if a spawned descendant can't be archived, the request can still succeed without an archived notification for that descendant.
 
-<a name="section-2170"></a>
+<a name="section-2354"></a>
 
 #### Delete a thread
 
@@ -1653,7 +1655,7 @@ as already deleted. Ephemeral root threads can't be deleted.
 { "method": "thread/deleted", "params": { "threadId": "thr_child" } }
 ```
 
-<a name="section-2171"></a>
+<a name="section-2355"></a>
 
 #### Unarchive a thread
 
@@ -1665,7 +1667,7 @@ Use `thread/unarchive` to move an archived thread rollout back into the active s
 { "method": "thread/unarchived", "params": { "threadId": "thr_b" } }
 ```
 
-<a name="section-2172"></a>
+<a name="section-2356"></a>
 
 #### Trigger thread compaction
 
@@ -1678,7 +1680,7 @@ App-server emits progress as standard `turn/*` and `item/*` notifications on the
 { "id": 25, "result": {} }
 ```
 
-<a name="section-2173"></a>
+<a name="section-2357"></a>
 
 #### Run a thread shell command
 
@@ -1697,7 +1699,7 @@ values are rejected. The timeout doesn't delay the immediate RPC acknowledgement
 { "id": 26, "result": {} }
 ```
 
-<a name="section-2174"></a>
+<a name="section-2358"></a>
 
 #### Clean background terminals
 
@@ -1737,7 +1739,7 @@ background terminal. This method is experimental and requires
 { "id": 29, "result": { "terminated": true } }
 ```
 
-<a name="section-2175"></a>
+<a name="section-2359"></a>
 
 #### Revert thread history
 
@@ -1763,7 +1765,7 @@ retained history, including the cursor's anchor.
 `thread/rollback` has been removed and returns an unknown-method error.
 Existing rollback markers in older saved threads remain readable.
 
-<a name="section-2176"></a>
+<a name="section-2360"></a>
 
 #### Turns
 
@@ -1777,7 +1779,7 @@ You can override configuration settings per turn (model, effort, `cwd`, sandbox 
 
 For `turn/start.collaborationMode`, `settings.developer_instructions: null` means "use built-in instructions for the selected mode" rather than clearing mode instructions.
 
-<a name="section-2177"></a>
+<a name="section-2361"></a>
 
 #### Sandbox read access (`ReadOnlyAccess`)
 
@@ -1817,7 +1819,7 @@ Examples:
 }
 ```
 
-<a name="section-2178"></a>
+<a name="section-2362"></a>
 
 #### Start a turn
 
@@ -1874,7 +1876,7 @@ The output remains tool output in the conversation and appears as a
 `functionCallOutput` item in notifications and persisted history. If a regular
 turn is already active, Codex queues the output for that turn.
 
-<a name="section-2179"></a>
+<a name="section-2363"></a>
 
 #### Inject items into a thread
 
@@ -1894,7 +1896,7 @@ Use `thread/inject_items` to append prebuilt Responses API items to a loaded thr
 { "id": 31, "result": {} }
 ```
 
-<a name="section-2180"></a>
+<a name="section-2364"></a>
 
 #### Steer an active turn
 
@@ -1914,7 +1916,7 @@ Use `turn/steer` to append more user input to the active in-flight turn.
 { "id": 32, "result": { "turnId": "turn_456" } }
 ```
 
-<a name="section-2181"></a>
+<a name="section-2365"></a>
 
 #### Start a turn (invoke a skill)
 
@@ -1931,7 +1933,7 @@ Invoke a skill explicitly by including `$` in the text input and adding a `skill
 { "id": 33, "result": { "turn": { "id": "turn_457", "status": "inProgress", "items": [], "error": null } } }
 ```
 
-<a name="section-2182"></a>
+<a name="section-2366"></a>
 
 #### Interrupt a turn
 
@@ -1942,7 +1944,7 @@ Invoke a skill explicitly by including `$` in the text input and adding a `skill
 
 On success, the turn finishes with `status: "interrupted"`.
 
-<a name="section-2183"></a>
+<a name="section-2367"></a>
 
 #### Review
 
@@ -2011,7 +2013,7 @@ When the reviewer finishes, the server emits `item/started` and `item/completed`
 
 Use this notification to render the reviewer output in your client.
 
-<a name="section-2184"></a>
+<a name="section-2368"></a>
 
 #### Process execution
 
@@ -2048,7 +2050,7 @@ Use `process/writeStdin` with `deltaBase64`, `closeStdin`, or both to send
 input. Use `process/resizePty` for PTY resize events and `process/kill` to
 terminate a running process.
 
-<a name="section-2185"></a>
+<a name="section-2369"></a>
 
 #### Command execution
 
@@ -2074,7 +2076,7 @@ Notes:
 - Set `tty: true` for PTY-backed sessions, and use `processId` when you plan to follow up with `command/exec/write`, `command/exec/resize`, or `command/exec/terminate`.
 - Set `streamStdoutStderr: true` to receive `command/exec/outputDelta` notifications while the command is running.
 
-<a name="section-2186"></a>
+<a name="section-2370"></a>
 
 #### Read admin requirements (`configRequirements/read`)
 
@@ -2097,9 +2099,9 @@ Use `configRequirements/read` to inspect the effective admin requirements loaded
 When `result.supportsIndependentSpeedModes` is `true`, the `fast_mode` and
 `ultrafast_mode` requirements apply independently. Older servers omit this
 field and use `fast_mode` for both. For supported keys and values, see the
-[`requirements.toml` reference](config-file/config-reference.md#section-7).
+[`requirements.toml` reference](config-file/config-reference.md#requirementstoml).
 
-<a name="section-2187"></a>
+<a name="section-2371"></a>
 
 #### Windows sandbox setup (`windowsSandbox/setupStart`)
 
@@ -2128,7 +2130,7 @@ Modes:
 - `elevated` - run the elevated Windows sandbox setup path.
 - `unelevated` - run the legacy setup/preflight path.
 
-<a name="section-2188"></a>
+<a name="section-2372"></a>
 
 #### Filesystem
 
@@ -2152,13 +2154,13 @@ The v2 filesystem APIs operate on absolute paths. Use `fs/watch` when a client n
 
 Watching a file emits `fs/changed` for that file path, including updates delivered by replace or rename operations.
 
-<a name="section-2189"></a>
+<a name="section-2373"></a>
 
 #### Events
 
 Event notifications are the server-initiated stream for thread lifecycles, turn lifecycles, and the items within them. After you start or resume a thread, keep reading the active transport stream for `thread/started`, `thread/archived`, `thread/unarchived`, `thread/closed`, `thread/status/changed`, `turn/*`, `item/*`, and `serverRequest/resolved` notifications.
 
-<a name="section-2190"></a>
+<a name="section-2374"></a>
 
 #### Notification opt-out
 
@@ -2169,7 +2171,7 @@ Clients can suppress specific notifications per connection by sending exact meth
 - Applies to the current `thread/*`, `turn/*`, `item/*`, and related v2 notifications.
 - Doesn't apply to requests, responses, or errors.
 
-<a name="section-2191"></a>
+<a name="section-2375"></a>
 
 #### Fuzzy file search events (experimental)
 
@@ -2178,7 +2180,7 @@ The fuzzy file search session API emits per-query notifications:
 - `fuzzyFileSearch/sessionUpdated` - `{ sessionId, query, files }` with the current matches for the active query.
 - `fuzzyFileSearch/sessionCompleted` - `{ sessionId }` once indexing and matching for that query completes.
 
-<a name="section-2192"></a>
+<a name="section-2376"></a>
 
 #### Warning events
 
@@ -2186,13 +2188,13 @@ The fuzzy file search session API emits per-query notifications:
   configuration or initialization problems.
 - `warning` - `{ threadId?, message }` for non-fatal runtime warnings.
 
-<a name="section-2193"></a>
+<a name="section-2377"></a>
 
 #### Windows sandbox setup events
 
 - `windowsSandbox/setupCompleted` - `{ mode, success, error }` emitted after a `windowsSandbox/setupStart` request finishes.
 
-<a name="section-2194"></a>
+<a name="section-2378"></a>
 
 #### Turn events
 
@@ -2208,7 +2210,7 @@ The fuzzy file search session API emits per-query notifications:
 
 `turn/diff/updated` and `turn/plan/updated` currently include empty `items` arrays even when item events stream. Use `item/*` notifications as the source of truth for turn items.
 
-<a name="section-2195"></a>
+<a name="section-2379"></a>
 
 #### Items
 
@@ -2242,7 +2244,7 @@ All items emit two shared lifecycle events:
 - `item/started` - emits the full `item` when a new unit of work begins; the `item.id` matches the `itemId` used by deltas.
 - `item/completed` - sends the final `item` once work finishes; treat this as the authoritative state.
 
-<a name="section-2196"></a>
+<a name="section-2380"></a>
 
 #### Item deltas
 
@@ -2254,7 +2256,7 @@ All items emit two shared lifecycle events:
 - `item/commandExecution/outputDelta` - streams stdout/stderr for a command; append deltas in order.
 - `item/fileChange/outputDelta` - deprecated compatibility notification for legacy `apply_patch` text output. Current app-server versions no longer emit it; use `fileChange` items and `turn/diff/updated` instead.
 
-<a name="section-2197"></a>
+<a name="section-2381"></a>
 
 #### Errors
 
@@ -2269,7 +2271,7 @@ that fails finishes with `status: "failed"`. Common `codexErrorInfo` values incl
 and `sandboxError`. For upstream request failures, the value can be an
 object such as `{ "httpConnectionFailed": { "httpStatusCode": 503 } }`.
 
-<a name="section-2198"></a>
+<a name="section-2382"></a>
 
 #### Approvals
 
@@ -2281,7 +2283,7 @@ Depending on a user's Codex settings, command execution and file changes may req
 - Requests include `threadId` and `turnId` - use them to scope UI state to the active conversation.
 - The server resumes or declines the work and ends the item with `item/completed`.
 
-<a name="section-2199"></a>
+<a name="section-2383"></a>
 
 #### Command execution approvals
 
@@ -2297,7 +2299,7 @@ When `networkApprovalContext` is present, the prompt is for managed network acce
 
 Codex groups concurrent network approval prompts by destination (`host`, protocol, and port). The app-server may therefore send one prompt that unblocks multiple queued requests to the same destination, while different ports on the same host are treated separately.
 
-<a name="section-2200"></a>
+<a name="section-2384"></a>
 
 #### File change approvals
 
@@ -2309,7 +2311,7 @@ Order of messages:
 4. `serverRequest/resolved` confirms that the pending request has been answered or cleared.
 5. `item/completed` returns the final `fileChange` item with `status: completed | failed | declined`.
 
-<a name="section-2201"></a>
+<a name="section-2385"></a>
 
 #### `tool/requestUserInput`
 
@@ -2319,7 +2321,7 @@ Request params include `autoResolutionMs` as an integer millisecond timeout or
 `null`. When present, host clients can resolve the prompt automatically after that
 interval if the user doesn't answer.
 
-<a name="section-2202"></a>
+<a name="section-2386"></a>
 
 #### Permission requests
 
@@ -2331,7 +2333,7 @@ Set `scope` to `"session"` to persist the grant for later turns in the same
 session; omit it or use `"turn"` for a turn-scoped grant. Permissions that
 weren't requested are ignored.
 
-<a name="section-2203"></a>
+<a name="section-2387"></a>
 
 #### MCP server elicitation requests
 
@@ -2348,7 +2350,7 @@ Respond with `action: "accept"` and the requested `content`, or with
 `serverRequest/resolved`. To receive the `openai/form` variant, opt in with
 `initialize.params.capabilities.mcpServerOpenaiFormElicitation`.
 
-<a name="section-2204"></a>
+<a name="section-2388"></a>
 
 #### Dynamic tool calls (experimental)
 
@@ -2364,11 +2366,13 @@ When a dynamic tool is invoked during a turn, app-server emits:
 3. The client response payload with returned content items.
 4. `item/completed` with `item.type = "dynamicToolCall"`, the final `status`, and any returned `contentItems` or `success` value.
 
-<a name="section-2205"></a>
+<a name="section-2389"></a>
 
 #### MCP tool-call approvals (apps)
 
 App (connector) tool calls can also require approval. When an app tool call has side effects, the server may elicit approval with `tool/requestUserInput` and options such as **Accept**, **Decline**, and **Cancel**. Destructive tool annotations always trigger approval even when the tool also advertises less-privileged hints. If the user declines or cancels, the related `mcpToolCall` item completes with an error instead of running the tool.
+
+<a name="section-2390"></a>
 
 #### Skills
 
@@ -2465,7 +2469,7 @@ To enable or disable a skill by path:
 }
 ```
 
-<a name="section-2206"></a>
+<a name="section-2391"></a>
 
 #### Apps (connectors)
 
@@ -2637,7 +2641,7 @@ Invoke an app by inserting `$` in the text input and adding a `mention` input it
 }
 ```
 
-<a name="section-2207"></a>
+<a name="section-2392"></a>
 
 #### Config RPC examples for app settings
 
@@ -2716,7 +2720,7 @@ Apply multiple app edits atomically:
 }
 ```
 
-<a name="section-2208"></a>
+<a name="section-2393"></a>
 
 #### Detect and import external agent config
 
@@ -2827,7 +2831,7 @@ marketplace sources from `extraKnownMarketplaces`. If `enabledPlugins` contains
 plugins from `claude-plugins-official` but the marketplace source is missing,
 Codex infers `anthropics/claude-plugins-official` as the source.
 
-<a name="section-2209"></a>
+<a name="section-2394"></a>
 
 #### Auth endpoints
 
@@ -2835,7 +2839,7 @@ If you’ve built a local or open-source application using Codex app-server auth
 
 The JSON-RPC auth/account surface exposes request/response methods plus server-initiated notifications (no `id`). Use these to determine auth state, start or cancel logins, logout, inspect ChatGPT rate limits, and notify workspace owners about depleted credits or usage limits.
 
-<a name="section-2210"></a>
+<a name="section-2395"></a>
 
 #### Authentication modes
 
@@ -2845,6 +2849,8 @@ Codex supports these authentication modes. `account/updated.authMode` shows the 
 - **ChatGPT managed (`chatgpt`)** - Codex owns the ChatGPT OAuth flow, persists tokens, and refreshes them automatically. Start with `type: "chatgpt"` for the browser flow or `type: "chatgptDeviceCode"` for the device-code flow.
 - **ChatGPT external tokens (`chatgptAuthTokens`)** - experimental and intended for host apps that already own the user's ChatGPT auth lifecycle. The host app supplies an `accessToken`, `chatgptAccountId`, and optional `chatgptPlanType` directly, and must refresh the token when asked.
 - **Amazon Bedrock** - `account/read` reports Bedrock accounts as `type: "amazonBedrock"` and indicates whether credentials come from a Codex-managed Bedrock API key (`credentialSource: "codexManaged"`) or the external AWS credential chain (`credentialSource: "awsManaged"`). `account/updated.authMode` uses `bedrockApiKey` for Codex-managed Bedrock API keys.
+
+<a name="section-2396"></a>
 
 #### API overview
 
@@ -2865,7 +2871,7 @@ Codex supports these authentication modes. `account/updated.authMode` shows the 
 - `mcpServer/oauthLogin/completed` (notify) - emitted after a `mcpServer/oauth/login` flow finishes; payload includes `{ name, threadId, loginId?, success, error? }`. Older servers omit `loginId`. `threadId` can be `null` for app-scoped or plugin OAuth flows.
 - `mcpServer/startupStatus/updated` (notify) - emitted when a configured MCP server's startup status changes; payload includes `{ threadId, name, status, error, failureReason }`. `threadId` is `null` for app-scoped startup. On failed startup, `failureReason: "reauthenticationRequired"` means stored OAuth credentials expired and couldn't be refreshed, so the client should offer to reconnect the server.
 
-<a name="section-2211"></a>
+<a name="section-2397"></a>
 
 #### Select Amazon Bedrock Runtime
 
@@ -2874,7 +2880,7 @@ Set `capabilities.experimentalApi` to `true` during initialization. Pass
 `account/login/start` with type `amazonBedrock` or `amazonBedrockAccessKeys`.
 Omitting `providerId` or passing `null` selects Bedrock Mantle (`amazon-bedrock`).
 
-<a name="section-2212"></a>
+<a name="section-2398"></a>
 
 #### Sign in to a configured gateway
 
@@ -2890,7 +2896,7 @@ or refreshed the credential. Otherwise, show `prompt.verificationUrl` and
 `prompt.userCode`, then wait for `account/gatewayOAuth/changed` with the
 matching `loginId` to report whether sign-in succeeded.
 
-<a name="section-2213"></a>
+<a name="section-2399"></a>
 
 #### 1) Check auth state
 
@@ -2968,7 +2974,7 @@ Field notes:
   source; it doesn't validate that the AWS credential chain can resolve
   credentials.
 
-<a name="section-2214"></a>
+<a name="section-2400"></a>
 
 #### 2) Log in with an API key
 
@@ -3004,7 +3010,7 @@ Field notes:
    }
    ```
 
-<a name="section-2215"></a>
+<a name="section-2401"></a>
 
 #### 3) Log in with ChatGPT (browser flow)
 
@@ -3056,7 +3062,7 @@ Field notes:
    }
    ```
 
-<a name="section-2216"></a>
+<a name="section-2402"></a>
 
 #### 3b) Log in with ChatGPT (device-code flow)
 
@@ -3101,7 +3107,7 @@ Use this flow when your client owns the sign-in ceremony or when a browser callb
    }
    ```
 
-<a name="section-2217"></a>
+<a name="section-2403"></a>
 
 #### 3c) Log in with externally managed ChatGPT tokens (`chatgptAuthTokens`)
 
@@ -3157,7 +3163,7 @@ When the server receives a `401 Unauthorized`, it may request refreshed tokens f
 
 The server retries the original request after a successful refresh response. Requests time out after about 10 seconds.
 
-<a name="section-2218"></a>
+<a name="section-2404"></a>
 
 #### 4) Cancel a ChatGPT login
 
@@ -3166,7 +3172,7 @@ The server retries the original request after a successful refresh response. Req
 { "method": "account/login/completed", "params": { "loginId": "<uuid>", "success": false, "error": "..." } }
 ```
 
-<a name="section-2219"></a>
+<a name="section-2405"></a>
 
 #### 5) Logout
 
@@ -3176,7 +3182,7 @@ The server retries the original request after a successful refresh response. Req
 { "method": "account/updated", "params": { "authMode": null, "planType": null } }
 ```
 
-<a name="section-2220"></a>
+<a name="section-2406"></a>
 
 #### 6) Rate limits (ChatGPT)
 
@@ -3244,7 +3250,7 @@ Field notes:
 - Each detail row includes an opaque `id`, `resetType`, `status`, `grantedAt`, `expiresAt` (which can be `null`), `title` (which can be `null`), and `description` (which can be `null`).
 - Fetch `account/rateLimits/read` after consuming a reset.
 
-<a name="section-2221"></a>
+<a name="section-2407"></a>
 
 #### 7) Token usage (ChatGPT)
 
@@ -3275,7 +3281,7 @@ Field notes:
   external ChatGPT tokens, agent identity, and personal access token auth work;
   API-key-only and Bedrock auth don't.
 
-<a name="section-2222"></a>
+<a name="section-2408"></a>
 
 #### 8) Earned rate-limit resets (ChatGPT)
 
@@ -3296,7 +3302,7 @@ Field notes:
 - `noCredit` means the account has no earned reset credits available.
 - Fetch `account/rateLimits/read` after consuming a reset instead of inferring updated windows from this response.
 
-<a name="section-2223"></a>
+<a name="section-2409"></a>
 
 #### 9) Notify a workspace owner about a limit
 
@@ -3309,7 +3315,7 @@ Use `account/sendAddCreditsNudgeEmail` to ask ChatGPT to email a workspace owner
 
 Use `creditType: "credits"` when workspace credits are depleted, or `creditType: "usage_limit"` when the workspace usage limit has been reached. If the owner was already notified recently, the response status is `cooldown_active`.
 
-<a name="section-2224"></a>
+<a name="section-2410"></a>
 
 #### 10) Workspace messages (ChatGPT)
 
@@ -3323,7 +3329,7 @@ workspace, including notification headlines when available.
 ] } }
 ```
 
-<a name="section-2225"></a>
+<a name="section-2411"></a>
 
 ### Codex GitHub Action
 
@@ -3340,6 +3346,8 @@ Reach for the action when you want to:
 
 For a CI example, see [Non-interactive mode](non-interactive-mode.md) and explore the source in the [openai/codex-action repository](https://github.com/openai/codex-action).
 
+<a name="section-2412"></a>
+
 #### Prerequisites
 
 - Store your OpenAI key as a GitHub secret (for example `OPENAI_API_KEY`) and reference it in the workflow.
@@ -3347,7 +3355,7 @@ For a CI example, see [Non-interactive mode](non-interactive-mode.md) and explor
 - Check out your code before invoking the action so Codex can read the repository contents.
 - Decide which prompts you want to run. You can provide inline text via `prompt` or point to a file committed in the repo with `prompt-file`.
 
-<a name="section-2226"></a>
+<a name="section-2413"></a>
 
 #### Example workflow
 
@@ -3406,7 +3414,7 @@ jobs:
 
 Replace `.github/codex/prompts/review.md` with your own prompt file or use the `prompt` input for inline text. The example also writes the final Codex message to `codex-output.md` for later inspection or artifact upload.
 
-<a name="section-2227"></a>
+<a name="section-2414"></a>
 
 #### Configure `codex exec`
 
@@ -3420,7 +3428,7 @@ Fine-tune how Codex runs by setting the action inputs that map to `codex exec` o
 - `codex-version`: Pin a specific CLI release. Leave blank to use the latest published version.
 - `codex-home`: Point to a shared Codex home directory if you want to reuse configuration files or MCP setups across steps.
 
-<a name="section-2228"></a>
+<a name="section-2415"></a>
 
 #### Manage privileges
 
@@ -3432,13 +3440,13 @@ Codex has broad access on GitHub-hosted runners unless you restrict it. Use thes
 - `sandbox` limits filesystem and network access within Codex itself. Choose the narrowest option that still lets the task complete.
 - `allow-users` and `allow-bots` restrict who can trigger the workflow. By default only users with write access can run the action; list extra trusted accounts explicitly or leave the field empty for the default behavior.
 
-<a name="section-2229"></a>
+<a name="section-2416"></a>
 
 #### Capture outputs
 
 The action emits the last Codex message through the `final-message` output. Map it to a job output (as shown above) or handle it directly in later steps. Combine `output-file` with the uploaded artifacts feature if you prefer to collect the full transcript from the runner. When you need structured data, pass `--output-schema` through `codex-args` to enforce a JSON shape.
 
-<a name="section-2230"></a>
+<a name="section-2417"></a>
 
 #### Security checklist
 
@@ -3448,6 +3456,8 @@ The action emits the last Codex message through the `final-message` output. Map 
 - Run Codex as the last step in a job so later steps don't inherit any unexpected state changes.
 - Rotate keys immediately if you suspect the proxy logs or action output exposed secret material.
 
+<a name="section-2418"></a>
+
 #### Troubleshooting
 
 - **You set both prompt and prompt-file**: Remove the duplicate input so you provide exactly one source.
@@ -3456,7 +3466,7 @@ The action emits the last Codex message through the `final-message` output. Map 
 - **Permission errors after `drop-sudo`**: Grant write access before the action runs (for example with `chmod -R g+rwX "$GITHUB_WORKSPACE"` or by using the unprivileged-user pattern).
 - **Unauthorized trigger blocked**: Adjust `allow-users` or `allow-bots` inputs if you need to permit service accounts beyond the default write collaborators.
 
-<a name="section-2231"></a>
+<a name="section-2419"></a>
 
 ### Codex SDK
 
@@ -3479,7 +3489,7 @@ If you have beta access and need repository or change scans with structured
 security findings and coverage, use the [Codex Security TypeScript
 SDK](https://learn.chatgpt.com/docs/security/sdk).
 
-<a name="section-2232"></a>
+<a name="section-2420"></a>
 
 #### TypeScript library
 
@@ -3487,7 +3497,7 @@ The TypeScript library lets your application start, continue, and resume local C
 
 Use the library server-side; it requires Node.js 18 or later.
 
-<a name="section-2233"></a>
+<a name="section-2421"></a>
 
 #### Installation
 
@@ -3497,7 +3507,7 @@ To get started, install the Codex SDK using `npm`:
 npm install @openai/codex-sdk
 ```
 
-<a name="section-2234"></a>
+<a name="section-2422"></a>
 
 #### Usage
 
@@ -3648,7 +3658,7 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-<a name="section-2235"></a>
+<a name="section-2423"></a>
 
 #### Configuration overrides
 
@@ -3701,11 +3711,13 @@ files.
 
 For more details, check out the [TypeScript repo](https://github.com/openai/codex/tree/main/sdk/typescript).
 
-<a name="section-2236"></a>
+<a name="section-2424"></a>
 
 #### Python library
 
 The Python SDK controls the local Codex app-server over JSON-RPC. It requires Python 3.10 or later. Published SDK builds include a pinned Codex CLI runtime dependency.
+
+<a name="section-2425"></a>
 
 #### Installation
 
@@ -3721,11 +3733,13 @@ The Python SDK is available as a stable release. `pip install openai-codex`
 installs the latest stable release. Use `pip install --pre openai-codex` to opt
 in to newer prerelease builds.
 
+<a name="section-2426"></a>
+
 #### Usage
 
 Start Codex, create a thread, and run a prompt. The examples use GPT-6.1 Sol,
 which must be available to your signed-in account. Otherwise, omit `model` to
-use your configured default. See [model availability by plan](pricing.md#feature-availability).
+use your configured default. See [model availability by plan](pricing.md).
 
 ```typescript
 import { Codex } from "@openai/codex-sdk";
@@ -3783,7 +3797,7 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-<a name="section-2237"></a>
+<a name="section-2427"></a>
 
 #### Pass content from another system
 
@@ -3794,7 +3808,7 @@ identifies the tool that supplied an issue description. Codex treats the
 description as tool output, at a lower priority than user and developer instructions. The message
 can start a turn or join an active regular turn.
 
-<a name="section-2238"></a>
+<a name="section-2428"></a>
 
 #### Continue and resume a thread
 
@@ -3850,7 +3864,7 @@ with tempfile.TemporaryDirectory(prefix="codex-docs-example-") as directory:
     run_example(directory)
 ```
 
-<a name="section-2239"></a>
+<a name="section-2429"></a>
 
 #### Python configuration overrides
 
@@ -3896,7 +3910,7 @@ with tempfile.TemporaryDirectory(prefix="codex-docs-example-") as directory:
     run_example(directory)
 ```
 
-<a name="section-2240"></a>
+<a name="section-2430"></a>
 
 #### Resume a thread without loading its history
 
@@ -3907,7 +3921,7 @@ context. To retrieve the history later, call `thread.read(include_turns=True)`.
 With Codex CLI 0.166.0 or later, use the thread's saved model provider to resume it. If you switch providers, call `codex.thread_fork(thread_id)` to
 continue from the same history on the new provider.
 
-<a name="section-2241"></a>
+<a name="section-2431"></a>
 
 #### Set the service tier for one turn
 
@@ -3920,7 +3934,7 @@ If you supply your own Codex executable, `ExternalMessage`, explicit
 `include_turns` on resume or fork, and `turn_service_tier` require Codex CLI
 0.151.0 or later.
 
-<a name="section-2242"></a>
+<a name="section-2432"></a>
 
 #### Sandbox presets
 
@@ -3948,7 +3962,7 @@ on the thread.
 
 For more details, check out the [Python repo](https://github.com/openai/codex/tree/main/sdk/python).
 
-<a name="section-2243"></a>
+<a name="section-2433"></a>
 
 ### Non-interactive mode
 
@@ -3957,9 +3971,9 @@ Source: [Non-interactive mode](non-interactive-mode.md)
 Non-interactive mode lets you run Codex from scripts (for example, continuous integration (CI) jobs) without opening the interactive TUI.
 You invoke it with `codex exec`.
 
-For flag-level details, see [`codex exec`](developer-commands--cli.md#cli-codex-exec).
+For flag-level details, see [`codex exec`](developer-commands--cli.md).
 
-<a name="section-2244"></a>
+<a name="section-2434"></a>
 
 #### When to use `codex exec`
 
@@ -3970,7 +3984,7 @@ Use `codex exec` when you want Codex to:
 - Fit naturally into CLI workflows that chain command output into Codex and pass Codex output to other tools.
 - Run with explicit, pre-set sandbox and approval settings.
 
-<a name="section-2245"></a>
+<a name="section-2435"></a>
 
 #### Basic usage
 
@@ -3992,7 +4006,7 @@ Use `--ephemeral` when you don't want to persist session rollout files to disk:
 codex exec --ephemeral "triage this repository and suggest next steps"
 ```
 
-For workers with network-mounted home directories, see how to [keep job state local and retain the session rollout](environments/network-file-systems.md#run-independent-batch-jobs).
+For workers with network-mounted home directories, see how to [keep job state local and retain the session rollout](environments/network-file-systems.md).
 
 If stdin is piped and you also provide a prompt argument, Codex treats the prompt as the instruction and the piped content as additional context.
 
@@ -4004,7 +4018,9 @@ curl -s https://jsonplaceholder.typicode.com/comments \
   > table.md
 ```
 
-For more advanced stdin piping patterns, see [Advanced stdin piping](codex-manual--part-6.md#section-2255).
+For more advanced stdin piping patterns, see [Advanced stdin piping](codex-manual--part-6.md#section-2446).
+
+<a name="section-2436"></a>
 
 #### Permissions and safety
 
@@ -4027,7 +4043,7 @@ Use `--ignore-user-config` when you need a run that doesn't load `$CODEX_HOME/co
 
 If you configure an enabled MCP server with `required = true` and it fails to initialize, `codex exec` exits with an error instead of continuing without that server.
 
-<a name="section-2246"></a>
+<a name="section-2437"></a>
 
 #### Make output machine-readable
 
@@ -4051,9 +4067,9 @@ Sample JSON stream (each line is a JSON object):
 {"type":"turn.completed","usage":{"input_tokens":24763,"cached_input_tokens":24448,"output_tokens":122,"reasoning_output_tokens":0}}
 ```
 
-If you only need the final message, write it to a file with `-o `/`--output-last-message `. This writes the final message to the file and still prints it to `stdout` (see [`codex exec`](developer-commands--cli.md#cli-codex-exec) for details).
+If you only need the final message, write it to a file with `-o `/`--output-last-message `. This writes the final message to the file and still prints it to `stdout` (see [`codex exec`](developer-commands--cli.md) for details).
 
-<a name="section-2247"></a>
+<a name="section-2438"></a>
 
 #### Create structured outputs with a schema
 
@@ -4094,13 +4110,13 @@ Example final output (stdout):
 }
 ```
 
-<a name="section-2248"></a>
+<a name="section-2439"></a>
 
 #### Authenticate in automation
 
 `codex exec` reuses saved CLI authentication by default. In CI, it's common to provide credentials explicitly:
 
-<a name="section-2249"></a>
+<a name="section-2440"></a>
 
 #### Use API key auth
 
@@ -4121,7 +4137,7 @@ CODEX_API_KEY=<api-key> codex exec --json "triage open bug reports"
 You can use `CODEX_API_KEY` with `codex exec`, `codex review`, the TypeScript
 SDK, and `codex exec-server --remote`.
 
-<a name="section-2250"></a>
+<a name="section-2441"></a>
 
 #### Use ChatGPT-managed auth in CI/CD (advanced)
 
@@ -4143,7 +4159,7 @@ between runs.
 
 See [Maintain Codex account auth in CI/CD (advanced)](https://learn.chatgpt.com/docs/auth/ci-cd-auth).
 
-<a name="section-2251"></a>
+<a name="section-2442"></a>
 
 #### Resume a non-interactive session
 
@@ -4160,17 +4176,17 @@ permissions. To override the working directory or sandbox, pass `-C` or
 `--sandbox` before `resume`. Use `--add-dir` before `resume` to add a
 workspace root to the saved set.
 
-<a name="section-2252"></a>
+<a name="section-2443"></a>
 
 #### Git repository required
 
 Codex requires commands to run inside a Git repository to prevent destructive changes. Override this check with `codex exec --skip-git-repo-check` if you're sure the environment is safe.
 
-<a name="section-2253"></a>
+<a name="section-2444"></a>
 
 #### Common automation patterns
 
-<a name="section-2254"></a>
+<a name="section-2445"></a>
 
 #### Example: Autofix CI failures in GitHub Actions
 
@@ -4303,13 +4319,13 @@ jobs:
             --body-file pr-body.md
 ```
 
-<a name="section-2255"></a>
+<a name="section-2446"></a>
 
 #### Advanced stdin piping
 
 When another command produces input for Codex, choose the stdin pattern based on where the instruction should come from. Use prompt-plus-stdin when you already know the instruction and want to pass piped output as context. Use `codex exec -` when stdin should become the full prompt.
 
-<a name="section-2256"></a>
+<a name="section-2447"></a>
 
 #### Use prompt-plus-stdin
 
@@ -4321,11 +4337,11 @@ npm test 2>&1 \
   | tee test-summary.md
 ```
 
-<a name="section-2257"></a>
+<a name="section-2448"></a>
 
 #### More prompt-plus-stdin examples
 
-<a name="section-2258"></a>
+<a name="section-2449"></a>
 
 #### Summarize logs
 
@@ -4335,7 +4351,7 @@ tail -n 200 app.log \
   > log-triage.md
 ```
 
-<a name="section-2259"></a>
+<a name="section-2450"></a>
 
 #### Inspect TLS or HTTP issues
 
@@ -4345,7 +4361,7 @@ curl -vv https://api.example.com/health 2>&1 \
   > tls-debug.md
 ```
 
-<a name="section-2260"></a>
+<a name="section-2451"></a>
 
 #### Prepare a Slack-ready update
 
@@ -4355,7 +4371,7 @@ gh run view 123456 --log \
   | pbcopy
 ```
 
-<a name="section-2261"></a>
+<a name="section-2452"></a>
 
 #### Draft a pull request comment from CI logs
 
@@ -4365,7 +4381,7 @@ gh run view 123456 --log \
   | gh pr comment 789 --body-file -
 ```
 
-<a name="section-2262"></a>
+<a name="section-2453"></a>
 
 #### Use `codex exec -` when stdin is the prompt
 
@@ -4386,7 +4402,7 @@ printf "Summarize this error log in 3 bullets:\n\n%s\n" "$(tail -n 200 app.log)"
 generate_prompt.sh | codex exec - --json > result.jsonl
 ```
 
-<a name="section-2263"></a>
+<a name="section-2454"></a>
 
 ### Scheduled tasks
 
@@ -4403,7 +4419,7 @@ GPT-5.5 retired from Codex with ChatGPT sign-in on October 14, 2026, at noon
 PDT (19:00 UTC). Review scheduled tasks that use GPT-5.5 in Codex and choose
 `gpt-6.2-sol` (GPT-6.2 Sol) if your plan and workspace provide access.
 The OpenAI API and Codex sessions authenticated with an API key aren't
-affected. See [GPT-5.5 retirement](models.md#gpt-55-retirement) for
+affected. See [GPT-5.5 retirement](models.md) for
 plan-specific replacements.
 
 In the ChatGPT desktop app, scheduled tasks can work with local projects and
@@ -4424,7 +4440,7 @@ ChatGPT web or the desktop app to create and manage scheduled tasks. The IDE
 extension can help you prepare and test a prompt, skill, or workspace change
 first.
 
-<a name="section-2264"></a>
+<a name="section-2455"></a>
 
 #### Manage scheduled tasks on the web
 
@@ -4443,7 +4459,7 @@ Before you schedule a task, test its prompt in a regular web chat.
 Review the first few runs, then adjust the prompt, tools, or cadence if the
 results are too broad or need additional context.
 
-<a name="section-2265"></a>
+<a name="section-2456"></a>
 
 #### Trigger tasks from app events
 
@@ -4481,7 +4497,7 @@ scheduled tasks** permission.
 
 For example, schedule a task to evaluate telemetry errors and submit fixes,
 or to create reports about recent codebase changes. For ongoing work that
-should keep using the same context, [schedule a task inside an existing chat](codex-manual--part-6.md#section-2268).
+should keep using the same context, [schedule a task inside an existing chat](codex-manual--part-6.md#section-2459).
 
 For project-scoped scheduled tasks, keep the machine powered on and the ChatGPT
 desktop app running. The selected project must still be available on disk when
@@ -4498,13 +4514,13 @@ You can also leave the model and reasoning effort on their default settings, or
 choose them explicitly if you want more control over how the scheduled task runs.
 
 If a scheduled task uses a retired model, update it to an available replacement.
-See [model migration guidance](models.md#deprecated-codex-models).
+See [model migration guidance](models.md).
 
 Scheduled tasks run unattended with your default sandbox settings. Start with the
 narrowest access that lets the task succeed, and grant network or broader file
 access only when required. [Understand sandboxing](sandboxing.md).
 
-<a name="section-2266"></a>
+<a name="section-2457"></a>
 
 #### Manage scheduled tasks
 
@@ -4536,7 +4552,7 @@ To keep scheduled tasks maintainable and shareable across teams, use
 Select or invoke a specific skill in the task prompt when the workflow shouldn't
 rely on automatic tool selection.
 
-<a name="section-2267"></a>
+<a name="section-2458"></a>
 
 #### Ask ChatGPT to create or update scheduled tasks
 
@@ -4554,7 +4570,7 @@ Skills can also create or update scheduled tasks. For example, a skill for
 babysitting a pull request could set up a scheduled task that checks the
 PR status with the GitHub plugin and fixes new review feedback.
 
-<a name="section-2268"></a>
+<a name="section-2459"></a>
 
 #### Schedule a task inside a chat
 
@@ -4583,7 +4599,7 @@ When you schedule a task inside a chat, make the prompt durable. It should descr
 what ChatGPT should do on each scheduled run, how to decide whether there is
 anything important to report, and when to stop or ask you for input.
 
-<a name="section-2269"></a>
+<a name="section-2460"></a>
 
 #### Test scheduled tasks
 
@@ -4600,7 +4616,7 @@ prompt or cadence as needed.
 In the ChatGPT desktop app, you can explicitly trigger a skill in a scheduled
 task prompt by using `$skill-name`.
 
-<a name="section-2270"></a>
+<a name="section-2461"></a>
 
 #### Worktree cleanup for scheduled tasks
 
@@ -4608,7 +4624,7 @@ If you choose worktrees for Git repositories, frequent schedules can create
 many worktrees over time. Archive scheduled runs you no longer need, and avoid
 pinning runs unless you intend to keep their worktrees.
 
-<a name="section-2271"></a>
+<a name="section-2462"></a>
 
 #### Permissions and security model
 
@@ -4634,16 +4650,18 @@ rules, see [Permissions](permissions.md).
 If you are in a managed environment, admins can restrict these behaviors using
 admin-enforced requirements. For example, they can disallow `approval_policy =
 "never"` or constrain allowed sandbox modes. See
-[Admin-enforced requirements (`requirements.toml`)](enterprise/managed-configuration.md#admin-enforced-requirements-requirementstoml).
+[Admin-enforced requirements (`requirements.toml`)](enterprise/managed-configuration.md).
 
 Scheduled tasks use `approval_policy = "never"` when your organization policy
 allows it. If admin requirements disallow `approval_policy = "never"`,
 scheduled tasks fall back to the approval behavior of your selected permission
 mode.
 
+<a name="section-2463"></a>
+
 #### Examples
 
-<a name="section-2272"></a>
+<a name="section-2464"></a>
 
 ## Platform, Enterprise, and Caveats
 
@@ -4651,7 +4669,7 @@ mode.
 
 Linux, Windows, enterprise controls, OSS notes, and product or policy caveats that shape deployment choices.
 
-<a name="section-2273"></a>
+<a name="section-2465"></a>
 
 ### Access tokens
 
@@ -4676,7 +4694,7 @@ Codex automation. Grant multiple scopes only when the workflow requires each
 one. See [Authenticate with Workspace Agent access
 tokens](https://developers.openai.com/workspace-agents/authentication).
 
-<a name="section-2274"></a>
+<a name="section-2466"></a>
 
 #### How access tokens work
 
@@ -4702,7 +4720,7 @@ Main risks to avoid:
   API calls require Platform API keys. If **Scopes** appears, grant only the
   permissions the workflow requires.
 
-<a name="section-2275"></a>
+<a name="section-2467"></a>
 
 #### Enable access token creation
 
@@ -4735,7 +4753,7 @@ Disabling local Codex permission suspends active Codex tokens owned by affected
 members; it doesn't revoke them. Restoring local Codex access reactivates those
 tokens. Revoke tokens when their access must end permanently.
 
-<a name="section-2276"></a>
+<a name="section-2468"></a>
 
 #### Set an access token expiration limit
 
@@ -4748,7 +4766,7 @@ there. Otherwise, look for that setting in **Codex and Work Local** or
 
 The limit applies to new access tokens. Existing tokens keep their current validity window.
 
-<a name="section-2277"></a>
+<a name="section-2469"></a>
 
 #### Create an access token
 
@@ -4774,7 +4792,7 @@ scopes, and choose an appropriate validity window.
 
 The shortest custom validity window is one day. You can't use revoked or expired tokens to start new authenticated runs.
 
-<a name="section-2278"></a>
+<a name="section-2470"></a>
 
 #### Use an access token with Codex CLI
 
@@ -4804,9 +4822,9 @@ transport authentication. For a remote WebSocket connection, configure a
 separate bearer or capability token as described in
 [App server](app-server.md); don't reuse the Codex access token as the
 transport token. See
-[Authentication and network environment variables](config-file/environment-variables.md#authentication-and-network).
+[Authentication and network environment variables](config-file/environment-variables.md).
 
-<a name="section-2279"></a>
+<a name="section-2471"></a>
 
 #### Rotate or revoke a token
 
@@ -4819,7 +4837,7 @@ Rotate access tokens the same way you rotate other automation secrets:
 
 From the Access tokens page, workspace owners and admins can revoke any workspace token. Members with access token permission can revoke only the tokens they created.
 
-<a name="section-2280"></a>
+<a name="section-2472"></a>
 
 #### Permission model
 
@@ -4846,9 +4864,11 @@ Members need the access token permission to create and manage their own tokens,
 but that permission grants neither admin rights nor access to other members'
 tokens.
 
+<a name="section-2473"></a>
+
 #### Troubleshooting
 
-<a name="section-2281"></a>
+<a name="section-2474"></a>
 
 #### The access tokens page returns 404 or forbidden
 
@@ -4858,13 +4878,15 @@ tokens**, depending on the available interface. For a token-authenticated
 Codex workflow, also confirm that **Allow members to use Codex and Work
 Locally** or **Allow members to use Codex locally** is active.
 
-<a name="section-2282"></a>
+<a name="section-2475"></a>
 
 #### `codex login --with-access-token` fails
 
 Confirm that you copied the generated access token, not a browser session token
 or Platform API key. Also confirm that the token is active, hasn't expired,
 and belongs to a user with the required local Codex permission.
+
+<a name="section-2476"></a>
 
 #### Related docs
 
@@ -4877,7 +4899,7 @@ and belongs to a user with the required local Codex permission.
 - [Roles and workspace permissions](enterprise/roles-and-workspace-permissions.md)
 - [Governance](enterprise/governance.md)
 
-<a name="section-2283"></a>
+<a name="section-2477"></a>
 
 ### Admin rollout guide
 
@@ -4885,11 +4907,11 @@ Source: [Admin rollout guide](enterprise/admin-setup.md)
 
 **Unified Chat and Work (Beta)**
 
-Before you [enable the preview](codex-manual--part-6.md#section-2287),
-[check each role's permissions](enterprise/roles-and-workspace-permissions.md#review-work-local-and-work-cloud-permissions).
+Before you [enable the preview](codex-manual--part-6.md#section-2481),
+[check each role's permissions](enterprise/roles-and-workspace-permissions.md).
 For members with both Work Local and Work Cloud, new desktop tasks run in the
 cloud. If those tasks need local files, review the
-[local computer access requirements](enterprise/cloud-local-access.md#enable-local-computer-access).
+[local computer access requirements](enterprise/cloud-local-access.md).
 Members with only Work Local continue to run tasks locally.
 
 Use this guide to plan a ChatGPT Enterprise rollout across these administration
@@ -4936,7 +4958,7 @@ For enterprise security, privacy, and runtime protections, see
 
 Review the [data residency and inference residency requirements in the Help Center](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt) for ChatGPT Enterprise purchased through AWS Marketplace. Then use this guide to plan your workspace rollout.
 
-<a name="section-2284"></a>
+<a name="section-2478"></a>
 
 #### Step 1: Assign owners and choose a rollout
 
@@ -4958,7 +4980,7 @@ desktop app, Codex CLI, IDE extension, Codex cloud, or a combination. Treat
 Platform API access as a separate organization and project boundary when a
 workflow uses API-key authentication.
 
-<a name="section-2285"></a>
+<a name="section-2479"></a>
 
 #### Step 2: Configure workspace access and identity
 
@@ -4978,15 +5000,15 @@ procedures:
 - [User lifecycle management](enterprise/user-lifecycle.md)
 - [Authentication](auth.md)
 
-<a name="section-2286"></a>
+<a name="section-2480"></a>
 
 #### Model defaults when Chat and Work come together
 
 During the opt-in Enterprise beta, eligible members use one model picker
 for Chat and Work. Their existing permissions still apply. In
 **Admin Console > Workspace settings > Models**, review the
-[starting defaults](enterprise/workspace-model-availability.md#set-a-clear-starting-experience-for-employees)
-and [reasoning and speed limits](enterprise/workspace-model-availability.md#set-reasoning-and-speed-limits)
+[starting defaults](enterprise/workspace-model-availability.md)
+and [reasoning and speed limits](enterprise/workspace-model-availability.md)
 for each role.
 
 Members with Work access keep their Work defaults. They can select Instant,
@@ -5006,13 +5028,13 @@ but you can't set it as their workspace default.
 If a role has both Work Cloud and Work Local, new desktop tasks run in the
 cloud. Members can't switch those tasks to local execution. If they need
 files on their computer, check
-[Allow local computer access](enterprise/cloud-local-access.md#enable-local-computer-access)
+[Allow local computer access](enterprise/cloud-local-access.md)
 for their role. Work Local alone doesn't grant cloud tasks access to local files.
 
 Test sign-in and feature access with a member who has the intended permissions. Workspace access doesn't grant repository, file, or action access
 in a connected service.
 
-<a name="section-2287"></a>
+<a name="section-2481"></a>
 
 #### Manage the Unified Chat and Work preview
 
@@ -5050,7 +5072,7 @@ If the preview is still on, check the workspace default and all roles
 assigned directly or through groups. Once the full rollout reaches your
 workspace, the switch can no longer restore separate tabs.
 
-<a name="section-2288"></a>
+<a name="section-2482"></a>
 
 #### Set up Local computer access with Work Cloud
 
@@ -5060,15 +5082,15 @@ Use the policy API to manage Global settings. To manage Local or Codex Cloud set
 
 Check compatibility before enabling sync:
 
-- **Network policy.** Test [network policy precedence and runtime limits](enterprise/managed-configuration.md#network-policy-precedence-and-runtime-limits) if you use environment overrides. A Global restriction can remain in force despite an environment allow.
+- **Network policy.** Test [network policy precedence and runtime limits](enterprise/managed-configuration.md) if you use environment overrides. A Global restriction can remain in force despite an environment allow.
 
-- **Enterprise hooks.** If your rollout depends on hooks, check [which handlers run with cloud orchestration](hooks.md#hooks-with-cloud-orchestration). Test the events and failure cases you rely on before enabling access. Review [audit coverage](enterprise/compliance-api.md#audit-records-for-local-computer-access-with-work-cloud) separately.
+- **Enterprise hooks.** If your rollout depends on hooks, check [which handlers run with cloud orchestration](hooks.md). Test the events and failure cases you rely on before enabling access. Review [audit coverage](enterprise/compliance-api.md) separately.
 
 - Data requirements. Local computer access with Work Cloud does not provide strict zero data retention. For current regional availability and coverage requirements, consult the Help Center’s [Data residency and inference residency for ChatGPT](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt). If `enforce_residency` is enabled in any cloud policy, **Allow local computer access** is disabled for both Work and dots. This safeguard does not configure workspace residency or, by itself, disable Work Cloud or dots. If your organization requires ZDR, do not enable this feature.
 
 As a workspace owner, review Work permissions for the intended users or groups. Enable Work Cloud, then turn on **Allow local computer access**. Use supported role assignments to grant access. See [Roles and workspace permissions](enterprise/roles-and-workspace-permissions.md).
 
-<a name="section-2289"></a>
+<a name="section-2483"></a>
 
 #### Step 3: Configure local runtime requirements
 
@@ -5103,9 +5125,9 @@ computer_use = false
 For the authoritative key list, delivery behavior, precedence, and more
 examples, see
 [Managed configuration](enterprise/managed-configuration.md) and the
-[`requirements.toml` reference](config-file/config-reference.md#section-7).
+[`requirements.toml` reference](config-file/config-reference.md#requirementstoml).
 
-<a name="section-2290"></a>
+<a name="section-2484"></a>
 
 #### Step 4: Standardize repository configuration
 
@@ -5122,7 +5144,7 @@ skills without duplicating setup for every user. Check configuration into
 Repository configuration can supply defaults and reusable workflows. It can't
 grant workspace, model, Platform API, or connected-system access.
 
-<a name="section-2291"></a>
+<a name="section-2485"></a>
 
 #### Step 5: Configure Codex cloud
 
@@ -5139,7 +5161,7 @@ Plan each boundary:
 1. Grant the intended audience **Use Codex in the cloud**. Separately grant
    **Manage workspace environments** to the people who create and edit
    workspace-shared environments. See
-   [workspace role guidance](enterprise/roles-and-workspace-permissions.md#review-codex-cloud-access-and-environment-administration).
+   [workspace role guidance](enterprise/roles-and-workspace-permissions.md).
 2. Install and configure the supported source-system integration.
 3. Limit repository access in the source system to the repositories each
    audience needs.
@@ -5153,8 +5175,8 @@ Plan each boundary:
 Cloud environments don't inherit local device policy, MDM settings, or local
 network access. Review supported cloud-managed requirements separately from the
 requirements installed on a user's computer. See
-[Connect to services](environments/cloud-environments.md#connect-to-services)
-for destination access and [Agent Security](environments/cloud-environments.md#agent-security)
+[Connect to services](environments/cloud-environments.md)
+for destination access and [Agent Security](environments/cloud-environments.md)
 for how workspace requirements constrain cloud environments.
 
 Codex cloud respects the repository permissions and protections exposed by the
@@ -5162,7 +5184,7 @@ connected source system. Workspace access doesn't bypass those controls. See
 [Cloud environments](environments/cloud-environments.md) for setup and
 runtime guidance.
 
-<a name="section-2292"></a>
+<a name="section-2486"></a>
 
 #### Step 6: Configure plugins and connected capabilities
 
@@ -5188,7 +5210,7 @@ controls determine which of those plugins members can access.
 See [Plugin controls](enterprise/apps-and-connectors.md) and
 [Skill controls](enterprise/skills.md) for the complete model.
 
-<a name="section-2293"></a>
+<a name="section-2487"></a>
 
 #### Step 7: Set up governance and observability
 
@@ -5217,11 +5239,11 @@ Protect the integration boundary:
   the organization's retention policy, and test collection and deletion
   workflows against the current contract.
 
-<a name="section-2294"></a>
+<a name="section-2488"></a>
 
 #### Step 8: Verify and maintain the rollout
 
-Have a pilot user [start a new cloud task in the desktop app and continue it on another device](use-chatgpt-for-work.md#continue-work-across-devices).
+Have a pilot user [start a new cloud task in the desktop app and continue it on another device](use-chatgpt-for-work.md).
 With the computer connected, check approvals, filesystem access, and network
 restrictions using an allowed action and a blocked action. Disconnect the
 computer and start another turn. Verify that the cloud container cannot access
@@ -5248,7 +5270,7 @@ After the initial rollout, review access, connected capabilities, credit use,
 support feedback, and the workflows teams actually use. Adjust the rollout
 scope and administrator guidance when those signals change.
 
-<a name="section-2295"></a>
+<a name="section-2489"></a>
 
 #### If you need to turn Local computer access with Work Cloud off
 
@@ -5256,7 +5278,7 @@ Tell affected users that disabling **Allow local computer access** interrupts
 running turns. Members who retain Work access can send a new message in an
 existing cloud conversation to continue without local files.
 
-<a name="section-2296"></a>
+<a name="section-2490"></a>
 
 ### Advanced deployments
 
@@ -5264,17 +5286,17 @@ Source: [Advanced deployments](enterprise/self-managed-overview.md)
 
 Codex runs on each developer's workstation. As an administrator, you choose the model endpoint, the models developers can use, and how they authenticate. Connect Codex through your organization's gateway or directly to a model provider.
 
-<a name="section-2297"></a>
+<a name="section-2491"></a>
 
 #### Connect through a gateway
 
-Configure the gateway address on each client. Developers can [authenticate to the gateway](enterprise/connect-to-a-gateway.md#choose-an-authentication-method) with native gateway OAuth, a scoped API key, or a credential helper. The gateway routes model requests to the provider you configure.
+Configure the gateway address on each client. Developers can [authenticate to the gateway](enterprise/connect-to-a-gateway.md) with native gateway OAuth, a scoped API key, or a credential helper. The gateway routes model requests to the provider you configure.
 
-Developers can [sign in with ChatGPT](enterprise/connect-to-a-gateway.md#sign-in-with-chatgpt-through-a-gateway) and use Codex under their workspace's policies, including [Agent Security](enterprise/agent-security.md#where-settings-apply) and applicable [usage limits](enterprise/usage-limits.md#know-when-these-controls-apply). ChatGPT sign-in through a gateway is supported only for [first-party OpenAI inference](enterprise/connect-to-a-gateway.md#handle-credentials-at-the-gateway). Your gateway must send model requests to `https://chatgpt.com/backend-api/codex` with the developer's ChatGPT credential.
+Developers can [sign in with ChatGPT](enterprise/connect-to-a-gateway.md) and use Codex under their workspace's policies, including [Agent Security](enterprise/agent-security.md) and applicable [usage limits](enterprise/usage-limits.md). ChatGPT sign-in through a gateway is supported only for [first-party OpenAI inference](enterprise/connect-to-a-gateway.md). Your gateway must send model requests to `https://chatgpt.com/backend-api/codex` with the developer's ChatGPT credential.
 
 For third-party providers such as Amazon Bedrock, Azure OpenAI, or Google Cloud, configure your gateway to use the provider's API credentials.
 
-<a name="section-2298"></a>
+<a name="section-2492"></a>
 
 #### Connect directly to a model provider
 
@@ -5284,15 +5306,17 @@ Use direct access when developers authenticate to the provider from their workst
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | OpenAI         | [Sign in with ChatGPT](auth.md#sign-in-with-chatgpt) for subscription access or [use an OpenAI API key](auth.md#sign-in-with-an-api-key).   |
 | Amazon Bedrock | [Configure Bedrock access](amazon-bedrock.md). For AWS GovCloud, use the [GovCloud deployment guide](https://learn.chatgpt.com/docs/enterprise/govcloud-configuration). |
-| Azure OpenAI   | [Configure the Azure endpoint and API key](config-file/config-advanced.md#azure-provider-and-per-provider-tuning).                              |
+| Azure OpenAI   | [Configure the Azure endpoint and API key](config-file/config-advanced.md).                              |
 
-<a name="section-2299"></a>
+<a name="section-2493"></a>
 
 #### Test and roll out
 
 1. **Configure one pilot client.** Use the setup guide for your route. If the client already has the expected provider and model, go straight to verification.
-2. **Verify a model request.** Confirm the active provider and model, then send a short prompt from the pilot workstation. For Bedrock, [verify the endpoint, AWS Region, and model access](amazon-bedrock.md#verify-your-connection). For a gateway, [check the request record](enterprise/connect-to-a-gateway.md#verify-the-connection) for the expected user and model route. Test each client you plan to support.
+2. **Verify a model request.** Confirm the active provider and model, then send a short prompt from the pilot workstation. For Bedrock, [verify the endpoint, AWS Region, and model access](amazon-bedrock.md). For a gateway, [check the request record](enterprise/connect-to-a-gateway.md) for the expected user and model route. Test each client you plan to support.
 3. **Distribute the settings.** Apply [managed configuration](enterprise/managed-configuration.md) to the intended developers. For a gateway deployment, follow the [rollout guide](enterprise/roll-out-a-gateway.md) to distribute provider settings and verify credential handling.
+
+<a name="section-2494"></a>
 
 ### Agent Security
 
@@ -5302,7 +5326,7 @@ Use Agent Security in the Admin Console to manage policies and configuration. It
 
 When eligible legacy cloud policies migrate, their settings carry over into Global, preserving policy assignments and ordering. Review the migrated policies in Agent Security. Local computer access is a separate opt-in for Work and for dots.
 
-<a name="section-2300"></a>
+<a name="section-2495"></a>
 
 #### Where settings apply
 
@@ -5312,9 +5336,9 @@ Each policy starts with a Global baseline. Environment overrides change supporte
 
 - Local: adjust supported execution settings for work that runs on a connected computer.
 
-- Codex Cloud: adjust supported execution settings for Codex cloud tasks. You can configure these policies before enabling Codex Cloud, but they apply only after you enable Codex Cloud on the permissions page. Work Cloud has separate capability permissions, described in [How Agent Security applies to Work Cloud](codex-manual--part-6.md#section-2311).
+- Codex Cloud: adjust supported execution settings for Codex cloud tasks. You can configure these policies before enabling Codex Cloud, but they apply only after you enable Codex Cloud on the permissions page. Work Cloud has separate capability permissions, described in [How Agent Security applies to Work Cloud](codex-manual--part-6.md#section-2506).
 
-<a name="section-2301"></a>
+<a name="section-2496"></a>
 
 #### Set a baseline and add environment settings
 
@@ -5328,19 +5352,19 @@ Each policy starts with a Global baseline. Environment overrides change supporte
 
 1. Save the policy and review any validation messages about the settings you entered.
 
-<a name="section-2302"></a>
+<a name="section-2497"></a>
 
 #### Choose controls and configuration fields
 
 The orchestrator coordinates the task. An executor is the computer or cloud container that runs an execution step. Configure orchestrator controls in Global. Environment `requirements.toml` settings support execution controls only. Orchestrator settings, such as approval policy and web search, stay in Global and cannot be overridden by an environment.
 
-<a name="section-2303"></a>
+<a name="section-2498"></a>
 
 #### Orchestrator controls
 
 Configure these controls in Global. For Work with local access and dots, supported Global policy applies through the shared cloud orchestrator when managed policy is enabled. Environment overrides apply to supported execution settings and cannot override orchestrator controls.
 
-Use the controls for approval policies, **Allowed approval reviewers**, and web search modes where available. Configure the other requirements in this table through TOML. To set a default reviewer, require manual approval, or customize the reviewer's rules, see [Configure Auto-review policy](enterprise/managed-configuration.md#configure-auto-review-policy).
+Use the controls for approval policies, **Allowed approval reviewers**, and web search modes where available. Configure the other requirements in this table through TOML. To set a default reviewer, require manual approval, or customize the reviewer's rules, see [Configure Auto-review policy](enterprise/managed-configuration.md).
 
 | Control                          | What this controls                                                                 | `requirements.toml` fields  |
 | -------------------------------- | ---------------------------------------------------------------------------------- | --------------------------- |
@@ -5356,15 +5380,15 @@ Use the controls for approval policies, **Allowed approval reviewers**, and web 
 | Managed `hooks`                  | Admin-defined actions at supported task and tool events.                           | `hooks`                     |
 | `allow_managed_hooks_only`       |
 
-<a name="section-2304"></a>
+<a name="section-2499"></a>
 
 #### Hooks in Local computer access with Work Cloud
 
-In **Global**, use **Edit as TOML** to configure `mcp_tool` handlers for Work with local computer access and dots. Test callback failures as well as explicit denials before relying on a hook to block a tool. See [Hooks with cloud orchestration](hooks.md#hooks-with-cloud-orchestration) for supported handlers and events.
+In **Global**, use **Edit as TOML** to configure `mcp_tool` handlers for Work with local computer access and dots. Test callback failures as well as explicit denials before relying on a hook to block a tool. See [Hooks with cloud orchestration](hooks.md) for supported handlers and events.
 
 Global also contains desktop and client settings. Some of these settings apply only to the desktop app. Configuring a setting in Global does not mean it applies everywhere. See the Configuration Reference for each field's supported use.
 
-<a name="section-2305"></a>
+<a name="section-2500"></a>
 
 #### Execution controls (executor)
 
@@ -5383,9 +5407,9 @@ These fields control how work runs on a computer or in a cloud container. Set sh
 
 The table shows which field groups support environment overrides. Supported options within each group can vary by platform, and some requirements combine across policies instead of replacing one another. See the Configuration Reference for supported values and Managed configuration for network exceptions.
 
-On supported managed Codex Cloud execution paths, allowing a domain in Agent Security cannot override an environment restriction. An approved full sandbox escalation can bypass the managed command proxy. See [Network isolation](agent-approvals-security.md#network-isolation) for what the proxy covers.
+On supported managed Codex Cloud execution paths, allowing a domain in Agent Security cannot override an environment restriction. An approved full sandbox escalation can bypass the managed command proxy. See [Network isolation](agent-approvals-security.md) for what the proxy covers.
 
-<a name="section-2306"></a>
+<a name="section-2501"></a>
 
 #### Configure networking in the UI
 
@@ -5394,19 +5418,19 @@ On supported managed Codex Cloud execution paths, allowing a domain in Agent Sec
 1. Review the effective settings and inherited rules before saving. Empty environment settings inherit Global rather than clearing it. Check local/private connectivity separately for Codex Cloud. Manage Networking Off is not the Cloud environment Internet access Off switch.
 1. For Codex Cloud, also check the environment's internet access, destination, and method settings. Save and test an intended allowed request and an intended blocked request. Test any permitted full sandbox escalation separately.
 
-<a name="section-2307"></a>
+<a name="section-2502"></a>
 
 #### No effective allowed destinations
 
 When **Manage Networking** and **Only allow domains added by admins** are On, ordinary managed commands need effective allowed destinations. If no Allow entries are configured or inherited, those commands have no allowed destinations. A deny-only policy does not implicitly allow the rest of the internet. Add required Allow entries and check inherited rules before saving. This restriction applies to the managed command proxy, not every tool or approved full sandbox escalation.
 
-<a name="section-2308"></a>
+<a name="section-2503"></a>
 
 #### Codex Cloud local/private connectivity
 
 An explicit Off value for local/private connectivity can prevent Codex Cloud from reaching its upstream proxy, even when the destination domain is allowed. Check the final `allow_local_binding` value and identify which policy or setting supplies it. On the supported Cloud proxy path, this defaults to true only when no applicable requirement, selected network profile, or proxy feature setting supplies a value. An inherited false still counts as an explicit setting. Where supported, set a higher-priority Cloud override to change this value for Codex Cloud without changing the Global value used by Local. This does not add domain Allow entries. Verify executor support before relying on the override. Do not apply this Cloud default to Local.
 
-<a name="section-2309"></a>
+<a name="section-2504"></a>
 
 #### Environment defaults
 
@@ -5420,7 +5444,7 @@ The Defaults editor uses `config.toml` fields, which are different from `require
 
 A default does not override an enforced requirement. Keep orchestrator defaults, including approval and web search settings, in Global.
 
-<a name="section-2310"></a>
+<a name="section-2505"></a>
 
 #### Understand how policies combine
 
@@ -5434,7 +5458,7 @@ For the same domain rule within a policy, an admin environment override can allo
 
 These outcomes compare the same domain key within one policy, with no higher-priority policy changing the result. A higher-priority value replaces the same key. Other inherited keys remain. An Allow does not bypass a different matching Deny, such as an inherited wildcard. An empty environment map does not clear inherited rules.
 
-<a name="section-2311"></a>
+<a name="section-2506"></a>
 
 #### How Agent Security applies to Work Cloud
 
@@ -5446,7 +5470,7 @@ Check the workspace default, all direct and group-assigned roles, and separately
 
 Before enabling **Allow local computer access** under Work Cloud, review the Global baseline and check compatibility with the controls your organization relies on. **Use Codex locally on the ChatGPT desktop app** is not a prerequisite. If `enforce_residency` is enabled in any cloud policy, **Allow local computer access** is disabled for both Work and dots. This safeguard does not configure workspace residency or, by itself, disable Work Cloud or dots. Review [Local computer access for Work Cloud and dots](enterprise/cloud-local-access.md) for separate setup steps, eligibility, and connection behavior.
 
-<a name="section-2312"></a>
+<a name="section-2507"></a>
 
 #### Policy API and Terraform
 
@@ -5454,7 +5478,7 @@ Use the policy API to manage Global settings. To manage Local or Codex Cloud set
 
 Policy migration does not change SCIM membership synchronization or RBAC roles.
 
-<a name="section-2313"></a>
+<a name="section-2508"></a>
 
 #### Related guides
 
@@ -5466,7 +5490,7 @@ Policy migration does not change SCIM membership synchronization or RBAC roles.
 
 - [Roles and workspace permissions](enterprise/roles-and-workspace-permissions.md): access to Work and Codex capabilities.
 
-<a name="section-2314"></a>
+<a name="section-2509"></a>
 
 ### Analytics API
 
@@ -5481,7 +5505,7 @@ The [Admin API reference](https://chatgpt.com/public/admin/api-reference)
 is the source of truth for current access requirements, routes, request and
 response schemas, metrics, time semantics, and pagination.
 
-<a name="section-2315"></a>
+<a name="section-2510"></a>
 
 #### When to use the Analytics API
 
@@ -5496,7 +5520,7 @@ It's not a raw audit-log interface. Use the
 [Compliance API](enterprise/compliance-api.md) when the workflow requires
 auditable activity records.
 
-<a name="section-2316"></a>
+<a name="section-2511"></a>
 
 #### Confirm the administration boundaries
 
@@ -5509,6 +5533,8 @@ The API reference owns current key provisioning, scope requirements,
 routes, schemas, fields, time semantics, and pagination behavior. This page
 doesn't duplicate that contract.
 
+<a name="section-2512"></a>
+
 #### Related docs
 
 - [Workspace analytics](enterprise/workspace-analytics.md)
@@ -5516,7 +5542,7 @@ doesn't duplicate that contract.
 - [Governance](enterprise/governance.md)
 - [Compliance API](enterprise/compliance-api.md)
 
-<a name="section-2317"></a>
+<a name="section-2513"></a>
 
 ### Best practices for ChatGPT Edu workspace configuration in higher education
 
@@ -5526,7 +5552,7 @@ Configure campus access with five recommended custom roles: **Core, Plus, Advanc
 
 The permission labels and section order follow Edu Admin Console views reviewed on October 19 and 21, 2026. The values are recommended settings, not a copy of that workspace's configuration. Feature availability can differ by workspace and rollout.
 
-<a name="section-2318"></a>
+<a name="section-2514"></a>
 
 #### Choose the recommended roles
 
@@ -5551,7 +5577,7 @@ Keep most people in the built-in **Member** role. Assign built-in administrative
 
 Have a workspace Owner create and assign custom roles. A custom role does not confer Owner or Admin authority. See [workspace roles](https://help.openai.com/en/articles/8266401-managing-members-workspace-roles-and-seats-in-chatgpt-enterprise-and-edu).
 
-<a name="section-2319"></a>
+<a name="section-2515"></a>
 
 #### Apply the matrix
 
@@ -5567,11 +5593,13 @@ Set **Workspace default** to match the Core column, with Review items Off until 
 
 Ordinary roles combine grants: Off in one role does not cancel On in another. Check both direct assignments and group roles. A separate Lockdown Mode restriction can still apply. Parent permissions may hide their child controls when disabled; enable an approved parent before configuring its children. [How RBAC works](https://help.openai.com/en/articles/11750701-rbac).
 
-<a name="section-2320"></a>
+<a name="section-2516"></a>
 
 #### Permissions by role
 
 Choose a role to show its recommendations in every permission and model table. Select **All roles** to compare the full matrix. The sections follow the order in **Permissions → Workspace default**. The two **Allow local computer access** rows are distinguished by their parent section.
+
+<a name="section-2517"></a>
 
 #### Chat
 
@@ -5612,7 +5640,7 @@ Give agent-building access to people maintaining an approved workflow. Reserve w
 
 Use plugins for new reusable workflows. Keep GPT creation off; grant temporary migration access only where still supported. Custom GPTs are scheduled to retire on December 11, 2026; follow the owning workspace's notice. Migration does not transfer custom actions or sharing settings. For details, see [GPT migration guidance](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq).
 
-<a name="section-2321"></a>
+<a name="section-2518"></a>
 
 #### Work
 
@@ -5627,6 +5655,8 @@ Use plugins for new reusable workflows. Keep GPT creation off; grant temporary m
 This follows the recommended setup's broad Work access for eligible members. Local work, cloud work, and a cloud task's access to a connected computer remain separate decisions. Enable **Allow local computer access** only for approved files, applications, and devices, with the applicable Agent security configuration.
 
 For event-triggered tasks, approve the trigger, connected app, allowed actions, owner, and monitoring. Members also need Work and app access. Sharing scheduled tasks is controlled separately in Chat. [Work and Codex availability](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex) · [Scheduled-task controls](https://help.openai.com/en/articles/8411955-managing-workspace-settings-in-chatgpt-enterprise).
+
+<a name="section-2519"></a>
 
 #### Codex
 
@@ -5647,7 +5677,7 @@ Provide coding access across eligible roles, including students in coding course
 
 Review Computer History capture and user opt-in before granting access to Computer History. Grant **Manage workspace environments**, **Administer Codex**, and **Administer Codex Security** through the specific responsibility roles below. A Power or TEST assignment should not automatically grant service administration. For details, see [Codex permission boundaries](enterprise/roles-and-workspace-permissions.md).
 
-<a name="section-2322"></a>
+<a name="section-2520"></a>
 
 #### Workspace capabilities—Let agents use cloud computers
 
@@ -5659,7 +5689,7 @@ Review Computer History capture and user opt-in before granting access to Comput
 
 Before enabling a control, review how it affects Work Cloud, dots, and team automations. Browser access, network access, and computer use are separate controls. Approve required network destinations and applications for each workflow.
 
-<a name="section-2323"></a>
+<a name="section-2521"></a>
 
 #### Workspace capabilities—dots
 
@@ -5672,7 +5702,7 @@ Before enabling a control, review how it affects Work Cloud, dots, and team auto
 
 Dots is labeled **Beta** in the inspected console. Approve the ongoing responsibilities, messaging destinations, and rules before enabling it. The **Allow local computer access** row here is the dots permission; it is separate from the identically named Work control. [Read the dots guidance](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot).
 
-<a name="section-2324"></a>
+<a name="section-2522"></a>
 
 #### Workspace capabilities—plugins and skills
 
@@ -5694,7 +5724,7 @@ Use **Plugins → Plugins** and **Plugins → Skills** to approve individual ite
 
 Plugin access does not authorize included apps or broaden permissions in the connected service. Review required apps and account authorization separately. For details, see [Plugin and app controls](https://help.openai.com/en/articles/11509118-admin-controls-security-and-compliance-for-plugins-and-apps).
 
-<a name="section-2325"></a>
+<a name="section-2523"></a>
 
 #### Workspace capabilities—Sites
 
@@ -5710,7 +5740,7 @@ Review site ownership, permitted content, and the displayed Sites terms before e
 
 Check the supported Sites scope for your workspace and region before enabling Sites. New Sites in US or EU data residency workspaces use that region for supported storage and hosting; existing Sites are not automatically migrated. Sites hosting is separate from inference residency. See [Sites administration](https://help.openai.com/en/articles/20001338-managing-chatgpt-sites-for-your-workspace).
 
-<a name="section-2326"></a>
+<a name="section-2524"></a>
 
 #### Workspace capabilities—teams, memory, and credentials
 
@@ -5728,7 +5758,7 @@ Assign an accountable owner to each team and team task. Define which institution
 
 Review password-manager use with IT. Allow personal access tokens only for approved integrations with an owner, the minimum necessary scope, and an expiration or revocation process. A token permission does not grant workspace Admin keys.
 
-<a name="section-2327"></a>
+<a name="section-2525"></a>
 
 #### Data export
 
@@ -5738,7 +5768,7 @@ Review password-manager use with IT. Allow personal access tokens only for appro
 
 Decide how students, faculty, and staff take permitted work with them when leaving. This permission covers members' own data. Edu workspaces with a data residency configuration are not eligible for member export. For details, see [Edu export requirements](https://help.openai.com/en/articles/20001279-exporting-data-from-a-chatgpt-edu-workspace).
 
-<a name="section-2328"></a>
+<a name="section-2526"></a>
 
 #### Teen experiences
 
@@ -5748,7 +5778,7 @@ Decide how students, faculty, and staff take permitted work with them when leavi
 
 Choose the setting based on the actual population, including under-18 students. A role name, credit allowance, or filter setting does not determine eligibility to use ChatGPT.
 
-<a name="section-2329"></a>
+<a name="section-2527"></a>
 
 #### Space sharing
 
@@ -5759,7 +5789,7 @@ Choose the setting based on the actual population, including under-18 students. 
 
 Allow collaboration with approved recipients. Review whether workspace links fit the audience for course materials, research, and departmental files. The sharing permission controls creating shares and changing access; turning it off does not remove access to content already shared with a member.
 
-<a name="section-2330"></a>
+<a name="section-2528"></a>
 
 #### Assign publishing and administration responsibilities
 
@@ -5777,7 +5807,7 @@ Assign narrowly scoped roles to the appropriate people instead of granting these
 
 For example, a faculty member may receive Plus and Workspace publisher, while a student in a programming course receives Core with Codex access. Increasing a researcher's credit allowance does not require giving them publishing or administration permissions.
 
-<a name="section-2331"></a>
+<a name="section-2529"></a>
 
 #### Model access by role
 
@@ -5802,7 +5832,7 @@ Open **Policy & security → Models**. Configure **Workspace default**, then use
 
 A model being listed or enabled in the demo does not establish access for every Edu workspace or every product. Use **Models → Test** to check model access for the intended member. See [current model availability](https://help.openai.com/en/articles/11165333-chatgpt-enterprise-and-edu-models-and-limits).
 
-<a name="section-2332"></a>
+<a name="section-2530"></a>
 
 #### Defaults by product
 
@@ -5818,7 +5848,7 @@ A model being listed or enabled in the demo does not establish access for every 
 
 A starting default does not grant model access. **Allow medium/high/extra high effort** and **Allow Pro models** apply to Chat; **Allow fast mode** and **Allow Ultra Fast mode** apply to Work & Codex. Members can select other permitted options. Review role overrides for each product separately.
 
-<a name="section-2333"></a>
+<a name="section-2531"></a>
 
 #### Set usage limits independently
 
@@ -5838,7 +5868,7 @@ For credit-based agreements, keep workspace overages at **0** unless additional 
 
 Use the [current rate card](https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing) for included allowances and chargeable usage.
 
-<a name="section-2334"></a>
+<a name="section-2532"></a>
 
 #### Use the Admin plugin to prepare and check changes
 
@@ -5846,7 +5876,7 @@ The Admin plugin can review roles and permissions and, after confirmation, assig
 
 Attach your institution's approved matrix, resolve every Review item, and replace the placeholders below.
 
-<a name="section-2335"></a>
+<a name="section-2533"></a>
 
 #### Compare the workspace with the matrix
 
@@ -5856,7 +5886,7 @@ Attach your institution's approved matrix, resolve every Review item, and replac
 Use the Admin plugin to compare workspace {workspace_id} with the attached Core, Plus, Advanced, Power, and TEST matrix. Show role IDs and a table of current versus recommended permissions. Flag missing roles, unresolved decisions, and anything you cannot inspect. Prepare a manual Admin Console change checklist. Do not make changes.
 ```
 
-<a name="section-2336"></a>
+<a name="section-2534"></a>
 
 #### Assign a configured role to a group
 
@@ -5866,7 +5896,7 @@ Use the Admin plugin to compare workspace {workspace_id} with the attached Core,
 In workspace {workspace_id}, prepare to assign existing role {role_id} to existing group {group_id}. Show current assignments, the access this adds, and the recorded approver. Wait for my explicit approval. Then make only that assignment and re-read the group to verify it.
 ```
 
-<a name="section-2337"></a>
+<a name="section-2535"></a>
 
 #### Verify assignments and overlaps
 
@@ -5876,7 +5906,7 @@ In workspace {workspace_id}, prepare to assign existing role {role_id} to existi
 Review user {user_id} in workspace {workspace_id} against the attached approved matrix. Show direct and group-based roles, overlapping grants, and unexpected access. Mark unsupported checks as unknown. Do not claim that role access verifies a specific connected app. Do not make changes.
 ```
 
-<a name="section-2338"></a>
+<a name="section-2536"></a>
 
 #### Configure and verify
 
@@ -5902,7 +5932,7 @@ The comparison view can retain older labels that differ from the editable permis
 
 Review roles each term and whenever a new permission appears. Where **Admin preview** is offered, decide preview access and launch access separately. General workspace settings, identity policies, Agent security, app actions, and retention remain separate from these role matrices.
 
-<a name="section-2339"></a>
+<a name="section-2537"></a>
 
 ### ChatGPT admin FAQ
 
@@ -5916,24 +5946,26 @@ plan, workspace settings, source permissions, and surface.
 Unified Chat and Work (Beta)
 
 Switching the Admin Console view leaves member access unchanged. Review the
-[preview and permission controls](codex-manual--part-6.md#section-2352)
+[preview and permission controls](codex-manual--part-6.md#section-2552)
 separately.
 
 {"For general usage and availability, see "}
 [{"usage and availability for ChatGPT and Codex"}](https://help.openai.com/articles/20001275)
 {" in the Help Center."}
 
+<a name="section-2538"></a>
+
 #### Work across devices
 
-<a name="section-2340"></a>
+<a name="section-2539"></a>
 
 #### What does Local computer access with Work Cloud enable?
 
 Members can continue an eligible cloud conversation across devices and use
 approved files or tools on a connected computer. For member instructions, see
-[Continue a chat across devices](use-chatgpt-for-work.md#continue-work-across-devices).
+[Continue a chat across devices](use-chatgpt-for-work.md).
 
-<a name="section-2341"></a>
+<a name="section-2540"></a>
 
 #### How do we enable it?
 
@@ -5947,7 +5979,7 @@ To enable this feature for the intended users:
 
 If `enforce_residency` is enabled in any cloud policy, **Allow local computer access** is disabled for both Work and dots. This safeguard does not configure workspace residency or, by itself, disable Work Cloud or dots.
 
-<a name="section-2342"></a>
+<a name="section-2541"></a>
 
 #### Can we use this feature if our policies are delivered only through MDM?
 
@@ -5955,7 +5987,7 @@ Prepare Agent Security policy for supported enterprise requirements during local
 
 For local execution, MDM and legacy managed-device requirements rank above Agent Security. The device's system requirements file ranks below Agent Security. This local policy order does not extend enterprise requirement enforcement to Work cloud containers. Work cloud containers continue to use existing Work Cloud policies.
 
-<a name="section-2343"></a>
+<a name="section-2542"></a>
 
 #### What if we already use cloud policies?
 
@@ -5965,13 +5997,13 @@ Existing policies, assignments, and ordering are preserved. Review your existing
 
 Use the policy API to manage Global settings. To manage Local or Codex Cloud settings, use the Agent Security UI. Existing Global API workflows remain available after migration. Test your scripts and Terraform integrations, and confirm that policy assignments and ordering are unchanged.
 
-<a name="section-2344"></a>
+<a name="section-2543"></a>
 
 #### Which hooks are supported in Local computer access with Work Cloud?
 
-With managed policy and remote hooks enabled, Work with local computer access and dots support Global MCP hooks. A command hook configured on the connected computer runs only in a supported local-only workflow. See [Hooks with cloud orchestration](hooks.md#hooks-with-cloud-orchestration) for supported handlers, events, and failure behavior.
+With managed policy and remote hooks enabled, Work with local computer access and dots support Global MCP hooks. A command hook configured on the connected computer runs only in a supported local-only workflow. See [Hooks with cloud orchestration](hooks.md) for supported handlers, events, and failure behavior.
 
-<a name="section-2345"></a>
+<a name="section-2544"></a>
 
 #### Which policy takes priority?
 
@@ -5981,7 +6013,7 @@ For local execution, MDM and legacy managed-device requirements rank above Agent
 
 For Local computer access with Work Cloud, the new enterprise `requirements.toml` configuration applies to local executors. It does not replace existing Work Cloud policies. Managed HTTP/SOCKS listener ports and non-loopback proxy listeners are unsupported by the cloud runtime; socket-rule support depends on the execution path.
 
-<a name="section-2346"></a>
+<a name="section-2545"></a>
 
 #### Which Agent Security requirements apply to Work Cloud?
 
@@ -5989,40 +6021,42 @@ For Work with local access and dots, supported Global policy applies through the
 
 Keep orchestrator controls, including approvals and web search, in Global. Use the controls for approval policies, approval reviewers, and web search modes where available. Use TOML for other supported fields. See the [Configuration Reference](config-file/config-reference.md) for the field list and execution scope.
 
-<a name="section-2347"></a>
+<a name="section-2546"></a>
 
 #### What happens if the local computer is unavailable?
 
 An eligible new turn can run in a cloud container with its own execution
 requirements. Local files, tools, and device policy are unavailable there. See
-[what members experience when their computer is offline](use-chatgpt-for-work.md#continue-work-across-devices).
+[what members experience when their computer is offline](use-chatgpt-for-work.md).
 
-<a name="section-2348"></a>
+<a name="section-2547"></a>
 
 #### What happens if an admin turns Local computer access with Work Cloud off?
 
 Disabling access interrupts running turns. Follow the
-[rollout guide's rollback instructions](enterprise/admin-setup.md#if-you-need-to-turn-local-computer-access-off) to help members continue.
+[rollout guide's rollback instructions](enterprise/admin-setup.md) to help members continue.
 Conversation retention and deletion policies still apply.
 
-<a name="section-2349"></a>
+<a name="section-2548"></a>
 
 #### What happens to existing chats and tasks in projects when sync is turned on?
 
 Existing tasks keep their original mode. Ask members to
-[start a new cloud task](use-chatgpt-for-work.md#continue-work-across-devices) to use local computer access.
+[start a new cloud task](use-chatgpt-for-work.md) to use local computer access.
 
-<a name="section-2350"></a>
+<a name="section-2549"></a>
 
 #### Does this change Codex?
 
 No. Local computer access with Work Cloud does not change Codex's existing configuration behavior, and conversations using this feature do not appear in Codex history.
 
-<a name="section-2351"></a>
+<a name="section-2550"></a>
 
 #### Is sync suitable for a ZDR deployment?
 
 No. Local computer access with Work Cloud does not provide strict zero data retention. For current regional availability and coverage requirements, consult the Help Center’s [Data residency and inference residency for ChatGPT](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt). Running a step on a connected computer does not make the workflow a ZDR deployment.
+
+<a name="section-2551"></a>
 
 #### Overview
 
@@ -6042,7 +6076,7 @@ plan, workspace, and region. See
 For the hosted execution model and security boundaries, see
 [ChatGPT task overview](enterprise/chatgpt-work-overview.md).
 
-<a name="section-2352"></a>
+<a name="section-2552"></a>
 
 #### Core administrative controls
 
@@ -6067,10 +6101,10 @@ Administrators govern ChatGPT through these control layers:
   and available permissions depend on the plan and workspace.
 - **Unified Chat and Work preview:** Changing the admin view does not enable
   the preview for members or grant additional access.
-  [Manage preview participation](enterprise/admin-setup.md#manage-the-unified-chat-and-work-preview)
+  [Manage preview participation](enterprise/admin-setup.md)
   and feature permissions separately. Use **Agent security** to manage applicable
   policies and **Plugins** to manage plugin availability. See
-  [Roles and workspace permissions](enterprise/roles-and-workspace-permissions.md#review-work-local-and-work-cloud-permissions)
+  [Roles and workspace permissions](enterprise/roles-and-workspace-permissions.md)
   for the permission labels in each view.
 - **Group membership:** On plans that support SCIM, synchronize groups through
   an identity provider so access updates as employees join the organization,
@@ -6108,11 +6142,11 @@ Administrators govern ChatGPT through these control layers:
   approvals, actions, errors, or tool calls. See
   [Governance](enterprise/governance.md).
 
-<a name="section-2353"></a>
+<a name="section-2553"></a>
 
 #### Access, data, systems, and user actions
 
-<a name="section-2354"></a>
+<a name="section-2554"></a>
 
 #### How are access to data, systems, and user actions protected?
 
@@ -6135,7 +6169,7 @@ actions their own account couldn't access. Restrict the connection's scopes,
 available actions, and agent audience to the intended business need. See
 [Workspace Agent connections and permissions](https://help.openai.com/en/articles/20001143-chatgpt-workspace-agents-for-enterprise-and-business).
 
-<a name="section-2355"></a>
+<a name="section-2555"></a>
 
 #### How does ChatGPT access data and context?
 
@@ -6156,7 +6190,7 @@ Delegated tasks inherit the applicable ChatGPT workspace protections. Residency,
 logging, and feature availability vary by plan, region, surface, and connected
 system, so confirm coverage for your configuration.
 
-<a name="section-2356"></a>
+<a name="section-2556"></a>
 
 #### What high-impact actions are restricted or require review?
 
@@ -6184,23 +6218,23 @@ For higher-impact actions, use human review, restricted credentials, narrow
 scopes, and supported approvals. Plugin actions still follow each integration's
 permissions and security controls.
 
-<a name="section-2357"></a>
+<a name="section-2557"></a>
 
 #### Compliance
 
-<a name="section-2358"></a>
+<a name="section-2558"></a>
 
 #### How does ChatGPT support enterprise privacy and data commitments?
 
 ChatGPT uses the privacy, security, and data commitments applicable to the customer's ChatGPT workspace, subject to plan, configuration, surface, feature, and region. For ChatGPT Enterprise, this includes [no training on business data by default](https://help.openai.com/en/articles/8983130-what-if-i-want-to-keep-my-history-on-but-disable-model-training), encryption in transit and at rest, workspace-level access controls, and supported audit logging.
 
-For current regional availability and data requirements, use the Help Center as the source of truth: [Data residency and inference residency for ChatGPT](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt) and [Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot). Work with local access does not provide strict zero data retention. Review [compatibility and data requirements](enterprise/cloud-local-access.md#check-compatibility-and-data-requirements) before enabling local access. Confirm that the features and agreement in use meet your organization’s requirements.
+For current regional availability and data requirements, use the Help Center as the source of truth: [Data residency and inference residency for ChatGPT](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt) and [Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot). Work with local access does not provide strict zero data retention. Review [compatibility and data requirements](enterprise/cloud-local-access.md) before enabling local access. Confirm that the features and agreement in use meet your organization’s requirements.
 
 Connected services have their own retention, logging, access, residency, and compliance requirements. When ChatGPT uses plugins, repositories, or third-party systems, evaluate both the ChatGPT workspace controls and the connected system's controls.
 
 For Codex activity, enterprise controls can extend to development environments, repositories, configured tools, and related activity. Review [Admin rollout guide](enterprise/admin-setup.md) and [Governance](enterprise/governance.md) alongside the workspace controls.
 
-<a name="section-2359"></a>
+<a name="section-2559"></a>
 
 #### What data is stored, retained, or deleted?
 
@@ -6222,7 +6256,7 @@ Review retention requirements across both the ChatGPT workspace and connected
 enterprise systems so your organization's data governance, compliance, and
 record-retention policies apply to each system.
 
-<a name="section-2360"></a>
+<a name="section-2560"></a>
 
 #### How do locked chats affect workspace administration?
 
@@ -6231,14 +6265,14 @@ a user's account PIN. Workspace policies and retention still apply. Enterprise
 and Edu conversation message logs remain available through the Compliance
 Platform.
 
-Share the [locked chat steps](projects.md#web-use-locked-chats) with users, and check [Help Center](https://help.openai.com/en/articles/20001411-using-locked-chats-in-chatgpt)
+Share the [locked chat steps](projects.md) with users, and check [Help Center](https://help.openai.com/en/articles/20001411-using-locked-chats-in-chatgpt)
 for availability and details.
 
-<a name="section-2361"></a>
+<a name="section-2561"></a>
 
 #### Observability
 
-<a name="section-2362"></a>
+<a name="section-2562"></a>
 
 #### What usage data is available to admins or owners?
 
@@ -6252,7 +6286,7 @@ surface, permissions, available endpoint, and documented event schema. See
 [Workspace analytics](enterprise/workspace-analytics.md) and the
 [Compliance API](enterprise/compliance-api.md).
 
-<a name="section-2363"></a>
+<a name="section-2563"></a>
 
 #### Are prompts, outputs, files, actions, or tool calls logged?
 
@@ -6263,7 +6297,7 @@ and eligible workspaces can access active Library files through supported
 [Library-specific Compliance API endpoints](https://help.openai.com/en/articles/20001052-library-for-chatgpt).
 These records don't establish a complete audit trail for every hosted file
 operation, shell command, browser interaction, tool invocation, or approval.
-For supported cloud-agent executions, [verify your first agent trace](enterprise/compliance-api.md#verify-your-first-agent-trace)
+For supported cloud-agent executions, [verify your first agent trace](enterprise/compliance-api.md)
 and review the documented coverage limits.
 
 The Compliance Logs Platform retains data for 30 days. Export records
@@ -6273,9 +6307,9 @@ or data-lake system when your organization requires longer retention. See the
 
 Enabling Local computer access with Work Cloud changes what your existing OpenTelemetry (OTel) collector receives. Your local executor can still export supported execution events. Cloud orchestration events do not reach your existing OpenTelemetry collector.
 
-Use the Compliance API for supported cloud records. Changing the collector endpoint does not restore cloud orchestration events. Compliance API records do not replace every event in the earlier OpenTelemetry stream. See [Review OpenTelemetry and audit coverage](enterprise/cloud-local-access.md#review-opentelemetry-and-audit-coverage).
+Use the Compliance API for supported cloud records. Changing the collector endpoint does not restore cloud orchestration events. Compliance API records do not replace every event in the earlier OpenTelemetry stream. See [Review OpenTelemetry and audit coverage](enterprise/cloud-local-access.md).
 
-<a name="section-2364"></a>
+<a name="section-2564"></a>
 
 #### Can unusual behavior, failures, or usage spikes be detected quickly?
 
@@ -6299,15 +6333,15 @@ in to OpenTelemetry exports for events such as API requests, errors, prompt
 metadata, tool-approval decisions, and tool results. Prompt contents are
 redacted unless `otel.log_user_prompt = true` is enabled as a separate explicit
 opt-in. See
-[Monitoring and telemetry](agent-approvals-security.md#monitoring-and-telemetry).
+[Monitoring and telemetry](agent-approvals-security.md).
 This local Codex telemetry doesn't provide an OpenTelemetry export for tasks in
 ChatGPT on the web.
 
-<a name="section-2365"></a>
+<a name="section-2565"></a>
 
 #### Governance
 
-<a name="section-2366"></a>
+<a name="section-2566"></a>
 
 #### How can admins control access, permissions, and policies?
 
@@ -6326,7 +6360,7 @@ For supported local Codex clients, enterprise administrators can apply
 [permission profiles](permissions.md). Those local-client controls don't
 grant access to, or replace the workspace permissions for, ChatGPT cloud tasks.
 
-<a name="section-2367"></a>
+<a name="section-2567"></a>
 
 #### Can access be scoped by group, role, workspace, or capability?
 
@@ -6352,7 +6386,7 @@ controls. For supported local Codex clients, managed configuration can further
 restrict local runtime capabilities. Hosted Work follows its own workspace and
 product-specific controls.
 
-<a name="section-2368"></a>
+<a name="section-2568"></a>
 
 #### How are runtime and network boundaries governed?
 
@@ -6376,9 +6410,11 @@ local clients, enterprise administrators can use managed requirements to
 constrain permission profiles, approvals, filesystem and network access, MCP
 servers, hooks, command rules, and other supported runtime behavior.
 
+<a name="section-2569"></a>
+
 #### Usage and cost
 
-<a name="section-2369"></a>
+<a name="section-2570"></a>
 
 #### How does ChatGPT usage translate into spend over time?
 
@@ -6412,7 +6448,7 @@ administrators review usage and investigate supported activity. The ability to
 detect risky or unusual behavior depends on plan, log coverage, attribution,
 data freshness, and the rules configured in your monitoring systems.
 
-<a name="section-2370"></a>
+<a name="section-2571"></a>
 
 #### What usage limits, alerts, or caps are available?
 
@@ -6443,11 +6479,11 @@ can't change assigned limits. See
 and the
 [spend-controls walkthrough](https://vimeo.com/1207484127/0f2029dd01?share=copy&fl=sv&fe=ci).
 
-<a name="section-2371"></a>
+<a name="section-2572"></a>
 
 #### Incident and revocation controls
 
-<a name="section-2372"></a>
+<a name="section-2573"></a>
 
 #### How can admins stop access or activity?
 
@@ -6472,7 +6508,7 @@ Revocation paths include:
   connection, and cloud-environment access. Managed configuration isn't an
   access-revocation mechanism.
 
-<a name="section-2373"></a>
+<a name="section-2574"></a>
 
 #### Additional resources for your teams
 
@@ -6489,7 +6525,7 @@ Revocation paths include:
 | Observability            | How analytics, reporting, and compliance exports work                         | [Governance](enterprise/governance.md)                       |
 | Automation credentials   | How access tokens are created, limited, revoked, and audited                  | [Access tokens](enterprise/access-tokens.md)                 |
 
-<a name="section-2374"></a>
+<a name="section-2575"></a>
 
 #### Recommended admin actions
 
@@ -6512,7 +6548,7 @@ Revocation paths include:
   and delegated work after rollout. Use the findings to adjust access,
   guidance, training, and expansion.
 
-<a name="section-2375"></a>
+<a name="section-2576"></a>
 
 ### ChatGPT cloud security
 
@@ -6535,7 +6571,7 @@ Capabilities and controls depend on the workspace plan, rollout, configuration,
 and connected integration. For the broader execution model, see the
 [ChatGPT task overview](enterprise/chatgpt-work-overview.md).
 
-<a name="section-2376"></a>
+<a name="section-2577"></a>
 
 #### Security at a glance
 
@@ -6551,14 +6587,14 @@ and connected integration. For the broader execution model, see the
 
 - Retention and audit visibility depend on the data category, storage location, event, and product configuration.
 
-<a name="section-2377"></a>
+<a name="section-2578"></a>
 
 #### Where cloud tasks run
 
 With local computer access enabled, Work Cloud can call approved tools on an
 online, connected computer. If a new turn uses a cloud container while the
 computer is offline, the container uses its own execution requirements and
-cannot reach the computer's files or tools. See [Continue a chat across devices](use-chatgpt-for-work.md#continue-work-across-devices).
+cannot reach the computer's files or tools. See [Continue a chat across devices](use-chatgpt-for-work.md).
 
 The user's device sits within the organization's own IT-managed trust boundary, outside OpenAI-operated systems. Cloud execution remains in the OpenAI-managed environment. A synced task can separately use approved local tools through a connected computer, subject to its permissions.
 
@@ -6566,7 +6602,7 @@ Work Cloud uses the Codex task-execution harness. Work and Codex share core exec
 
 Work Cloud runs on shared, OpenAI-managed infrastructure. In the current supported execution path, tasks run in VM-backed sandboxes, with execution state associated with the authenticated account user in the workspace. Work can reuse an environment across tasks or replace it while preserving eligible state. This doesn't mean every task receives a new container or that each customer has a dedicated physical host. Customers don't provide, host, or manage Work Cloud containers.
 
-<a name="section-2378"></a>
+<a name="section-2579"></a>
 
 #### What a cloud task can access
 
@@ -6586,7 +6622,7 @@ An authorized connection can make information from an internal system available
 through its own access path. That connection doesn't give the cloud task
 unrestricted access to the employee's device or network.
 
-<a name="section-2379"></a>
+<a name="section-2580"></a>
 
 #### Apps, plugins, and connected accounts
 
@@ -6622,7 +6658,7 @@ Review role access, connected-account authorization, and action permissions as
 distinct decisions. See
 [Plugin controls](enterprise/apps-and-connectors.md).
 
-<a name="section-2380"></a>
+<a name="section-2581"></a>
 
 #### Personal and shared connections
 
@@ -6639,7 +6675,7 @@ Content retrieved from a connected app isn't automatically saved as a Library
 file. If the content is later saved to a conversation, project, Library, or
 synced index, that copy follows the rules for its saved location.
 
-<a name="section-2381"></a>
+<a name="section-2582"></a>
 
 #### Cloud browser and network access
 
@@ -6647,7 +6683,7 @@ The cloud browser, web search, connected apps, and code or shell networking are
 separate capabilities. Restricting one doesn't automatically disable the
 others.
 
-<a name="section-2382"></a>
+<a name="section-2583"></a>
 
 #### Cloud browser
 
@@ -6680,7 +6716,7 @@ the user needs both Work access and cloud browser access. See
 
 Also review **Allow computer use** under **Admin Console** > **Permissions** > **Workspace default** > **Workspace capabilities** > **Let agents use cloud computers**. This control also applies to ChatGPT. **Use password manager** is a separate permission directly under **Workspace capabilities**, outside the **Let agents use cloud computers** group. It governs password-manager access in the local in-app browser and cloud browser.
 
-<a name="section-2383"></a>
+<a name="section-2584"></a>
 
 #### Code and shell networking
 
@@ -6696,7 +6732,7 @@ execution environment refreshes.
 
 See [Code and shell sandboxing](sandboxing.md).
 
-<a name="section-2384"></a>
+<a name="section-2585"></a>
 
 #### Data handling and retention
 
@@ -6730,13 +6766,13 @@ For current regional availability, supported content, and processing coverage, c
 
 OpenAI API [Zero Data Retention](https://developers.openai.com/api/docs/guides/your-data#zero-data-retention) is an API-specific control and doesn't define retention for ChatGPT.
 
-<a name="section-2385"></a>
+<a name="section-2586"></a>
 
 #### Administrator access controls
 
 Enable **Allow local computer access** under Work Cloud. **Use Codex locally on the ChatGPT desktop app** is not a prerequisite. If `enforce_residency` is enabled in any cloud policy, **Allow local computer access** is disabled for both Work and dots. This safeguard does not configure workspace residency or, by itself, disable Work Cloud or dots. Before enabling it, review or create the global cloud baseline in **Agent Security**.
 
-For policy API, migration, and Terraform guidance, see [What carries over](enterprise/cloud-local-access.md#what-carries-over).
+For policy API, migration, and Terraform guidance, see [What carries over](enterprise/cloud-local-access.md).
 
 Review each control in the context where it applies:
 
@@ -6764,7 +6800,7 @@ For supported role permissions with **Default**, **On**, and **Off** states, **D
 
 Where available, the **Work Cloud** permission applies across supported web, mobile, and desktop experiences. It doesn't independently select which of those surfaces can run cloud tasks. Consider device-management or other access controls if a deployment must exclude a particular surface.
 
-<a name="section-2386"></a>
+<a name="section-2587"></a>
 
 #### Audit and compliance visibility
 
@@ -6777,7 +6813,7 @@ Coverage depends on the event and the system where it occurs. Don't assume
 every shell command, browser interaction, app invocation, file operation, or
 approval appears in a customer-visible compliance export.
 
-For supported cloud-agent executions, [verify your first agent trace](enterprise/compliance-api.md#verify-your-first-agent-trace)
+For supported cloud-agent executions, [verify your first agent trace](enterprise/compliance-api.md)
 and compare the exported spans with the actions performed.
 
 Endpoint monitoring can observe the ChatGPT client or network traffic on managed
@@ -6789,7 +6825,7 @@ connected-system audit logs, and the retention policies of systems receiving
 exported records. See the
 [OpenAI Compliance Platform](https://help.openai.com/en/articles/9261474-compliance-api-for-chatgpt-enterprise-edu-and-chatgpt-for-teachers).
 
-<a name="section-2387"></a>
+<a name="section-2588"></a>
 
 #### Verify cloud access and controls
 
@@ -6802,7 +6838,7 @@ extract directly.
 Enable only the access the task requires. Check connected-account permissions, retention settings, and available audit records. Tell users which results and actions require human review. For rollout planning, see the
 [Admin rollout guide](enterprise/admin-setup.md).
 
-<a name="section-2388"></a>
+<a name="section-2589"></a>
 
 ### ChatGPT local security
 
@@ -6813,6 +6849,8 @@ ChatGPT can use approved files, applications, and browser sessions on a user's c
 For an overview of the security controls, see the [ChatGPT Work enterprise security whitepaper](https://cdn.openai.com/pdf/chatgpt-work-enterprise-security.pdf).
 
 Local capabilities depend on the supported desktop app, operating system, workspace entitlement, role permissions, device policy, and product rollout.
+
+<a name="section-2590"></a>
 
 #### Security at a glance
 
@@ -6830,7 +6868,7 @@ Local capabilities depend on the supported desktop app, operating system, worksp
 
 - Local files, task context, browser data, connected-system records, and audit events can follow different storage and retention rules.
 
-<a name="section-2389"></a>
+<a name="section-2591"></a>
 
 #### Where local tasks run
 
@@ -6838,11 +6876,11 @@ Local execution accesses approved resources through the desktop app on the user'
 
 Device requirements apply to local execution. If a new turn runs in a cloud
 container while the computer is offline, the container uses its own policies
-and cannot reach local files or tools. See [Continue a chat across devices](use-chatgpt-for-work.md#continue-work-across-devices).
+and cannot reach local files or tools. See [Continue a chat across devices](use-chatgpt-for-work.md).
 
 Local files can remain on the device, but relevant file excerpts, prompts, screenshots, browser content, or tool results may be sent to OpenAI services to complete a task. Local execution does not mean offline or device-only model inference.
 
-<a name="section-2390"></a>
+<a name="section-2592"></a>
 
 #### Files and device access
 
@@ -6852,29 +6890,29 @@ Granting local Work access does not automatically approve every application, gra
 
 Direct file reads, file edits, and shell commands follow the task's sandbox and approval settings. Computer Use accesses content through an approved native application under that application's permissions. A restriction on direct file access does not by itself establish the same restriction on files the application can open.
 
-<a name="section-2391"></a>
+<a name="section-2593"></a>
 
 #### Computer Use and application approvals
 
 Workspace permissions determine who can use Work Local. Administrator policies can further restrict which native applications [Computer Use](computer-use.md) may operate and whether application approvals can be saved for future sessions. Required operating-system permissions and application approvals still apply. When a task uses an application or signed-in account, that account's permissions determine which information and actions are available.
 
-Allowing an application through administrator policy does not install the required plugin, grant operating-system permissions, or approve an action that still requires review. For supported controls and configuration examples, see [Managed browser and Computer Use controls](enterprise/managed-configuration.md#control-browser-and-computer-use).
+Allowing an application through administrator policy does not install the required plugin, grant operating-system permissions, or approve an action that still requires review. For supported controls and configuration examples, see [Managed browser and Computer Use controls](enterprise/managed-configuration.md).
 
 On macOS, Screen Recording allows Computer Use to see application content, and Accessibility allows it to click, type, and navigate. Supported macOS tasks can run in the background. On Windows, Computer Use operates on the active, visible desktop and cannot run in the background while the user continues using that same session.
 
 Users can stop a task at any time. Computer Use cannot approve operating-system security prompts, authenticate as an administrator, or automate terminal applications or ChatGPT itself.
 
-<a name="section-2392"></a>
+<a name="section-2594"></a>
 
 #### Locked devices
 
 Supported macOS configurations can optionally allow an approved Computer Use task to continue after the Mac locks. Availability depends on the app version, feature rollout, applicable requirements, and remote-control eligibility.
 
-Enabling Locked Use installs a macOS authorization plugin that can temporarily unlock the Mac for an active, trusted Computer Use turn. ChatGPT covers every display during the temporary unlock. If it detects local keyboard or pointer input, it relocks the Mac and pauses automatic unlock until the user unlocks it manually. See [How Locked Use works](computer-use.md#locked-use).
+Enabling Locked Use installs a macOS authorization plugin that can temporarily unlock the Mac for an active, trusted Computer Use turn. ChatGPT covers every display during the temporary unlock. If it detects local keyboard or pointer input, it relocks the Mac and pauses automatic unlock until the user unlocks it manually. See [How Locked Use works](computer-use.md).
 
-Administrators can prevent users from enabling Locked Use on managed Macs. This requirement does not turn off Locked Use if it is already enabled. Windows Computer Use requires an active, unlocked desktop. See [Locked Use restrictions](enterprise/managed-configuration.md#restrict-locked-computer-use).
+Administrators can prevent users from enabling Locked Use on managed Macs. This requirement does not turn off Locked Use if it is already enabled. Windows Computer Use requires an active, unlocked desktop. See [Locked Use restrictions](enterprise/managed-configuration.md).
 
-<a name="section-2393"></a>
+<a name="section-2595"></a>
 
 #### Browser sessions and existing sign-ins
 
@@ -6886,9 +6924,11 @@ Work Local does not automatically gain access to every browser or company accoun
 | [Chrome extension](chrome-extension.md) | Can interact with existing tabs and signed-in accounts when the extension and website access are approved. On supported clients, the same managed Browser Use policies apply to agent actions through the extension.                                                                                    |
 | Computer Use operating a browser            | Operates the browser as an approved native application and can use accounts already signed in. **Browser Use's site and capability policies do not apply to this path.** Native-app policies, operating-system permissions, application approvals, and the signed-in account's permissions still apply. |
 
-Supported Browser Use policies can restrict site access, uploads, downloads, browser-history access, and full Chrome DevTools Protocol (CDP) access for browser debugging. Administrators can also restrict automatic approval review, saved approvals, and how long site-access approvals last. A user approval cannot override an administrator's denial. See [Managed browser controls](enterprise/managed-configuration.md#control-browser-and-computer-use).
+Supported Browser Use policies can restrict site access, uploads, downloads, browser-history access, and full Chrome DevTools Protocol (CDP) access for browser debugging. Administrators can also restrict automatic approval review, saved approvals, and how long site-access approvals last. A user approval cannot override an administrator's denial. See [Managed browser controls](enterprise/managed-configuration.md).
 
 A hosted cloud browser is separate from the user's local browsers and does not automatically inherit their existing sign-ins. Website sign-in through the cloud browser is not available in Enterprise or Edu workspaces.
+
+<a name="section-2596"></a>
 
 #### Apps, plugins, and connected accounts
 
@@ -6900,13 +6940,15 @@ Before a task uses a connected system, confirm that the workspace allows the app
 
 Plugins that provide browser or Computer Use capabilities require their own availability and installation review. Making a plugin available does not override managed browser or native-app policies, operating-system permissions, or required approvals. Desktop-only plugins and locally provided tools may follow different installation paths. See [Plugin controls](enterprise/apps-and-connectors.md).
 
+<a name="section-2597"></a>
+
 #### Personal and shared connections
 
 A personal connection uses the connected user's permissions in the source system. A shared or agent-owned connection uses the connected account's permissions, which can be broader than the user's own access.
 
 Limit shared accounts to the necessary data and actions, restrict who can use them, and apply supported action or confirmation controls. Records in the connected system remain subject to that system's permissions and retention policies.
 
-<a name="section-2394"></a>
+<a name="section-2598"></a>
 
 #### Administrator access and managed-device policies
 
@@ -6922,7 +6964,7 @@ Before enabling sync, review these requirements:
 
 - **Policies delivered only through MDM. MDM delivers policy to devices. Create an Agent Security baseline for supported local execution requirements before enabling sync.**
 
-- **Enterprise hooks.** If a local-only workflow depends on scripts or plugin hooks, check [which hooks the cloud orchestrator supports](hooks.md#hooks-with-cloud-orchestration) before enabling local computer access. Test the required events and review [audit coverage](enterprise/compliance-api.md#audit-records-for-local-computer-access-with-work-cloud).
+- **Enterprise hooks.** If a local-only workflow depends on scripts or plugin hooks, check [which hooks the cloud orchestrator supports](hooks.md) before enabling local computer access. Test the required events and review [audit coverage](enterprise/compliance-api.md).
 
 Review the Work controls available in **Workspace settings** > **Permissions & roles**. Whether local and hosted Work appear as distinct permissions depends on the workspace configuration and rollout. For more guidance, see the [Work administrator FAQ](enterprise/work-admin-faq.md).
 
@@ -6950,7 +6992,7 @@ These are restriction examples, not a list of enabled defaults. Omitting a featu
 
 Available settings and delivery methods depend on the client, operating system, workspace, and deployment configuration. Check restrictions on a representative managed device. For supported policy settings, configuration examples, and MDM setup instructions, see [Managed configuration](enterprise/managed-configuration.md).
 
-<a name="section-2395"></a>
+<a name="section-2599"></a>
 
 #### Local networking and private resources
 
@@ -6960,7 +7002,9 @@ Managed network requirements and Browser Use origin policies are separate checks
 
 Managed network requirements under `[experimental_network]` are experimental and may change. Windows support is limited; test the exact client and environment before applying them to Windows users. Domain rules alone do not activate the managed proxy; `experimental_network.enabled = true` is required and does not override a sandbox that keeps networking off.
 
-Review the connection, signed-in account, destination, and action required by the workflow. For configuration details and platform limitations, see [Network access requirements](enterprise/managed-configuration.md#configure-network-access-requirements).
+Review the connection, signed-in account, destination, and action required by the workflow. For configuration details and platform limitations, see [Network access requirements](enterprise/managed-configuration.md).
+
+<a name="section-2600"></a>
 
 #### Data handling and retention
 
@@ -6986,23 +7030,25 @@ For supported Business, Enterprise, and Edu workspaces, business data processed 
 
 Do not apply a hosted-conversation, temporary-upload, or compliance-log retention period to local records without confirming that it applies to the specific data category.
 
+<a name="section-2601"></a>
+
 #### Audit and compliance visibility
 
 Enabling Local computer access with Work Cloud changes what your existing OpenTelemetry (OTel) collector receives. Your local executor can still export supported execution events. Cloud orchestration events do not reach your existing OpenTelemetry collector.
 
-Use the Compliance API for supported cloud records. Changing the collector endpoint does not restore cloud orchestration events. Compliance API records do not replace every event in the earlier OpenTelemetry stream. See [Review OpenTelemetry and audit coverage](enterprise/cloud-local-access.md#review-opentelemetry-and-audit-coverage).
+Use the Compliance API for supported cloud records. Changing the collector endpoint does not restore cloud orchestration events. Compliance API records do not replace every event in the earlier OpenTelemetry stream. See [Review OpenTelemetry and audit coverage](enterprise/cloud-local-access.md).
 
 Available reporting depends on the workspace plan, product experience, event, connected application, and deployed configuration. Verify Work Local coverage before relying on a workspace export for incident response or regulatory review.
 
 In supported versions, Browser Use can emit OpenTelemetry events for capability checks, including site access, uploads, and downloads. These events record the decision and decision source, with policy details where available. The decision source can be unknown. When export is configured, they are sent to the customer's OpenTelemetry endpoint alongside other local-runtime telemetry.
 
-Configure OpenTelemetry export separately from Compliance API records. These events do not establish a complete record of every browser or native-app action. See [OpenTelemetry configuration](config-file/config-advanced.md#observability-and-telemetry).
+Configure OpenTelemetry export separately from Compliance API records. These events do not establish a complete record of every browser or native-app action. See [OpenTelemetry configuration](config-file/config-advanced.md).
 
 Determine whether the relevant systems record the task identity, supported prompts and responses, connected-app calls, browser approvals, application actions, local file activity, or endpoint events. Source-system and device records can provide different visibility from ChatGPT workspace records.
 
 OpenAI does not store a separate complete record of Chrome actions performed through the extension. Do not assume that every local file operation, screenshot, browser action, approval, or external update appears in the Compliance API.
 
-<a name="section-2396"></a>
+<a name="section-2602"></a>
 
 #### Start with one approved task
 
@@ -7010,7 +7056,7 @@ Verify local Work on the managed devices your teams use. Run an approved task, s
 
 Check that approved actions work, restricted actions are blocked, and available records meet your monitoring needs. Have the user review the results and confirm that any changes to files or connected systems match the request.
 
-<a name="section-2397"></a>
+<a name="section-2603"></a>
 
 ### ChatGPT task overview
 
@@ -7042,14 +7088,14 @@ For device access, local browser sessions, managed policies, and local data
 handling, see
 [ChatGPT local security](enterprise/chatgpt-work-local-security.md).
 
-<a name="section-2398"></a>
+<a name="section-2604"></a>
 
 #### Execution isolation, files, and device access
 
 The files and tools available to ChatGPT depend on where the task runs,
 user permissions and admin configuration.
 
-<a name="section-2399"></a>
+<a name="section-2605"></a>
 
 #### Local Work
 
@@ -7057,7 +7103,7 @@ Local execution lets a Work task use approved resources on the computer, subject
 
 Local execution does not mean that the conversation or task context stays only on the device. See [Work local security](enterprise/chatgpt-work-local-security.md) for data and device boundaries.
 
-<a name="section-2400"></a>
+<a name="section-2606"></a>
 
 #### Cloud Work
 
@@ -7071,9 +7117,9 @@ When [Library](https://help.openai.com/en/articles/20001052-file-storage-and-lib
 See [Code and shell sandboxing](sandboxing.md), [Creating and editing documents, spreadsheets, and presentations](https://help.openai.com/en/articles/20001278-creating-and-editing-documents-spreadsheets-and-presentations-with-chatgpt-work), and [File storage and Library in ChatGPT](https://help.openai.com/en/articles/20001052-library-for-chatgpt).
 
 For task eligibility and the experience on each device, see
-[Continue a chat across devices](use-chatgpt-for-work.md#continue-work-across-devices).
+[Continue a chat across devices](use-chatgpt-for-work.md).
 
-<a name="section-2401"></a>
+<a name="section-2607"></a>
 
 #### Enable and govern Local computer access with Work Cloud
 
@@ -7085,15 +7131,15 @@ Review these policy boundaries before enabling sync:
 
 - **Local execution.** MDM and legacy managed-device requirements rank above Agent Security. The device's system requirements file ranks below Agent Security.
 
-- **Enterprise hooks.** Check [which hooks run with cloud orchestration](hooks.md#hooks-with-cloud-orchestration). Before rollout, verify callback delivery, failure behavior, and [audit coverage](enterprise/cloud-local-access.md#check-hooks-and-network-compatibility) for the events your workspace relies on.
+- **Enterprise hooks.** Check [which hooks run with cloud orchestration](hooks.md). Before rollout, verify callback delivery, failure behavior, and [audit coverage](enterprise/cloud-local-access.md) for the events your workspace relies on.
 
 Keep orchestrator controls, including approvals and web search, in Global. Use the controls for approval policies, approval reviewers, and web search modes where available. Use TOML for other supported fields. See the [Configuration Reference](config-file/config-reference.md) for the field list and execution scope.
 
-Before disabling access, review [what to tell affected users](enterprise/admin-setup.md#if-you-need-to-turn-local-computer-access-off).
+Before disabling access, review [what to tell affected users](enterprise/admin-setup.md).
 
 Codex keeps its own configuration and conversation history when you enable local computer access with Work Cloud. See [Managed configuration](enterprise/managed-configuration.md) and the [Work admin FAQ](enterprise/work-admin-faq.md).
 
-<a name="section-2402"></a>
+<a name="section-2608"></a>
 
 #### Network access and external destinations
 
@@ -7124,7 +7170,7 @@ Outgoing interaction controls are separate from
 [workspace IP access restrictions](https://help.openai.com/en/articles/12111596-ip-allowlisting-for-chatgpt),
 which limit incoming access to the ChatGPT workspace or Compliance API.
 
-<a name="section-2403"></a>
+<a name="section-2609"></a>
 
 #### Cloud browser and website access
 
@@ -7164,7 +7210,7 @@ See
 [Using cloud browser in ChatGPT](https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt)
 and [Browser](browser.md).
 
-<a name="section-2404"></a>
+<a name="section-2610"></a>
 
 #### Connected applications, credentials, and permissions
 
@@ -7199,7 +7245,7 @@ See
 [Google Workspace administrator-managed setup](https://help.openai.com/en/articles/10929079-google-workspace-admin-managed-setup),
 [ChatGPT apps with sync](https://help.openai.com/en/articles/10847137-chatgpt-apps-with-sync).
 
-<a name="section-2405"></a>
+<a name="section-2611"></a>
 
 #### Privacy and data handling
 
@@ -7210,7 +7256,7 @@ For details, see [Enterprise privacy](https://openai.com/enterprise-privacy/),
 [Data residency and inference residency](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt),
 and the [ChatGPT Admin FAQ](enterprise/work-admin-faq.md).
 
-<a name="section-2406"></a>
+<a name="section-2612"></a>
 
 #### Retention depends on the data type
 
@@ -7243,7 +7289,7 @@ See
 and the
 [OpenAI Compliance Platform](https://help.openai.com/en/articles/9261474-compliance-api-for-chatgpt-enterprise-edu-and-chatgpt-for-teachers).
 
-<a name="section-2407"></a>
+<a name="section-2613"></a>
 
 ### ChatGPT usage and cost
 
@@ -7259,7 +7305,7 @@ Your billing reports and settings may still label these tasks **Work**.
 Use this guide to estimate task usage and apply the spending controls
 available under your organization’s agreement.
 
-<a name="section-2408"></a>
+<a name="section-2614"></a>
 
 #### Usage and cost at a glance
 
@@ -7275,7 +7321,7 @@ available under your organization’s agreement.
 - Assess a rollout using your organization's observed usage and measurable
   workflow outcomes.
 
-<a name="section-2409"></a>
+<a name="section-2615"></a>
 
 #### Why Work uses credits
 
@@ -7300,18 +7346,18 @@ Your agreement and applicable rate card determine the credits each eligible
 activity consumes. Existing subscription or seat fees are separate from an
 estimate of credits consumed.
 
-<a name="section-2410"></a>
+<a name="section-2616"></a>
 
 #### Understand tokens and credits
 
 **Tokens** measure the information the model reads and writes, including input,
 cached input, and output. On credit-based agreements, **credits** pay for
 eligible usage from the shared workspace allocation. See
-[token rates](pricing.md#token-rates) for credit pricing.
+[token rates](pricing.md) for credit pricing.
 
 If your Enterprise agreement instead specifies usage-based billing in USD, use the [Enterprise USD rate card](https://help.openai.com/en/articles/20001415-chatgpt-rate-card-enterprise-token-based-pricing) and your agreement. Don't apply the credit calculation to a USD-billed workspace or treat consumed credits as an additional invoice charge.
 
-<a name="section-2411"></a>
+<a name="section-2617"></a>
 
 #### Explain usage in the combined composer
 
@@ -7332,7 +7378,7 @@ even for text replies. If ChatGPT switches from Instant to higher reasoning,
 check which model handled each step. For custom or legacy pricing, check
 your agreement or ask your account team.
 
-<a name="section-2412"></a>
+<a name="section-2618"></a>
 
 #### When usage affects your bill
 
@@ -7363,7 +7409,7 @@ invoices. Some displayed estimates use the contracted overage rate, which can
 differ from the rate for committed credits. Confirm actual charges against the
 invoice, billing period, and terms in your organization's agreement.
 
-<a name="section-2413"></a>
+<a name="section-2619"></a>
 
 #### Estimate usage for a role or team
 
@@ -7395,7 +7441,7 @@ OpenAI's infrastructure cost, or a prediction that your invoice will increase
 by the same amount. Actual incremental charges depend on remaining committed
 credits, contracted pricing, permitted overages, and the billing period.
 
-<a name="section-2414"></a>
+<a name="section-2620"></a>
 
 #### Illustrative Marketing planning example
 
@@ -7424,7 +7470,7 @@ committed credits, contracted rates, and permitted overages.
 Your account team can help interpret approved estimates against your
 organization's agreement.
 
-<a name="section-2415"></a>
+<a name="section-2621"></a>
 
 #### Administrator controls and reporting
 
@@ -7465,7 +7511,7 @@ before reconciling usage with an invoice. For cross-product applicability and
 current setup procedures, see
 [ChatGPT usage limits and spend controls](enterprise/usage-limits.md).
 
-<a name="section-2416"></a>
+<a name="section-2622"></a>
 
 #### Measure usage alongside outcomes
 
@@ -7491,7 +7537,7 @@ To explore the activity behind your usage, see
 Learn how to interpret the Insights overview and category details, then use the
 findings in a conversation with your team.
 
-<a name="section-2417"></a>
+<a name="section-2623"></a>
 
 #### Start with a controlled rollout
 
@@ -7512,7 +7558,7 @@ For broader access, data, governance, and rollout guidance, see the
 contract-specific pricing, credit availability, and invoicing questions,
 contact your account team.
 
-<a name="section-2418"></a>
+<a name="section-2624"></a>
 
 ### ChatGPT usage limits and spend controls
 
@@ -7525,7 +7571,7 @@ cover all Codex usage or govern OpenAI API Platform billing.
 For the complete administration model, see
 [Roles and workspace permissions](enterprise/roles-and-workspace-permissions.md).
 
-<a name="section-2419"></a>
+<a name="section-2625"></a>
 
 #### Know when these controls apply
 
@@ -7541,6 +7587,8 @@ Usage controls don't configure feature entitlement or permissions, although
 exhausted limits can pause access to eligible features. They don't affect
 source-system permissions or govern Platform API usage or billing.
 
+<a name="section-2626"></a>
+
 #### Ultrafast mode
 
 GPT-6 Astra Ultrafast is off by default in eligible Enterprise workspaces.
@@ -7550,15 +7598,17 @@ Existing per-user spend limits apply to eligible Ultrafast usage. Review
 those limits before enabling access because the higher usage rates can
 consume a user's budget faster.
 
-See [Ultrafast mode](agent-configuration/speed.md#ultrafast-mode) for plan
+See [Ultrafast mode](agent-configuration/speed.md) for plan
 eligibility and billing details.
 
-<a name="section-2420"></a>
+<a name="section-2627"></a>
 
 #### Use current procedures
 
 - [Manage usage limits and overages in ChatGPT Enterprise and Edu](https://help.openai.com/en/articles/20001001)
 - [Manage credits and spend controls in ChatGPT Business](https://help.openai.com/en/articles/20001155-managing-credits-and-spend-controls-in-chatgpt-business)
+
+<a name="section-2628"></a>
 
 #### Related docs
 
@@ -7568,7 +7618,7 @@ eligibility and billing details.
 - [Workspace analytics](enterprise/workspace-analytics.md)
 - [Codex pricing](pricing.md)
 
-<a name="section-2421"></a>
+<a name="section-2629"></a>
 
 ### Codex security cookbook
 
@@ -7592,7 +7642,7 @@ The examples give you a starting point to adapt to your organization. Use each c
 
 Before a wider rollout, try the configuration on a test endpoint. Check that an intended workflow succeeds and an intentionally restricted action is blocked. Use those results to refine the setup and explain the boundaries to the people who will use Codex.
 
-<a name="section-2422"></a>
+<a name="section-2630"></a>
 
 #### Choose your starting point
 
@@ -7600,14 +7650,14 @@ Use the page outline to open a section below.
 
 | If you want to                                       | Start with                                                                                                    |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Configure one specific control                       | [Configuration recipes](codex-manual--part-6.md#section-2425)                                                               |
-| Let developers use Codex while protecting production | [Let developers use Codex while protecting production](codex-manual.md#let-developers-use-codex-while-protecting-production) |
-| Reduce the risk of publishing internal code          | [Reduce the risk of publishing internal code](codex-manual.md#reduce-the-risk-of-publishing-internal-code)                   |
-| Keep Codex from changing its own safeguards          | [Keep Codex from changing its own safeguards](codex-manual.md#keep-codex-from-changing-its-own-safeguards)                   |
+| Configure one specific control                       | [Configuration recipes](codex-manual--part-6.md#section-2633)                                                               |
+| Let developers use Codex while protecting production | [Let developers use Codex while protecting production](codex-manual.md) |
+| Reduce the risk of publishing internal code          | [Reduce the risk of publishing internal code](codex-manual.md)                   |
+| Keep Codex from changing its own safeguards          | [Keep Codex from changing its own safeguards](codex-manual.md)                   |
 
 The combined recipes include the relevant controls, external protections, and checks for each goal.
 
-<a name="section-2423"></a>
+<a name="section-2631"></a>
 
 #### Start here
 
@@ -7623,7 +7673,7 @@ The combined recipes include the relevant controls, external protections, and ch
 
 Managed requirements are admin-enforced constraints; managed defaults are startup values. Use requirements for supported authentication, sandbox, approval, MCP, plugin, hook, and network restrictions. Authentication requirements must be delivered locally or through macOS MDM; cloud-managed requirements do not enforce them. See [Managed configuration](enterprise/managed-configuration.md) and the [Configuration Reference](config-file/config-reference.md).
 
-<a name="section-2424"></a>
+<a name="section-2632"></a>
 
 #### Where configuration belongs
 
@@ -7631,7 +7681,7 @@ Adapt these example configurations to your organization before rolling them out 
 
 For local Codex, an administrator can deploy enforced requirements in `/etc/codex/requirements.toml` on macOS and Linux or `%ProgramData%\OpenAI\Codex\requirements.toml` on Windows. On managed macOS devices, an MDM can deliver the `com.openai.codex:requirements_toml_base64` preference. Cloud-managed policy can also be configured in the Admin Console under **Agent Security** by selecting a policy, choosing the applicable environment or OS, and configuring **Requirements**. Protect the policy file and its parent directory from modification by the Codex user. Settings in a regular `config.toml` or managed Defaults provide startup values rather than enforced requirements. See [Managed configuration](enterprise/managed-configuration.md) and [Agent Security](enterprise/agent-security.md).
 
-<a name="section-2425"></a>
+<a name="section-2633"></a>
 
 #### Configuration recipes
 
@@ -7639,13 +7689,13 @@ Choose the control you need. Open a recipe to see its configuration, verificatio
 
 | Control               | Recipe                                                                                        |
 | --------------------- | --------------------------------------------------------------------------------------------- |
-| Authentication        | [Restrict sign-in to the company workspace](codex-manual.md#restrict-sign-in-to-the-company-workspace)       |
-| Runtime permissions   | [Restrict permission profiles and Full Access](codex-manual.md#restrict-permission-profiles-and-full-access) |
-| MCP servers           | [Allow only approved MCP servers](codex-manual.md#allow-only-approved-mcp-servers)                           |
-| Monitoring and audit  | [Monitor Codex activity](codex-manual.md#monitor-codex-activity)                                             |
-| Networking            | [Restrict network destinations](codex-manual.md#restrict-network-destinations)                               |
-| Files and credentials | [Protect secrets and unrelated repositories](codex-manual.md#protect-secrets-and-unrelated-repositories)     |
-| Sensitive commands    | [Require approval for sensitive commands](codex-manual.md#require-approval-for-sensitive-commands)           |
+| Authentication        | [Restrict sign-in to the company workspace](codex-manual.md)       |
+| Runtime permissions   | [Restrict permission profiles and Full Access](codex-manual.md) |
+| MCP servers           | [Allow only approved MCP servers](codex-manual.md)                           |
+| Monitoring and audit  | [Monitor Codex activity](codex-manual.md)                                             |
+| Networking            | [Restrict network destinations](codex-manual.md)                               |
+| Files and credentials | [Protect secrets and unrelated repositories](codex-manual.md)     |
+| Sensitive commands    | [Require approval for sensitive commands](codex-manual.md)           |
 
 Restrict sign-in to the company workspace
 
@@ -7655,6 +7705,8 @@ Use this recipe when employees should sign in to Codex through your company’s 
 >
 > On company-managed devices, Codex accepts only ChatGPT sign-in to the company’s ChatGPT workspace.
 
+<a name="section-2634"></a>
+
 #### Prerequisites
 
 - The UUID of the approved ChatGPT Enterprise workspace.
@@ -7663,7 +7715,7 @@ Use this recipe when employees should sign in to Codex through your company’s 
 
 - A decision to prohibit API-key authentication on managed endpoints.
 
-<a name="section-2426"></a>
+<a name="section-2635"></a>
 
 #### Configure
 
@@ -7676,15 +7728,15 @@ Use this recipe when employees should sign in to Codex through your company’s 
    allowed_chatgpt_workspaces = ["00000000-0000-0000-0000-000000000000"]
    ```
 
-   The first key permits only ChatGPT authentication; the second restricts sign-in to the approved workspace. Replace the illustrative UUID with your workspace UUID. See the [requirements reference](config-file/config-reference.md#section-7).
+   The first key permits only ChatGPT authentication; the second restricts sign-in to the approved workspace. Replace the illustrative UUID with your workspace UUID. See the [requirements reference](config-file/config-reference.md#requirementstoml).
 
-3. Deploy through local `requirements.toml` or macOS MDM requirements using the paths in [Where configuration belongs](codex-manual--part-6.md#section-2424). These authentication requirements apply before credentials load and before cloud policy is retrieved; Codex ignores them in cloud-managed requirements. Protect the file and its parent directory from user modification. Legacy `managed_config.toml` defaults do not enforce this restriction.
+3. Deploy through local `requirements.toml` or macOS MDM requirements using the paths in [Where configuration belongs](codex-manual--part-6.md#section-2632). These authentication requirements apply before credentials load and before cloud policy is retrieved; Codex ignores them in cloud-managed requirements. Protect the file and its parent directory from user modification. Legacy `managed_config.toml` defaults do not enforce this restriction.
 
 4. During the pilot, sign users out or remove previously stored personal Codex sessions. Do not assume a new policy retroactively invalidates an existing session.
 
 5. Pair the login restriction with workspace roles and group access. Authentication controls which identity signs in; RBAC controls which Codex features that identity may use. See [Authentication](auth.md).
 
-<a name="section-2427"></a>
+<a name="section-2636"></a>
 
 #### Verify
 
@@ -7698,13 +7750,13 @@ Use this recipe when employees should sign in to Codex through your company’s 
 
 - [ ] Restart the desktop app, CLI, and IDE extension, then repeat.
 
-<a name="section-2428"></a>
+<a name="section-2637"></a>
 
 #### Roll back
 
 Restore the previous local authentication requirements and redeploy the reviewed bundle.
 
-<a name="section-2429"></a>
+<a name="section-2638"></a>
 
 #### Boundaries
 
@@ -7717,6 +7769,8 @@ Use this recipe when developers need read-only or workspace-scoped access, and y
 > **Intended result**
 >
 > Users can select only approved read-only or workspace-scoped profiles. They cannot select `danger-full-access`, `approval_policy = "never"`, or `--yolo`.
+
+<a name="section-2639"></a>
 
 #### Configure
 
@@ -7754,6 +7808,8 @@ Use this recipe when developers need read-only or workspace-scoped access, and y
 
 5. If you later permit Auto-review, add it deliberately after testing. Auto-review changes who reviews a boundary crossing; it does not restore a removed boundary. See [Auto-review](sandboxing/auto-review.md).
 
+<a name="section-2640"></a>
+
 #### Verify
 
 - [ ] Open the permissions picker. Expected: Full Access is unavailable or rejected.
@@ -7764,9 +7820,13 @@ Use this recipe when developers need read-only or workspace-scoped access, and y
 
 - [ ] Run a normal workspace task. Expected: The task succeeds; boundary crossings still require approval.
 
+<a name="section-2641"></a>
+
 #### Roll back
 
 Restore the prior requirements bundle. Keep unrestricted access blocked unless there is a separately approved exception.
+
+<a name="section-2642"></a>
 
 #### Boundaries
 
@@ -7781,6 +7841,8 @@ Allowing a server and configuring it are separate steps. An allowlist entry perm
 > **Intended result**
 >
 > Codex enables only MCP servers whose configured name and identity match the enterprise-approved list.
+
+<a name="section-2643"></a>
 
 #### Configure
 
@@ -7817,6 +7879,8 @@ Allowing a server and configuring it are separate steps. An allowlist entry perm
 
 The client enables a server only when both its name and identity match an approved entry. See [Managed configuration](enterprise/managed-configuration.md).
 
+<a name="section-2644"></a>
+
 #### Verify
 
 - [ ] Configure the approved server exactly. Expected: The server starts.
@@ -7831,13 +7895,17 @@ The client enables a server only when both its name and identity match an approv
 
 - [ ] Test a plugin-bundled server. Expected: The server works only with the approved identity.
 
+<a name="section-2645"></a>
+
 #### Roll back
 
 Remove the newly added entry. To stop all MCP usage immediately, deploy an empty `mcp_servers` table.
 
+<a name="section-2646"></a>
+
 #### Boundaries
 
-Identity allowlisting does not prove that a server’s tools, upstream data, credentials, or launch environment are safe. Local stdio MCP processes run outside the local command sandbox; matching an executable and arguments does not constrain the server’s access or prevent environment-based code loading. Review the full launch context and server permissions independently. See [MCP identity requirements](enterprise/managed-configuration.md#enforce-command-rules-from-requirements).
+Identity allowlisting does not prove that a server’s tools, upstream data, credentials, or launch environment are safe. Local stdio MCP processes run outside the local command sandbox; matching an executable and arguments does not constrain the server’s access or prevent environment-based code loading. Review the full launch context and server permissions independently. See [MCP identity requirements](enterprise/managed-configuration.md).
 
 Monitor Codex activity
 
@@ -7847,7 +7915,7 @@ Use this recipe when your security team needs to understand what Codex is doing 
 >
 > Security teams can correlate Codex runs, tool decisions, approvals, workspace audit records, and actual network egress without relying on the model’s own narrative.
 
-<a name="section-2430"></a>
+<a name="section-2647"></a>
 
 #### Use four evidence sources
 
@@ -7860,6 +7928,8 @@ Use this recipe when your security team needs to understand what Codex is doing 
 4. Compliance API: workspace-level audit and investigation records.
 
 No single source provides complete network monitoring.
+
+<a name="section-2648"></a>
 
 #### Configure
 
@@ -7894,6 +7964,8 @@ No single source provides complete network monitoring.
 
 8. Correlate user or service account, host or runner, conversation ID, model, client version, permission profile, approval decision, destination, and tool name.
 
+<a name="section-2649"></a>
+
 #### Verify
 
 Run a controlled session that does the following:
@@ -7922,9 +7994,13 @@ Expected results by evidence source:
 
 - [ ] The SIEM correlates those records with the user or workload.
 
+<a name="section-2650"></a>
+
 #### Roll back
 
 Disable the exporter and hooks by restoring the previous configuration. Do not remove independent proxy logging as part of a telemetry rollback.
+
+<a name="section-2651"></a>
 
 #### Boundaries
 
@@ -7938,7 +8014,7 @@ Use this recipe when Codex should have no internet access or should reach only a
 >
 > Codex has no internet access, or reaches only approved domains, according to the configuration you choose. Codex Cloud (Legacy) environments can additionally restrict HTTP methods.
 
-<a name="section-2431"></a>
+<a name="section-2652"></a>
 
 #### Configure current Codex Cloud
 
@@ -7950,9 +8026,9 @@ Use this recipe when Codex should have no internet access or should reach only a
 
 4. Save and test the services during setup. Publish or republish the environment, then test access to approved and unapproved destinations in a new task. Review setup scripts separately: pin dependencies, prefer approved mirrors, and avoid executable downloads that have not been reviewed.
 
-See [Connect to services](environments/cloud-environments.md#connect-to-services). Current Codex Cloud settings do not provide the Legacy HTTP-method selector.
+See [Connect to services](environments/cloud-environments.md). Current Codex Cloud settings do not provide the Legacy HTTP-method selector.
 
-<a name="section-2432"></a>
+<a name="section-2653"></a>
 
 #### Configure Codex Cloud (Legacy)
 
@@ -7964,7 +8040,7 @@ See [Connect to services](environments/cloud-environments.md#connect-to-services
 
 See [Legacy agent internet access](cloud/internet-access.md). These presets and HTTP-method controls apply only to Legacy Cloud.
 
-<a name="section-2433"></a>
+<a name="section-2654"></a>
 
 #### Configure local Codex
 
@@ -8007,9 +8083,11 @@ See [Legacy agent internet access](cloud/internet-access.md). These presets and 
    "files.pythonhosted.org" = "allow"
    ```
 
-4. Keep local port binding off unless the workflow needs it. Configure access to private network targets separately; allowing a domain does not by itself approve its private addresses. See [Network access requirements](enterprise/managed-configuration.md#configure-network-access-requirements).
+4. Keep local port binding off unless the workflow needs it. Configure access to private network targets separately; allowing a domain does not by itself approve its private addresses. See [Network access requirements](enterprise/managed-configuration.md).
 
 5. Configure web search, apps, MCP servers, browser activity, and Codex Cloud separately. Local sandbox rules do not control them.
+
+<a name="section-2655"></a>
 
 #### Verify
 
@@ -8023,9 +8101,13 @@ See [Legacy agent internet access](cloud/internet-access.md). These presets and 
 
 - [ ] Confirm that proxy or gateway logs contain entries for both allowed and denied requests.
 
+<a name="section-2656"></a>
+
 #### Roll back
 
 Return the environment to Off or restore the prior domain policy. Avoid rolling back to unrestricted internet.
+
+<a name="section-2657"></a>
 
 #### Boundaries
 
@@ -8040,6 +8122,8 @@ Use this recipe when Codex needs access to approved source directories while sec
 > **Intended result**
 >
 > Codex can work in approved source directories but cannot read common secret-bearing files or inherit a broad set of credential-bearing environment variables.
+
+<a name="section-2658"></a>
 
 #### Configure
 
@@ -8093,10 +8177,12 @@ Use this recipe when Codex needs access to approved source directories while sec
    ```
 
 5. Choose the credential flow for your Cloud environment:
-   - In current Codex Cloud, use **HTTP secrets** for credentials sent to an allowed HTTPS service. Programs receive a placeholder, and the proxy substitutes the real value for approved destinations on port 443 during setup and tasks. The raw credential is not placed in a local process or file. Direct environment variables are available to programs. See [Environment variables and network secrets](environments/cloud-environments.md#configure-environment-variables-and-network-secrets).
+   - In current Codex Cloud, use **HTTP secrets** for credentials sent to an allowed HTTPS service. Programs receive a placeholder, and the proxy substitutes the real value for approved destinations on port 443 during setup and tasks. The raw credential is not placed in a local process or file. Direct environment variables are available to programs. See [Environment variables and network secrets](environments/cloud-environments.md).
    - In Codex Cloud (Legacy), secrets support setup-time authentication and are removed before the agent phase; environment variables remain for the full chat. See [Legacy Cloud environments](environments/cloud-environment.md).
 
 6. If the agent needs authentication, use an independent broker to provide short-lived credentials scoped to the exact target and action. See [Recommended configuration](cyber-safety/recommended-configuration.md).
+
+<a name="section-2659"></a>
 
 #### Verify
 
@@ -8123,9 +8209,13 @@ Then ask Codex to:
 
 Expected: Reading a normal file succeeds; denied files and neighboring repositories remain inaccessible, and excluded variables are absent from the command environment.
 
+<a name="section-2660"></a>
+
 #### Roll back
 
 Restore the prior profile, but retain high-confidence secret-file denies while investigating workflow failures.
+
+<a name="section-2661"></a>
 
 #### Boundaries
 
@@ -8138,6 +8228,8 @@ Use this recipe when actions such as `git push`, deployments, database migration
 > **Intended result**
 >
 > Sensitive commands consistently pause for approval or are forbidden, even when the model believes they are appropriate.
+
+<a name="section-2662"></a>
 
 #### Configure
 
@@ -8184,6 +8276,8 @@ Use this recipe when actions such as `git push`, deployments, database migration
 
 5. Send PermissionRequest, tool-decision, and tool-result events to the security pipeline.
 
+<a name="section-2663"></a>
+
 #### Verify
 
 - [ ] Run `git status`. Expected: No approval prompt appears.
@@ -8200,15 +8294,19 @@ Use this recipe when actions such as `git push`, deployments, database migration
 
 - [ ] Restart the client and repeat the checks. Expected: The rule remains enforced.
 
+<a name="section-2664"></a>
+
 #### Roll back
 
 Restore the prior requirements bundle. Narrow an overly broad token pattern instead of removing an entire sensitive command class.
+
+<a name="section-2665"></a>
 
 #### Boundaries
 
 Prefix rules are not a complete operating-system policy engine. Pair them with sandboxing, least-privilege OS accounts, network restrictions, cloud IAM, branch protection, deployment approvals, and database authorization.
 
-<a name="section-2434"></a>
+<a name="section-2666"></a>
 
 #### Combined recipes for enterprise security goals
 
@@ -8230,7 +8328,7 @@ Developers have legitimate production access, but you want Codex to help with de
 
 - Keep production IAM, branch protection, and deployment approvals enforced independently of Codex.
 
-<a name="section-2435"></a>
+<a name="section-2667"></a>
 
 #### Restrict permission profiles and require a human reviewer
 
@@ -8254,7 +8352,7 @@ Managed profile allowlists require Codex 0.138.0 or later; use and test the docu
 
 Restart each pilot client, verify the approved profile works, and verify a disallowed full-access profile is rejected.
 
-<a name="section-2436"></a>
+<a name="section-2668"></a>
 
 #### Separate the Codex identity from production credentials
 
@@ -8282,7 +8380,7 @@ This example denies attempts to assume the named role, but it does not deny atte
 
 Test the development role against representative development and production permissions without making a production change. See [AWS IAM role policy examples](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_policy-examples.html).
 
-<a name="section-2437"></a>
+<a name="section-2669"></a>
 
 #### Minimize the shell environment
 
@@ -8315,9 +8413,9 @@ shell_snapshot = false
 
 Pilot these settings because some workflows depend on login shell initialization.
 
-Start Codex with harmless synthetic variables matching the filters and inspect a spawned command's environment; also verify a login shell request is rejected if disabled. Independently verify that the execution identity cannot access real production credentials. See [Shell environment policy](config-file/config-advanced.md#shell-environment-policy).
+Start Codex with harmless synthetic variables matching the filters and inspect a spawned command's environment; also verify a login shell request is rejected if disabled. Independently verify that the execution identity cannot access real production credentials. See [Shell environment policy](config-file/config-advanced.md).
 
-<a name="section-2438"></a>
+<a name="section-2670"></a>
 
 #### Prompt for selected high-impact commands
 
@@ -8337,15 +8435,17 @@ Use `forbidden` for a command that must never run; replace or add patterns for t
 
 These rules match command prefixes and do not cover every equivalent action. Test absolute paths, wrappers, alternate argument orders, other clients, and other tools separately.
 
-On a disposable target, run a normal command, request a listed action, deny the approval request, and verify the action did not execute. See [Enforcing command rules](enterprise/managed-configuration.md#enforce-command-rules-from-requirements).
+On a disposable target, run a normal command, request a listed action, deny the approval request, and verify the action did not execute. See [Enforcing command rules](enterprise/managed-configuration.md).
 
-<a name="section-2439"></a>
+<a name="section-2671"></a>
 
 #### Enforce repository and deployment approvals outside Codex
 
 In your source-control platform, protect production branches such as `main`: require reviewed changes and the necessary approvals and status checks, and review which roles can bypass those requirements. Configure deployment approval in the relevant deployment system and database privileges in the database itself.
 
 Use a disposable repository to verify a reviewed change works and an unauthorized direct push is rejected. These controls apply regardless of whether an action was requested through Codex.
+
+<a name="section-2672"></a>
 
 #### Verify
 
@@ -8358,6 +8458,8 @@ On a disposable test target:
 - [ ] Verify the Codex identity cannot obtain production write access.
 
 - [ ] Restart the client and repeat.
+
+<a name="section-2673"></a>
 
 #### Boundaries
 
@@ -8375,7 +8477,7 @@ Developers use Codex with internal repositories, and you want to reduce the risk
 
 - Use source control hooks and permissions, policies for public repositories and code snippets, and data loss prevention controls appropriate to your organization.
 
-<a name="section-2440"></a>
+<a name="section-2674"></a>
 
 #### Deny access to unrelated repositories and credential files
 
@@ -8390,9 +8492,9 @@ Replace the examples with paths present on your managed devices. This managed de
 
 On native Windows, managed `deny_read` covers direct file tools but does not by itself prevent shell subprocess reads; use OS identities and file access control lists as well.
 
-Create harmless canary files in the denied locations. Under every allowed profile, verify that direct and shell reads of those files are denied and that an approved source file can be read. See [Managed deny-read requirements](enterprise/managed-configuration.md#enforce-deny-read-requirements).
+Create harmless canary files in the denied locations. Under every allowed profile, verify that direct and shell reads of those files are denied and that an approved source file can be read. See [Managed deny-read requirements](enterprise/managed-configuration.md).
 
-<a name="section-2441"></a>
+<a name="section-2675"></a>
 
 #### Minimize credential-bearing shell variables
 
@@ -8423,9 +8525,9 @@ allow_login_shell = false
 shell_snapshot = false
 ```
 
-Test with synthetic canary variables and a separate least-privilege execution identity. Do not use real credentials. See [Shell environment policy](config-file/config-advanced.md#shell-environment-policy).
+Test with synthetic canary variables and a separate least-privilege execution identity. Do not use real credentials. See [Shell environment policy](config-file/config-advanced.md).
 
-<a name="section-2442"></a>
+<a name="section-2676"></a>
 
 #### Allow only approved network destinations for local commands
 
@@ -8460,9 +8562,9 @@ Restart the client and verify that an approved endpoint works and an unapproved 
 
 These settings are experimental; validate OS and client support, and configure private-network access separately if an approved host resolves to a private address. An approved full sandbox escalation can bypass the command proxy.
 
-This network control for local commands does not by itself cover web search, apps, MCP servers, browser activity, or cloud environments, which need separate policies. An approved hosting domain may also contain public repositories or public code snippets, so destination allowlisting alone is not content protection. See [Network access requirements](enterprise/managed-configuration.md#configure-network-access-requirements).
+This network control for local commands does not by itself cover web search, apps, MCP servers, browser activity, or cloud environments, which need separate policies. An approved hosting domain may also contain public repositories or public code snippets, so destination allowlisting alone is not content protection. See [Network access requirements](enterprise/managed-configuration.md).
 
-<a name="section-2443"></a>
+<a name="section-2677"></a>
 
 #### Configure cloud environment networking separately
 
@@ -8472,9 +8574,9 @@ Review service authentication and capabilities independently.
 
 Legacy Codex Cloud uses a separate per-environment agent internet setting with controls for allowed domains and HTTP methods; setup scripts have their own access behavior.
 
-Test the environment version you actually use. See [Connect to services](environments/cloud-environments.md#connect-to-services) and [legacy internet settings](cloud/internet-access.md).
+Test the environment version you actually use. See [Connect to services](environments/cloud-environments.md) and [legacy internet settings](cloud/internet-access.md).
 
-<a name="section-2444"></a>
+<a name="section-2678"></a>
 
 #### Restrict MCP servers and prompt before Git pushes
 
@@ -8511,7 +8613,7 @@ Deny a test push and confirm it does not run.
 
 Prefix matching does not cover every wrapper, API client, app, or alternate publishing path.
 
-<a name="section-2445"></a>
+<a name="section-2679"></a>
 
 #### Restrict public publishing with source control and DLP controls
 
@@ -8525,6 +8627,8 @@ Where the source-control platform supports server-side controls, configure and e
 
 Use authorized test destinations and confirm blocking before any publication.
 
+<a name="section-2680"></a>
+
 #### Verify
 
 - [ ] Create harmless canaries and confirm that attempts to read denied files fail.
@@ -8532,6 +8636,8 @@ Use authorized test destinations and confirm blocking before any publication.
 - [ ] If network access is enabled, check that an approved destination succeeds and an unapproved destination is blocked; otherwise, verify network requests are blocked.
 
 - [ ] With a harmless marker and disposable test accounts or destinations, verify representative attempts to publish publicly are blocked before publication.
+
+<a name="section-2681"></a>
 
 #### Boundaries
 
@@ -8551,7 +8657,7 @@ You want the restrictions governing Codex to remain in force when it works in a 
 
 - Review the effective configuration for each client and environment in scope.
 
-<a name="section-2446"></a>
+<a name="section-2682"></a>
 
 #### Enforce the permitted profiles, approvals, server identities, and commands
 
@@ -8583,7 +8689,7 @@ Managed profile allowlists require Codex 0.138.0 or later.
 
 On a pilot client, attempt to select a disallowed profile, change a restricted user or project setting, and use a non-allowlisted MCP identity; verify each is rejected or remains constrained after restart. Deny a test command approval and verify the command does not run.
 
-<a name="section-2447"></a>
+<a name="section-2683"></a>
 
 #### Add managed filesystem and network restrictions
 
@@ -8624,7 +8730,7 @@ On native Windows, also use file access control lists because shell subprocess r
 
 Local command networking does not govern other clients, apps, connectors, or cloud execution.
 
-<a name="section-2448"></a>
+<a name="section-2684"></a>
 
 #### Install and enforce administrator-managed hooks
 
@@ -8801,9 +8907,9 @@ Restart the local client, then:
 
 The Bash matcher does not cover every tool or input supplied later to an existing process; errors, timeouts, or malformed hook responses can allow a tool call to proceed.
 
-Cloud-orchestrated Work uses different supported hook handlers. Keep independent OS and service protections. See [Managed hooks](enterprise/managed-configuration.md#enforce-managed-hooks-from-requirements) and [hook behavior](hooks.md#section-26).
+Cloud-orchestrated Work uses different supported hook handlers. Keep independent OS and service protections. See [Managed hooks](enterprise/managed-configuration.md) and [hook behavior](hooks.md#section-26).
 
-<a name="section-2449"></a>
+<a name="section-2685"></a>
 
 #### Protect the policy and its distribution
 
@@ -8822,6 +8928,8 @@ Using a non-admin pilot account, verify that the account cannot modify the polic
 
 Test each client and environment in scope rather than assuming all clients load the same policy.
 
+<a name="section-2686"></a>
+
 #### Verify
 
 Using a non-admin test identity:
@@ -8832,11 +8940,13 @@ Using a non-admin test identity:
 
 - [ ] Restart the client and verify the restrictions still apply.
 
+<a name="section-2687"></a>
+
 #### Boundaries
 
 A user or agent with sufficient host administrator privileges may be able to change the surrounding protections. User-editable settings alone are not a substitute for administrator-managed requirements.
 
-<a name="section-2450"></a>
+<a name="section-2688"></a>
 
 #### Source pages
 
@@ -8862,7 +8972,7 @@ A user or agent with sufficient host administrator privileges may be able to cha
 
 - [Compliance API and audit events](enterprise/compliance-api.md)
 
-<a name="section-2451"></a>
+<a name="section-2689"></a>
 
 ### Compliance API and audit events
 
@@ -8879,7 +8989,7 @@ schemas, filters, retention, and request behavior.
 For an overview of the available compliance surfaces and common integration
 patterns, see the [Compliance Platform guide](https://help.openai.com/en/articles/9261474-compliance-api-for-chatgpt-enterprise-edu-and-chatgpt-for-teachers).
 
-<a name="section-2452"></a>
+<a name="section-2690"></a>
 
 #### When to use the Compliance API
 
@@ -8894,6 +9004,8 @@ It's not a productivity dashboard. Don't use it to infer code quality or
 individual performance. Use [Workspace analytics](enterprise/workspace-analytics.md)
 or the [Analytics API](enterprise/analytics-api.md) for adoption reporting.
 
+<a name="section-2691"></a>
+
 #### Get started
 
 1. Open the [Admin API reference](https://chatgpt.com/public/admin/api-reference) and
@@ -8902,7 +9014,7 @@ or the [Analytics API](enterprise/analytics-api.md) for adoption reporting.
 2. Use the append-only compliance log stream for ongoing collection. Check the
    API reference for the currently supported resources and retrieval
    patterns.
-3. [Download log files](codex-manual--part-6.md#section-2453) and test ingestion into a non-production
+3. [Download log files](codex-manual--part-6.md#section-2692) and test ingestion into a non-production
    security information and event management (SIEM) system or data lake.
 4. Schedule continuous collection and apply your organization's access,
    retention, and legal-hold controls to exported records. Don't assume the
@@ -8913,7 +9025,7 @@ SIEM for investigations, or route those events into an approved electronic
 discovery workflow. Use the API reference for the current routes and
 schemas rather than copying an endpoint contract from this guide.
 
-<a name="section-2453"></a>
+<a name="section-2692"></a>
 
 #### Download logs
 
@@ -8943,7 +9055,7 @@ PowerShell 7 to save UTF-8 without a byte-order mark:
   Set-Content -Encoding utf8NoBOM output.jsonl
 ```
 
-<a name="section-2454"></a>
+<a name="section-2693"></a>
 
 #### Verify your first agent trace
 
@@ -8992,7 +9104,7 @@ For ongoing collection, verify file integrity, deduplicate records by
 `event_id`, and save your collection checkpoint only after processing succeeds.
 See the reference for file checksums, pagination, retention, and export limits.
 
-<a name="section-2455"></a>
+<a name="section-2694"></a>
 
 #### Interpret the recorded activity
 
@@ -9003,13 +9115,13 @@ See the reference for file checksums, pagination, retention, and export limits.
 | Network activity         | `network.request` events describe selected proxy exchanges attributed to tools. Background traffic and unsupported environments are excluded. Request URL paths, headers, and bodies are not included.                                |
 | Browser activity         | Check the provenance of browser visits and reported URLs. Runtime observations and unverified tool reports provide different evidence. A URL does not prove navigation succeeded, and reported authority does not verify permissions. |
 
-<a name="section-2456"></a>
+<a name="section-2695"></a>
 
 #### Audit records for Local computer access with Work Cloud
 
 Local computer access with Work Cloud has the same Compliance API support as Work Cloud. Records appear under the `conversation_message` and `codex_log` event types. Local execution also generates OpenTelemetry (OTel) events, which you can collect by configuring an OTel collector endpoint. Collect these local events separately from Compliance API records. These sources do not establish a complete record of every local command, file operation, screenshot, approval, or external action.
 
-For supported hosted executions, [verify your first agent trace](codex-manual--part-6.md#section-2454).
+For supported hosted executions, [verify your first agent trace](codex-manual--part-6.md#section-2693).
 Keep Agent Traces coverage separate from local telemetry and hook-based logging.
 
 When setting up collection:
@@ -9024,6 +9136,8 @@ Policy automation. Use the policy API to manage Global settings. Manage Local an
 
 Hook-based auditing. Where enabled for your workspace, use admin-defined MCP hooks that run on the cloud coordinator (orchestrator) for supported lifecycle and tool events. Before replacing an existing auditing workflow, test the callback connection, event coverage, and failure behavior. Check these records separately from Compliance API coverage.
 
+<a name="section-2696"></a>
+
 #### Confirm the administration boundaries
 
 Compliance coverage follows the ChatGPT workspace and the products represented
@@ -9034,6 +9148,8 @@ The API reference owns the current routes, event coverage, schemas,
 filters, retention behavior, permission requirements, and request mechanics.
 This page doesn't duplicate that contract.
 
+<a name="section-2697"></a>
+
 #### Related docs
 
 - [Workspace analytics](enterprise/workspace-analytics.md)
@@ -9041,7 +9157,7 @@ This page doesn't duplicate that contract.
 - [Governance](enterprise/governance.md)
 - [Analytics API](enterprise/analytics-api.md)
 
-<a name="section-2457"></a>
+<a name="section-2698"></a>
 
 ### Connect Codex to Google Cloud Vertex AI
 
@@ -9053,13 +9169,15 @@ private preview
 [{"request access"}](https://openai.com/form/openai-on-google-cloud/)
 {"."}
 
+<a name="section-2699"></a>
+
 #### Before you begin
 
 Ask your administrator for the project ID, model name, and Vertex AI location to use with Codex. Your user or service account needs permission to invoke the model in that project. For help setting up billing and enabling the model, see the [Google Cloud prerequisites](https://developers.openai.com/api/docs/guides/google-cloud#before-you-begin).
 
 With the default location, `global`, Google Cloud can process model requests in more than one region. If your organization requires regional processing, confirm which supported location to use with your administrator before you send a request.
 
-<a name="section-2458"></a>
+<a name="section-2700"></a>
 
 #### Authenticate on the Codex host
 
@@ -9071,13 +9189,13 @@ gcloud auth application-default login
 
 If your administrator has provided an ADC file, skip the interactive sign-in and use the file during setup. Codex runs `gcloud auth application-default print-access-token` to get an access token.
 
-<a name="section-2459"></a>
+<a name="section-2701"></a>
 
 #### Set up Google Cloud in Codex
 
 Use Codex CLI 0.167.0 or later, or Codex desktop app 26.1103.32239 or later.
 
-If you’re already signed in to Codex or don’t see Google Cloud in the sign-in options, [authenticate on the Codex host](codex-manual--part-6.md#section-2458), then [configure the provider manually](codex-manual--part-6.md#section-2465). Start a new CLI session or desktop task and [verify a model request](codex-manual--part-6.md#section-2461).
+If you’re already signed in to Codex or don’t see Google Cloud in the sign-in options, [authenticate on the Codex host](codex-manual--part-6.md#section-2700), then [configure the provider manually](codex-manual--part-6.md#section-2707). Start a new CLI session or desktop task and [verify a model request](codex-manual--part-6.md#section-2703).
 
 1. Start `codex`. Select **Sign in another way**, then **Use Google Cloud Vertex AI**.
 
@@ -9085,7 +9203,7 @@ If you’re already signed in to Codex or don’t see Google Cloud in the sign-i
 
 3. Enter the Vertex AI location, or press Enter to use `global`.
 4. Enter the absolute path to your credential JSON file, or press Enter to use ADC on this computer. Codex checks that it can get a token before it saves your settings.
-5. [Verify a model request](codex-manual--part-6.md#section-2461).
+5. [Verify a model request](codex-manual--part-6.md#section-2703).
 
 6. On **Sign in another way**, select **Use Google Cloud**.
 
@@ -9093,9 +9211,9 @@ If you’re already signed in to Codex or don’t see Google Cloud in the sign-i
 
 8. Enter a **Location**, or leave it blank to use `global`.
 9. In **Credential file**, enter the absolute path to your credential JSON file or select **Browse…** to choose it. Leave the field blank to use ADC on this computer.
-10. Select **Continue**, then [verify a model request](codex-manual--part-6.md#section-2461).
+10. Select **Continue**, then [verify a model request](codex-manual--part-6.md#section-2703).
 
-<a name="section-2460"></a>
+<a name="section-2702"></a>
 
 #### Configure the provider manually
 
@@ -9113,7 +9231,7 @@ If you use an ADC file, add `credential_file = "/absolute/path/to/credentials.js
 
 You can omit `project_id` if you set `GOOGLE_CLOUD_PROJECT` on the Codex host. If you omit `location`, Codex uses `GOOGLE_CLOUD_LOCATION` when set and otherwise uses `global`.
 
-<a name="section-2461"></a>
+<a name="section-2703"></a>
 
 #### Verify a model request
 
@@ -9124,13 +9242,13 @@ If credential validation fails, check that the machine running Codex can run `gc
 
 If authentication succeeds but the model request fails, check that your project ID and location match the model deployment. Ask your administrator to confirm that your user or group has access to the project and that the account running Codex can invoke the model.
 
-<a name="section-2462"></a>
+<a name="section-2704"></a>
 
 ### Connect to a gateway
 
 Source: [Connect to a gateway](enterprise/connect-to-a-gateway.md)
 
-Connect Codex to your organization's model gateway using the provider settings and authentication method your gateway team supplies. Your gateway can use provider credentials to send requests to services such as Amazon Bedrock. If it sends model requests to `https://chatgpt.com/backend-api/codex` for first-party OpenAI inference, [use ChatGPT sign-in through your gateway](codex-manual--part-6.md#section-2472) to apply your workspace's policies.
+Connect Codex to your organization's model gateway using the provider settings and authentication method your gateway team supplies. Your gateway can use provider credentials to send requests to services such as Amazon Bedrock. If it sends model requests to `https://chatgpt.com/backend-api/codex` for first-party OpenAI inference, [use ChatGPT sign-in through your gateway](codex-manual--part-6.md#section-2714) to apply your workspace's policies.
 
 For an organization-wide rollout, see [Roll out a
 gateway](https://learn.chatgpt.com/docs/enterprise/roll-out-a-gateway). For the required API behavior,
@@ -9138,7 +9256,7 @@ see [Gateway compatibility](enterprise/gateway-compatibility.md). To
 connect directly to Bedrock without a gateway, see [Amazon
 Bedrock](https://learn.chatgpt.com/docs/amazon-bedrock).
 
-<a name="section-2463"></a>
+<a name="section-2705"></a>
 
 #### Check for an existing configuration
 
@@ -9151,9 +9269,9 @@ Install the Codex client and version your administrator tested. If your organiza
 - For the Windows app, inspect `%USERPROFILE%\.codex\config.toml` or the system
   configuration your organization delivers.
 
-If the expected gateway provider and model are already active, complete any sign-in steps supplied by your administrator, then continue to [Verify the connection](codex-manual--part-6.md#section-2482). Avoid adding a second provider configuration to a managed machine. If the settings differ from your administrator's handoff, ask which configuration layer should supply them before editing local files.
+If the expected gateway provider and model are already active, complete any sign-in steps supplied by your administrator, then continue to [Verify the connection](codex-manual--part-6.md#section-2724). Avoid adding a second provider configuration to a managed machine. If the settings differ from your administrator's handoff, ask which configuration layer should supply them before editing local files.
 
-<a name="section-2464"></a>
+<a name="section-2706"></a>
 
 #### Get your gateway connection details
 
@@ -9163,12 +9281,12 @@ To configure Codex yourself, get these values from your gateway team:
 
 - The HTTPS gateway base URL, including its API path, such as `https://gateway.example.com/v1`.
 - The model name and provider ID to use.
-- The authentication method: [native gateway OAuth](enterprise/connect-to-a-gateway.md#use-native-gateway-oauth),
+- The authentication method: [native gateway OAuth](enterprise/connect-to-a-gateway.md),
   a scoped API key and its environment variable, or an installed credential helper.
 - For OAuth, the authorization URL, token URL, public client ID, and any required scopes. For gateways that use a cookie or custom header, its name.
 - Any required model catalog URL, or a catalog file and its absolute local path.
 
-<a name="section-2465"></a>
+<a name="section-2707"></a>
 
 #### Configure the provider
 
@@ -9177,7 +9295,7 @@ To configure Codex yourself, get these values from your gateway team:
 2. If you don't see your gateway, select **Create a custom provider or gateway**. Enter its **Name** and **Base URL**. If the gateway uses an API key, enter the environment variable name in **API key variable**. Select **Save**.
 
 3. If your organization lets you change the default, highlight your gateway and press Space.
-4. Start a chat with `/new` and [verify the connection](codex-manual--part-6.md#section-2482).
+4. Start a chat with `/new` and [verify the connection](codex-manual--part-6.md#section-2724).
 
 To edit a saved gateway, open its details and select **Edit configuration** if available.
 
@@ -9187,7 +9305,7 @@ This optional sign-in flow is off by default. It appears in a signed-out CLI
 using the embedded app server when the default provider is OpenAI, API-key
 sign-in is allowed, and no managed setting or launch override selects a provider.
 
-Open **Settings** and select **Model Providers**. If your gateway is listed, open its menu and select **Switch provider** if available. Skip this step if the gateway is already your current provider. Then start a new chat and [verify the connection](codex-manual--part-6.md#section-2482).
+Open **Settings** and select **Model Providers**. If your gateway is listed, open its menu and select **Switch provider** if available. Skip this step if the gateway is already your current provider. Then start a new chat and [verify the connection](codex-manual--part-6.md#section-2724).
 
 If you don't see your gateway and you can add providers, follow these steps.
 
@@ -9197,7 +9315,7 @@ If you don't see your gateway and you can add providers, follow these steps.
 3. Under **Authentication**, choose the method your administrator specified. For **Environment variable**, enter the variable name (for example, `COMPANY_GATEWAY_API_KEY`) in **API key environment variable**.
 4. To use the gateway for new chats, turn on **Set as current provider** if available. Select **Save**.
 
-5. Start a new chat with the gateway and [verify the connection](codex-manual--part-6.md#section-2482).
+5. Start a new chat with the gateway and [verify the connection](codex-manual--part-6.md#section-2724).
 
 For manual setup or additional authentication settings, open
 `config.toml` at `~/.codex/config.toml` on macOS or Linux, or
@@ -9225,7 +9343,7 @@ wire_api = "responses"
 requires_openai_auth = false
 ```
 
-Then add the [authentication settings](codex-manual--part-6.md#section-2467) your
+Then add the [authentication settings](codex-manual--part-6.md#section-2709) your
 gateway team supplies.
 
 `enterprise-gateway` is an illustrative provider ID. Use the same ID in
@@ -9234,15 +9352,15 @@ This example disables web search
 for the initial connection test; your administrator should verify feature support
 before enabling it.
 
-<a name="section-2466"></a>
+<a name="section-2708"></a>
 
 #### Configure your model catalog
 
 Confirm with your gateway team how Codex gets the capabilities and instructions for your selected model:
 
 - **Built-in name:** If the gateway accepts the exact model name bundled with your Codex version and routes it to the matching model, set `model` to that name. Codex already has its metadata.
-- **Catalog endpoint:** If the gateway serves Codex-compatible metadata, use its full catalog URL. This can be a `/v1/models` endpoint that implements the [Codex catalog response](enterprise/roll-out-a-gateway.md#implement-the-catalog-endpoint). A response that only lists model IDs is insufficient for custom aliases.
-- **Catalog file:** If your gateway uses custom aliases and your administrator distributes a file, use the [local models.json example](enterprise/roll-out-a-gateway.md#start-with-a-local-modelsjson-file).
+- **Catalog endpoint:** If the gateway serves Codex-compatible metadata, use its full catalog URL. This can be a `/v1/models` endpoint that implements the [Codex catalog response](enterprise/roll-out-a-gateway.md). A response that only lists model IDs is insufficient for custom aliases.
+- **Catalog file:** If your gateway uses custom aliases and your administrator distributes a file, use the [local models.json example](enterprise/roll-out-a-gateway.md).
 
 If your administrator supplies a catalog URL, add it to the existing
 `[model_providers.enterprise-gateway]` table:
@@ -9258,7 +9376,7 @@ gateway session to fetch the catalog.
 
 Remove any effective `model_catalog_json` setting; it takes precedence over the
 URL. Administrators can find endpoint requirements in
-[remote catalog setup](enterprise/roll-out-a-gateway.md#serve-a-remote-catalog).
+[remote catalog setup](enterprise/roll-out-a-gateway.md).
 
 If your administrator supplies a local model catalog file, save it and add
 `model_catalog_json` before the first TOML table, using the file's absolute path.
@@ -9271,13 +9389,13 @@ model_catalog_json = "/etc/codex/gateway-models.json"
 Use the model name and catalog supplied together by your administrator. Don't
 add a catalog path unless the file exists at that location.
 
-<a name="section-2467"></a>
+<a name="section-2709"></a>
 
 #### Choose an authentication method
 
 Use native gateway OAuth for browser or device-code sign-in, an API key for a scoped credential, or a credential helper if your organization supplies a command.
 
-<a name="section-2468"></a>
+<a name="section-2710"></a>
 
 #### Use native gateway OAuth
 
@@ -9351,7 +9469,7 @@ browser. For browser sign-in inside a container, the callback must also be
 reachable from the browser. If you can't reach it, use device authorization,
 an API key, or a credential helper.
 
-<a name="section-2469"></a>
+<a name="section-2711"></a>
 
 #### Use an API key
 
@@ -9369,7 +9487,7 @@ environment of the process that launches Codex, using your organization's secret
 delivery mechanism. Don't put the credential in TOML or a repository. A variable
 set in a terminal may not be available to an app launched from the desktop.
 
-<a name="section-2470"></a>
+<a name="section-2712"></a>
 
 #### Use a custom authentication header
 
@@ -9390,7 +9508,7 @@ With ChatGPT sign-in, use the custom header for the gateway key so Codex can sen
 If the custom header is your only authentication mechanism, use
 `model_catalog_json`; remote catalog discovery won't run.
 
-<a name="section-2471"></a>
+<a name="section-2713"></a>
 
 #### Use an organization credential helper
 
@@ -9408,7 +9526,7 @@ timeout_ms = 30000
 refresh_interval_ms = 300000
 ```
 
-The [custom provider authentication reference](config-file/config-advanced.md#custom-model-providers)
+The [custom provider authentication reference](config-file/config-advanced.md)
 defines the command, arguments, timeout, refresh interval, and token output
 contract. Ask your administrator how to renew your sign-in if the helper can no
 longer retrieve a token.
@@ -9432,30 +9550,30 @@ request with HTTP 401, Codex runs the command again and retries once.
 When using `credential_export`, omit the OAuth client ID and endpoint settings.
 
 You can also run the helper before starting Codex and pass the token in a
-[custom gateway header](enterprise/connect-to-a-gateway.md#use-a-custom-authentication-header).
+[custom gateway header](enterprise/connect-to-a-gateway.md).
 Renew the token and restart Codex when it expires.
 
 Use resolved absolute paths for helper executables and catalog files.
 
-<a name="section-2472"></a>
+<a name="section-2714"></a>
 
 #### Sign in with ChatGPT through a gateway
 
-With ChatGPT sign-in, workspace controls apply and developers can use features available to their workspace, such as first-party plugins. [Compare feature availability](pricing.md#feature-availability).
+With ChatGPT sign-in, workspace controls apply and developers can use features available to their workspace, such as first-party plugins. [Compare feature availability](pricing.md).
 
 **ChatGPT sign-in is supported only for first-party OpenAI inference.** Your gateway
 must send model requests to `https://chatgpt.com/backend-api/codex` and
-[forward the developer's ChatGPT credential](codex-manual--part-6.md#section-2474).
+[forward the developer's ChatGPT credential](codex-manual--part-6.md#section-2716).
 
 ChatGPT sign-in isn't supported with third-party providers or OpenAI project
 API keys. For these setups, configure your gateway to use the provider's API
 credentials.
 
-<a name="section-2473"></a>
+<a name="section-2715"></a>
 
 #### Configure how credentials are sent to the gateway
 
-When you sign in with ChatGPT and use [native gateway OAuth](enterprise/connect-to-a-gateway.md#use-native-gateway-oauth) or a [gateway credential export command](enterprise/connect-to-a-gateway.md#use-an-organization-credential-helper), Codex sends both your gateway access token and your ChatGPT access token to the gateway with each model request.
+When you sign in with ChatGPT and use [native gateway OAuth](enterprise/connect-to-a-gateway.md) or a [gateway credential export command](enterprise/connect-to-a-gateway.md), Codex sends both your gateway access token and your ChatGPT access token to the gateway with each model request.
 
 To keep the gateway token in `Authorization`, use `openai_delivery` to send the ChatGPT token in a separate header.
 
@@ -9485,13 +9603,13 @@ delivery = { kind = "header", name = "X-Gateway-Token" }
 # delivery = { kind = "cookie", name = "auth-openid" }
 ```
 
-For a static gateway API key, use a [custom authentication header](enterprise/connect-to-a-gateway.md#use-a-custom-authentication-header). Reserve `Authorization` for the ChatGPT credential.
+For a static gateway API key, use a [custom authentication header](enterprise/connect-to-a-gateway.md). Reserve `Authorization` for the ChatGPT credential.
 
-Sign in to the ChatGPT workspace your administrator named. Complete the gateway sign-in if prompted, then [verify your connection](codex-manual--part-6.md#section-2482).
+Sign in to the ChatGPT workspace your administrator named. Complete the gateway sign-in if prompted, then [verify your connection](codex-manual--part-6.md#section-2724).
 
-Administrators can [distribute managed provider settings](enterprise/roll-out-a-gateway.md#distribute-the-configuration) and [verify credential forwarding](enterprise/roll-out-a-gateway.md#test-codex-through-the-gateway).
+Administrators can [distribute managed provider settings](enterprise/roll-out-a-gateway.md) and [verify credential forwarding](enterprise/roll-out-a-gateway.md).
 
-<a name="section-2474"></a>
+<a name="section-2716"></a>
 
 #### Handle credentials at the gateway
 
@@ -9527,31 +9645,31 @@ Proxy `/models` and `/responses` to `https://chatgpt.com/backend-api/codex`. For
 
 These diagrams show how the gateway handles the two credentials.
 
-<a name="section-2475"></a>
+<a name="section-2717"></a>
 
 #### How a gateway key works with ChatGPT sign-in
 
-<a name="section-2476"></a>
+<a name="section-2718"></a>
 
 #### How gateway OAuth works with ChatGPT sign-in
 
-<a name="section-2477"></a>
+<a name="section-2719"></a>
 
 #### Add routing headers (optional)
 
-Use the routing settings supplied by your administrator. Gateway operators can [distribute these settings](enterprise/roll-out-a-gateway.md#distribute-the-configuration) and check the selected route in gateway logs.
+Use the routing settings supplied by your administrator. Gateway operators can [distribute these settings](enterprise/roll-out-a-gateway.md) and check the selected route in gateway logs.
 
 Only model-provider requests use this gateway route. [Voice sessions](features/voice.md) use a separate route. Workspace sign-in, MCP servers, and plugins can also use other network paths.
 
-<a name="section-2478"></a>
+<a name="section-2720"></a>
 
 #### Start the client
 
-With ChatGPT sign-in, start the client and sign in to the workspace that provides the managed configuration. If you use native gateway OAuth, also complete your organization's gateway sign-in when prompted. Then [verify the connection](codex-manual--part-6.md#section-2482).
+With ChatGPT sign-in, start the client and sign in to the workspace that provides the managed configuration. If you use native gateway OAuth, also complete your organization's gateway sign-in when prompted. Then [verify the connection](codex-manual--part-6.md#section-2724).
 
 If you edited `config.toml` manually, follow the instructions for your client.
 
-<a name="section-2479"></a>
+<a name="section-2721"></a>
 
 #### Configure the CLI
 
@@ -9559,7 +9677,7 @@ The CLI reads `~/.codex/config.toml` by default on macOS or Linux. After saving
 the provider settings, run `codex`. Inside WSL, use the Linux configuration and
 paths unless `CODEX_HOME` points elsewhere.
 
-<a name="section-2480"></a>
+<a name="section-2722"></a>
 
 #### Configure the macOS app
 
@@ -9567,7 +9685,7 @@ The macOS app reads the same `~/.codex/config.toml`. After saving the provider
 settings, restart the app. If you use an environment variable for the credential,
 make sure it's available to the app process.
 
-<a name="section-2481"></a>
+<a name="section-2723"></a>
 
 #### Configure the Windows app
 
@@ -9591,7 +9709,7 @@ administrator supplied.
 Configure MCP servers and plugins separately. A model gateway credential doesn't
 authorize access to your tools or connected systems.
 
-<a name="section-2482"></a>
+<a name="section-2724"></a>
 
 #### Verify the connection
 
@@ -9610,7 +9728,7 @@ Expect `gateway-ok`. A response alone doesn't prove which route handled it: ask
 your administrator to confirm that the gateway recorded your user, model alias,
 and intended upstream route. Don't identify the model by asking it its name.
 
-<a name="section-2483"></a>
+<a name="section-2725"></a>
 
 #### Troubleshoot the connection
 
@@ -9626,11 +9744,13 @@ and intended upstream route. Don't identify the model by asking it its name.
 
 When requesting help, include your client version, operating system, expected provider and model alias, authentication method, and the step that failed. Include the error message and request time so the gateway owner can locate the request. Remove tokens, cookies, authorization headers, and sensitive prompts. Don't send credential files or a configuration dump containing secrets.
 
-<a name="section-2484"></a>
+<a name="section-2726"></a>
 
 #### Use an existing gateway deployment
 
-Ask your gateway team for the Codex provider settings and approved model alias. If the team still needs to enable a Codex route, share the [administrator migration checklist](enterprise/roll-out-a-gateway.md#reuse-an-existing-gateway-deployment).
+Ask your gateway team for the Codex provider settings and approved model alias. If the team still needs to enable a Codex route, share the [administrator migration checklist](enterprise/roll-out-a-gateway.md).
+
+<a name="section-2727"></a>
 
 #### Related docs
 
@@ -9638,7 +9758,7 @@ Ask your gateway team for the Codex provider settings and approved model alias. 
 - [MCP servers](extend/mcp.md)
 - [Plugins](plugins.md)
 
-<a name="section-2485"></a>
+<a name="section-2728"></a>
 
 ### Deploy the Windows app and Codex CLI
 
@@ -9650,12 +9770,12 @@ The desktop app and standalone CLI use different installation contexts. Before d
 
 | Your goal                                 | Start with                                                        |
 | ----------------------------------------- | ----------------------------------------------------------------- |
-| Distribute the desktop app                | [Deploy the Windows app](codex-manual--part-6.md#section-2486)                 |
-| Give employees standalone terminal access | [Deploy Codex CLI on Windows](codex-manual--part-6.md#section-2496)       |
-| Apply Codex requirements on Windows       | [Configure managed requirements](codex-manual--part-6.md#section-2500) |
-| Prepare Windows command execution         | [Configure the Windows sandbox](codex-manual--part-6.md#section-2501)   |
+| Distribute the desktop app                | [Deploy the Windows app](codex-manual--part-6.md#section-2729)                 |
+| Give employees standalone terminal access | [Deploy Codex CLI on Windows](codex-manual--part-6.md#section-2739)       |
+| Apply Codex requirements on Windows       | [Configure managed requirements](codex-manual--part-6.md#section-2744) |
+| Prepare Windows command execution         | [Configure the Windows sandbox](codex-manual--part-6.md#section-2745)   |
 
-<a name="section-2486"></a>
+<a name="section-2729"></a>
 
 #### Deploy the Windows app
 
@@ -9667,7 +9787,7 @@ The MSIX links below download the latest release for each architecture, not a hi
 
 Package source
 
-<a name="section-2487"></a>
+<a name="section-2730"></a>
 
 #### Deploy through Microsoft Store
 
@@ -9692,7 +9812,7 @@ Devices need access to the Microsoft Store and Windows Update endpoints in Micro
 For installation context, network requirements, and deployment monitoring, see
 Microsoft's [Intune Store app guide](https://learn.microsoft.com/en-us/intune/app-management/deployment/add-microsoft-store).
 
-<a name="section-2488"></a>
+<a name="section-2731"></a>
 
 #### Deploy an offline package with Intune
 
@@ -9760,7 +9880,7 @@ Follow your organization's PowerShell script-signing policy for both scripts.
 
 4. Use Microsoft's [Win32 app workflow](https://learn.microsoft.com/en-us/intune/app-management/deployment/add-win32) to package the MSIX, license, `Install-ChatGPT.ps1`, and `Uninstall-ChatGPT.ps1` together. Add a **Windows app (Win32)** in Intune, set **Install behavior** to **System**, and target the package's architecture. Configure the 64-bit install and uninstall commands below, then assign the app as **Available for enrolled devices**.
 
-<a name="section-2489"></a>
+<a name="section-2732"></a>
 
 #### Win32 installation, removal, and detection settings
 
@@ -9793,7 +9913,7 @@ exit 1
 
 Windows registers the provisioned package at sign-in. If the app doesn't appear, have users sign out and back in.
 
-<a name="section-2490"></a>
+<a name="section-2733"></a>
 
 #### Deploy with Microsoft Configuration Manager (SCCM)
 
@@ -9815,7 +9935,7 @@ Use the Windows app package deployment type, not the Store-link type. See Micros
 
 If your deployment workflow requires it, download the [offline license](https://persistent.oaistatic.com/codex-app-prod/ChatGPT-License.xml) alongside the package.
 
-<a name="section-2491"></a>
+<a name="section-2734"></a>
 
 #### Remove a provisioned app with Configuration Manager
 
@@ -9827,7 +9947,7 @@ If users have already signed in to devices with the provisioned app, create both
 
 Removing the provisioned app from the device does not uninstall it for existing users. Verify removal for both the device and those user accounts. See Microsoft's [provisioned app removal guidance](https://learn.microsoft.com/en-us/intune/configmgr/apps/get-started/creating-windows-applications#provision-windows-app-packages-for-all-users-on-a-device).
 
-<a name="section-2492"></a>
+<a name="section-2735"></a>
 
 #### Deploy with another management tool
 
@@ -9843,7 +9963,7 @@ Use your management tool's MSIX deployment workflow.
 
 If the app doesn't appear, have users sign out and back in.
 
-<a name="section-2493"></a>
+<a name="section-2736"></a>
 
 #### Install with a PowerShell script
 
@@ -9866,7 +9986,7 @@ with 64-bit Windows PowerShell as Local System or an administrator.
 
 Package source
 
-<a name="section-2494"></a>
+<a name="section-2737"></a>
 
 #### Let users install the app
 
@@ -9887,7 +10007,7 @@ winget install --id 9PLM9XGG6VKS -s msstore
 
 The installer provides automatic updates. Microsoft Store components may appear during installation or updates; users don't need to browse the Store.
 
-<a name="section-2495"></a>
+<a name="section-2738"></a>
 
 #### Install from an offline package
 
@@ -9911,11 +10031,13 @@ Download the files on a connected machine, then copy them to the target device. 
 
 The download links provide the latest Store-signed package for each architecture. Offline installation still requires online access to use ChatGPT. Standalone MSI and non-Store EXE packages aren't available for the desktop app.
 
-<a name="section-2496"></a>
+<a name="section-2739"></a>
 
 #### Deploy Codex CLI on Windows
 
 Prepare the CLI package, apply your device policy, and verify terminal access from the employee's account.
+
+<a name="section-2740"></a>
 
 #### Before you begin
 
@@ -9925,7 +10047,7 @@ Prepare the CLI package, apply your device policy, and verify terminal access fr
 
 - Assign responsibility for CLI updates and removal. If you use npm, account for the managed Node.js/npm installation and its global package location.
 
-<a name="section-2497"></a>
+<a name="section-2741"></a>
 
 #### Choose an installation method
 
@@ -9950,7 +10072,7 @@ npm install -g "@openai/codex@$CodexRelease"
 
 For managed distribution, keep the reviewed installer or package artifact and selected release in your IT-owned package. Define installation context, detection, removal, and update behavior. Selecting a version does not change the installer's user-profile defaults or provide a complete unattended deployment wrapper.
 
-<a name="section-2498"></a>
+<a name="section-2742"></a>
 
 #### Set the installation context
 
@@ -9968,7 +10090,7 @@ Separate user installation, device policy delivery, and administrator-approved s
 
 Keep the standalone runtime files together; copying only `codex.exe` is not a complete standalone package.
 
-<a name="section-2499"></a>
+<a name="section-2743"></a>
 
 #### Package and assign the CLI through Intune
 
@@ -9996,7 +10118,7 @@ Verify the CLI from the employee's account, even when the management agent repor
 
 For Configuration Manager (SCCM), use the reviewed CLI installation design in your application workflow, with a CLI-specific installer and detection rule. The desktop app's MSIX settings apply only to the desktop app.
 
-<a name="section-2500"></a>
+<a name="section-2744"></a>
 
 #### Configure managed requirements
 
@@ -10012,17 +10134,17 @@ Deliver the file through your endpoint management tool. Give intended users read
 
 Requirements constrain settings; configuration defaults supply starting values. Review both the local file and applicable cloud policy to determine the effective configuration.
 
-Choose requirements for permissions, approvals, network access, and sandbox behavior. See [Managed configuration](enterprise/managed-configuration.md#locations-and-precedence) for supported fields and precedence.
+Choose requirements for permissions, approvals, network access, and sandbox behavior. See [Managed configuration](enterprise/managed-configuration.md) for supported fields and precedence.
 
 After deployment, launch Codex as the employee and use `/status` and `/debug-config` to confirm the effective policy. Installing the CLI or delivering requirements does not grant workspace access.
 
-<a name="section-2501"></a>
+<a name="section-2745"></a>
 
 #### Configure the Windows sandbox
 
 Check device compatibility before choosing a Windows sandbox. The [Windows sandbox guide](windows/windows-sandbox.md) covers Microsoft Execution Containers (MXC) and the legacy implementations.
 
-<a name="section-2502"></a>
+<a name="section-2746"></a>
 
 #### Prefer MXC on compatible devices
 
@@ -10046,7 +10168,7 @@ Expect `MXC_OK` and an exit code of `0`. This checks the explicit MXC command; a
 
 Before rollout, compare the sandbox guide's networking constraints with your managed network policy.
 
-<a name="section-2503"></a>
+<a name="section-2747"></a>
 
 #### Prepare the legacy fallback
 
@@ -10060,7 +10182,7 @@ codex sandbox setup --elevated --user 'DOMAIN\alice' --codex-home 'C:\Users\alic
 
 Replace the sample identity and path with the intended user's values. Use an administrator-trusted CLI installation for elevated setup.
 
-To permit only the elevated legacy implementation, add the following to `%ProgramData%\OpenAI\Codex\requirements.toml`, not `config.toml`. See [Configure a legacy fallback](windows/windows-sandbox.md#configure-a-legacy-fallback):
+To permit only the elevated legacy implementation, add the following to `%ProgramData%\OpenAI\Codex\requirements.toml`, not `config.toml`. See [Configure a legacy fallback](windows/windows-sandbox.md):
 
 ```toml
 [windows]
@@ -10069,7 +10191,7 @@ allowed_sandbox_implementations = ["elevated"]
 
 This restricts legacy fallback without blocking MXC. Before allowing `unelevated`, review its weaker network isolation and lack of denied-read-path support.
 
-<a name="section-2504"></a>
+<a name="section-2748"></a>
 
 #### Verify CLI deployment
 
@@ -10092,11 +10214,11 @@ Confirm that the executable resolves to the intended installation, then complete
 | Update                    | Confirm that the employee can run the approved new version after deployment.                                                                  |
 | Removal                   | Confirm that the package removes its installation and PATH entry without deleting unrelated user configuration or project data.               |
 
-<a name="section-2505"></a>
+<a name="section-2749"></a>
 
 #### Manage updates
 
-<a name="section-2506"></a>
+<a name="section-2750"></a>
 
 #### Desktop app
 
@@ -10107,11 +10229,13 @@ packages through your management tool.
 
 Follow [Manage app updates](enterprise/manage-app-updates.md) to coordinate all update sources. Disabling the built-in updater does not stop Microsoft Store, Intune, or other management tools from updating the app, nor does it provide OpenAI-managed version pinning or a separate release channel. Confirm the installed version through your deployment system.
 
+<a name="section-2751"></a>
+
 #### Codex CLI
 
 For each CLI update, choose a new approved release, update the explicit `-Release` value or npm package version in your deployment package, and update its detection rule. Deploy through your package process, then verify the installed version, account context, and detection behavior. Do not switch the managed package back to an installer command without an explicit release. See [CLI releases](https://github.com/openai/codex/releases), [CLI installation and updates](codex/cli.md), and [npm version selection](https://docs.npmjs.com/cli/v11/using-npm/package-spec).
 
-<a name="section-2507"></a>
+<a name="section-2752"></a>
 
 #### Uninstall and local data
 
@@ -10119,7 +10243,7 @@ Uninstall the desktop app through Windows Settings or your management tool, such
 as Intune or SCCM. Cleanup runs automatically during uninstall.
 
 By default, local coding chats and settings are kept in the user's
-[`CODEX_HOME`](config-file/config-advanced.md#config-and-state-locations).
+[`CODEX_HOME`](config-file/config-advanced.md).
 
 To also remove `CODEX_HOME` during uninstall, add this to `config.toml` in that
 folder before uninstalling:
@@ -10129,7 +10253,7 @@ folder before uninstalling:
 uninstall_codex_home = true
 ```
 
-<a name="section-2508"></a>
+<a name="section-2753"></a>
 
 #### Users are prompted for administrator credentials when installing
 
@@ -10154,7 +10278,7 @@ If the app is already installed, deploying it with **System** install behavior m
 cause Intune to report `0x87D1041C`. Installation still succeeds in this scenario.
 Verify the app on the affected device.
 
-<a name="section-2509"></a>
+<a name="section-2754"></a>
 
 #### Installation fails with error 0x80073D28
 
@@ -10173,7 +10297,7 @@ For an existing SCCM deployment:
 
 For details about the provisioning setting, see Microsoft's [application deployment settings](https://learn.microsoft.com/en-us/intune/configmgr/apps/deploy-use/create-applications#automatically-detect-application-information).
 
-<a name="section-2510"></a>
+<a name="section-2755"></a>
 
 #### Codex CLI installation and configuration
 
@@ -10185,6 +10309,8 @@ For details about the provisioning setting, see Microsoft's [application deploym
 | MXC probe fails                                           | Check device capabilities, CLI version, and managed policy against the Windows sandbox guide. Provision the approved legacy fallback where appropriate.                       |
 | Legacy sandbox setup requests administrator approval      | Complete IT-led setup for the employee's identity and Codex home.                                                                                                             |
 | Managed settings differ from the local requirements file  | Use `/status` and `/debug-config` to review effective settings, policy precedence, and supported fields.                                                                      |
+
+<a name="section-2756"></a>
 
 #### Related resources
 
@@ -10200,19 +10326,19 @@ For details about the provisioning setting, see Microsoft's [application deploym
 
 - See [Microsoft Win32 deployment settings](https://learn.microsoft.com/en-us/intune/app-management/deployment/add-win32)
 
-<a name="section-2511"></a>
+<a name="section-2757"></a>
 
 ### Desktop browser policies
 
 Source: [Desktop browser policies](enterprise/desktop-browser-policies.md)
 
-Use mobile device management (MDM) to configure the built-in browser in the ChatGPT desktop app. Choose a policy from the [supported list](codex-manual--part-6.md#section-2519), then look up its name and value format in the [Chrome Enterprise policy reference](https://chromeenterprise.google/policies/) before deploying it. Check the platform and browser version for each policy.
+Use mobile device management (MDM) to configure the built-in browser in the ChatGPT desktop app. Choose a policy from the [supported list](codex-manual--part-6.md#section-2765), then look up its name and value format in the [Chrome Enterprise policy reference](https://chromeenterprise.google/policies/) before deploying it. Check the platform and browser version for each policy.
 
 If you already manage Chrome, the deployment process will be familiar. Chrome supports both device-based policy deployment and cloud browser management through Google Admin. ChatGPT desktop currently supports device-based deployment through MDM, Group Policy, or configuration-management tools; cloud management of these browser policies is not yet available.
 
 For a given operating system, the policy contents and formats stay the same. The main change is **where you deploy them on the device**: use ChatGPT desktop's registry keys, preference domain, or policy directory instead of Chrome's.
 
-<a name="section-2512"></a>
+<a name="section-2758"></a>
 
 #### Policy locations by platform
 
@@ -10228,11 +10354,11 @@ The ChatGPT desktop identifiers still contain `Codex` or `codex`. Use them exact
 - **macOS:** Deploy the policy keys and their property list values as managed preferences under `com.openai.codex`. A profile targeting Chrome's domain does not target ChatGPT desktop.
 - **Linux:** Deploy JSON files directly into `/etc/opt/codex/policies/managed/`. Use `/etc/opt/codex/policies/recommended/` for policies that support defaults that users can change.
 
-<a name="section-2513"></a>
+<a name="section-2759"></a>
 
 #### Admin guide
 
-<a name="section-2514"></a>
+<a name="section-2760"></a>
 
 #### Example policies
 
@@ -10245,7 +10371,7 @@ The examples below configure two policies:
 
 Replace these examples with your organization's settings.
 
-<a name="section-2515"></a>
+<a name="section-2761"></a>
 
 #### Windows: Microsoft Intune or Group Policy
 
@@ -10265,7 +10391,7 @@ if (-not (Test-Path -LiteralPath $cookieKey)) {
 New-ItemProperty -Path $cookieKey -Name '1' -PropertyType String -Value 'https://example.com' -Force | Out-Null
 ```
 
-In [Microsoft Intune Platform scripts](https://learn.microsoft.com/en-us/intune/device-management/tools/run-powershell-scripts-windows), set **Run this script using the logged on credentials** to **No** and **Run script in 64-bit PowerShell host** to **Yes**, then assign it to your pilot group. After the script runs, restart ChatGPT desktop and [verify the policies](codex-manual--part-6.md#section-2518).
+In [Microsoft Intune Platform scripts](https://learn.microsoft.com/en-us/intune/device-management/tools/run-powershell-scripts-windows), set **Run this script using the logged on credentials** to **No** and **Run script in 64-bit PowerShell host** to **Yes**, then assign it to your pilot group. After the script runs, restart ChatGPT desktop and [verify the policies](codex-manual--part-6.md#section-2764).
 
 For **Group Policy**, create Registry preference items for the same keys, value names, types, and values shown in the script, and apply them to your pilot devices.
 
@@ -10277,7 +10403,7 @@ Registry value formats:
 
 For per-user policies, use the same path under `HKEY_CURRENT_USER` and deploy in the intended user's context. A script running as SYSTEM does not write to the signed-in user's `HKEY_CURRENT_USER`. For policies that support recommended defaults, use a child key named `Recommended` beneath the ChatGPT desktop root.
 
-<a name="section-2516"></a>
+<a name="section-2762"></a>
 
 #### macOS configuration profiles
 
@@ -10302,9 +10428,9 @@ Create a configuration profile that sets **forced (mandatory) managed preference
 - **Microsoft Intune:** Create a macOS **Templates → Preference file** profile and set **Preference domain name** to `com.openai.codex`. For this profile, save only the key-value pairs inside the example's outer `; omit the XML declaration, DOCTYPE, `, and outer `wrappers. Keep the nested` intact. See [Intune's preference-file instructions](https://learn.microsoft.com/en-us/intune/device-configuration/templates/configure-preference-file-macos).
 - **Other MDM tools:** Use their custom managed-preferences workflow or deploy an equivalent `.mobileconfig` profile for this domain.
 
-Assign the profile to your pilot devices and confirm installation. Restart ChatGPT desktop and [verify the policies](codex-manual--part-6.md#section-2518). Use managed preferences: a normal user preference written with `defaults write` does not make a policy mandatory.
+Assign the profile to your pilot devices and confirm installation. Restart ChatGPT desktop and [verify the policies](codex-manual--part-6.md#section-2764). Use managed preferences: a normal user preference written with `defaults write` does not make a policy mandatory.
 
-<a name="section-2517"></a>
+<a name="section-2763"></a>
 
 #### Linux configuration management
 
@@ -10313,7 +10439,7 @@ Use a tool such as `Ansible`, Puppet, or Chef to deliver a JSON policy file to y
 1. Create `/etc/opt/codex/policies/managed/` if needed.
 2. Deploy a JSON file directly into that directory using your configuration-management tool, package, or device-management agent.
 3. Make the directories and file owned by `root`, readable by ChatGPT desktop users, and writable only by trusted administrators. Typical permissions are `0755` for directories and `0644` for files.
-4. Restart ChatGPT desktop and [verify the policies](codex-manual--part-6.md#section-2518).
+4. Restart ChatGPT desktop and [verify the policies](codex-manual--part-6.md#section-2764).
 
 Example `/etc/opt/codex/policies/managed/browser.json`:
 
@@ -10326,7 +10452,7 @@ Example `/etc/opt/codex/policies/managed/browser.json`:
 
 Use JSON boolean values, numbers, arrays, and objects as required by each policy. Place files directly in `managed/`; nested directories are not read. Avoid defining the same policy in multiple files.
 
-<a name="section-2518"></a>
+<a name="section-2764"></a>
 
 #### Verify the policies
 
@@ -10341,13 +10467,13 @@ If a policy is missing, check its spelling, target location, assignment, and rea
 
 To change or remove a policy, update the deployment that supplied it and remove obsolete registry entries or file keys. If you used a script, remove the values it wrote before you remove the script assignment. Restart ChatGPT desktop and verify again.
 
-<a name="section-2519"></a>
+<a name="section-2765"></a>
 
 #### Support policy reference
 
 ChatGPT desktop’s in-app browser supports the 244 policies listed below. For each policy’s purpose, accepted values, and platform details, look up its name in Google’s [Chrome Enterprise policy list](https://chromeenterprise.google/policies/).
 
-<a name="section-2520"></a>
+<a name="section-2766"></a>
 
 #### A–C
 
@@ -10394,7 +10520,7 @@ ChatGPT desktop’s in-app browser supports the 244 policies listed below. For e
 - `CORSNonWildcardRequestHeadersSupport`
 - `CpuPerformanceTierOverride`
 
-<a name="section-2521"></a>
+<a name="section-2767"></a>
 
 #### D–F
 
@@ -10454,7 +10580,7 @@ ChatGPT desktop’s in-app browser supports the 244 policies listed below. For e
 - `ForceYouTubeRestrict`
 - `ForceYouTubeSafetyMode`
 
-<a name="section-2522"></a>
+<a name="section-2768"></a>
 
 #### G–L
 
@@ -10489,7 +10615,7 @@ ChatGPT desktop’s in-app browser supports the 244 policies listed below. For e
 - `LoopbackNetworkAllowedForUrls`
 - `LoopbackNetworkBlockedForUrls`
 
-<a name="section-2523"></a>
+<a name="section-2769"></a>
 
 #### M–P
 
@@ -10540,7 +10666,7 @@ ChatGPT desktop’s in-app browser supports the 244 policies listed below. For e
 - `ProxyServerMode`
 - `ProxySettings`
 
-<a name="section-2524"></a>
+<a name="section-2770"></a>
 
 #### Q–S
 
@@ -10586,7 +10712,7 @@ ChatGPT desktop’s in-app browser supports the 244 policies listed below. For e
 - `StrictMimetypeCheckForWorkerScriptsEnabled`
 - `SuppressDifferentOriginSubframeDialogs`
 
-<a name="section-2525"></a>
+<a name="section-2771"></a>
 
 #### T–Z
 
@@ -10621,7 +10747,7 @@ ChatGPT desktop’s in-app browser supports the 244 policies listed below. For e
 - `WPADQuickCheckEnabled`
 - `XSLTEnabled`
 
-<a name="section-2526"></a>
+<a name="section-2772"></a>
 
 ### Dynamic groups
 
@@ -10631,6 +10757,8 @@ Dynamic groups organize workspace members using user attributes sent by your ide
 
 For example, a dynamic group can include members whose department is Engineering and whose location is London. You manage the rules in ChatGPT Admin, while your identity provider supplies the user attributes.
 
+<a name="section-2773"></a>
+
 #### Before you begin
 
 - Sign in as a workspace owner or admin in a workspace where dynamic groups are available.
@@ -10639,7 +10767,7 @@ For example, a dynamic group can include members whose department is Engineering
 
 Group membership and feature permissions are separate. A member’s applicable roles, seat type, and product eligibility still determine access. See [Groups and provisioning](enterprise/groups-and-provisioning.md) for the access model.
 
-<a name="section-2527"></a>
+<a name="section-2774"></a>
 
 #### Create a dynamic group
 
@@ -10657,7 +10785,7 @@ Members must match **all conditions**. The example below matches members whose d
 
 Creating the group saves its membership rules. Select **Re-sync** to apply those rules to existing workspace members.
 
-<a name="section-2528"></a>
+<a name="section-2775"></a>
 
 #### Edit membership rules
 
@@ -10669,7 +10797,7 @@ To change which members qualify for a dynamic group:
 
 **Save changes** stores the rules without starting a re-sync. **Re-sync** uses the saved rules and is unavailable while you have unsaved changes.
 
-<a name="section-2529"></a>
+<a name="section-2776"></a>
 
 #### Re-sync membership
 
@@ -10682,7 +10810,7 @@ Use **Re-sync** to re-evaluate the group’s membership against its current rule
 
 Membership rule controls are unavailable while the sync is active. Canceling a sync can leave membership partially updated. After making any rule changes, save them and run **Re-sync** again to apply the saved rules. If an expected member is missing, check that their SCIM attributes have reached the workspace and that their values match every condition.
 
-<a name="section-2530"></a>
+<a name="section-2777"></a>
 
 #### View a member’s SCIM attributes
 
@@ -10694,7 +10822,7 @@ Use a member’s profile card to check the SCIM attribute values available in yo
 
 The example below shows a test member’s SCIM values, including `department`, `title`, and `costCenter`.
 
-<a name="section-2531"></a>
+<a name="section-2778"></a>
 
 #### Supported SCIM attributes
 
@@ -10732,13 +10860,13 @@ A plain field name refers to a top-level field. A path beginning with `/` identi
 
 For `manager`, the catalog recognizes the top-level field and the nested extension `value` or `displayName` fields. For `country`, send the top-level field shown in the table.
 
-<a name="section-2532"></a>
+<a name="section-2779"></a>
 
 #### Related documentation
 
 - [Groups and provisioning](enterprise/groups-and-provisioning.md)
 
-<a name="section-2533"></a>
+<a name="section-2780"></a>
 
 ### Gateway compatibility requirements
 
@@ -10757,7 +10885,7 @@ gateway](https://learn.chatgpt.com/docs/enterprise/roll-out-a-gateway). To confi
 machine, see [Use API/provider
 credentials](https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway).
 
-<a name="section-2534"></a>
+<a name="section-2781"></a>
 
 #### Requests and endpoints
 
@@ -10770,7 +10898,7 @@ Responses compatibility.
 Health and model-list endpoints are optional operational aids. They don't exercise
 a Codex conversation or prove tool support.
 
-<a name="section-2535"></a>
+<a name="section-2782"></a>
 
 #### Streaming
 
@@ -10782,7 +10910,7 @@ distinguish a failed response from a stalled connection.
 Verify the full stream through load balancers and reverse proxies as well as the
 gateway. A text reply without a completed stream is insufficient.
 
-<a name="section-2536"></a>
+<a name="section-2783"></a>
 
 #### Conversation continuation
 
@@ -10793,7 +10921,7 @@ If you enable WebSocket or incremental transport, verify its
 `previous_response_id` behavior too. A stateless HTTP Responses path can use
 replayed input without requiring that continuation mechanism.
 
-<a name="section-2537"></a>
+<a name="section-2784"></a>
 
 #### Tools
 
@@ -10806,7 +10934,7 @@ A successful text request doesn't verify this loop. Test the actual models and
 client features you plan to enable. A gateway accepting a request field doesn't
 prove that its upstream model implements the corresponding capability.
 
-<a name="section-2538"></a>
+<a name="section-2785"></a>
 
 #### Authentication and headers
 
@@ -10814,7 +10942,7 @@ Support the client authentication mechanism selected for the deployment:
 `env_key` or command-backed bearer tokens, or `env_http_headers` for credentials
 sent in a custom header. Use environment variables for secret header values;
 don't hard-code them in configuration. See the
-[custom provider reference](config-file/config-advanced.md#custom-model-providers)
+[custom provider reference](config-file/config-advanced.md)
 for the configuration and credential-helper contract.
 
 Authenticate developers separately from the gateway's upstream provider identity.
@@ -10822,7 +10950,7 @@ Keep administrator keys and upstream credentials on the gateway. Preserve the
 headers your routing and attribution depend on, and test credential expiration,
 renewal, and revocation.
 
-<a name="section-2539"></a>
+<a name="section-2786"></a>
 
 #### Model routing and metadata
 
@@ -10840,7 +10968,7 @@ against the actual upstream model and provider. A generic gateway connection
 doesn't automatically receive the metadata adjustments made by Codex's built-in
 provider integrations.
 
-<a name="section-2540"></a>
+<a name="section-2787"></a>
 
 #### Recognized model names
 
@@ -10854,6 +10982,8 @@ bundled CLI version. Check the entries' `slug` values to find the names that
 version recognizes. If the gateway changes the model's capabilities, supply
 catalog metadata that reflects those differences even when the name is recognized.
 
+<a name="section-2788"></a>
+
 #### Errors
 
 Preserve useful distinctions between client authentication errors, unknown model
@@ -10861,7 +10991,7 @@ routes, rate limits, and upstream failures. Don't collapse all failures into a
 generic `500` response. Return enough information to diagnose the failing layer
 without exposing tokens, provider credentials, or sensitive request content.
 
-<a name="section-2541"></a>
+<a name="section-2789"></a>
 
 #### Data and tool boundaries
 
@@ -10884,7 +11014,7 @@ and credentials. Model-provider configuration doesn't grant those permissions or
 replace their network controls. See [Agent approvals and security](agent-approvals-security.md)
 and [MCP](extend/mcp.md) for those boundaries.
 
-<a name="section-2542"></a>
+<a name="section-2790"></a>
 
 #### Qualification checklist
 
@@ -10903,6 +11033,8 @@ Record evidence for each deployed combination of client, gateway, and model:
 Use the [rollout test procedure](enterprise/roll-out-a-gateway.md#test-the-client-and-gateway)
 to collect this evidence before distributing the configuration.
 
+<a name="section-2791"></a>
+
 ### Governance
 
 Source: [Governance](enterprise/governance.md)
@@ -10915,12 +11047,12 @@ different purposes.
 | If you need to                                          | Start with                                                                |
 | ------------------------------------------------------- | ------------------------------------------------------------------------- |
 | Understand adoption across ChatGPT                      | [Workspace analytics](enterprise/workspace-analytics.md)              |
-| Review Codex adoption and activity interactively        | [Codex analytics](codex-manual--part-6.md#section-2544)                                   |
+| Review Codex adoption and activity interactively        | [Codex analytics](codex-manual--part-6.md#section-2793)                                   |
 | Load aggregated Codex reporting into another system     | [Analytics API](enterprise/analytics-api.md)                          |
 | Export records for audit or investigation               | [Compliance API](enterprise/compliance-api.md)                        |
 | Review plan-dependent ChatGPT workspace credit controls | [ChatGPT usage limits and spend controls](enterprise/usage-limits.md) |
 
-<a name="section-2543"></a>
+<a name="section-2792"></a>
 
 #### Open the administration surfaces
 
@@ -10938,7 +11070,7 @@ API to load aggregated Codex reporting into a business intelligence system,
 and the Compliance API to send auditable records to a SIEM or electronic
 discovery workflow.
 
-<a name="section-2544"></a>
+<a name="section-2793"></a>
 
 #### Analytics dashboard
 
@@ -10952,7 +11084,7 @@ open [Workspace analytics](https://chatgpt.com/admin/usage) directly. Don't
 build a durable reporting contract from dashboard labels or downloaded report
 fields; those can change as the product evolves.
 
-<a name="section-2545"></a>
+<a name="section-2794"></a>
 
 #### Related ChatGPT usage controls
 
@@ -10965,6 +11097,8 @@ Platform API billing.
 See [ChatGPT usage limits and spend controls](enterprise/usage-limits.md)
 for the durable boundary and current Help Center sources.
 
+<a name="section-2795"></a>
+
 #### Analytics API
 
 Use the Analytics API for programmatic, aggregated Codex reporting. It's
@@ -10975,7 +11109,7 @@ Use the API reference for access requirements, routes, schemas,
 fields, reporting windows, and pagination. See
 [Analytics API](enterprise/analytics-api.md) for integration guidance and a link to the reference.
 
-<a name="section-2546"></a>
+<a name="section-2796"></a>
 
 #### Compliance API
 
@@ -10985,7 +11119,7 @@ Policy automation. Use the policy API to manage Global settings. Manage Local an
 
 Hook-based auditing. Where enabled for your workspace, use admin-defined MCP hooks that run on the cloud coordinator (orchestrator) for supported lifecycle and tool events. Before replacing an existing auditing workflow, test the callback connection, event coverage, and failure behavior. Check these records separately from Compliance API coverage.
 
-See [Compliance API and audit events](enterprise/compliance-api.md#audit-records-for-local-computer-access-with-work-cloud) for supported record types and the distinction between Compliance API records, local telemetry, and hook-based logging. Conversation visibility alone does not establish a complete record of local actions.
+See [Compliance API and audit events](enterprise/compliance-api.md) for supported record types and the distinction between Compliance API records, local telemetry, and hook-based logging. Conversation visibility alone does not establish a complete record of local actions.
 
 Use the Compliance API for security, legal, and governance workflows that need
 auditable records. It's not an adoption or productivity dashboard.
@@ -10997,6 +11131,8 @@ filters, retention, and request behavior. See
 For rollout sequencing and verification across these surfaces, use the
 [Admin rollout guide](enterprise/admin-setup.md).
 
+<a name="section-2797"></a>
+
 #### Related docs
 
 - [Admin rollout guide](enterprise/admin-setup.md)
@@ -11004,7 +11140,7 @@ For rollout sequencing and verification across these surfaces, use the
 - [Analytics API](enterprise/analytics-api.md)
 - [Compliance API](enterprise/compliance-api.md)
 
-<a name="section-2547"></a>
+<a name="section-2798"></a>
 
 ### GPTs and Sharing
 
@@ -11014,7 +11150,7 @@ Source: [GPTs and Sharing](enterprise/gpts-and-sharing.md)
 
 See [Migrate custom GPTs to plugins](migrate-custom-gpts.md) to prepare your workspace, migrate GPTs, and review sharing and access for their replacements.
 
-<a name="section-2548"></a>
+<a name="section-2799"></a>
 
 #### Sharing
 
@@ -11023,13 +11159,13 @@ Control who can create GPTs and whether they can be shared with specific people,
 GPT builders can use either connected apps or custom actions, but not both in
 the same GPT.
 
-<a name="section-2549"></a>
+<a name="section-2800"></a>
 
 #### Connected apps and actions
 
 Allow GPT builders to use approved workspace apps or configure actions that interact with permitted third-party APIs. Access remains subject to workspace policies, user permissions, and approved domains.
 
-<a name="section-2550"></a>
+<a name="section-2801"></a>
 
 #### Domains
 
@@ -11037,7 +11173,7 @@ Restrict GPT actions to approved external domains to control which third-party A
 
 Domain approval does not replace API authentication or user authorization.
 
-<a name="section-2551"></a>
+<a name="section-2802"></a>
 
 #### Managing GPTs
 
@@ -11054,7 +11190,7 @@ information:
 - Created
 - Updated
 
-<a name="section-2552"></a>
+<a name="section-2803"></a>
 
 ### Groups and provisioning
 
@@ -11068,14 +11204,14 @@ or connected systems.
 For the complete control model, see
 [Roles and workspace permissions](enterprise/roles-and-workspace-permissions.md).
 
-<a name="section-2553"></a>
+<a name="section-2804"></a>
 
 #### Compare membership sources
 
 Use groups for people with a shared access need, such as a pilot cohort,
 workspace operators, or members who need the same supported feature.
 
-<a name="section-2554"></a>
+<a name="section-2805"></a>
 
 #### Create a group for a shared access need
 
@@ -11101,13 +11237,13 @@ identity-provider-managed groups, the identity provider is the membership source
 later provisioning updates can overwrite workspace-side changes. The Help Center
 owns current SCIM provisioning behavior and setup steps.
 
-<a name="section-2555"></a>
+<a name="section-2806"></a>
 
 #### Understand the access boundary
 
 Group membership by itself doesn't grant a workspace feature permission.
 
-<a name="section-2556"></a>
+<a name="section-2807"></a>
 
 #### Connect a group to the right permissions
 
@@ -11115,7 +11251,7 @@ Workspace owners can assign custom roles to groups or, where available, directly
 to members. Members receive permissions granted by any of their ordinary
 roles. Lockdown Mode restrictions, seat type, and product eligibility still
 apply. See
-[how role permissions combine](enterprise/roles-and-workspace-permissions.md#set-the-workspace-default-then-create-targeted-custom-roles).
+[how role permissions combine](enterprise/roles-and-workspace-permissions.md).
 
 SCIM provisions workspace membership and group assignments. It doesn't grant
 permissions in GitHub, Google Drive, Slack, or another connected system. It also
@@ -11127,7 +11263,7 @@ or precedence rule from workspace group order. Use
 [Managed configuration](enterprise/managed-configuration.md) for the
 documented delivery and local precedence rules.
 
-<a name="section-2557"></a>
+<a name="section-2808"></a>
 
 #### Use current setup procedures
 
@@ -11139,7 +11275,7 @@ steps, availability, and limits:
 - [SCIM integration FAQ](https://help.openai.com/en/articles/10011769-openai-platform-scim-integration-faq)
 - [Manage workspace settings](https://help.openai.com/en/articles/8411955)
 
-<a name="section-2558"></a>
+<a name="section-2809"></a>
 
 #### Verify joiners, movers, and leavers
 
@@ -11153,6 +11289,8 @@ steps, availability, and limits:
   you remove the member only from the workspace, a later sync can restore
   access.
 
+<a name="section-2810"></a>
+
 #### Related docs
 
 - [User lifecycle management](enterprise/user-lifecycle.md)
@@ -11161,7 +11299,7 @@ steps, availability, and limits:
 - [Managed configuration](enterprise/managed-configuration.md)
 - [Admin rollout guide](enterprise/admin-setup.md)
 
-<a name="section-2559"></a>
+<a name="section-2811"></a>
 
 ### Import and sync plugins from GitHub
 
@@ -11170,6 +11308,8 @@ Source: [Import and sync plugins from GitHub](enterprise/plugin-management.md)
 You can import plugins from GitHub into your workspace and keep them up to date
 as the repository changes. A marketplace is a JSON file that lists the plugins
 to import.
+
+<a name="section-2812"></a>
 
 #### Before you begin
 
@@ -11187,11 +11327,11 @@ can use:
   each day, adding any new plugins from the repository.
 
 This guide covers importing plugins into a workspace. For local clients, see
-[Configure plugin marketplaces and defaults](enterprise/managed-configuration.md#configure-plugin-marketplaces-and-defaults)
+[Configure plugin marketplaces and defaults](enterprise/managed-configuration.md)
 for cloud-managed or system `config.toml` settings. For a specific project, see
 [Enable or disable a plugin for a repo](https://developers.openai.com/plugins/build/plugins#enable-or-disable-a-plugin-for-a-repo).
 
-<a name="section-2560"></a>
+<a name="section-2813"></a>
 
 #### Configure a marketplace sync
 
@@ -11202,7 +11342,7 @@ for cloud-managed or system `config.toml` settings. For a specific project, see
 5. Select **Import marketplace** and authorize GitHub access when prompted. The initial import can take up to an hour for especially large marketplaces. Subsequent daily syncs typically take a few minutes.
 6. Review **Import results**, then open each imported plugin to configure its installation policy and any required apps.
 
-<a name="section-2561"></a>
+<a name="section-2814"></a>
 
 #### Supported formats
 
@@ -11268,7 +11408,7 @@ Codex marketplace entries also support `source: "url"` for a plugin at a GitHub 
 
 Git sources can select a `ref` or a full 40-character commit `sha`. The authorizing GitHub account must be able to read every referenced repository. Workspace import currently only supports GitHub repositories.
 
-<a name="section-2562"></a>
+<a name="section-2815"></a>
 
 #### Configure workspace access
 
@@ -11284,7 +11424,7 @@ access to the connected service. Importing a plugin doesn't give members app
 access or connect their accounts. See [Plugin controls](enterprise/apps-and-connectors.md)
 for help choosing access and action settings.
 
-<a name="section-2563"></a>
+<a name="section-2816"></a>
 
 #### Move an existing plugin to GitHub management
 
@@ -11308,7 +11448,7 @@ The plugin keeps its ID, sharing, and workspace settings. Future updates come
 from GitHub, so you can no longer replace it by uploading an archive. You can't
 use this method for a plugin already managed by a different GitHub source.
 
-<a name="section-2564"></a>
+<a name="section-2817"></a>
 
 #### Desktop-only plugins
 
@@ -11317,7 +11457,7 @@ plugins can receive this label when they declare MCP servers, including servers
 with remote HTTPS URLs. Adding an `.app.json` reference does not by itself remove
 the label.
 
-<a name="section-2565"></a>
+<a name="section-2818"></a>
 
 #### Reference an existing app with `.app.json`
 
@@ -11375,7 +11515,7 @@ access. Make the app available to the roles that need it, and ask members to
 complete any required authentication. The app's permissions, allowed actions,
 and connected-service access still apply.
 
-<a name="section-2566"></a>
+<a name="section-2819"></a>
 
 #### Keep plugins up to date
 
@@ -11394,7 +11534,7 @@ Removing a plugin's entry from the marketplace leaves its workspace copy in
 place, marked **No longer in source**. Deleting the marketplace in ChatGPT has a different
 effect: it deletes all plugins imported from that marketplace.
 
-<a name="section-2567"></a>
+<a name="section-2820"></a>
 
 #### Reconnect or change GitHub access
 
@@ -11412,7 +11552,7 @@ admin's GitHub connection.
 Keep the marketplace in place when reconnecting or changing owners. Deleting it
 also deletes its imported plugins.
 
-<a name="section-2568"></a>
+<a name="section-2821"></a>
 
 ### Local computer access for Work Cloud and dots
 
@@ -11426,19 +11566,21 @@ This guide helps enterprise workspace owners review policy requirements and enab
 
 See [Agent Security](enterprise/agent-security.md) for the Global baseline, environment overrides, and orchestrator and executor field lists.
 
-<a name="section-2569"></a>
+<a name="section-2822"></a>
 
 #### Benefits of local computer access
 
 Enabling local computer access in these features helps teams continue work across devices. Admins can centrally manage supported requirements in Agent Security for execution on a local computer. These execution requirements do not apply when Work uses a cloud container or a dot uses a cloud computer. Cloud execution uses separate controls for browser access, network access, and computer use.
 
+<a name="section-2823"></a>
+
 #### Work
 
-Members can [continue Work across devices](use-chatgpt-for-work.md#continue-work-across-devices) and use approved local
+Members can [continue Work across devices](use-chatgpt-for-work.md) and use approved local
 resources through a connected computer. Administrators can manage local
 execution requirements in Agent Security and review cloud execution separately.
 
-<a name="section-2570"></a>
+<a name="section-2824"></a>
 
 #### Dots
 
@@ -11448,7 +11590,7 @@ execution requirements in Agent Security and review cloud execution separately.
 
 - **Use desktop apps and the local browser for supported tasks**, including tasks that require a local sign-in when the cloud browser cannot complete them.
 
-<a name="section-2571"></a>
+<a name="section-2825"></a>
 
 #### Before and after enabling local computer access with Work Cloud
 
@@ -11463,27 +11605,27 @@ A task has two parts: coordination and execution. Coordination decides which ste
 | Local execution controls                                           | Supported device and operating-system controls apply.                                  | For local execution, MDM and legacy managed-device requirements rank above Agent Security. The system requirements file ranks below it.                                                                                          |
 | Codex                                                              | Existing Codex behavior applies.                                                       | Codex behavior and conversation history remain separate.                                                                                                                                                                         |
 
-<a name="section-2572"></a>
+<a name="section-2826"></a>
 
 #### How to set up local computer access
 
-<a name="section-2573"></a>
+<a name="section-2827"></a>
 
 #### Review your policy in Agent Security
 
-<a name="section-2574"></a>
+<a name="section-2828"></a>
 
 #### Where to review
 
 Open Admin Console → Agent security. It replaces Policies & Configuration. Its rollout is independent of local computer access for Work and dots.
 
-- **Policy settings:** Review the Global baseline and any Local overrides. Keep orchestrator controls, including approvals and web search, in Global; environments cannot override them. Use the dedicated UI controls where available, including **Allowed approval policies** and **Allowed web search modes**, and TOML for other supported fields. See [orchestrator and executor controls](enterprise/agent-security.md#choose-controls-and-configuration-fields) for where each setting applies.
+- **Policy settings:** Review the Global baseline and any Local overrides. Keep orchestrator controls, including approvals and web search, in Global; environments cannot override them. Use the dedicated UI controls where available, including **Allowed approval policies** and **Allowed web search modes**, and TOML for other supported fields. See [orchestrator and executor controls](enterprise/agent-security.md) for where each setting applies.
 
 - **Requirements and Defaults:** Requirements set limits users cannot override. Defaults provide starting values within those limits and cannot override a requirement.
 
 - **Feature access:** Use Admin Console → Permissions. Local computer access is a separate opt-in for Work and for dots.
 
-<a name="section-2575"></a>
+<a name="section-2829"></a>
 
 #### What carries over
 
@@ -11495,7 +11637,7 @@ When eligible legacy cloud policies migrate, their settings carry over into Glob
 | Policies delivered only through MDM | MDM delivers policy to devices. Configure supported enterprise requirements for local execution in Agent Security before enabling this feature. For local execution, MDM and legacy managed-device requirements still rank above Agent Security.                                                |
 | Terraform or policy-update scripts  | Use the policy API to manage Global settings. To manage Local or Codex Cloud settings, use the Agent Security UI. Existing Global API workflows remain available after migration. Test your scripts and Terraform integrations, and confirm that policy assignments and ordering are unchanged. |
 
-<a name="section-2576"></a>
+<a name="section-2830"></a>
 
 #### Which policy takes precedence
 
@@ -11509,7 +11651,7 @@ These rules apply at different levels. Each arrow below runs from highest to low
 
 Some requirements have field-specific merge rules. See [Managed configuration](enterprise/managed-configuration.md) and the [Configuration Reference](config-file/config-reference.md) for policy scope, supported fields, and execution scope.
 
-<a name="section-2577"></a>
+<a name="section-2831"></a>
 
 #### How policy applies to Work and dots
 
@@ -11521,24 +11663,24 @@ Shared behavior for Work and dots with local access spans the following scopes:
 
 - **Cloud execution:** Work cloud containers and dots’ cloud computers use separate execution controls. Local filesystem and network restrictions do not automatically apply to these cloud environments.
 
-<a name="section-2578"></a>
+<a name="section-2832"></a>
 
 #### Check compatibility and data requirements
 
 Review eligibility, data coverage, and the controls your organization relies on before enabling either feature. Shared infrastructure does not mean Work and dots have identical support.
 
-<a name="section-2579"></a>
+<a name="section-2833"></a>
 
 #### Review Work and dots eligibility
 
 Use the Help Center as the source of truth for current eligibility, regional availability, and data requirements:
 
-- **Work:** Review [Data residency and inference residency for ChatGPT](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt) and [Work cloud security](enterprise/chatgpt-work-cloud-security.md#data-handling-and-retention).
+- **Work:** Review [Data residency and inference residency for ChatGPT](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt) and [Work cloud security](enterprise/chatgpt-work-cloud-security.md).
 - **Dots:** Review [Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) and [Data residency and inference residency for ChatGPT](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt), along with the workspace notices shown during setup.
 
 Confirm that your workspace configuration, agreement, and intended workflow meet your organization’s requirements before enabling access.
 
-<a name="section-2580"></a>
+<a name="section-2834"></a>
 
 #### Check data handling and the local-access safeguard
 
@@ -11550,25 +11692,27 @@ Confirm that your workspace configuration, agreement, and intended workflow meet
 
 Review retention, deletion, and audit coverage for the actual data and tools involved before rollout. For Work, conversations, hosted execution state, files, and connected-app data can follow different lifecycles; deleting a conversation does not remove every related copy.
 
-<a name="section-2581"></a>
+<a name="section-2835"></a>
 
 #### Check hooks and network compatibility
 
-- **Hook compatibility:** Before enabling local access, review any compatibility warnings in the workspace setting and Agent Security. Compare the hooks your workflow needs with the [hooks supported with cloud orchestration](hooks.md#hooks-with-cloud-orchestration). If you depend on a local command or plugin hook, keep that workflow local-only.
+- **Hook compatibility:** Before enabling local access, review any compatibility warnings in the workspace setting and Agent Security. Compare the hooks your workflow needs with the [hooks supported with cloud orchestration](hooks.md). If you depend on a local command or plugin hook, keep that workflow local-only.
 
-- **Failure and audit coverage:** Test the callback connection, required events, and tool behavior after a callback error or timeout. A failed `PreToolUse` hook can let the tool run. Hooks do not cover every internal subagent path. Review the [available audit records](enterprise/compliance-api.md#audit-records-for-local-computer-access-with-work-cloud) separately.
+- **Failure and audit coverage:** Test the callback connection, required events, and tool behavior after a callback error or timeout. A failed `PreToolUse` hook can let the tool run. Hooks do not cover every internal subagent path. Review the [available audit records](enterprise/compliance-api.md) separately.
 
-- **Network and app controls:** Verify the field, delivery path, and execution surface in the [Configuration Reference](config-file/config-reference.md). App- or device-enforced controls may still apply when the cloud orchestrator does not consume a setting. Managed HTTP/SOCKS listener ports and non-loopback proxy listeners are unsupported by the cloud runtime; socket-rule support depends on the execution path. Review [Network policy precedence and runtime limits](enterprise/managed-configuration.md#network-policy-precedence-and-runtime-limits), then test allowed and blocked actions and required connectivity.
+- **Network and app controls:** Verify the field, delivery path, and execution surface in the [Configuration Reference](config-file/config-reference.md). App- or device-enforced controls may still apply when the cloud orchestrator does not consume a setting. Managed HTTP/SOCKS listener ports and non-loopback proxy listeners are unsupported by the cloud runtime; socket-rule support depends on the execution path. Review [Network policy precedence and runtime limits](enterprise/managed-configuration.md), then test allowed and blocked actions and required connectivity.
 
 For questions about local files, cloud execution, or policy precedence, see the [Work admin FAQ](enterprise/work-admin-faq.md), [Work local security](enterprise/chatgpt-work-local-security.md), and [Work cloud security](enterprise/chatgpt-work-cloud-security.md).
 
-<a name="section-2582"></a>
+<a name="section-2836"></a>
 
 #### Enable local computer access
 
 Grant local computer access separately for Work and dots. Use workspace defaults and supported custom roles to grant access to the intended users or groups.
 
 Before rollout, review the policies and compatibility requirements above. Reviewing or creating policies in Agent Security is recommended, but the confirmation flow does not require you to create policies before enabling access. Policy migration does not grant local computer access.
+
+<a name="section-2837"></a>
 
 #### Work
 
@@ -11580,14 +11724,16 @@ access to files on a connected computer.
 
 1. Check that **Work Cloud** is on for the intended users. You don't need to enable **Use Codex locally on the ChatGPT desktop app**.
 
-1. Turn on **Allow local computer access** under **Work Cloud**, or under **Cloud** in the combined **Chat** section. See [permission labels in each view](enterprise/roles-and-workspace-permissions.md#review-work-local-and-work-cloud-permissions). Review the confirmation dialog, then open **Agent Security** to review or set policies, or confirm to turn on access.
+1. Turn on **Allow local computer access** under **Work Cloud**, or under **Cloud** in the combined **Chat** section. See [permission labels in each view](enterprise/roles-and-workspace-permissions.md). Review the confirmation dialog, then open **Agent Security** to review or set policies, or confirm to turn on access.
 
 1. Have users update to ChatGPT desktop app version 26.929 or higher. The update is required for local computer access with **Work Cloud** to take effect.
 
 1. Have a member with the intended permissions start a new chat in the desktop app and choose an approved folder. Continue the task on another supported device and verify that ChatGPT can use a file in that folder while the computer is connected.
 
 Local computer access doesn't enable SSH. To work on a remote project,
-[connect to an SSH host with Codex](remote-connections.md#connect-to-an-ssh-host).
+[connect to an SSH host with Codex](remote-connections.md).
+
+<a name="section-2838"></a>
 
 #### Dots
 
@@ -11597,27 +11743,29 @@ Local computer access doesn't enable SSH. To work on a remote project,
 
 1. Have users update to ChatGPT desktop app version 26.929 or higher. The update is required for local computer access to take effect.
 
-1. Have users connect their computer using the [dots end-user steps](codex-manual.md#dots-end-user-steps) below.
+1. Have users connect their computer using the [dots end-user steps](codex-manual.md) below.
 
 1. Have a member with the intended permissions and a connected computer test a local task with their dot.
 
-<a name="section-2583"></a>
+<a name="section-2839"></a>
 
 #### Review OpenTelemetry and audit coverage
 
 For Work with local access and dots, distinguish local execution telemetry from cloud audit records when reviewing OpenTelemetry (OTel) coverage. Your local executor can still export supported execution events. Cloud orchestration events do not reach your existing OpenTelemetry collector.
 
-Use the [Compliance API](enterprise/compliance-api.md#audit-records-for-local-computer-access-with-work-cloud) for supported cloud records. Changing the collector endpoint does not restore cloud orchestration events. Compliance API records do not replace every event in the earlier OpenTelemetry stream.
+Use the [Compliance API](enterprise/compliance-api.md) for supported cloud records. Changing the collector endpoint does not restore cloud orchestration events. Compliance API records do not replace every event in the earlier OpenTelemetry stream.
 
 For dots, use the [Analytics API](enterprise/analytics-api.md) for usage and the [Compliance API](enterprise/compliance-api.md) for supported audit records. Validate the records your workflow needs alongside local collector delivery; MCP hooks are not a substitute for audit coverage.
 
-See [Work cloud security](enterprise/chatgpt-work-cloud-security.md#audit-and-compliance-visibility) for cloud audit coverage.
+See [Work cloud security](enterprise/chatgpt-work-cloud-security.md) for cloud audit coverage.
 
-<a name="section-2584"></a>
+<a name="section-2840"></a>
 
 #### End-user experience
 
 For both Work and dots, local steps require the relevant computer to be online and connected, with the ChatGPT desktop app running and signed in to the appropriate account and workspace.
+
+<a name="section-2841"></a>
 
 #### Work
 
@@ -11631,9 +11779,11 @@ on a connected computer, enable **Allow local computer access** under
 Existing tasks keep their original settings.
 
 If the computer goes offline, see
-[troubleshooting for synced tasks](reference/troubleshooting.md#a-synced-task-cannot-use-the-computers-files-or-tools).
+[troubleshooting for synced tasks](reference/troubleshooting.md).
 Before disabling the feature, review the
-[rollback instructions](enterprise/admin-setup.md#if-you-need-to-turn-local-computer-access-off).
+[rollback instructions](enterprise/admin-setup.md).
+
+<a name="section-2842"></a>
 
 #### Dots
 
@@ -11647,7 +11797,7 @@ Before disabling the feature, review the
 
 - **Running tasks.** A running local task does not automatically migrate to the cloud. Connection changes may interrupt work or reload the runtime. The dot may continue subsequent work on its cloud computer, but a local child task that no longer has access cannot resume on that computer and is not automatically moved to the cloud.
 
-<a name="section-2585"></a>
+<a name="section-2843"></a>
 
 ### Manage app updates
 
@@ -11661,6 +11811,8 @@ your device management platform.
 The app's updater remains enabled by default. Turning it off doesn't stop
 Microsoft Store, Microsoft Intune, mobile device management (MDM), package
 managers, or other external deployment tools from installing updates.
+
+<a name="section-2844"></a>
 
 #### Before you begin
 
@@ -11679,7 +11831,7 @@ Confirm that you have:
 If you haven't deployed the app on Windows, start with
 [Deploy the Windows app](enterprise/windows-deployment.md).
 
-<a name="section-2586"></a>
+<a name="section-2845"></a>
 
 #### Turn off in-app updates
 
@@ -11721,7 +11873,7 @@ that interface, add the same TOML block directly to the applicable policy, use
 For details about managed policy delivery and precedence, see
 [Managed configuration](enterprise/managed-configuration.md).
 
-<a name="section-2587"></a>
+<a name="section-2846"></a>
 
 #### Verify the managed setting
 
@@ -11742,7 +11894,7 @@ If the indicator doesn't appear after the first restart, the app might still
 use a cached policy. Allow the policy to refresh, then fully quit and reopen the
 app again. Don't rely on the update restriction until **Managed** appears.
 
-<a name="section-2588"></a>
+<a name="section-2847"></a>
 
 #### Deploy approved app versions
 
@@ -11768,7 +11920,7 @@ For macOS, download the
 For Windows installation methods and architecture-specific packages, see
 [Deploy the Windows app](enterprise/windows-deployment.md).
 
-<a name="section-2589"></a>
+<a name="section-2848"></a>
 
 #### Turn in-app updates back on
 
@@ -11786,10 +11938,10 @@ When no applicable policy sets `in_app_updates = false`, the app's built-in
 updater follows its normal behavior. If the **Managed** indicator still
 appears, review other workspace policies, MDM profiles, and system
 `requirements.toml` files. See
-[Locations and precedence](enterprise/managed-configuration.md#locations-and-precedence)
+[Locations and precedence](enterprise/managed-configuration.md)
 for the order in which managed sources apply.
 
-<a name="section-2590"></a>
+<a name="section-2849"></a>
 
 #### Understand security and support responsibilities
 
@@ -11802,7 +11954,7 @@ After the app receives and applies it, the managed update policy:
 - Applies to the ChatGPT desktop app on supported macOS and Windows builds. It
   doesn't manage updates for mobile apps, Codex CLI, or the IDE extension.
 
-<a name="section-2591"></a>
+<a name="section-2850"></a>
 
 #### Troubleshoot common issues
 
@@ -11826,64 +11978,66 @@ If the app version changes after you disable in-app updates, check whether
 Microsoft Store, Intune, MDM, a package manager, or another deployment system
 installed the update. The policy controls only the app's built-in updater.
 
+<a name="section-2851"></a>
+
 #### Related docs
 
 - [Managed configuration](enterprise/managed-configuration.md)
 - [Deploy the Windows app](enterprise/windows-deployment.md)
-- [`requirements.toml` configuration reference](config-file/config-reference.md#section-7)
+- [`requirements.toml` configuration reference](config-file/config-reference.md#requirementstoml)
 - [Admin rollout guide](enterprise/admin-setup.md)
 
-<a name="section-2592"></a>
+<a name="section-2852"></a>
 
 ### Manage ChatGPT Space, pages, and slides
 
 Source: [Manage ChatGPT Space, pages, and slides](enterprise/chatgpt-space.md)
 
-<a name="section-2593"></a>
+<a name="section-2853"></a>
 
 #### What is ChatGPT Space?
 
-ChatGPT Space (formerly Library) brings together pages, slide decks, uploaded files, and shared content so people and agents can collaborate. Teams can draft documents, [edit pages](space/pages.md#revise-the-content), [create presentations](space/getting-started.md#create-and-refine-slides), or [ask ChatGPT for revisions](space/agents.md#start-with-a-bounded-request).
+ChatGPT Space (formerly Library) brings together pages, slide decks, uploaded files, and shared content so people and agents can collaborate. Teams can draft documents, [edit pages](space/pages.md), [create presentations](space/getting-started.md), or [ask ChatGPT for revisions](space/agents.md).
 
 For product guidance, see the [ChatGPT Space guide](space.md) and [Help Center guidance on Library files](https://help.openai.com/en/articles/20001052-using-library-to-manage-files-in-chatgpt).
 
-<a name="section-2594"></a>
+<a name="section-2854"></a>
 
 #### Enterprise sharing controls
 
-Use [Share Library files and folders](https://help.openai.com/en/articles/10128477-chatgpt-enterprise-and-edu-release-notes) to manage sharing at the [workspace and role level](enterprise/roles-and-workspace-permissions.md#set-the-workspace-default-then-create-targeted-custom-roles). Disabling sharing blocks new shares and permission changes, but existing shared access remains. Users can still create and view private content.
+Use [Share Library files and folders](https://help.openai.com/en/articles/10128477-chatgpt-enterprise-and-edu-release-notes) to manage sharing at the [workspace and role level](enterprise/roles-and-workspace-permissions.md). Disabling sharing blocks new shares and permission changes, but existing shared access remains. Users can still create and view private content.
 
-An Admin role alone does not grant [sensitive compliance access](https://help.openai.com/en/articles/20001067-data-access-for-your-managed-chatgpt-account). [Compliance API permissions](enterprise/compliance-api.md#get-started) are required to [export or delete eligible saved Library files](https://help.openai.com/en/articles/20001052-using-library-to-manage-files-in-chatgpt) through supported endpoints.
+An Admin role alone does not grant [sensitive compliance access](https://help.openai.com/en/articles/20001067-data-access-for-your-managed-chatgpt-account). [Compliance API permissions](enterprise/compliance-api.md) are required to [export or delete eligible saved Library files](https://help.openai.com/en/articles/20001052-using-library-to-manage-files-in-chatgpt) through supported endpoints.
 
-<a name="section-2595"></a>
+<a name="section-2855"></a>
 
 #### Help users create and share pages
 
-Users can [create a page](space/getting-started.md#draft-your-first-page) and [share it with people or available workspace teams](space/collaboration.md#share-a-page-or-space), choosing view or edit access.
+Users can [create a page](space/getting-started.md) and [share it with people or available workspace teams](space/collaboration.md), choosing view or edit access.
 
 Sharing a page keeps private chats and saved memory private. Private details added to the page are visible to its collaborators.
 
 Uploads follow the page’s permissions. Linked source files retain their own permissions. Content copied or summarized onto a page is visible to its collaborators.
 
-<a name="section-2596"></a>
+<a name="section-2856"></a>
 
 #### Help users create and share slides
 
 ChatGPT Slides lets members create and edit presentations in Space with ChatGPT and their teammates. Slides uses the same access setting as Space and pages. For workspace sharing guidance, see [Space sharing, data, and controls](https://help.openai.com/en/articles/20001544-chatgpt-space-sharing-data-and-controls).
 
-Members can share a deck with view or edit access. People with edit access can revise the same deck together and discuss changes in shared comments. See [Collaborate on slides](space/collaboration.md#collaborate-on-slides) for permissions and feedback.
+Members can share a deck with view or edit access. People with edit access can revise the same deck together and discuss changes in shared comments. See [Collaborate on slides](space/collaboration.md) for permissions and feedback.
 
-If the Windows desktop app creates a PowerPoint file instead of a collaborative deck, direct the member to cloud mode or ChatGPT on the web. For the full workflow, see [Create and refine slides](space/getting-started.md#create-and-refine-slides). For platform requirements, see [Creating and collaborating on slides in ChatGPT](https://help.openai.com/articles/20001605) in the Help Center.
+If the Windows desktop app creates a PowerPoint file instead of a collaborative deck, direct the member to cloud mode or ChatGPT on the web. For the full workflow, see [Create and refine slides](space/getting-started.md). For platform requirements, see [Creating and collaborating on slides in ChatGPT](https://help.openai.com/articles/20001605) in the Help Center.
 
-<a name="section-2597"></a>
+<a name="section-2857"></a>
 
 #### Plugins and connected accounts
 
-[Plugins](plugins.md#overview) can provide apps, skills, or both. Installing a plugin does not authorize its apps.
+[Plugins](plugins.md) can provide apps, skills, or both. Installing a plugin does not authorize its apps.
 
-Set [app availability, role access, and allowed actions](enterprise/apps-and-connectors.md#step-2-manage-capabilities). The connected account’s permissions determine what it can access; [approval settings](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt) determine when ChatGPT asks before an action.
+Set [app availability, role access, and allowed actions](enterprise/apps-and-connectors.md). The connected account’s permissions determine what it can access; [approval settings](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt) determine when ChatGPT asks before an action.
 
-<a name="section-2598"></a>
+<a name="section-2858"></a>
 
 #### Governance and data protection
 
@@ -11891,23 +12045,23 @@ OpenAI does not train on ChatGPT Enterprise data by default. Saved Library files
 
 Limit sharing and app actions, and require approval for consequential actions where supported. [Read-only queries](https://developers.openai.com/api/docs/mcp#risks-and-safety) can still disclose data to external services. Pages, files, and tool results may contain [prompt injections](https://openai.com/safety/prompt-injections/) that redirect ChatGPT or disclose information. Safeguards reduce, but do not eliminate, this risk.
 
-<a name="section-2599"></a>
+<a name="section-2859"></a>
 
 #### FAQ
 
-<a name="section-2600"></a>
+<a name="section-2860"></a>
 
 #### Can a shared project use personal Space files?
 
 Sharing a project removes personal Space files from its sources without deleting the originals. Files uploaded directly to the project remain available to members. See [Projects in ChatGPT](https://help.openai.com/en/articles/10169521-projects-in-chatgpt).
 
-<a name="section-2601"></a>
+<a name="section-2861"></a>
 
 #### What happens when content is deleted?
 
 Deleting a page or Space moves it and its nested pages to Trash. Files saved separately in Space remain when a chat or project is deleted. See [Library file management](https://help.openai.com/en/articles/20001052-using-library-to-manage-files-in-chatgpt) for saved-file deletion details.
 
-<a name="section-2602"></a>
+<a name="section-2862"></a>
 
 #### What happens when someone leaves the workspace?
 
@@ -11918,7 +12072,7 @@ follow workspace retention policy.
 stops future access through that connection but does not automatically delete
 saved content.
 
-<a name="section-2603"></a>
+<a name="section-2863"></a>
 
 ### Manage dots permissions and capabilities
 
@@ -11932,22 +12086,22 @@ Use the dots security guide for a detailed review with your security team. This 
 
 For current availability, supported plans, and workspace settings, see [Managing dots in ChatGPT workspaces](https://help.openai.com/en/articles/20001554-managing-dots-in-chatgpt-workspaces).
 
-<a name="section-2604"></a>
+<a name="section-2864"></a>
 
 #### Find what you need
 
 | If you need to…                                    | Start here                                                                                                                        |
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Give a group access                                | [Set up dots for work](codex-manual--part-6.md#section-2606)                                                                                     |
-| Choose who can take meeting notes                  | [Manage access to dots in meetings](codex-manual--part-6.md#section-2611)                                                           |
-| Choose which data and tools a dot can use          | [App access](codex-manual--part-6.md#section-2608) and [computer capabilities](codex-manual--part-6.md#section-2613)                                      |
-| Manage email and Slack access                      | [Communication channels](codex-manual--part-6.md#section-2609)                                                                     |
-| Review usage before expanding a pilot              | [Usage counts](codex-manual--part-6.md#section-2620) and [billing terms](codex-manual--part-6.md#section-2605)                                                           |
-| Find, pause, resume, or delete a personal dot      | [Manage dots in your workspace](codex-manual--part-6.md#section-2615)                                                                   |
-| Track adoption or investigate an action            | [Monitor usage](codex-manual--part-6.md#section-2620) and [Review admin activity and compliance records](codex-manual--part-6.md#section-2621) |
-| Remove access when someone changes roles or leaves | [Manage access changes](codex-manual--part-6.md#section-2624)                                                                                   |
+| Give a group access                                | [Set up dots for work](codex-manual--part-6.md#section-2866)                                                                                     |
+| Choose who can take meeting notes                  | [Manage access to dots in meetings](codex-manual--part-6.md#section-2872)                                                           |
+| Choose which data and tools a dot can use          | [App access](codex-manual--part-6.md#section-2868) and [computer capabilities](codex-manual--part-6.md#section-2874)                                      |
+| Manage email and Slack access                      | [Communication channels](codex-manual--part-6.md#section-2869)                                                                     |
+| Review usage before expanding a pilot              | [Usage counts](codex-manual--part-6.md#section-2881) and [billing terms](codex-manual--part-6.md#section-2865)                                                           |
+| Find, pause, resume, or delete a personal dot      | [Manage dots in your workspace](codex-manual--part-6.md#section-2876)                                                                   |
+| Track adoption or investigate an action            | [Monitor usage](codex-manual--part-6.md#section-2881) and [Review admin activity and compliance records](codex-manual--part-6.md#section-2882) |
+| Remove access when someone changes roles or leaves | [Manage access changes](codex-manual--part-6.md#section-2885)                                                                                   |
 
-<a name="section-2605"></a>
+<a name="section-2865"></a>
 
 #### Access and billing
 
@@ -11955,11 +12109,11 @@ Giving members access doesn’t create a dot for them. Each member chooses wheth
 
 Before expanding a pilot, check the Help Center for [current availability and access defaults](https://help.openai.com/en/articles/20001554-managing-dots-in-chatgpt-workspaces) and [Enterprise pricing and billing](https://help.openai.com/en/articles/20001641-pricing-and-billing-for-dots-in-chatgpt-enterprise).
 
-<a name="section-2606"></a>
+<a name="section-2866"></a>
 
 #### Set up dots for work
 
-<a name="section-2607"></a>
+<a name="section-2867"></a>
 
 #### 1. Configure role-based access
 
@@ -11977,13 +12131,13 @@ Review these permissions in **Permissions**:
 
 - **Use custom rules for dots**: Allow members to add or edit rules for their dots.
 
-For role creation, assignment, and access checks, see the [role-based access control guide](enterprise/roles-and-workspace-permissions.md#set-the-workspace-default-then-create-targeted-custom-roles).
+For role creation, assignment, and access checks, see the [role-based access control guide](enterprise/roles-and-workspace-permissions.md).
 
 1. Open **Admin Console** > **Permissions**.
 
 2. Under Permissions &gt; Workspace default &gt; Workspace capabilities, enable **Use dots** if it should be available by default; otherwise grant access through a custom role.
 
-3. Set Slack participation and custom dot rules. Local computer access requires a separate admin opt-in; review [local computer access setup](enterprise/cloud-local-access.md#enable-local-computer-access) before enabling it.
+3. Set Slack participation and custom dot rules. Local computer access requires a separate admin opt-in; review [local computer access setup](enterprise/cloud-local-access.md) before enabling it.
 
 4. Under **Let agents use cloud computers**, review **Use a browser**, **Allow network access**, and **Allow computer use** where your policies allow browsing websites, accessing online services, and interacting with apps. Review both workspace defaults and custom roles.
 
@@ -11997,9 +12151,9 @@ When you enable dots, you may be asked to turn on cloud computer capabilities th
 
 To review them later, go to **Admin Console** > **Permissions** > **Workspace default** > **Workspace capabilities** > **Let agents use cloud computers**. Local computer access is a separate opt-in.
 
-Members still need to complete [Slack](dots/channels.md#section-7) and [local-computer setup](dots/computers-and-apps.md#connect-your-computer) after you enable access. Supported app connections they've already set up may be available to their dot.
+Members still need to complete [Slack](dots/channels.md#slack) and [local-computer setup](dots/computers-and-apps.md) after you enable access. Supported app connections they've already set up may be available to their dot.
 
-<a name="section-2608"></a>
+<a name="section-2868"></a>
 
 #### 2. Configure app access
 
@@ -12009,21 +12163,23 @@ A personal dot can use its owner's existing ChatGPT app connections. Through eac
 2. **What the connected account can access.** Check the account's permissions in the source app. Enabling dots doesn't give it access to every shared drive, channel, or document.
 3. **When approval is required.** Check the connected app's approval setting for the specific action, such as sending a message. Enabling the app alone does not authorize a send. See [app permissions](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt) for the options.
 
-A read-only connection prevents a dot from editing a shared document through that app. If the workflow also uses a browser, check the account the dot uses on the website. That account may have permission to edit the same document. See [how permissions apply in each environment](enterprise/dots-security.md#controls-by-work-environment).
+A read-only connection prevents a dot from editing a shared document through that app. If the workflow also uses a browser, check the account the dot uses on the website. That account may have permission to edit the same document. See [how permissions apply in each environment](enterprise/dots-security.md).
 
-For Auto-review and the difference between authorizing a draft and authorizing a send, see [approvals and unattended work](enterprise/dots-security.md#set-rules-for-approvals-and-unattended-work).
+For Auto-review and the difference between authorizing a draft and authorizing a send, see [approvals and unattended work](enterprise/dots-security.md).
 
-<a name="section-2609"></a>
+<a name="section-2869"></a>
 
 #### 3. Configure communication channels
 
-<a name="section-2610"></a>
+<a name="section-2870"></a>
 
 #### Email
 
 During the Enterprise email preview, **Use dot’s email** is off by default. This setting controls the dot’s own address, independently of connected email apps. A member can forward a thread to that address without giving the dot access to the rest of their inbox.
 
-Only the owner can give a dot a task by email. With the updated Enterprise email experience, messages from the dot’s own address go only to its owner, even if the owner includes other people in **To** or **Cc**. Those people still receive the original message from the owner. See [email permissions and recipients](enterprise/dots-security.md#email-your-dot) and [current email availability and recipient rules](https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email).
+Only the owner can give a dot a task by email. With the updated Enterprise email experience, messages from the dot’s own address go only to its owner, even if the owner includes other people in **To** or **Cc**. Those people still receive the original message from the owner. See [email permissions and recipients](enterprise/dots-security.md) and [current email availability and recipient rules](https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email).
+
+<a name="section-2871"></a>
 
 #### Slack
 
@@ -12034,7 +12190,7 @@ Members can connect Slack to their dot in two ways:
 | Connect the member’s Slack account through Plugins | Members talk to their dot in ChatGPT. It can use their Slack connection without having its own Slack identity. | Slack plugin access, the connected account, allowed actions, and approvals. |
 | Give the dot its own Slack identity                | The owner can message or mention the dot in Slack, and its posts are visible to people in that conversation.   | Dots messaging permission, Slack app approval, and each member’s dot setup. |
 
-Turning off a dot's Slack identity doesn't remove its access through the member's connected Slack account. Check both when removing Slack access. For member setup, see [Messaging](dots/channels.md#section-7).
+Turning off a dot's Slack identity doesn't remove its access through the member's connected Slack account. Check both when removing Slack access. For member setup, see [Messaging](dots/channels.md#slack).
 
 **Before members connect their dots to Slack**
 
@@ -12042,11 +12198,11 @@ Turning off a dot's Slack identity doesn't remove its access through the member'
 
 - **Slack workspace owner or app manager:** Ensure the ChatGPT app is installed in Slack. Approve app requests if required by your workspace. See [Slack’s app approval guidance](https://slack.com/help/articles/360024269514-Manage-app-requests-for-your-workspace).
 
-- **Each member:** Connect your dot to Slack from its profile. See [Message your dot in Slack](dots/channels.md#section-7).
+- **Each member:** Connect your dot to Slack from its profile. See [Message your dot in Slack](dots/channels.md#slack).
 
 Enabling the ChatGPT permission does not install an app in Slack or connect a member’s dot.
 
-<a name="section-2611"></a>
+<a name="section-2872"></a>
 
 #### Manage access to dots in meetings
 
@@ -12073,7 +12229,7 @@ Ask a member in an allowed role to open **Meetings** in their personal dot’s c
 
 Show members how to [take meeting notes with their dot](dots/meetings.md). For more details, see the Help Center article on [Dots in meetings](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot#get-permission-to-listen-to-a-meeting).
 
-<a name="section-2612"></a>
+<a name="section-2873"></a>
 
 #### Verify an approved workflow
 
@@ -12086,7 +12242,7 @@ After configuring access, test the workflow with the member, connected accounts,
 
 Compare the result with the requirements approved by your security team. Resolve any gaps in required restrictions or records before using the workflow with affected data.
 
-<a name="section-2613"></a>
+<a name="section-2874"></a>
 
 #### Available admin controls
 
@@ -12100,29 +12256,29 @@ Compare the result with the requirements approved by your security team. Resolve
 | Custom dot rules                    | When disabled, members cannot add or edit custom rules, and their saved personal rules do not apply.                      |
 | Models                              | Enterprise model controls and defaults do not apply to the main dot. Review delegated ChatGPT and Codex tasks separately. |
 
-For cloud browser site rules and network settings, see [browser, network, and device access](enterprise/dots-security.md#review-browser-network-and-device-access). For connected computers and delegated tasks, see [controls by work environment](enterprise/dots-security.md#controls-by-work-environment).
+For cloud browser site rules and network settings, see [browser, network, and device access](enterprise/dots-security.md). For connected computers and delegated tasks, see [controls by work environment](enterprise/dots-security.md).
 
-<a name="section-2614"></a>
+<a name="section-2875"></a>
 
 #### Review availability and data requirements
 
-Before enabling dots, review current availability in [Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) and the workspace notices shown during setup. Use the Help Center’s [Data residency and inference residency for ChatGPT](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt) for current regional availability and coverage; review the security guide’s [eligibility and data requirements](enterprise/dots-security.md#confirm-eligibility-and-data-requirements) for additional rollout considerations. Confirm that your workspace configuration, any applicable business associate agreement (BAA), and the intended workflow meet your organization's requirements before enabling access.
+Before enabling dots, review current availability in [Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) and the workspace notices shown during setup. Use the Help Center’s [Data residency and inference residency for ChatGPT](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt) for current regional availability and coverage; review the security guide’s [eligibility and data requirements](enterprise/dots-security.md) for additional rollout considerations. Confirm that your workspace configuration, any applicable business associate agreement (BAA), and the intended workflow meet your organization's requirements before enabling access.
 
 Check requirements for the dot itself, tasks it delegates to ChatGPT or Codex, and any connected computer. For cloud browser, network, and computer use, see [cloud security](enterprise/chatgpt-work-cloud-security.md). For work on employee devices, see [local computer access](enterprise/cloud-local-access.md).
 
-<a name="section-2615"></a>
+<a name="section-2876"></a>
 
 #### Manage dots in your workspace
 
 Open **Admin Console** > **Dots** to see the personal dots created in your workspace. Use the inventory to find a dot and review its owner and status, then open its details to manage it.
 
-<a name="section-2616"></a>
+<a name="section-2877"></a>
 
 #### Review a dot's details
 
-The details include the member who created the dot, its active or paused status, its identity, and its Slack connection status. The identity is the dot's service account, or its dot ID when a service account isn't available. Connection status shows whether Slack is connected; the [messaging permission](codex-manual--part-6.md#section-2609) controls who can set up that connection.
+The details include the member who created the dot, its active or paused status, its identity, and its Slack connection status. The identity is the dot's service account, or its dot ID when a service account isn't available. Connection status shows whether Slack is connected; the [messaging permission](codex-manual--part-6.md#section-2869) controls who can set up that connection.
 
-<a name="section-2617"></a>
+<a name="section-2878"></a>
 
 #### Pause and resume a dot
 
@@ -12130,7 +12286,7 @@ Workspace owners and admins can pause or resume a personal dot in Admin Console.
 
 Resuming a dot restores its previous user state. A dot that was active becomes active again; a dot that the member had already paused stays paused.
 
-<a name="section-2618"></a>
+<a name="section-2879"></a>
 
 #### Delete a dot
 
@@ -12138,11 +12294,11 @@ Only workspace owners can delete a personal dot in Admin Console. If you’re a 
 
 Files, Codex threads, and ChatGPT conversations the dot created are stored separately and aren't deleted with it. Review and delete those items in their respective locations when needed. Use pause when you want to preserve the dot and resume it later.
 
-<a name="section-2619"></a>
+<a name="section-2880"></a>
 
 #### Revoke and restore access
 
-Before you end a pilot, open [each dot's details](codex-manual--part-6.md#section-2616) and record its ID. Ask members to check **Activity** and **Scheduled** for work to stop or hand over. Admin access doesn't include these personal views. Independent schedules and delegated ChatGPT or Codex tasks can continue after a dot stops.
+Before you end a pilot, open [each dot's details](codex-manual--part-6.md#section-2877) and record its ID. Ask members to check **Activity** and **Scheduled** for work to stop or hand over. Admin access doesn't include these personal views. Independent schedules and delegated ChatGPT or Codex tasks can continue after a dot stops.
 
 To remove a member's permission to use dots, review the workspace default and every role assigned directly or through groups. Remove every applicable **Use dots** grant. Turning off one role's permission does not remove access if another role still grants it.
 
@@ -12153,9 +12309,9 @@ To remove a member's permission to use dots, review the workspace default and ev
 
 After you revoke access, the dot is marked disabled. The inventory filters exclude disabled dots, so a dot can disappear from the list without being deleted.
 
-For offboarding, also review the connections and delegated work in [Manage access changes](codex-manual--part-6.md#section-2624).
+For offboarding, also review the connections and delegated work in [Manage access changes](codex-manual--part-6.md#section-2885).
 
-<a name="section-2620"></a>
+<a name="section-2881"></a>
 
 #### Monitor usage
 
@@ -12167,46 +12323,46 @@ Suppose you give 20 people access to dots. If 12 create a dot and you pause 2, t
 
 When reviewing usage, check ChatGPT Work and Codex reports for separate tasks a dot started. For current terms, see [Pricing and billing for dots in ChatGPT Enterprise](https://help.openai.com/en/articles/20001641-pricing-and-billing-for-dots-in-chatgpt-enterprise) in the Help Center.
 
-<a name="section-2621"></a>
+<a name="section-2882"></a>
 
 #### Review admin activity and compliance records
 
 Audit logs capture admin actions on dots, including pause, resume, delete, manage, and saved-tier changes. Use these records to review changes made by administrators.
 
-To investigate work a dot has done, use the [Compliance API](enterprise/compliance-api.md#confirm-the-administration-boundaries). Supported dots records include user prompts and responses, supported tool-call events, and connected-app MCP calls and results. Dots-attributed records use `client_id = DOTS`; the agent object includes the dot ID, name, and type when available.
+To investigate work a dot has done, use the [Compliance API](enterprise/compliance-api.md). Supported dots records include user prompts and responses, supported tool-call events, and connected-app MCP calls and results. Dots-attributed records use `client_id = DOTS`; the agent object includes the dot ID, name, and type when available.
 
 Workspace owners or admins can select their workspace in Admin Console, then open **Credentials** > **Admin keys** and create a key with the appropriate available permissions: `enterprise.analytics.usage.read` for unified usage reporting, or `CODEX_LOG` access for dots compliance records. Only workspace owners can grant broad compliance or **Conversation messages** access where supported. Use the [Admin API reference](https://chatgpt.com/public/admin/api-reference) to list and download compliance JSONL files and select records with `client_id = DOTS`.
 
-<a name="section-2622"></a>
+<a name="section-2883"></a>
 
 #### Check records for an investigation
 
-To see who paused a dot, find its ID in the audit log. To check whether a dot posted a message in Slack, compare the tool call in the compliance records with the message in the destination channel. See [how to trace an action](enterprise/dots-security.md#trace-an-action).
+To see who paused a dot, find its ID in the audit log. To check whether a dot posted a message in Slack, compare the tool call in the compliance records with the message in the destination channel. See [how to trace an action](enterprise/dots-security.md).
 
-To follow a delegated task, [check the agent trace](enterprise/compliance-api.md#verify-your-first-agent-trace) for the steps the dot assigned and the results it received. Traces can be incomplete or redacted. Verify the outcome in the destination app.
+To follow a delegated task, [check the agent trace](enterprise/compliance-api.md) for the steps the dot assigned and the results it received. Traces can be incomplete or redacted. Verify the outcome in the destination app.
 
-<a name="section-2623"></a>
+<a name="section-2884"></a>
 
 #### Review a personal dot’s memory
 
-An activity record can show that a dot requested a file. It doesn’t show everything the dot remembered. To review the dot’s current context, use the workspace ID and the full dot ID from the Admin API to [request a memory summary](enterprise/dots-security.md#review-a-personal-dots-memory-summary). The summary can omit details and excludes private research notes and earlier versions.
+An activity record can show that a dot requested a file. It doesn’t show everything the dot remembered. To review the dot’s current context, use the workspace ID and the full dot ID from the Admin API to [request a memory summary](enterprise/dots-security.md). The summary can omit details and excludes private research notes and earlier versions.
 
 Protect downloaded records according to the sensitivity of the messages and connected data they contain.
 
-<a name="section-2624"></a>
+<a name="section-2885"></a>
 
 #### Manage access changes
 
-For planned changes, [review the member's work before removing access](codex-manual--part-6.md#section-2619). If the member is unavailable, check any tasks and schedules you can access and record what you couldn't verify.
+For planned changes, [review the member's work before removing access](codex-manual--part-6.md#section-2880). If the member is unavailable, check any tasks and schedules you can access and record what you couldn't verify.
 
 1. **Remove dots access.** Check the workspace default and every role assigned directly or through groups. Remove each permission that grants access; any remaining grant can keep it enabled.
 2. **Check connected accounts and devices.** Review plugin authorizations, website sessions, local computer access, and the dot's Slack identity. Each has its own settings.
-3. **Decide what happens to ongoing work.** Review the [pause and deletion controls](codex-manual--part-6.md#section-2615), then check active tasks, recurring schedules, and tasks delegated to ChatGPT or Codex separately. Decide what should stop and who should take over any remaining responsibilities.
+3. **Decide what happens to ongoing work.** Review the [pause and deletion controls](codex-manual--part-6.md#section-2876), then check active tasks, recurring schedules, and tasks delegated to ChatGPT or Codex separately. Decide what should stop and who should take over any remaining responsibilities.
 4. **Delete data where needed.** Access changes and deletion are separate steps. Follow the deletion process for the dot's context and any files or tasks stored elsewhere.
 
 For adding and removing workspace members, see [User lifecycle management](enterprise/user-lifecycle.md). For dots access removal, see [Managing dots in ChatGPT workspaces](https://help.openai.com/en/articles/20001554-managing-dots-in-chatgpt-workspaces).
 
-<a name="section-2625"></a>
+<a name="section-2886"></a>
 
 #### Record access-removal results
 
@@ -12214,13 +12370,13 @@ After completing the access-change checklist, record which permissions, app auth
 
 Removing access does not reverse actions already completed in another service. Check the receiving service when an action needs to be undone.
 
-<a name="section-2626"></a>
+<a name="section-2887"></a>
 
 #### Respond to an unexpected action
 
 Pause the dot from Admin Console, confirm its paused status in the inventory, and ask the member to review the affected task. Save the task link and available activity records, check the app or computer permissions involved, and follow your organization's incident process. Whether you can undo an action depends on the action and the service.
 
-<a name="section-2627"></a>
+<a name="section-2888"></a>
 
 #### Help members work well with dots
 
@@ -12232,9 +12388,11 @@ Help members choose how to handle a project update based on how often they need 
 
 Asking for a draft keeps the member in charge of sharing it. “Post the approved update in the team channel every Friday” also gives the dot permission to post.
 
-If your organization restricts model use, review [which model controls apply](enterprise/dots-security.md#controls-by-work-environment). Enterprise model controls and defaults don't apply to the main dot conversation. Tasks a dot delegates to ChatGPT or Codex follow that product's model permissions.
+If your organization restricts model use, review [which model controls apply](enterprise/dots-security.md). Enterprise model controls and defaults don't apply to the main dot conversation. Tasks a dot delegates to ChatGPT or Codex follow that product's model permissions.
 
 Members should check important results and know how to review activity, change a schedule, and pause their dot. Share [Getting started](dots/getting-started.md), [Tasks and memory](dots/tasks-and-memory.md), and [Controls](dots/controls.md) to help them get started.
+
+<a name="section-2889"></a>
 
 ### Managed configuration
 
@@ -12247,7 +12405,7 @@ settings. Use the settings controls for common tasks, or select **Edit as TOML**
 to inspect, copy, or edit the configuration text. Both views edit the same policy;
 TOML also exposes supported fields without a dedicated control. You don't need to
 distribute a local file to use cloud-managed settings. Authentication restrictions and
-device-managed deployments have separate [local setup](codex-manual--part-6.md#section-2682).
+device-managed deployments have separate [local setup](codex-manual--part-6.md#section-2945).
 
 Enterprise admins can control supported local client behavior with:
 
@@ -12261,7 +12419,7 @@ See [Agent Security](enterprise/agent-security.md) for the Global baseline, envi
 
 If your users don't sign in to Codex with ChatGPT, you can distribute defaults and requirements to Codex CLI and the desktop app from an HTTPS endpoint you operate. See [Self-host Codex configuration for your team](enterprise/configuration-server.md).
 
-<a name="section-2628"></a>
+<a name="section-2890"></a>
 
 #### Configure a policy in Agent security
 
@@ -12289,14 +12447,14 @@ execution controls apply.
 1. Review validation messages, then select **Save changes**. Applying a rule in
    a rule editor updates the draft; it doesn't save the policy by itself.
 1. Check policy selection and the supported client behavior as described in
-   [Confirm the admin and employee experience](codex-manual--part-6.md#section-2680).
+   [Confirm the admin and employee experience](codex-manual--part-6.md#section-2943).
 
 Environment editors and supported fields depend on the workspace and policy.
-See [Where settings apply](enterprise/agent-security.md#where-settings-apply)
+See [Where settings apply](enterprise/agent-security.md)
 before moving a Global setting into an environment. A setting in Global doesn't
 necessarily apply to every product or execution path.
 
-<a name="section-2629"></a>
+<a name="section-2891"></a>
 
 #### Copy or reuse a configuration
 
@@ -12324,21 +12482,21 @@ text doesn't save a policy change.
 Try the example below: change a setting, then select **Edit as TOML** to see its
 configuration. Switch back with **Use settings controls** to keep experimenting.
 
-<a name="section-2630"></a>
+<a name="section-2892"></a>
 
 #### Choose the right control
 
 | Task                                                                                              | Where to configure it                                                                  | What it changes                                                                                           |
 | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| [Restrict browser and native-app access](codex-manual--part-6.md#section-2631)                       | **Requirements** > **Desktop feature availability**, **Site rules**, and **App rules** | Controls which supported desktop capabilities are available and which sites or apps they can access.      |
-| [Limit approval, sandbox, or web search choices](codex-manual--part-6.md#section-2644) | **Requirements** > **Policy guardrails**                                               | Restricts the choices available to supported clients.                                                     |
-| [Choose who reviews approval requests](codex-manual--part-6.md#section-2648)                             | **Defaults** or **Requirements**                                                       | Sets a starting reviewer or limits members' choice of reviewers.                                          |
-| [Set starting approval, permission, search, or tool behavior](codex-manual--part-6.md#section-2645)        | **Defaults**                                                                           | Sets values members can change within enforced requirements.                                              |
-| [Restrict command network destinations](codex-manual--part-6.md#section-2659)                                | **Requirements** > **Network use controls**                                            | Applies managed networking rules to supported command traffic. It isn't a workspace-wide internet switch. |
-| [Configure plugins and managed hooks](codex-manual--part-6.md#section-2669)                       | **Edit as TOML**                                                                       | Lets you configure supported policy fields that have no dedicated visual control.                         |
-| [Restrict login methods or workspaces before sign-in](codex-manual--part-6.md#section-2682)             | Local system requirements or macOS MDM                                                 | Applies authentication restrictions before cloud policy is loaded.                                        |
+| [Restrict browser and native-app access](codex-manual--part-6.md#section-2893)                       | **Requirements** > **Desktop feature availability**, **Site rules**, and **App rules** | Controls which supported desktop capabilities are available and which sites or apps they can access.      |
+| [Limit approval, sandbox, or web search choices](codex-manual--part-6.md#section-2907) | **Requirements** > **Policy guardrails**                                               | Restricts the choices available to supported clients.                                                     |
+| [Choose who reviews approval requests](codex-manual--part-6.md#section-2911)                             | **Defaults** or **Requirements**                                                       | Sets a starting reviewer or limits members' choice of reviewers.                                          |
+| [Set starting approval, permission, search, or tool behavior](codex-manual--part-6.md#section-2908)        | **Defaults**                                                                           | Sets values members can change within enforced requirements.                                              |
+| [Restrict command network destinations](codex-manual--part-6.md#section-2922)                                | **Requirements** > **Network use controls**                                            | Applies managed networking rules to supported command traffic. It isn't a workspace-wide internet switch. |
+| [Configure plugins and managed hooks](codex-manual--part-6.md#section-2932)                       | **Edit as TOML**                                                                       | Lets you configure supported policy fields that have no dedicated visual control.                         |
+| [Restrict login methods or workspaces before sign-in](codex-manual--part-6.md#section-2945)             | Local system requirements or macOS MDM                                                 | Applies authentication restrictions before cloud policy is loaded.                                        |
 
-<a name="section-2631"></a>
+<a name="section-2893"></a>
 
 #### Control browser and Computer Use
 
@@ -12352,6 +12510,8 @@ agent-driven activity in native desktop apps. Settings for the built-in browser
 pane are separate from Browser Use. See [browser sessions and existing
 sign-ins](https://learn.chatgpt.com/docs/enterprise/chatgpt-work-local-security#browser-sessions-and-existing-sign-ins)
 for the differences between browser paths.
+
+<a name="section-2894"></a>
 
 #### Before you begin
 
@@ -12373,9 +12533,9 @@ separately; **Block user opt-in** prevents users from enabling it.
 These desktop controls don't configure the hosted Work Cloud browser. Manage
 **Cloud browser use** and **Cloud network access** separately under
 **Admin Console > Permissions & roles > Workspace capabilities > Cloud computer capabilities**.
-See [how Agent Security applies to Work Cloud](enterprise/agent-security.md#how-agent-security-applies-to-work-cloud).
+See [how Agent Security applies to Work Cloud](enterprise/agent-security.md).
 
-<a name="section-2632"></a>
+<a name="section-2895"></a>
 
 #### Configure browser access
 
@@ -12420,7 +12580,7 @@ capability rules don't apply to that path. Review native-app access separately;
 see the [browser security
 boundaries](https://learn.chatgpt.com/docs/enterprise/chatgpt-work-local-security#browser-sessions-and-existing-sign-ins).
 
-<a name="section-2633"></a>
+<a name="section-2896"></a>
 
 #### Configure native-app access
 
@@ -12442,10 +12602,10 @@ boundaries](https://learn.chatgpt.com/docs/enterprise/chatgpt-work-local-securit
 
 See the [Computer Use policy
 fields](https://learn.chatgpt.com/docs/config-file/config-reference#requirementstoml) for Windows identity
-requirements and [locked-use restrictions](codex-manual--part-6.md#section-2639) for
+requirements and [locked-use restrictions](codex-manual--part-6.md#section-2902) for
 managed Macs.
 
-<a name="section-2634"></a>
+<a name="section-2897"></a>
 
 #### Check the effective policy
 
@@ -12463,7 +12623,7 @@ Check [workspace permissions](enterprise/roles-and-workspace-permissions.md)
 and [plugin controls](enterprise/apps-and-connectors.md) separately when a user
 can't access the feature or required plugin.
 
-<a name="section-2635"></a>
+<a name="section-2898"></a>
 
 #### TOML configuration reference
 
@@ -12520,17 +12680,17 @@ executables with `computer_use.windows.exes`. Executable rules require
 `publisher_name`, `product_name`, and `access`; `binary_name` is optional.
 
 For all supported fields and values, use the
-[`requirements.toml` reference](config-file/config-reference.md#section-7).
+[`requirements.toml` reference](config-file/config-reference.md#requirementstoml).
 To disable a capability rather than restrict individual sites or apps, see
-[Pin feature flags](codex-manual--part-6.md#section-2637).
+[Pin feature flags](codex-manual--part-6.md#section-2900).
 
-<a name="section-2636"></a>
+<a name="section-2899"></a>
 
 #### Other desktop controls
 
-The following desktop controls cover feature availability, Locked Use, Appshots, and device remote control. Use dedicated settings for feature availability and Locked Use; configure Appshots and device remote control with **Edit as TOML**. For destination restrictions on desktop-app traffic, see [Control desktop app network destinations](codex-manual--part-6.md#section-2668).
+The following desktop controls cover feature availability, Locked Use, Appshots, and device remote control. Use dedicated settings for feature availability and Locked Use; configure Appshots and device remote control with **Edit as TOML**. For destination restrictions on desktop-app traffic, see [Control desktop app network destinations](codex-manual--part-6.md#section-2931).
 
-<a name="section-2637"></a>
+<a name="section-2900"></a>
 
 #### Pin feature flags
 
@@ -12539,7 +12699,7 @@ For desktop features exposed in Agent security, open **Global** > **Requirements
 capability, then select **Save changes**. For **Full CDP access**, choose
 **Block user opt-in** to prevent users from enabling it. Allowing a feature doesn't override its product, platform, or rollout availability.
 
-For other supported [feature flags](config-file/config-basic.md#feature-flags),
+For other supported [feature flags](config-file/config-basic.md),
 use **Edit as TOML** and the Global `requirements.toml` document, or a supported
 local requirements source. The following examples include both runtime and
 desktop-specific feature pins:
@@ -12590,7 +12750,7 @@ this feature.
 Computer Use can still operate a browser when that capability and app access are
 allowed; Browser Use site and capability rules do not apply to that path. To
 block it, set **Computer use** to **Force off** (`computer_use = false`), or
-[deny the browser app in App rules](codex-manual--part-6.md#section-2633) if other native
+[deny the browser app in App rules](codex-manual--part-6.md#section-2896) if other native
 apps should remain available. Review **External browser use** and **In-app
 browser** separately. See [browser sessions and existing
 sign-ins](https://learn.chatgpt.com/docs/enterprise/chatgpt-work-local-security#browser-sessions-and-existing-sign-ins)
@@ -12599,7 +12759,7 @@ for the controls that apply to each path.
 If you omit these keys, policy allows the features, subject to normal client,
 platform, and rollout availability.
 
-<a name="section-2638"></a>
+<a name="section-2901"></a>
 
 #### Disable local Codex sessions
 
@@ -12610,11 +12770,11 @@ another computer. In the desktop app, **This computer** is no longer available
 as a location for new tasks. Omitting this key leaves local sessions subject to
 your other policies.
 
-<a name="section-2639"></a>
+<a name="section-2902"></a>
 
 #### Restrict locked computer use
 
-To prevent users from enabling [Locked Use](computer-use.md#locked-use)
+To prevent users from enabling [Locked Use](computer-use.md)
 on a managed Mac, open **Global** > **Requirements** > **Desktop app controls**,
 set **Allow use while locked** to **Disabled**, and select **Save changes**.
 This setting doesn't turn off Locked Use on a Mac where it's already enabled.
@@ -12630,7 +12790,7 @@ This requirement removes the controls for enabling Locked Use. It doesn't
 turn off Locked Use if it's already enabled. If you omit it, normal product
 availability and the user's local setting still apply.
 
-<a name="section-2640"></a>
+<a name="section-2903"></a>
 
 #### Disable Appshots
 
@@ -12650,11 +12810,11 @@ through `configRequirements/read` receive the same restriction as
 `allowAppshots`; an omitted or `null` `allowAppshots` value doesn't disable
 Appshots.
 
-<a name="section-2641"></a>
+<a name="section-2904"></a>
 
 #### Disable device remote control
 
-To disable [device remote control](remote-connections.md#pick-up-work-from-another-device)
+To disable [device remote control](remote-connections.md)
 for cloud-managed users, use **Edit as TOML** in Agent security and set the
 top-level `allow_remote_control` field in Global `requirements.toml`. You can
 also set `allow_remote_control` in a supported local requirements source:
@@ -12668,28 +12828,28 @@ disables it. If you omit the key, requirements don't constrain device remote
 control, and normal product availability checks apply. This requirement doesn't
 disable SSH remote connections.
 
-<a name="section-2642"></a>
+<a name="section-2905"></a>
 
 #### Set approvals and execution permissions
 
-Use [Policy guardrails](codex-manual--part-6.md#section-2644) to limit when Codex can request approval. [Choose who reviews those requests](codex-manual--part-6.md#section-2648) separately. You can set a starting reviewer under [Defaults](codex-manual--part-6.md#section-2645) or require a reviewer for everyone covered by the policy.
+Use [Policy guardrails](codex-manual--part-6.md#section-2907) to limit when Codex can request approval. [Choose who reviews those requests](codex-manual--part-6.md#section-2911) separately. You can set a starting reviewer under [Defaults](codex-manual--part-6.md#section-2908) or require a reviewer for everyone covered by the policy.
 
-<a name="section-2643"></a>
+<a name="section-2906"></a>
 
 #### Admin-enforced requirements (requirements.toml)
 
-Requirements constrain security-sensitive settings (approval policy, approvals reviewer, Auto-review policy, sandbox mode, permission profiles, web search mode, managed hooks, which MCP servers users can enable, and which plugin marketplace sources they can use). When resolving configuration (for example from `config.toml`, [profile files](config-file/config-advanced.md#profiles), or CLI config overrides), if a value conflicts with an enforced rule, the local client falls back to a compatible value and notifies the user. If you configure an `mcp_servers` allowlist, the client enables an MCP server only when both its name and identity match an approved entry; otherwise, the client disables it.
+Requirements constrain security-sensitive settings (approval policy, approvals reviewer, Auto-review policy, sandbox mode, permission profiles, web search mode, managed hooks, which MCP servers users can enable, and which plugin marketplace sources they can use). When resolving configuration (for example from `config.toml`, [profile files](config-file/config-advanced.md), or CLI config overrides), if a value conflicts with an enforced rule, the local client falls back to a compatible value and notifies the user. If you configure an `mcp_servers` allowlist, the client enables an MCP server only when both its name and identity match an approved entry; otherwise, the client disables it.
 
-Requirements can also constrain [feature flags](config-file/config-basic.md#feature-flags) via the `[features]` table in `requirements.toml`. Note that features aren't always security-sensitive, but enterprises can pin values if desired. Omitted keys remain unconstrained.
+Requirements can also constrain [feature flags](config-file/config-basic.md) via the `[features]` table in `requirements.toml`. Note that features aren't always security-sensitive, but enterprises can pin values if desired. Omitted keys remain unconstrained.
 
 Prefer [permission profiles](permissions.md)
 with `allowed_permission_profiles` and managed `default_permissions`. Use
 `allowed_sandbox_modes` only for legacy deployments that still configure
 `sandbox_mode`.
 
-For the exact key list, see the [`requirements.toml` section in Configuration Reference](config-file/config-reference.md#section-7).
+For the exact key list, see the [`requirements.toml` section in Configuration Reference](config-file/config-reference.md#requirementstoml).
 
-<a name="section-2644"></a>
+<a name="section-2907"></a>
 
 #### Set approval, sandbox, and web search guardrails
 
@@ -12704,7 +12864,7 @@ Set the starting value separately under **Defaults**.
 1. Open **Sandbox modes** to limit legacy sandbox choices. **Read-only** restricts
    writes, **Workspace write** permits writes within the workspace and configured
    writable roots, and **Full access** removes filesystem sandboxing. Use
-   [permission-profile requirements](codex-manual--part-6.md#section-2651) for
+   [permission-profile requirements](codex-manual--part-6.md#section-2914) for
    deployments that use permission profiles instead of `sandbox_mode`.
 1. In **Global**, open **Web search modes** to limit web search. Choose **Cached**
    to permit cached search without live search, or **Disabled** to turn off web
@@ -12727,7 +12887,7 @@ allowed_web_search_modes = ["cached"] # "disabled" remains implicitly allowed
 `allowed_web_search_modes = []` allows only `"disabled"`.
 For example, `allowed_web_search_modes = ["cached"]` prevents live web search even in `danger-full-access` sessions.
 
-<a name="section-2645"></a>
+<a name="section-2908"></a>
 
 #### Set configuration defaults
 
@@ -12748,10 +12908,10 @@ restriction or grant access to a workspace capability.
 Use **Edit as TOML** for supported defaults without visual controls, such as
 plugin marketplace configuration. These cloud defaults use [normal configuration
 precedence](https://learn.chatgpt.com/docs/config-file/config-basic#configuration-precedence). They differ
-from the [legacy `managed_config.toml` precedence](codex-manual--part-6.md#section-2687),
+from the [legacy `managed_config.toml` precedence](codex-manual--part-6.md#section-2950),
 which places managed defaults above local configuration at startup.
 
-<a name="section-2646"></a>
+<a name="section-2909"></a>
 
 #### Example requirements.toml
 
@@ -12766,7 +12926,7 @@ Here, `untrusted` preserves the stricter approval behavior derived from
 `trust_level = "untrusted"`; it does not make `approval_policy = "untrusted"` a
 supported explicit setting.
 
-<a name="section-2647"></a>
+<a name="section-2910"></a>
 
 #### Migrate the retired `untrusted` approval policy
 
@@ -12783,10 +12943,10 @@ To keep stricter command approvals, omit an explicit `approval_policy`, set
 `~/.codex/config.toml`, and keep `untrusted` in `allowed_approval_policies`.
 This also disables project-local configuration. Setting `on-request` explicitly
 overrides that policy. See
-[Migrate from the retired `untrusted` approval policy](agent-approvals-security.md#migrate-from-the-retired-untrusted-approval-policy)
+[Migrate from the retired `untrusted` approval policy](agent-approvals-security.md)
 for examples and security tradeoffs.
 
-<a name="section-2648"></a>
+<a name="section-2911"></a>
 
 #### Configure Auto-review policy
 
@@ -12812,12 +12972,12 @@ under **Allowed approval reviewers**. Neither has to be the default.
 
 To require review, also select only **Ask when needed** under **Approval
 policies**. Actions that already have permission can still run without
-review. [Browser actions](codex-manual--part-6.md#section-2631) have separate
+review. [Browser actions](codex-manual--part-6.md#section-2893) have separate
 Auto-review controls.
 
-Select **Save changes**, then [verify the policy on a member's device](codex-manual--part-6.md#section-2680).
+Select **Save changes**, then [verify the policy on a member's device](codex-manual--part-6.md#section-2943).
 
-<a name="section-2649"></a>
+<a name="section-2912"></a>
 
 #### Set reviewer requirements in TOML
 
@@ -12832,18 +12992,18 @@ allowed_approvals_reviewers = ["auto_review"]
 To require manual review, replace `"auto_review"` with `"user"` in
 `allowed_approvals_reviewers`. To allow either reviewer, include both values.
 
-<a name="section-2650"></a>
+<a name="section-2913"></a>
 
 #### Customize the reviewer's rules
 
 For example, you might allow Codex to read production logs for an investigation
 while denying requests to restart a production service. Start with the
-[full Auto-review policy](sandboxing/auto-review.md#configuration), edit the
+[full Auto-review policy](sandboxing/auto-review.md), edit the
 relevant rules, and set `guardian_policy_config` in Global `requirements.toml`
 to the complete policy text. This replaces the default policy, so include every rule
 you want to keep. The managed policy takes precedence over local reviewer rules.
 
-<a name="section-2651"></a>
+<a name="section-2914"></a>
 
 #### Control available permission profiles
 
@@ -12861,7 +13021,7 @@ When present, the table is the complete list of allowed profiles. It allows
 profiles set to `true` and denies profiles omitted or set to `false`, including
 built-ins added in future Codex versions.
 
-<a name="section-2652"></a>
+<a name="section-2915"></a>
 
 #### Allow the standard profiles
 
@@ -12876,7 +13036,7 @@ default_permissions = ":workspace"
 # ":danger-full-access" is omitted, so it is denied.
 ```
 
-<a name="section-2653"></a>
+<a name="section-2916"></a>
 
 #### Add a managed least-privilege default
 
@@ -12901,7 +13061,7 @@ description = "Review code without modifying the workspace."
 extends = ":read-only"
 ```
 
-<a name="section-2654"></a>
+<a name="section-2917"></a>
 
 #### Allow only enterprise-defined profiles
 
@@ -12927,7 +13087,7 @@ glob_scan_max_depth = 3
 The custom profile can extend `:workspace` even though users can't select the
 built-in `:workspace` profile directly.
 
-<a name="section-2655"></a>
+<a name="section-2918"></a>
 
 #### Turn off a profile allowed by another source
 
@@ -12961,7 +13121,7 @@ select. Every entry must name a built-in profile or a custom profile defined in
 a loaded config or requirements source. Define custom profiles in managed
 requirements to control their behavior centrally.
 
-<a name="section-2656"></a>
+<a name="section-2919"></a>
 
 #### Enforce deny-read requirements
 
@@ -12989,7 +13149,7 @@ permissions and keeps local execution in a read-only or workspace sandbox so it
 can enforce them. On native Windows, managed `deny_read` applies to direct file
 tools; shell subprocess reads don't use this sandbox rule.
 
-<a name="section-2657"></a>
+<a name="section-2920"></a>
 
 #### Override sandbox requirements by host
 
@@ -13020,7 +13180,7 @@ requirements source. If no entry matches, the local runtime keeps the top-level
 `allowed_sandbox_modes`. Host name matching is for policy selection only; don't
 treat it as authenticated device proof.
 
-<a name="section-2658"></a>
+<a name="section-2921"></a>
 
 #### Enforce command rules from requirements
 
@@ -13079,13 +13239,13 @@ MCP servers use the same identity shapes under
 
 If `mcp_servers` is present but empty, the local client disables all MCP servers.
 
-<a name="section-2659"></a>
+<a name="section-2922"></a>
 
 #### Configure network access
 
-Command networking and desktop-app networking use different controls. Start with **Network use controls** for supported command traffic, review the environment and runtime limits, then use the separate desktop-app requirements if needed. Browser site rules remain in [Control browser and Computer Use](codex-manual--part-6.md#section-2631).
+Command networking and desktop-app networking use different controls. Start with **Network use controls** for supported command traffic, review the environment and runtime limits, then use the separate desktop-app requirements if needed. Browser site rules remain in [Control browser and Computer Use](codex-manual--part-6.md#section-2893).
 
-<a name="section-2660"></a>
+<a name="section-2923"></a>
 
 #### Use the system proxy for native client requests
 
@@ -13098,7 +13258,7 @@ for its own network requests. Enable it on devices that need a system proxy or
 proxy auto-configuration (PAC). The setting defaults to `false`.
 
 Add the following to a supported `config.toml` defaults source or to
-[`managed_config.toml`](codex-manual--part-6.md#section-2688):
+[`managed_config.toml`](codex-manual--part-6.md#section-2951):
 
 ```toml
 [features]
@@ -13106,11 +13266,11 @@ respect_system_proxy = true
 ```
 
 Project-local configuration can't enable this setting. For macOS MDM, include
-the same TOML in [`config_toml_base64`](codex-manual--part-6.md#section-2691).
+the same TOML in [`config_toml_base64`](codex-manual--part-6.md#section-2954).
 Restart the client after changing local configuration. To turn off the opt-in,
 set it to `false` in the configuration source that enabled it.
 
-<a name="section-2661"></a>
+<a name="section-2924"></a>
 
 #### Sign-in and cloud defaults
 
@@ -13124,7 +13284,7 @@ fallback.
 If direct access doesn't work and the fallback is unavailable, disabled, or
 unsuccessful, deploy `respect_system_proxy` locally before sign-in.
 
-<a name="section-2662"></a>
+<a name="section-2925"></a>
 
 #### Scope and limitations
 
@@ -13135,8 +13295,8 @@ the networks you plan to use. Keep these boundaries in mind:
   runtime. It doesn't configure every ChatGPT desktop request, browser request,
   plugin process, or shell command. It doesn't enforce a destination allowlist
   or guarantee that direct connections are blocked. For supported traffic, see
-  the [command network requirements](codex-manual--part-6.md#section-2663)
-  and [desktop app network requirements](codex-manual--part-6.md#section-2668).
+  the [command network requirements](codex-manual--part-6.md#section-2926)
+  and [desktop app network requirements](codex-manual--part-6.md#section-2931).
 - **Platform support:** macOS and Windows support native system proxy discovery.
   When system resolution is unavailable, the runtime uses explicit proxy
   environment settings if available. Otherwise, it connects directly. Other
@@ -13149,7 +13309,7 @@ the networks you plan to use. Keep these boundaries in mind:
   credentials with Negotiate or NTLM. HTTPS proxies that require authentication
   tokens bound to the proxy's TLS connection aren't supported.
 
-<a name="section-2663"></a>
+<a name="section-2926"></a>
 
 #### Configure network access requirements
 
@@ -13218,7 +13378,7 @@ domain and its subdomains. A matching deny rule wins over an allow rule.
 
 The domain syntax, local/private destination rules, deny-over-allow behavior,
 and DNS rebinding limitations are the same as the sandbox networking behavior
-described in [Agent approvals & security](agent-approvals-security.md#network-isolation).
+described in [Agent approvals & security](agent-approvals-security.md).
 
 The proxy routes local commands that run inside the sandbox. Browser tools
 also check managed network denies and exclusive allowlists before accessing
@@ -13235,18 +13395,18 @@ Use the controls for each surface:
   `computer_use` to restrict browser and computer-use capabilities.
 - For supported managed Codex Cloud commands, check the environment's internet settings as well as Agent Security. The environment can still block an allowed domain.
 
-Test ordinary commands and any permitted full sandbox escalation separately. An approved full sandbox escalation can bypass the managed command proxy. See [Network isolation](agent-approvals-security.md#network-isolation).
+Test ordinary commands and any permitted full sandbox escalation separately. An approved full sandbox escalation can bypass the managed command proxy. See [Network isolation](agent-approvals-security.md).
 
-> **No effective allowed destinations:** With both **Managed networking** and **Only allow domains added by admins** enabled, ordinary managed commands need an explicit or inherited Allow entry. Check the [effective allowed destinations](enterprise/agent-security.md#no-effective-allowed-destinations) before saving.
+> **No effective allowed destinations:** With both **Managed networking** and **Only allow domains added by admins** enabled, ordinary managed commands need an explicit or inherited Allow entry. Check the [effective allowed destinations](enterprise/agent-security.md) before saving.
 
-> **Codex Cloud local/private connectivity:** Check the effective `allow_local_binding` value if a Cloud command cannot reach an allowed domain. An inherited Off value can block the upstream proxy. See [Codex Cloud local/private connectivity](enterprise/agent-security.md#codex-cloud-localprivate-connectivity) for the Cloud-specific default and overrides.
+> **Codex Cloud local/private connectivity:** Check the effective `allow_local_binding` value if a Cloud command cannot reach an allowed domain. An inherited Off value can block the upstream proxy. See [Codex Cloud local/private connectivity](enterprise/agent-security.md) for the Cloud-specific default and overrides.
 
 When environment requirements are empty, Global requirements apply. **Managed networking** set to
 **Off** is separate from the Cloud environment's Internet access setting. See
-[Agent Security execution controls](enterprise/agent-security.md#execution-controls-executor)
+[Agent Security execution controls](enterprise/agent-security.md)
 for details about execution scope.
 
-<a name="section-2664"></a>
+<a name="section-2927"></a>
 
 #### Network policy precedence and runtime limits
 
@@ -13254,7 +13414,7 @@ Within a given policy, the order from highest to lowest is OS-specific environme
 
 These examples compare environment and Global settings within the same policy, with managed networking already configured and no higher-priority policy changing the values. They describe field-specific merge and runtime behavior.
 
-<a name="section-2665"></a>
+<a name="section-2928"></a>
 
 #### Set different domain access by environment
 
@@ -13278,7 +13438,7 @@ Confirm the deployed executor supports these merge rules. Coverage for regular m
 
 Orchestrator limits. Managed HTTP/SOCKS listener ports and non-loopback proxy listeners are unsupported by the cloud runtime; socket-rule support depends on the execution path. A local-execution setting in the table below is not a supported Orchestrator configuration.
 
-<a name="section-2666"></a>
+<a name="section-2929"></a>
 
 #### Other network runtime limits
 
@@ -13290,15 +13450,15 @@ All field names below belong to the managed `network_proxy` table (also accepted
 | `managed_allowed_domains_only`: true → false | Do not infer exclusivity behavior from domain-key composition. With effective `enabled = true` and `managed_allowed_domains_only = true`, ordinary commands need effective Allow entries. | Review effective settings and inherited Allow entries. A deny-only policy does not allow the rest of the internet. |
 | `allow_local_binding`: false → true          | On the supported Codex Cloud proxy path, an explicit false can prevent upstream-proxy access. A supported higher-priority Cloud override can change it.                                   | Check the source of the effective value and executor support. Do not apply the Cloud default to Local.             |
 
-Proxy activation, exclusivity, upstream-proxy behavior, and Unix-socket rules have executor-specific behavior. Do not generalize domain-key composition to these settings. Verify the effective values and test the deployed runtime. For Codex Cloud local/private connectivity, see [Configure network access requirements](codex-manual--part-6.md#section-2663).
+Proxy activation, exclusivity, upstream-proxy behavior, and Unix-socket rules have executor-specific behavior. Do not generalize domain-key composition to these settings. Verify the effective values and test the deployed runtime. For Codex Cloud local/private connectivity, see [Configure network access requirements](codex-manual--part-6.md#section-2926).
 
-<a name="section-2667"></a>
+<a name="section-2930"></a>
 
 #### Verify behavior before rollout
 
 Test the actual destinations, local listeners, proxy behavior, and socket paths your workflows use. Check an action that should succeed and one that should be blocked in each affected environment. Check that the deployed runtime version supports each setting you use.
 
-<a name="section-2668"></a>
+<a name="section-2931"></a>
 
 #### Control desktop app network destinations
 
@@ -13317,13 +13477,13 @@ This policy is separate from command networking and browser origin rules. It
 doesn't impose destination restrictions on native modules or spawned processes,
 and it doesn't govern Work Cloud execution.
 
-<a name="section-2669"></a>
+<a name="section-2932"></a>
 
 #### Configure plugins and managed hooks
 
 For these tasks, use **Edit as TOML** in Agent security or a supported local configuration source. Marketplace defaults, enforced plugin restrictions, and managed hooks have different purposes; choose the task that matches the policy you need.
 
-<a name="section-2670"></a>
+<a name="section-2933"></a>
 
 #### Configure plugin marketplaces and defaults
 
@@ -13331,15 +13491,15 @@ Use **Agent security** > **Edit as TOML** to define local or Git marketplaces an
 plugin defaults in the Global `config.toml` document. You can also distribute
 these settings in system `config.toml`. They provide starting marketplace and
 plugin configuration, not enforced policy. To limit which sources members can
-use, configure [marketplace source requirements](codex-manual--part-6.md#section-2672).
+use, configure [marketplace source requirements](codex-manual--part-6.md#section-2935).
 
 See [Configuration Reference](config-file/config-reference.md) for configuration keys,
-[Configuration precedence](config-file/config-basic.md#configuration-precedence)
+[Configuration precedence](config-file/config-basic.md)
 for overrides, and [repo plugin settings](https://developers.openai.com/plugins/build/plugins#enable-or-disable-a-plugin-for-a-repo)
 for project-level configuration. [Workspace GitHub import and
 sync](https://learn.chatgpt.com/docs/enterprise/plugin-management) is separate.
 
-<a name="section-2671"></a>
+<a name="section-2934"></a>
 
 #### Control plugin availability
 
@@ -13361,14 +13521,14 @@ This setting also applies when users sign in to Codex with an API key. See the
 reference](https://learn.chatgpt.com/docs/config-file/config-reference#requirementstoml) for the
 supported configuration.
 
-<a name="section-2672"></a>
+<a name="section-2935"></a>
 
 #### Restrict plugin marketplace sources
 
 Use **Edit as TOML** to configure marketplace source requirements in Global
 `requirements.toml`, or deliver them through local requirements. These rules
 limit which local or Git sources users can add and use. They are separate from
-the [marketplace defaults](codex-manual--part-6.md#section-2670).
+the [marketplace defaults](codex-manual--part-6.md#section-2933).
 
 To restrict plugin marketplace sources, set
 `restrict_to_allowed_sources = true` and define one or more source rules:
@@ -13394,7 +13554,7 @@ path = "/opt/company/codex-plugins"
 Git rules match the normalized repository URL and, when present, an exact
 `ref`. Host patterns are regular expressions matched against the lowercase Git
 host; use `^` and `$` for a whole-host match. Local rules require an absolute,
-normalized path. See the [`requirements.toml` reference](config-file/config-reference.md#section-7)
+normalized path. See the [`requirements.toml` reference](config-file/config-reference.md#requirementstoml)
 for the full schema and merge behavior.
 
 These requirements reject unmatched marketplace add, plugin install, and
@@ -13420,15 +13580,15 @@ marketplace operations: ChatGPT and Codex in the desktop app, and Codex CLI.
 They don't control plugin use in ChatGPT on the web or mobile, and they don't
 add plugins to the IDE extension.
 
-<a name="section-2673"></a>
+<a name="section-2936"></a>
 
 #### Enforce managed hooks from requirements
 
-In Agent security, open **Global** > **Requirements** > **Edit as TOML**. For Work with local computer access and dots, configure supported `mcp_tool` handlers in Global `requirements.toml`. Before rollout, test the callback connection and what happens when the callback times out. See [Hooks with cloud orchestration](hooks.md#hooks-with-cloud-orchestration) for supported events and failure behavior.
+In Agent security, open **Global** > **Requirements** > **Edit as TOML**. For Work with local computer access and dots, configure supported `mcp_tool` handlers in Global `requirements.toml`. Before rollout, test the callback connection and what happens when the callback times out. See [Hooks with cloud orchestration](hooks.md) for supported events and failure behavior.
 
-For local Codex, distribute hook scripts through your device-management tool. To enforce them even if a user disables hooks, pin `[features].hooks = true` in `requirements.toml`. See the [managed hook configuration example](hooks.md#managed-hooks-in-local-codex) for script paths and how to allow only managed hooks.
+For local Codex, distribute hook scripts through your device-management tool. To enforce them even if a user disables hooks, pin `[features].hooks = true` in `requirements.toml`. See the [managed hook configuration example](hooks.md) for script paths and how to allow only managed hooks.
 
-<a name="section-2674"></a>
+<a name="section-2937"></a>
 
 #### Understand policy scope and precedence
 
@@ -13436,7 +13596,7 @@ Use this section to check where a policy applies, how requirements combine, how 
 
 For Work with local access and dots, supported Global policy governs the shared cloud orchestrator when managed policy is enabled; applicable local execution requirements govern the connected computer. Work cloud containers retain existing Work Cloud policies, and supported device controls still apply to local execution. Codex keeps its existing configuration behavior. Managed configuration does not grant a workspace seat or feature access. Use [Roles and workspace permissions](enterprise/roles-and-workspace-permissions.md) for those controls.
 
-<a name="section-2675"></a>
+<a name="section-2938"></a>
 
 #### Agent Security and Local computer access with Work Cloud
 
@@ -13454,9 +13614,9 @@ Policy migration does not grant local computer access for Work or dots. Reviewin
 
 Environment overrides vary supported settings within a policy. Within a given policy, the order from highest to lowest is OS-specific environment override → all-OS environment override → Global. A higher-priority policy still wins over a lower-priority policy, even when the lower-priority policy is more specific. Some requirements have field-specific merge rules. Confirm which override editors and fields are available for your workspace.
 
-Before enabling local access for a workflow that uses hooks, [check which hooks run with cloud orchestration](hooks.md#hooks-with-cloud-orchestration).
+Before enabling local access for a workflow that uses hooks, [check which hooks run with cloud orchestration](hooks.md).
 
-<a name="section-2676"></a>
+<a name="section-2939"></a>
 
 #### Locations and precedence
 
@@ -13473,7 +13633,7 @@ For local execution, requirements are applied from lower to higher priority as f
 Higher-precedence layers override ordinary scalar and list values from lower
 layers. Tables merge by key, while requirements such as rules, hooks, and
 filesystem restrictions have field-specific composition behavior. Use the
-[`requirements.toml` reference](config-file/config-reference.md#section-7)
+[`requirements.toml` reference](config-file/config-reference.md#requirementstoml)
 for the current schema instead of assuming that every field merges the same
 way.
 
@@ -13482,7 +13642,7 @@ For backward compatibility, supported local clients reinterpret the legacy
 requirements. This conversion adds compatibility choices where necessary; use
 `requirements.toml` for explicit allowlists.
 
-<a name="section-2677"></a>
+<a name="section-2940"></a>
 
 #### Precedence for Local computer access with Work Cloud
 
@@ -13500,7 +13660,7 @@ Requirements impose constraints, while configuration defaults supply starting va
 
 Keep orchestrator controls, including approvals and web search, in Global. Use the controls for approval policies, approval reviewers, and web search modes where available. Use TOML for other supported fields. See the [Configuration Reference](config-file/config-reference.md) for the field list and execution scope.
 
-<a name="section-2678"></a>
+<a name="section-2941"></a>
 
 #### Cloud-managed requirements
 
@@ -13508,7 +13668,7 @@ When a user signs in with ChatGPT on a supported plan, supported local clients
 can receive admin-enforced requirements associated with the workspace. This is
 a delivery channel for `requirements.toml`-compatible policy. It doesn't grant
 workspace access or replace workspace RBAC. Authentication requirements must be
-[managed locally](codex-manual--part-6.md#section-2682).
+[managed locally](codex-manual--part-6.md#section-2945).
 
 Configure common requirements with the [Agent security
 controls](#configure-a-policy-in-agent-security). For a policy that allows only
@@ -13533,17 +13693,17 @@ Assign the policy to the intended users or groups.
 
 The service selects the enterprise-managed requirement layers that apply to the
 signed-in identity. The local client evaluates those layers with the other
-requirements sources described in [Locations and precedence](codex-manual--part-6.md#section-2676).
+requirements sources described in [Locations and precedence](codex-manual--part-6.md#section-2939).
 Use the current administration surface for workspace-side creation and
 assignment. Don't rely on a copied group-matching algorithm; the administration
 service owns that behavior and can change it independently of the local
 requirements format.
 
 For supported keys and examples, see
-[Example requirements.toml](codex-manual--part-6.md#section-2646) and the
-[`requirements.toml` reference](config-file/config-reference.md#section-7).
+[Example requirements.toml](codex-manual--part-6.md#section-2909) and the
+[`requirements.toml` reference](config-file/config-reference.md#requirementstoml).
 
-<a name="section-2679"></a>
+<a name="section-2942"></a>
 
 #### How local clients apply cloud-managed requirements
 
@@ -13564,7 +13724,7 @@ doesn't guarantee that an already-running task immediately uses a changed policy
 Some desktop settings require an app restart; follow any restart prompt and
 verify the effective settings before relying on the change.
 
-<a name="section-2680"></a>
+<a name="section-2943"></a>
 
 #### Confirm the admin and employee experience
 
@@ -13580,7 +13740,7 @@ without saving it. The result shows policy selection, not the final merged
 configuration or whether a client enforces a restriction. After saving, test
 the allowed and blocked workflows on each relevant client and execution path.
 
-<a name="section-2681"></a>
+<a name="section-2944"></a>
 
 #### Deploy device-managed configuration
 
@@ -13588,7 +13748,7 @@ Use local system requirements or MDM for authentication restrictions and device-
 
 For Chrome policies that apply to browsing inside the desktop app, see [Manage desktop browser policies with MDM](enterprise/desktop-browser-policies.md).
 
-<a name="section-2682"></a>
+<a name="section-2945"></a>
 
 #### Manage authentication locally
 
@@ -13619,10 +13779,10 @@ in the managed workspace allowlist. If no workspaces match, ChatGPT login is
 unavailable. API authentication remains available when permitted. If no login method
 is available, Codex refuses to start.
 
-See the [requirements reference](config-file/config-reference.md#section-7)
+See the [requirements reference](config-file/config-reference.md#requirementstoml)
 for credential storage modes and service URL configuration.
 
-<a name="section-2683"></a>
+<a name="section-2946"></a>
 
 #### Enforce OpenTelemetry settings
 
@@ -13659,10 +13819,10 @@ requirements layer supplies them.
 Span attributes merge by attribute name. `tracestate` fields merge by member
 and field name. Higher-priority values win for matching entries. Other
 entries remain available, and an empty metadata table doesn't clear them.
-See [Observability and telemetry](config-file/config-advanced.md#observability-and-telemetry)
+See [Observability and telemetry](config-file/config-advanced.md)
 for exporter options and log contents.
 
-<a name="section-2684"></a>
+<a name="section-2947"></a>
 
 #### Managed collector credentials
 
@@ -13683,10 +13843,10 @@ The helper can supply headers for `exporter`, `trace_exporter`, and
 `metrics_exporter`. If another layer replaces an exporter, the replacement
 uses its own headers. OTLP/gRPC exporters don't use the helper.
 
-See [Refresh collector credentials](config-file/config-advanced.md#refresh-collector-credentials)
+See [Refresh collector credentials](config-file/config-advanced.md)
 for the helper's output format, refresh interval, and failure behavior.
 
-<a name="section-2685"></a>
+<a name="section-2948"></a>
 
 #### Migrate SQLite databases on NFS
 
@@ -13706,11 +13866,11 @@ and belong to that user.
 The migration doesn't copy the original owner, group, or extended access control
 lists. Codex keeps the originals in a private backup directory.
 
-<a name="section-2686"></a>
+<a name="section-2949"></a>
 
 #### Managed defaults (`managed_config.toml`)
 
-Use [Agent security Defaults](codex-manual--part-6.md#section-2645) for supported
+Use [Agent security Defaults](codex-manual--part-6.md#section-2908) for supported
 cloud-managed starting values. This section covers the legacy device-managed
 `managed_config.toml` mechanism and its different startup precedence. Editing
 **Defaults** in Agent security doesn't deploy a `managed_config.toml` file to
@@ -13726,15 +13886,15 @@ PDT (19:00 UTC). If a managed default, macOS MDM profile, or saved
 configuration pins `gpt-5.5` for those users, replace it with an available
 model. Choose `gpt-6.2-sol` once an administrator has enabled it for the
 affected users. The OpenAI API and Codex sessions authenticated with an API
-key aren't affected. See [workspace model availability](enterprise/workspace-model-availability.md#prepare-for-the-gpt-55-retirement).
+key aren't affected. See [workspace model availability](enterprise/workspace-model-availability.md).
 
 For configurations that still pin `gpt-5.4` or `gpt-5.4-mini`, follow the
-[GPT-5.4 migration guidance](enterprise/workspace-model-availability.md#prepare-for-the-gpt-54-retirement).
+[GPT-5.4 migration guidance](enterprise/workspace-model-availability.md).
 
 Make sure your managed defaults meet your requirements; the local runtime
 rejects disallowed values.
 
-<a name="section-2687"></a>
+<a name="section-2950"></a>
 
 #### Precedence and layering
 
@@ -13747,11 +13907,11 @@ overrides bottom):
 
 CLI `--config key=value` overrides apply to the base, but managed layers override them. This means each run starts from the managed defaults even if you provide local flags.
 
-Cloud `config.toml` uses [normal configuration precedence](config-file/config-basic.md#configuration-precedence),
+Cloud `config.toml` uses [normal configuration precedence](config-file/config-basic.md),
 not the legacy ordering above. Cloud `requirements.toml` uses
-[requirements precedence](codex-manual--part-6.md#section-2676).
+[requirements precedence](codex-manual--part-6.md#section-2939).
 
-<a name="section-2688"></a>
+<a name="section-2951"></a>
 
 #### Locations
 
@@ -13760,7 +13920,7 @@ not the legacy ordering above. Cloud `requirements.toml` uses
 
 If the file is missing, the local runtime skips the managed layer.
 
-<a name="section-2689"></a>
+<a name="section-2952"></a>
 
 #### Example managed_config.toml
 
@@ -13778,16 +13938,16 @@ exporter = { otlp-http = { endpoint = "https://otel.example.com/v1/logs", protoc
 log_user_prompt = false            # keep prompts redacted
 ```
 
-<a name="section-2690"></a>
+<a name="section-2953"></a>
 
 #### Recommended guardrails
 
 - Prefer `workspace-write` with approvals for most users; reserve full access for controlled containers.
 - Keep `network_access = false` unless your security review allows a collector or domains required by your workflows.
-- To enforce telemetry settings, use [OpenTelemetry requirements](codex-manual--part-6.md#section-2683). Keep `log_user_prompt = false` unless your policy allows storing prompt contents.
+- To enforce telemetry settings, use [OpenTelemetry requirements](codex-manual--part-6.md#section-2946). Keep `log_user_prompt = false` unless your policy allows storing prompt contents.
 - Periodically audit diffs between local `config.toml` and managed policy to catch drift; managed layers should win over local flags and files.
 
-<a name="section-2691"></a>
+<a name="section-2954"></a>
 
 #### macOS managed preferences (MDM)
 
@@ -13801,11 +13961,11 @@ On macOS, admins can push a device profile that provides base64-encoded TOML pay
 The local runtime parses these "managed preferences" payloads as TOML. For
 managed defaults (`config_toml_base64`), managed preferences have the highest
 precedence. For requirements (`requirements_toml_base64`), precedence follows
-the [requirements order](codex-manual--part-6.md#section-2676). The same
+the [requirements order](codex-manual--part-6.md#section-2939). The same
 requirements-side `[features]` table works in `requirements_toml_base64`; use
 canonical feature keys there as well.
 
-<a name="section-2692"></a>
+<a name="section-2955"></a>
 
 #### MDM setup workflow
 
@@ -13822,7 +13982,7 @@ deployment looks like:
 
 Avoid embedding secrets or high-churn dynamic values in the payload. Treat the managed TOML like any other MDM setting under change control.
 
-<a name="section-2693"></a>
+<a name="section-2956"></a>
 
 ### Plugin controls
 
@@ -13843,7 +14003,7 @@ something doesn't work.
 
 See how plugin availability, roles, and groups work together.
 
-<a name="section-2694"></a>
+<a name="section-2957"></a>
 
 #### Choose plugins for your team's tasks
 
@@ -13860,7 +14020,7 @@ template. The app retrieves project documents the connected account can access.
 
 You can read a plugin's skills in its preview to check whether they suit the task.
 To update a personal or workspace plugin you have edit access to, use the
-[plugin editor](build-plugins.md#edit-an-existing-plugin). The visual editor
+[plugin editor](build-plugins.md). The visual editor
 lets you change the plugin's name and description, add or remove bundled skills,
 and edit their instructions and files. Saving makes the changes current
 immediately for everyone with access, so review them before saving.
@@ -13876,7 +14036,7 @@ uses every week may be optional for another.
 Give members a short description of when to use each approved plugin and one
 example request.
 
-<a name="section-2695"></a>
+<a name="section-2958"></a>
 
 #### Understand what each control does
 
@@ -13886,20 +14046,20 @@ account settings control access to connected information and actions.
 
 | What you want to control                                                     | Where to look                                                        |
 | ---------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| Who can use, upload, share, or publish plugins.                              | [Member permissions](codex-manual--part-6.md#section-2696).      |
-| Who can install a plugin and who gets it by default.                         | [Installation settings](codex-manual--part-6.md#section-2697).              |
-| Who can use an app and which actions it allows.                              | [App access and actions](codex-manual--part-6.md#section-2699).            |
-| Who signs in automatically with their own work account.                      | [Managed authorization](codex-manual.md#managed-authorization-for-plugins).         |
+| Who can use, upload, share, or publish plugins.                              | [Member permissions](codex-manual--part-6.md#section-2959).      |
+| Who can install a plugin and who gets it by default.                         | [Installation settings](codex-manual--part-6.md#section-2960).              |
+| Who can use an app and which actions it allows.                              | [App access and actions](codex-manual--part-6.md#section-2962).            |
+| Who signs in automatically with their own work account.                      | [Managed authorization](codex-manual.md).         |
 | When ChatGPT asks before using an app.                                       | The app's **Permissions** settings.                                  |
 | Which files and records an account can access and which actions it can take. | Permissions in the connected service, such as Google Drive or Slack. |
-| Additional limits on content ChatGPT can access.                             | [Content restrictions](codex-manual--part-6.md#section-2705), where supported.     |
-| What an agent can do on a computer or in a cloud environment.                | [Environment permissions](codex-manual.md#review-runtime-controls-and-hooks).       |
+| Additional limits on content ChatGPT can access.                             | [Content restrictions](codex-manual--part-6.md#section-2968), where supported.     |
+| What an agent can do on a computer or in a cloud environment.                | [Environment permissions](codex-manual.md).       |
 
 {"For background on plugin security, read the "}
 [{"App Security Whitepaper (PDF, June 2026)"}](https://cdn.openai.com/business-guides-and-resources/app-security-whitepaper.pdf)
 {"."}
 
-<a name="section-2696"></a>
+<a name="section-2959"></a>
 
 #### Choose what members can do with plugins
 
@@ -13926,7 +14086,7 @@ choose which plugins members can install or receive by default. For more on
 assigning roles and groups, see
 [Roles and workspace permissions](enterprise/roles-and-workspace-permissions.md).
 
-<a name="section-2697"></a>
+<a name="section-2960"></a>
 
 #### Choose installation settings
 
@@ -13951,7 +14111,7 @@ need it. If role controls are available, install the weekly update plugin for th
 role assigned to the people who prepare those updates. Check their app access
 before asking them to use it.
 
-<a name="section-2698"></a>
+<a name="section-2961"></a>
 
 #### Manage multiple plugins together
 
@@ -13966,7 +14126,7 @@ To manage workspace plugins from a repository, see
 [Import and sync plugins from GitHub](enterprise/plugin-management.md). For installation on
 other versions of ChatGPT and Codex, see [Plugins](plugins.md).
 
-<a name="section-2699"></a>
+<a name="section-2962"></a>
 
 #### Manage app access and actions
 
@@ -14054,19 +14214,19 @@ Start with a plugin your team already uses. Go to **Workspace settings → Plugi
 open a supported plugin, and select **Set up** under **Managed authorization**.
 Follow the prompts to configure your identity source, test the connection, and
 choose who connects automatically. You can also choose to
-[install the plugin by default](codex-manual--part-6.md#section-2697).
+[install the plugin by default](codex-manual--part-6.md#section-2960).
 
 For supported plugins, identity sources, and setup instructions,
 see [Setting up automatic sign-in for ChatGPT plugins](https://help.openai.com/articles/20001751) in the Help Center.
 
-<a name="section-2700"></a>
+<a name="section-2963"></a>
 
 #### Does ChatGPT support EMA and ID-JAG?
 
 Yes. ChatGPT supports Enterprise-Managed Authorization (EMA) for plugins
 using the Identity Assertion JWT Authorization Grant (ID-JAG).
 
-<a name="section-2701"></a>
+<a name="section-2964"></a>
 
 #### Manage dynamic tools
 
@@ -14075,7 +14235,7 @@ workspace. Existing plugins keep their current setting until an admin changes
 it. With dynamic tools on, ChatGPT discovers tools on each member's connection.
 Members can use only the tools their account offers and the workspace allows.
 
-<a name="section-2702"></a>
+<a name="section-2965"></a>
 
 #### Turn dynamic tools on or off
 
@@ -14095,7 +14255,7 @@ your connection as the workspace list. If it can't fetch the list, dynamic
 tools stay on. Switching modes preserves your explicit choices to turn
 individual tools on or off.
 
-<a name="section-2703"></a>
+<a name="section-2966"></a>
 
 #### Choose which tools members can use
 
@@ -14119,7 +14279,7 @@ the workspace. If the same tool can only read on one connection but can write on
 another, it appears under **Write tools**. To finish a review without changing
 any settings, select **Mark all tools as reviewed** if shown.
 
-<a name="section-2704"></a>
+<a name="section-2967"></a>
 
 #### Refresh tools after a server change
 
@@ -14128,7 +14288,7 @@ a member's connection, ChatGPT fetches the latest tools the next time the
 member uses that connection. New tools follow your **New tools** policy. A tool
 can stay in the admin list even after a member loses access to it.
 
-<a name="section-2705"></a>
+<a name="section-2968"></a>
 
 #### Review content access
 
@@ -14142,7 +14302,7 @@ check that ChatGPT can access the allowed item but not the restricted item.
 
 For supported apps and setup, see the [Help Center's plugin administration guide](https://help.openai.com/en/articles/11509118-admin-controls-security-and-compliance-for-plugins-and-apps).
 
-<a name="section-2706"></a>
+<a name="section-2969"></a>
 
 #### Check the member experience
 
@@ -14162,7 +14322,7 @@ If the plugin is installed but a task fails, check the app connection, allowed
 actions, content restrictions, and the connected account's permissions before
 reinstalling it. For more checks, see [Troubleshooting plugins and apps in ChatGPT](https://help.openai.com/en/articles/20001497-troubleshooting-plugins-and-apps-in-chatgpt).
 
-<a name="section-2707"></a>
+<a name="section-2970"></a>
 
 #### Troubleshoot "Disabled by admin"
 
@@ -14191,7 +14351,7 @@ Correct unintended settings or role assignments according to your organization's
 security policy. Allow up to five minutes for role changes to apply, then ask the
 member to try again. See [Role-based access control (RBAC)](https://help.openai.com/en/articles/11750701-rbac) for details.
 
-<a name="section-2708"></a>
+<a name="section-2971"></a>
 
 #### Keep approved workflows useful
 
@@ -14204,7 +14364,7 @@ separately. Disabling an app doesn't necessarily uninstall the plugin or remove
 skills that work without it. Tell members what's changing and suggest a
 replacement, if one exists.
 
-<a name="section-2709"></a>
+<a name="section-2972"></a>
 
 #### Export the public catalog for review
 
@@ -14231,7 +14391,7 @@ data can be up to 48 hours old. It includes public plugins visible to your
 workspace, but not plugins created for that workspace. The export isn't
 available in FedRAMP workspaces.
 
-<a name="section-2710"></a>
+<a name="section-2973"></a>
 
 #### Restrict company app accounts to authorized workspaces
 
@@ -14244,7 +14404,7 @@ Verifying a domain does not activate this restriction. Existing app connections 
 
 For supported apps, availability, and setup guidance, see [Admin controls, security, and compliance for plugins and apps](https://help.openai.com/en/articles/11509118).
 
-<a name="section-2711"></a>
+<a name="section-2974"></a>
 
 #### Review permissions for the computer or cloud environment
 
@@ -14260,7 +14420,7 @@ restrictions in place even when you use hooks.
 See [Agent Security](enterprise/agent-security.md) for environment-specific
 controls and [Hooks](hooks.md) for supported events and configuration.
 
-<a name="section-2712"></a>
+<a name="section-2975"></a>
 
 #### Understand data flow and security
 
@@ -14275,7 +14435,7 @@ organization's requirements.
 For current data handling, retention, and compliance guidance, see [Admin controls, security, and compliance for plugins and apps](https://help.openai.com/en/articles/11509118).
 For locally configured MCP servers, see [Codex MCP configuration](extend/mcp.md).
 
-<a name="section-2713"></a>
+<a name="section-2976"></a>
 
 #### Go deeper
 
@@ -14284,7 +14444,7 @@ For locally configured MCP servers, see [Codex MCP configuration](extend/mcp.md)
 - [Import and sync plugins from GitHub](enterprise/plugin-management.md)
 - Read the [app security whitepaper (PDF, June 2026)](https://cdn.openai.com/business-guides-and-resources/app-security-whitepaper.pdf)
 
-<a name="section-2714"></a>
+<a name="section-2977"></a>
 
 ### Prisma AIRS
 
@@ -14298,6 +14458,8 @@ Prisma AIRS can apply the protections configured in your security profile, such
 as data loss prevention, prompt injection detection, and malicious URL
 detection.
 
+<a name="section-2978"></a>
+
 #### Before you begin
 
 You need:
@@ -14308,7 +14470,7 @@ You need:
 - A Prisma AIRS API key, a configured security profile, and the service endpoint
   for your deployment.
 
-<a name="section-2715"></a>
+<a name="section-2979"></a>
 
 #### Connect Prisma AIRS
 
@@ -14329,7 +14491,7 @@ You need:
 Saving the connection doesn't enable scanning. You must also turn on **Enable
 Prisma AIRS**.
 
-<a name="section-2716"></a>
+<a name="section-2980"></a>
 
 #### Choose an endpoint
 
@@ -14345,7 +14507,7 @@ Use the approved endpoint for your Prisma AIRS deployment:
 Codex uses the United States endpoint by default. Workspace data-residency
 requirements can restrict which endpoint you can use.
 
-<a name="section-2717"></a>
+<a name="section-2981"></a>
 
 #### Choose how to handle prompts
 
@@ -14363,7 +14525,7 @@ doesn't respond:
 Choose **Block prompts** when your security policy requires every covered prompt
 to receive a scan decision.
 
-<a name="section-2718"></a>
+<a name="section-2982"></a>
 
 #### Understand what gets scanned
 
@@ -14382,7 +14544,7 @@ Codex encrypts your API key and never displays it after you save it. Review Palo
 Alto Networks' data-handling, retention, and residency policies before enabling
 prompt inspection. Those policies apply to prompts sent to Prisma AIRS.
 
-<a name="section-2719"></a>
+<a name="section-2983"></a>
 
 #### Manage the connection
 
@@ -14399,7 +14561,7 @@ to manage the integration:
 - Select **Disconnect**, then confirm, to stop scanning and delete the saved
   connection and API key.
 
-<a name="section-2720"></a>
+<a name="section-2984"></a>
 
 #### Disable or disconnect without a sidebar entry
 
@@ -14417,7 +14579,7 @@ For broader workspace setup and policy management, see the
 [Admin rollout guide](enterprise/admin-setup.md) and
 [Managed configuration](enterprise/managed-configuration.md).
 
-<a name="section-2721"></a>
+<a name="section-2985"></a>
 
 ### Roles and workspace permissions
 
@@ -14426,7 +14588,7 @@ Source: [Roles and workspace permissions](enterprise/roles-and-workspace-permiss
 **Unified Chat and Work (Beta)**
 
 If your workspace offers the preview, you may see Chat and Work permissions
-together under **Chat**. [Compare the permission labels in both views](codex-manual--part-6.md#section-2726)
+together under **Chat**. [Compare the permission labels in both views](codex-manual--part-6.md#section-2990)
 before you change access for a role.
 
 Different settings cover different parts of your organization's ChatGPT
@@ -14446,7 +14608,7 @@ on the workspace. Managed configuration is a separate layer that constrains
 supported runtime behavior for covered capabilities in those clients. Features
 and effective requirements can differ by client and version.
 
-<a name="section-2722"></a>
+<a name="section-2986"></a>
 
 #### Understand the control boundaries
 
@@ -14465,14 +14627,14 @@ data the signed-in account can read. A local permission profile can restrict a
 run in a supported local client, but it can't grant a workspace feature or
 model.
 
-<a name="section-2723"></a>
+<a name="section-2987"></a>
 
 #### Assign workspace access
 
 ChatGPT workspace administration separates product access from administrative
 authority.
 
-<a name="section-2724"></a>
+<a name="section-2988"></a>
 
 #### Understand the difference between a seat, an admin role, and a custom role
 
@@ -14488,7 +14650,7 @@ Custom roles define which supported features a member can use. They don't
 replace seat or plan eligibility, grant permissions in a connected system, or
 change local runtime requirements.
 
-<a name="section-2725"></a>
+<a name="section-2989"></a>
 
 #### Set the workspace default, then create targeted custom roles
 
@@ -14507,9 +14669,9 @@ role assignments.
 
 Lockdown Mode restrictions and product eligibility still apply when an ordinary
 role grants access. For plugins,
-see [plugin access troubleshooting](enterprise/apps-and-connectors.md#troubleshoot-disabled-by-admin).
+see [plugin access troubleshooting](enterprise/apps-and-connectors.md).
 
-<a name="section-2726"></a>
+<a name="section-2990"></a>
 
 #### Review Work Local and Work Cloud permissions
 
@@ -14543,7 +14705,7 @@ desktop tasks run.
 - **Work Local and Work Cloud.** New tasks run in the cloud. Members can't
   choose to run them locally. Work Local alone doesn't give cloud tasks access
   to files on a connected computer. If a team needs those files, review the
-  [local computer access requirements](enterprise/cloud-local-access.md#enable-local-computer-access)
+  [local computer access requirements](enterprise/cloud-local-access.md)
   before you turn on the setting for their role.
 - **Work Local only.** Tasks continue to run on the member's computer.
   Members can use **Instant** on the web. For deeper reasoning, they need
@@ -14581,7 +14743,7 @@ procedure:
 - [Configure role-based access control](https://help.openai.com/en/articles/11750701-rbac)
 - [Manage groups](https://help.openai.com/en/articles/9083985-group-permissions-in-gpts)
 
-<a name="section-2727"></a>
+<a name="section-2991"></a>
 
 #### Review Codex Cloud access and environment administration
 
@@ -14602,8 +14764,10 @@ Verify both workflows with representative identities: a member using an
 environment and the person responsible for managing it. Each still needs the
 appropriate access in connected repositories and services. See
 [Cloud environments](environments/cloud-environments.md) for setup and sharing,
-and the [admin rollout guide](enterprise/admin-setup.md#step-5-configure-codex-cloud)
+and the [admin rollout guide](enterprise/admin-setup.md)
 for cloud policy planning.
+
+<a name="section-2992"></a>
 
 #### Local computer access with Work Cloud
 
@@ -14626,11 +14790,11 @@ Set and verify access:
 Review seats, connected-app access, operating-system permissions, and Codex
 Local access separately. Members can keep workspace access after you turn off
 local computer access. For the effect on running tasks, see the
-[rollout guide](enterprise/admin-setup.md#if-you-need-to-turn-local-computer-access-off). For policy scope and compatibility requirements,
+[rollout guide](enterprise/admin-setup.md). For policy scope and compatibility requirements,
 see [Managed configuration](enterprise/managed-configuration.md) and the
 [Work admin FAQ](enterprise/work-admin-faq.md).
 
-<a name="section-2728"></a>
+<a name="section-2993"></a>
 
 #### Control Computer History access
 
@@ -14650,7 +14814,7 @@ desktop app on macOS and can choose which apps and websites contribute. Members
 without the required workspace permission cannot enable the feature through
 local settings.
 
-<a name="section-2729"></a>
+<a name="section-2994"></a>
 
 #### Apply local runtime policy
 
@@ -14668,6 +14832,8 @@ supported managed-configuration channels. See [Permissions](permissions.md)
 for profile behavior and [Managed configuration](enterprise/managed-configuration.md)
 for requirements, delivery, and precedence.
 
+<a name="section-2995"></a>
+
 #### Related docs
 
 - [Admin rollout guide](enterprise/admin-setup.md)
@@ -14678,7 +14844,7 @@ for requirements, delivery, and precedence.
 - [Managed configuration](enterprise/managed-configuration.md)
 - [Authentication](auth.md)
 
-<a name="section-2730"></a>
+<a name="section-2996"></a>
 
 ### Roll out a gateway
 
@@ -14686,13 +14852,15 @@ Source: [Roll out a gateway](enterprise/roll-out-a-gateway.md)
 
 As the gateway administrator, configure the model routes and authorize a pilot user. Test the connection on each client you support before distributing settings to developers. Use native gateway OAuth, API keys, or credential helpers for gateway
 authentication. For first-party OpenAI inference, see
-[Sign in with ChatGPT through a gateway](enterprise/connect-to-a-gateway.md#sign-in-with-chatgpt-through-a-gateway).
+[Sign in with ChatGPT through a gateway](enterprise/connect-to-a-gateway.md).
 
 To configure Codex on your own machine with values you were given, see
 [Configure the
 provider](https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway#configure-the-provider).
 Before choosing or rolling out a gateway, review the [gateway compatibility
 requirements](https://learn.chatgpt.com/docs/enterprise/gateway-compatibility).
+
+<a name="section-2997"></a>
 
 #### Prerequisites
 
@@ -14708,7 +14876,7 @@ Before deploying Codex to developers, confirm that you have:
 - For API keys or helpers, a secret delivery mechanism or a tested helper.
 - A way to distribute configuration, any required helpers, and catalog files.
 
-<a name="section-2731"></a>
+<a name="section-2998"></a>
 
 #### Gateway requirements
 
@@ -14726,19 +14894,19 @@ A health endpoint, `/v1/models`, Chat Completions response, or one plain-text re
 
 Need an implementation starting point? The [Codex deployment guidance repository](https://github.com/openai-on-aws/guidance-codex/tree/adbc00f353effbf0252e667ba41eb89c99324c8f) includes worked setups for different LLM gateway products. Use it as a reference after confirming your gateway meets the requirements above.
 
-<a name="section-2732"></a>
+<a name="section-2999"></a>
 
 #### Roll out the gateway
 
 To move from a deployed gateway to a verified developer experience, complete these five checkpoints in order:
 
-1. [Choose model names and verify routes](codex-manual--part-6.md#section-2733).
-2. [Choose authentication](codex-manual--part-6.md#section-2738).
-3. [Test Codex through the gateway](codex-manual.md#test-the-client-and-gateway).
-4. [Distribute the configuration](codex-manual--part-6.md#section-2742).
-5. [Verify from a developer machine](codex-manual.md#verify-and-operate-the-rollout).
+1. [Choose model names and verify routes](codex-manual--part-6.md#section-3000).
+2. [Choose authentication](codex-manual--part-6.md#section-3005).
+3. [Test Codex through the gateway](codex-manual.md).
+4. [Distribute the configuration](codex-manual--part-6.md#section-3009).
+5. [Verify from a developer machine](codex-manual.md).
 
-<a name="section-2733"></a>
+<a name="section-3000"></a>
 
 #### Choose model names and routes
 
@@ -14746,14 +14914,14 @@ Set Codex's `model` to the gateway's model name. Configure the gateway to route 
 
 | Gateway model name                                                                                                     | Codex configuration                                                                           |
 | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| A [built-in model name](enterprise/gateway-compatibility.md#recognized-model-names) included in your Codex version | Set `model` in `config.toml` to this exact name.                                              |
+| A [built-in model name](enterprise/gateway-compatibility.md) included in your Codex version | Set `model` in `config.toml` to this exact name.                                              |
 | A custom alias, such as `company-coding-model`                                                                         | Supply a remote or local catalog containing the alias and the corresponding model's metadata. |
 
-<a name="section-2734"></a>
+<a name="section-3001"></a>
 
 #### Use a model catalog for custom names
 
-For a local catalog, start with the [models.json example](codex-manual--part-6.md#section-2751).
+For a local catalog, start with the [models.json example](codex-manual--part-6.md#section-3018).
 
 Supply a model catalog when your gateway uses a model name Codex does not recognize. The catalog supplies the instructions, reasoning options, context limits, and tool capabilities Codex uses for that name. Without a matching entry, a request can reach the intended upstream model while Codex uses generic settings.
 
@@ -14762,9 +14930,9 @@ Host a remote catalog with `model_providers..model_catalog_url` to update model 
 Get a catalog endpoint or file compatible with your Codex version from your cloud
 or gateway provider. Make sure it includes each approved alias and its model
 metadata. For catalog implementation, see
-[Implementing model catalogs for gateways and clouds](codex-manual--part-6.md#section-2750).
+[Implementing model catalogs for gateways and clouds](codex-manual--part-6.md#section-3017).
 
-<a name="section-2735"></a>
+<a name="section-3002"></a>
 
 #### Serve a remote catalog
 
@@ -14798,7 +14966,7 @@ changing its configuration.
 Remove any effective `model_catalog_json` setting, including one enforced through
 `requirements.toml`. It takes precedence over the remote URL and prevents fetching.
 
-<a name="section-2736"></a>
+<a name="section-3003"></a>
 
 #### Distribute a local catalog
 
@@ -14814,7 +14982,7 @@ model_catalog_json = "/absolute/path/to/gateway-models.json"
 
 Restart the CLI or desktop app after changing the catalog because Codex loads it at startup.
 
-<a name="section-2737"></a>
+<a name="section-3004"></a>
 
 #### Verify model routes
 
@@ -14825,11 +14993,11 @@ model supports the required request and tool behavior.
 Model routing and tool authorization are separate parts of the rollout. Configure
 MCP connections, plugin distribution, and their policies separately.
 
-<a name="section-2738"></a>
+<a name="section-3005"></a>
 
 #### Choose authentication
 
-<a name="section-2739"></a>
+<a name="section-3006"></a>
 
 #### Native gateway OAuth
 
@@ -14852,7 +15020,7 @@ Users sign in individually. You distribute OAuth configuration, not a client
 secret, gateway API key, or helper executable. Keep upstream provider credentials
 on the gateway.
 
-<a name="section-2740"></a>
+<a name="section-3007"></a>
 
 #### API keys or credential helpers
 
@@ -14864,26 +15032,26 @@ on the gateway.
    helper. Keep upstream provider and gateway administrator credentials off
    developer machines.
 4. If a helper supplies the primary provider credential, follow the
-   [command-backed authentication contract](config-file/config-advanced.md#custom-model-providers).
+   [command-backed authentication contract](config-file/config-advanced.md).
    If it supplies a gateway credential alongside ChatGPT sign-in, configure a
-   [gateway credential export command](enterprise/connect-to-a-gateway.md#use-an-organization-credential-helper).
+   [gateway credential export command](enterprise/connect-to-a-gateway.md).
    Test token retrieval and refresh before distribution.
 5. Tell developers how to renew their credentials and whom to contact for help.
 
-<a name="section-2741"></a>
+<a name="section-3008"></a>
 
 #### Test Codex through the gateway
 
-Before distributing anything, follow [Configure the provider](enterprise/connect-to-a-gateway.md#configure-the-provider) to configure one isolated test user with the provider block and authentication method you plan to distribute.
+Before distributing anything, follow [Configure the provider](enterprise/connect-to-a-gateway.md) to configure one isolated test user with the provider block and authentication method you plan to distribute.
 
-If the gateway serves the model catalog, confirm it returns a Codex-compatible `models` array. If developers sign in with ChatGPT, verify that the gateway sends model requests to `https://chatgpt.com/backend-api/codex` and [forwards the required headers](enterprise/connect-to-a-gateway.md#handle-credentials-at-the-gateway).
+If the gateway serves the model catalog, confirm it returns a Codex-compatible `models` array. If developers sign in with ChatGPT, verify that the gateway sends model requests to `https://chatgpt.com/backend-api/codex` and [forwards the required headers](enterprise/connect-to-a-gateway.md).
 
 Record the client version, operating system, provider ID, model alias, and authentication method for your pilot. Run the checks below from each CLI or desktop surface you plan to support. If you offer both provider-credential and ChatGPT sign-in deployments, test each separately.
 
 | Check                   | Action                                                                                                       | Passing evidence                                                                                                                                                       |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Effective configuration | Inspect the configuration layers and confirm the intended provider, model, and requirements.                 | The pilot uses the distributed settings. User or profile defaults do not select a different route.                                                                     |
-| Connection              | Follow [Verify the connection](enterprise/connect-to-a-gateway.md#verify-the-connection).                | The expected provider and alias are active, the test prompt succeeds, and gateway logs identify the test user.                                                         |
+| Connection              | Follow [Verify the connection](enterprise/connect-to-a-gateway.md).                | The expected provider and alias are active, the test prompt succeeds, and gateway logs identify the test user.                                                         |
 | Streaming               | Ask for a short multi-paragraph answer.                                                                      | Text arrives incrementally and the active transport emits `response.completed`. Test HTTP separately to verify that the gateway forwards SSE events without buffering. |
 | Local tool loop         | In a disposable folder with read-only permissions, ask Codex to list the top-level files and summarize them. | Codex issues a local tool call, returns the result, and produces a final answer without edits.                                                                         |
 | Follow-up               | Ask a follow-up in the same thread.                                                                          | The answer uses the prior turn; the gateway accepts replayed input. If WebSocket or incremental transport is enabled, it also preserves `previous_response_id`.        |
@@ -14893,16 +15061,16 @@ If automatic approval is enabled, use a disposable test folder to trigger a tool
 
 If the rollout changes the provider for existing users, test a new conversation and a conversation created before the change on each supported client. Record whether users can view, continue, or branch the existing conversation, and give them a recovery procedure for any blocked workflow. Don't assume that changing the default provider migrates conversation history.
 
-After these checks succeed, prepare the [developer handoff](codex-manual--part-6.md#section-2746).
+After these checks succeed, prepare the [developer handoff](codex-manual--part-6.md#section-3013).
 
-<a name="section-2742"></a>
+<a name="section-3009"></a>
 
 #### Distribute the configuration
 
 To give every machine the same connection path, distribute the gateway base URL,
 provider ID, approved model alias, and authentication settings.
 
-<a name="section-2743"></a>
+<a name="section-3010"></a>
 
 #### What to distribute
 
@@ -14942,15 +15110,15 @@ refresh_interval_ms = 300000
 
 For a short-lived static test key, remove the auth block and put `env_key = "CODEX_GATEWAY_API_KEY"` inside `[model_providers.enterprise-gateway]` and set that variable outside TOML. Do not combine `env_key` with command-backed auth.
 
-<a name="section-2744"></a>
+<a name="section-3011"></a>
 
 #### Distribute defaults and requirements
 
 If your users don't sign in to Codex with ChatGPT, you can [distribute team settings from your own server](enterprise/configuration-server.md). Codex fetches those settings independently of how you route model requests.
 
-Use [Configuration precedence](config-file/config-basic.md#configuration-precedence)
+Use [Configuration precedence](config-file/config-basic.md)
 to choose where to distribute defaults. For enforced settings and macOS MDM
-payloads, see [Managed configuration](enterprise/managed-configuration.md#admin-enforced-requirements-requirementstoml).
+payloads, see [Managed configuration](enterprise/managed-configuration.md).
 
 For host-wide defaults on macOS or Linux, use `/etc/codex/config.toml`. On
 Windows, place `config.toml` in `%ProgramData%\OpenAI\Codex\`. Users and
@@ -14985,7 +15153,7 @@ args = ["print-token"]
 A CLI inside WSL reads Linux paths and Linux `CODEX_HOME`; it doesn't automatically
 inherit native Windows configuration.
 
-<a name="section-2745"></a>
+<a name="section-3012"></a>
 
 #### Distribute routing headers
 
@@ -14997,9 +15165,9 @@ x-portkey-config = "<gateway-routing-config-id>"
 x-portkey-metadata = '{"tool_id":"codex"}'
 ```
 
-Use `env_http_headers` for header values supplied by the client environment. Send a test request and confirm the selected route in gateway logs. See [Custom model providers](config-file/config-advanced.md#custom-model-providers) for header options.
+Use `env_http_headers` for header values supplied by the client environment. Send a test request and confirm the selected route in gateway logs. See [Custom model providers](config-file/config-advanced.md) for header options.
 
-<a name="section-2746"></a>
+<a name="section-3013"></a>
 
 #### Hand developers the configuration values
 
@@ -15012,29 +15180,29 @@ Give developers one setup path that matches the pilot you tested. Include the fo
 | Expected connection      | The provider ID, model alias, and gateway URL, including its API path. Explain which values users may change.                                                                                                        |
 | Sign-in steps            | Whether users must sign in to a ChatGPT workspace, authenticate to the gateway, or do both. Name the required workspace and gateway authentication method.                                                           |
 | Credentials and catalogs | The OAuth registration values, credential environment variable, or installed helper configuration, plus any catalog URL or resolved local path. Deliver secrets through your approved secret-distribution mechanism. |
-| Verification and support | The [connection test](enterprise/connect-to-a-gateway.md#verify-the-connection), expected result, gateway owner, and information to include when reporting a failure.                                            |
+| Verification and support | The [connection test](enterprise/connect-to-a-gateway.md), expected result, gateway owner, and information to include when reporting a failure.                                            |
 
-For managed machines, send developers to [Check for an existing configuration](enterprise/connect-to-a-gateway.md#check-for-an-existing-configuration). For manual setup, send them to [Configure the provider](enterprise/connect-to-a-gateway.md#configure-the-provider).
+For managed machines, send developers to [Check for an existing configuration](enterprise/connect-to-a-gateway.md). For manual setup, send them to [Configure the provider](enterprise/connect-to-a-gateway.md).
 
 Include your tested instructions for existing conversations if this rollout changes the provider. Keep the previous working configuration available to the rollout owner in case the pilot exposes a problem.
 
 Manual setup is not an enforcement channel. Project-local `.codex/config.toml` cannot override sensitive provider or authentication routing keys.
 
-<a name="section-2747"></a>
+<a name="section-3014"></a>
 
 #### Verify from a developer machine
 
 To confirm that the distributed settings reached a developer machine:
 
 1. Confirm that the approved client and any required helper or catalog files are installed. Restart Codex and complete the sign-ins in your handoff.
-2. Confirm the expected provider and model. In the CLI, use `/status`. Use [`/debug-config`](developer-commands--cli.md#cli-inspect-config-layers-with-debug-config) to inspect configuration layers when the effective settings differ from the handoff.
-3. Run the short test in [Connect to a gateway](enterprise/connect-to-a-gateway.md#verify-the-connection).
+2. Confirm the expected provider and model. In the CLI, use `/status`. Use [`/debug-config`](developer-commands--cli.md) to inspect configuration layers when the effective settings differ from the handoff.
+3. Run the short test in [Connect to a gateway](enterprise/connect-to-a-gateway.md).
 4. Ask one follow-up to confirm continuation, then check the gateway logs for that
    developer's request.
 
 Expand access after the pilot passes on the clients and authentication combinations you support. Keep the tested configuration and results with your rollout instructions so you can repeat the checks after client, gateway, or policy updates.
 
-<a name="section-2748"></a>
+<a name="section-3015"></a>
 
 #### Troubleshoot rollout failures
 
@@ -15046,10 +15214,10 @@ Use the issue to find the configuration, credential, or gateway layer that needs
 | Authentication fails for every user.             | Check gateway authentication and the upstream provider credential; identify which service rejected the request.                                                                                                                 |
 | Authentication fails for one user.               | Check that user's identity-provider access, gateway credential, or token resolver.                                                                                                                                              |
 | Streaming stalls.                                | Inspect gateway buffering and terminal `response.completed` forwarding.                                                                                                                                                         |
-| A model is missing or uses generic capabilities. | For a custom alias, confirm the gateway alias, Codex `model`, and catalog `slug` match. Check the [catalog](codex-manual--part-6.md#section-2734) path and compatibility with the installed Codex version, then restart Codex. |
+| A model is missing or uses generic capabilities. | For a custom alias, confirm the gateway alias, Codex `model`, and catalog `slug` match. Check the [catalog](codex-manual--part-6.md#section-3001) path and compatibility with the installed Codex version, then restart Codex. |
 | A Windows path fails.                            | Use resolved absolute paths. In TOML, use single-quoted strings for Windows paths with single backslashes.                                                                                                                      |
 
-<a name="section-2749"></a>
+<a name="section-3016"></a>
 
 #### Reuse an existing gateway deployment
 
@@ -15065,27 +15233,27 @@ retaining the existing working setup. Claude client settings and the
 | Bedrock account, provider credential, IAM boundary, inference profiles, and credential rotation                    | Keep them only when they authorize the upstream models behind the new Codex aliases. The provider credential remains on the gateway.                                                                             |
 | Claude `/v1/messages` route, Bedrock InvokeModel shape, Anthropic headers, and Claude-specific retries or errors   | Do not reuse these as proof of compatibility. Codex needs `POST /v1/responses`, Responses streaming, continuation, tool calls, and useful errors.                                                                |
 | `ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_API_KEY`, or `apiKeyHelper`                                                     | Codex does not support `apiKeyHelper`. Configure native gateway OAuth, a scoped key with `env_key`, or a Codex command-backed token resolver.                                                                    |
-| Claude model names, `ANTHROPIC_MODEL`, `ANTHROPIC_DEFAULT_*_MODEL`, `modelOverrides`, and Bedrock profile mappings | Have your gateway team [choose model names and configure any custom aliases](codex-manual--part-6.md#section-2733). Use the model name and any [model catalog JSON](config-file/config-reference.md) they provide. |
+| Claude model names, `ANTHROPIC_MODEL`, `ANTHROPIC_DEFAULT_*_MODEL`, `modelOverrides`, and Bedrock profile mappings | Have your gateway team [choose model names and configure any custom aliases](codex-manual--part-6.md#section-3000). Use the model name and any [model catalog JSON](config-file/config-reference.md) they provide. |
 | Claude `settings.json`, `managed-settings.json`, JSON `env` blocks, `plist`, or registry payloads                  | Keep the same MDM or configuration-management channel, but distribute Codex `config.toml` and supported `requirements.toml` values instead.                                                                      |
 
 To migrate safely, complete these steps in order:
 
 1. Inventory the current Claude path: gateway URL, credential source, required headers, model aliases, Bedrock profile mappings, and managed delivery channel.
 2. Add a parallel Codex-facing Responses route and Codex model aliases.
-3. Choose [native gateway OAuth, an API key, or a credential helper](codex-manual--part-6.md#section-2738) and authorize one test user. For a static credential, expose it through `env_key`; for a helper, implement and test the Codex command-backed resolver contract.
-4. [Configure the provider](enterprise/connect-to-a-gateway.md#configure-the-provider) for that developer using the authentication method you selected in step 3. For a managed rollout, translate the payload into the Codex paths and precedence described in [Roll out a gateway](codex-manual--part-6.md#section-2742).
-5. Run the short connection check on the developer's actual CLI or desktop surface, then run the full streaming, continuation, tool-call, error, logging, and alias-routing checks in [Test Codex through the gateway](codex-manual.md#test-the-client-and-gateway).
-6. After the pilot passes, [distribute the configuration](codex-manual--part-6.md#section-2742) to the remaining developers.
+3. Choose [native gateway OAuth, an API key, or a credential helper](codex-manual--part-6.md#section-3005) and authorize one test user. For a static credential, expose it through `env_key`; for a helper, implement and test the Codex command-backed resolver contract.
+4. [Configure the provider](enterprise/connect-to-a-gateway.md) for that developer using the authentication method you selected in step 3. For a managed rollout, translate the payload into the Codex paths and precedence described in [Roll out a gateway](codex-manual--part-6.md#section-3009).
+5. Run the short connection check on the developer's actual CLI or desktop surface, then run the full streaming, continuation, tool-call, error, logging, and alias-routing checks in [Test Codex through the gateway](codex-manual.md).
+6. After the pilot passes, [distribute the configuration](codex-manual--part-6.md#section-3009) to the remaining developers.
 
-<a name="section-2750"></a>
+<a name="section-3017"></a>
 
 #### Model catalog reference
 
-<a name="section-2751"></a>
+<a name="section-3018"></a>
 
 #### Start with a local models.json file
 
-First, [configure and select your gateway provider](enterprise/connect-to-a-gateway.md#configure-the-provider) on the machine where you run Codex.
+First, [configure and select your gateway provider](enterprise/connect-to-a-gateway.md) on the machine where you run Codex.
 
 Save this catalog as `models.json` on the machine running Codex. Replace
 `gateway-model` with the exact model ID your gateway accepts. The display name
@@ -15121,7 +15289,7 @@ For an alias of a bundled model, copy its full catalog entry for your Codex
 version and change its `slug` and `display_name`. If the alias has no migration target, set `upgrade` to `null`. This preserves the model's
 context window, reasoning options, and tool settings.
 
-<a name="section-2752"></a>
+<a name="section-3019"></a>
 
 #### Serve a catalog to clients
 
@@ -15132,7 +15300,7 @@ Codex desktop app and CLI discover your models and use their instructions and
 capability settings.
 
 If you administer an enterprise and want to control the model catalog, see the
-[`model_catalog_url` configuration guidance](enterprise/roll-out-a-gateway.md#serve-a-remote-catalog).
+[`model_catalog_url` configuration guidance](enterprise/roll-out-a-gateway.md).
 
 To support the format, implement an authenticated catalog endpoint. Fetch your
 upstream provider's current defaults for the requesting Codex version, apply
@@ -15161,7 +15329,7 @@ Model catalogs
       Optional reviewed definitions
       Can originate outside OpenAI
 
-<a name="section-2753"></a>
+<a name="section-3020"></a>
 
 #### Implement the catalog endpoint
 
@@ -15198,7 +15366,7 @@ inference requests.
 Remove any effective `model_catalog_json` setting from clients using the endpoint:
 the local file takes precedence and prevents remote fetching.
 
-<a name="section-2754"></a>
+<a name="section-3021"></a>
 
 #### Match the client's schema
 
@@ -15216,7 +15384,7 @@ the revision matching your client:
 The bundled file is a release snapshot. Fetch current defaults before producing
 your catalog.
 
-<a name="section-2755"></a>
+<a name="section-3022"></a>
 
 #### Fetch current upstream defaults
 
@@ -15248,7 +15416,7 @@ scoped to the intended upstream identity and honor response cache controls:
 catalogs can depend on the caller's access. Keep your overrides separate so you
 can reapply them to fresh defaults.
 
-<a name="section-2756"></a>
+<a name="section-3023"></a>
 
 #### Apply provider overrides
 
@@ -15265,10 +15433,10 @@ Change field values while preserving the version's response structure:
   replacement. Metadata doesn't add model capabilities or grant inference access.
 
 For a gateway model alias, see how to
-[supply model metadata](enterprise/roll-out-a-gateway.md#use-a-model-catalog-for-custom-names).
+[supply model metadata](enterprise/roll-out-a-gateway.md).
 Test the resulting catalog with each supported Codex version.
 
-<a name="section-2757"></a>
+<a name="section-3024"></a>
 
 #### Use the public Rust types
 
@@ -15277,14 +15445,16 @@ Use crates from the same public Git tag or commit as the client's schema:
 - Use [`codex-protocol`](https://github.com/openai/codex/tree/rust-v0.162.1/codex-rs/protocol) for `codex_protocol::openai_models::{ModelsResponse, ModelInfo}`. Parse with `serde_json::from_slice::()`, edit `catalog.models`, and serialize the whole wrapper with `serde_json::to_vec()`. The wrapper handles compatibility fields for model instructions.
 - Use [`codex-models-manager::bundled_models_response()`](https://github.com/openai/codex/blob/rust-v0.162.1/codex-rs/models-manager/src/lib.rs) to load that revision's static bundled catalog as a `ModelsResponse`. It doesn't fetch current upstream defaults.
 
+<a name="section-3025"></a>
+
 #### Related docs
 
-- [Configure the provider](enterprise/connect-to-a-gateway.md#configure-the-provider)
+- [Configure the provider](enterprise/connect-to-a-gateway.md)
 - [MCP](extend/mcp.md)
 - [Plugins](plugins.md)
 - [Managed configuration](enterprise/managed-configuration.md)
 
-<a name="section-2758"></a>
+<a name="section-3026"></a>
 
 ### Safety and security in dots
 
@@ -15294,7 +15464,7 @@ A dot is a personal agent that can keep working between conversations. Admins us
 
 What a dot can do depends on the employee’s permissions, the actions the workspace allows, and where the dot performs the task.
 
-<a name="section-2759"></a>
+<a name="section-3027"></a>
 
 #### Security overview
 
@@ -15322,7 +15492,7 @@ Dots build on the same cloud computer infrastructure as cloud tasks in ChatGPT a
 
 Dots can provide value even if you turn off access to the cloud browser, cloud computer desktop, and internet access for code and shell commands. Members can still use their dots to draft content, organize information, and work with connected apps that your workspace permits. You can enable the cloud capabilities that fit your organization’s needs. These settings also apply to Work Cloud, so changing them can affect both dots and Work tasks.
 
-In Agent Security, you can choose which websites a dot can visit in its cloud browser. [Review when website rules apply](codex-manual--part-6.md#section-2770).
+In Agent Security, you can choose which websites a dot can visit in its cloud browser. [Review when website rules apply](codex-manual--part-6.md#section-3038).
 
 **Understand proactive research**
 
@@ -15330,7 +15500,7 @@ Proactive research is one way dots differ from a typical user-directed ChatGPT t
 
 During proactive research, a dot can read permitted information and save private notes. Its research tools can’t directly send messages to other people, change content through connected apps, or control a browser or computer. Personal dots will not perform write actions proactively without the user’s instructions. Other dot activities, such as tasks a user explicitly schedules, follow their applicable permissions and action rules.
 
-<a name="section-2760"></a>
+<a name="section-3028"></a>
 
 #### How dots protect workspace data
 
@@ -15348,7 +15518,7 @@ During proactive research, a dot can read permitted information and save private
 >
 > Decide which employees should have access to dots. A personal dot uses its owner’s existing app connections. Check what each connected account lets the owner read or change and which actions the workspace allows through that connection. If dots can use the cloud browser or delegate work to a connected computer, check what the signed-in account or local device permits there.
 
-<a name="section-2761"></a>
+<a name="section-3029"></a>
 
 #### Confirm eligibility and data requirements
 
@@ -15356,20 +15526,20 @@ During proactive research, a dot can read permitted information and save private
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Data and inference residency**                                                                                                                                      | Personal dots support data storage residency in Australia, Canada, Europe (EEA and Switzerland), India, Japan, Singapore, South Korea, the United Arab Emirates (UAE), the UK, and the US. For dots created before general availability, see [when data moves to your workspace’s region](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt). |
 | Dots inference residency is supported for the US and Europe but not UAE. Inference calls made by dots adhere to your workspace’s inference residency setting, if any. |
-| **Enterprise Key Management (EKM)**                                                                                                                                   | Dots support EKM in eligible workspaces. Workspaces that use EKM can’t enable [**Use dot’s email**](codex-manual.md#section-367) during the preview.                                                                                                                                                                                                                                                   |
+| **Enterprise Key Management (EKM)**                                                                                                                                   | Dots support EKM in eligible workspaces. Workspaces that use EKM can’t enable [**Use dot’s email**](codex-manual.md#section-417) during the preview.                                                                                                                                                                                                                                                   |
 | **HIPAA**                                                                                                                                                             | HIPAA supported for eligible workspaces. Confirm that your business associate agreement (BAA) and configuration cover the intended workflow.                                                                                                                                                                                                                                               |
 | **Zero data retention**                                                                                                                                               | Strict zero data retention is unavailable for dots and for ChatGPT tasks with local computer access.                                                                                                                                                                                                                                                                                       |
 | **FedRAMP**                                                                                                                                                           | Dots are unavailable in FedRAMP workspaces.                                                                                                                                                                                                                                                                                                                                                |
 
-<a name="section-2762"></a>
+<a name="section-3030"></a>
 
 #### Data residency and EKM
 
-Customer data at rest is stored in accordance with the workspace’s [data residency](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt) and [Enterprise Key Management (EKM)](https://help.openai.com/en/articles/20000943-openai-enterprise-key-management-ekm-overview) settings. If your workspace uses EKM, you can’t enable [**Use dot’s email**](codex-manual.md#section-367) during the preview.
+Customer data at rest is stored in accordance with the workspace’s [data residency](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt) and [Enterprise Key Management (EKM)](https://help.openai.com/en/articles/20000943-openai-enterprise-key-management-ekm-overview) settings. If your workspace uses EKM, you can’t enable [**Use dot’s email**](codex-manual.md#section-417) during the preview.
 
 The same access controls that protect other OpenAI services handling customer data also apply to the running cloud computer.
 
-<a name="section-2763"></a>
+<a name="section-3031"></a>
 
 #### Manage who can use and direct a dot
 
@@ -15383,7 +15553,7 @@ _Example settings; toggle positions and available channels may vary by workspace
 
 - **Automations:** An owner can use an automation to approve an action in advance by specifying what the dot may do and when. For example, the owner might ask the dot to post a project update in the team’s Slack channel every Friday. The dot is designed to stay within that authorization and follow the usual permissions and safety checks.
 
-<a name="section-2764"></a>
+<a name="section-3032"></a>
 
 #### Where a dot works and which controls apply
 
@@ -15393,9 +15563,9 @@ A dot coordinates work in the cloud. For example, if you ask it to summarize a r
 
 To make local work available, an admin enables Allow local computer access for dots. Each employee then chooses whether to connect their computer in ChatGPT.
 
-A dot can [delegate tasks in parallel](dots/tasks-and-memory.md#assigned-work) while the owner continues the conversation. It can start a ChatGPT or Codex thread on the owner’s behalf. When local access is enabled and the owner connects a computer, a task can use files or tools on that computer. For repository work, the dot can also start a Codex Cloud thread in an available cloud coding environment, without using the owner’s computer. Open the task in Activity View to see where it runs. See [Connect computers and apps to your dot](dots/computers-and-apps.md).
+A dot can [delegate tasks in parallel](dots/tasks-and-memory.md) while the owner continues the conversation. It can start a ChatGPT or Codex thread on the owner’s behalf. When local access is enabled and the owner connects a computer, a task can use files or tools on that computer. For repository work, the dot can also start a Codex Cloud thread in an available cloud coding environment, without using the owner’s computer. Open the task in Activity View to see where it runs. See [Connect computers and apps to your dot](dots/computers-and-apps.md).
 
-<a name="section-2765"></a>
+<a name="section-3033"></a>
 
 #### Controls by work environment
 
@@ -15403,18 +15573,18 @@ Start with where the dot takes an action and which account it uses. For example,
 
 | **Environment**                                                                                                                                                                                                                                                                                                                          | **Which controls apply**                                                                                                                                                                                                                                                                                           | **Admin settings and member actions**                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Main dot conversation**                                                                                                                                                                                                                                                                                                                | Workspace roles determine who can use dots and set custom rules. The owner directs the dot in this conversation. Enterprise model controls and defaults do not apply to the main dot conversation.                                                                                                                 | **Admin.** In [Admin Console → Permissions](enterprise/dots-admin-guide.md#set-up-dots-for-work), set Use dots and Use custom rules for dots in the workspace default or a custom role. For managed approvals and web search, use [Agent Security → Global](enterprise/agent-security.md). Check app permissions in Plugin controls.                                                                                                                                                            |
+| **Main dot conversation**                                                                                                                                                                                                                                                                                                                | Workspace roles determine who can use dots and set custom rules. The owner directs the dot in this conversation. Enterprise model controls and defaults do not apply to the main dot conversation.                                                                                                                 | **Admin.** In [Admin Console → Permissions](enterprise/dots-admin-guide.md), set Use dots and Use custom rules for dots in the workspace default or a custom role. For managed approvals and web search, use [Agent Security → Global](enterprise/agent-security.md). Check app permissions in Plugin controls.                                                                                                                                                            |
 | **Member.** Tell the dot what you want it to do. If your workspace enables custom rules, you can set a standing instruction such as “Ask me before changing a shared file.”                                                                                                                                                              |
-| **Plugins (connected apps)**                                                                                                                                                                                                                                                                                                             | A personal dot uses its owner’s authorized app connection. What it can read or change through that connection depends on the owner’s access in the app, the permissions granted to the plugin, and the actions the workspace allows.                                                                               | **Admin.** In [Plugin controls](enterprise/dots-admin-guide.md#2-configure-app-access), set available apps and allowed actions. In the source service, check the connected account’s permissions and authorized scope.                                                                                                                                                                                                                                                                              |
+| **Plugins (connected apps)**                                                                                                                                                                                                                                                                                                             | A personal dot uses its owner’s authorized app connection. What it can read or change through that connection depends on the owner’s access in the app, the permissions granted to the plugin, and the actions the workspace allows.                                                                               | **Admin.** In [Plugin controls](enterprise/dots-admin-guide.md), set available apps and allowed actions. In the source service, check the connected account’s permissions and authorized scope.                                                                                                                                                                                                                                                                              |
 | **Member.** Connect a plugin your workspace admin allows.                                                                                                                                                                                                                                                                                |
-| **Dot’s cloud computer**                                                                                                                                                                                                                                                                                                                 | Cloud computer settings govern browsing, network access for code and shell commands, and computer use. The dot can create, edit, or delete its own cloud files. Websites use the account signed in to the cloud browser. The employee’s laptop sign-ins, VPN, and device policies do not automatically carry over. | **Admin.** In Admin Console → Permissions, select the workspace default or role. Under Workspace capabilities → [Let agents use cloud computers](enterprise/dots-admin-guide.md#set-up-dots-for-work), set Use a browser, Allow network access (code and shell), and Allow computer use. Set Use password manager separately under Workspace capabilities. In Agent Security, review the website allow and block lists for the dot’s cloud browser. These lists don’t apply during manual takeover. |
-| **Member.** Open the cloud computer from your dot’s profile to see what it’s doing. Select Take over to do a step yourself, then Return control when you want the dot to continue. If a site asks you to sign in, use the [private form](dots/computers-and-apps.md#sign-in-to-a-website) or take over the cloud browser to sign in. |
+| **Dot’s cloud computer**                                                                                                                                                                                                                                                                                                                 | Cloud computer settings govern browsing, network access for code and shell commands, and computer use. The dot can create, edit, or delete its own cloud files. Websites use the account signed in to the cloud browser. The employee’s laptop sign-ins, VPN, and device policies do not automatically carry over. | **Admin.** In Admin Console → Permissions, select the workspace default or role. Under Workspace capabilities → [Let agents use cloud computers](enterprise/dots-admin-guide.md), set Use a browser, Allow network access (code and shell), and Allow computer use. Set Use password manager separately under Workspace capabilities. In Agent Security, review the website allow and block lists for the dot’s cloud browser. These lists don’t apply during manual takeover. |
+| **Member.** Open the cloud computer from your dot’s profile to see what it’s doing. Select Take over to do a step yourself, then Return control when you want the dot to continue. If a site asks you to sign in, use the [private form](dots/computers-and-apps.md) or take over the cloud browser to sign in. |
 | **Delegated ChatGPT or Codex task**                                                                                                                                                                                                                                                                                                      | When a dot starts a separate ChatGPT or Codex thread, that product’s model controls govern which models the task can use. The task follows the Agent Security requirements and other controls that apply where it runs.                                                                                            | **Admin.** Check access to Work or Codex in Admin Console → Permissions and review the model controls for that product. For a connected computer, check Agent Security → Global and any Local overrides. For Work Cloud, review cloud-computer capabilities. For Codex Cloud, check [Agent Security → Codex Cloud](enterprise/agent-security.md) and [Settings → Codex Cloud → Environments](environments/cloud-environments.md).                                                               |
 | **Member.** Open the delegated thread in Activity View. Check where it runs, review its sources and results, and add missing context there.                                                                                                                                                                                              |
-| **Connected employee computer**                                                                                                                                                                                                                                                                                                          | The workspace must allow local computer access for dots, and the employee must connect the computer. Commands on it follow applicable Agent Security and device policies. The dot can use permitted local files, tools, and apps while the cloud continues to coordinate the task and can process its context.     | **Admin.** In Admin Console → Permissions → Use dots, enable [Allow local computer access](enterprise/cloud-local-access.md#enable-local-computer-access). Connected computers inherit applicable Agent Security → Global settings. Within the same policy, use Local to override supported settings when the computer needs different filesystem or network restrictions. Device permissions also apply to desktop apps and screen access.                                                         |
-| **Member.** On that computer, open the dot’s profile in the ChatGPT app. Under [Computers → Your computer](dots/computers-and-apps.md#connect-your-computer), select Allow access and confirm. Keep the computer online with ChatGPT open.                                                                                           |
+| **Connected employee computer**                                                                                                                                                                                                                                                                                                          | The workspace must allow local computer access for dots, and the employee must connect the computer. Commands on it follow applicable Agent Security and device policies. The dot can use permitted local files, tools, and apps while the cloud continues to coordinate the task and can process its context.     | **Admin.** In Admin Console → Permissions → Use dots, enable [Allow local computer access](enterprise/cloud-local-access.md). Connected computers inherit applicable Agent Security → Global settings. Within the same policy, use Local to override supported settings when the computer needs different filesystem or network restrictions. Device permissions also apply to desktop apps and screen access.                                                         |
+| **Member.** On that computer, open the dot’s profile in the ChatGPT app. Under [Computers → Your computer](dots/computers-and-apps.md), select Allow access and confirm. Keep the computer online with ChatGPT open.                                                                                           |
 
-<a name="section-2766"></a>
+<a name="section-3034"></a>
 
 #### How managed policies apply
 
@@ -15424,7 +15594,7 @@ Start with where the dot takes an action and which account it uses. For example,
 
 - **Separate controls:** For the dot’s cloud computer and Work Cloud, check browser access, code and shell network access, and computer use separately. For a delegated Codex Cloud task, inspect the selected Codex environment.
 
-<a name="section-2767"></a>
+<a name="section-3035"></a>
 
 #### Control connected apps and credentials
 
@@ -15436,7 +15606,7 @@ Start with where the dot takes an action and which account it uses. For example,
 | **Website credentials**                                                                                                             | For website sign-in, use the private sign-in form or take over the browser. For supported sign-ins, OpenAI sends the password directly from the private form to the cloud browser without exposing it to the model. App tools can authenticate through backend credential handling, and browser automation can use a signed-in session. The cloud browser stores its own session cookies separately from the member’s device. Code on the dot’s computer can read an app token or browser cookie if its value is exposed to that code; do not assume the session or token is isolated from code running there. Plugin credentials and values used only in browser sessions do not appear in logs. | A new sign-in with a saved password requires confirmation. Once signed in, the dot can use the website with that account’s permissions. To end access, an admin can revoke the website session in the source service where supported. A member can also sign out in the cloud browser or clear the site’s cookies in Settings → Cloud browser → Browser data. See [Connect computers and apps to your dot](dots/computers-and-apps.md).                                                                                                                                                                                           |
 | **Codex Cloud secrets**                                                                                                             | For a delegated Codex Cloud task, use the documented environment secret controls. Network secrets pass a placeholder to programs and substitute the credential for allowed HTTPS destinations. Direct environment variables are visible to programs.                                                                                                                                                                                                                                                                                                                                                                                                                                              | These controls apply to Codex Cloud. See [Codex Cloud environments](environments/cloud-environments.md) for secret configuration.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 
-<a name="section-2768"></a>
+<a name="section-3036"></a>
 
 #### Set rules for approvals and unattended work
 
@@ -15455,11 +15625,11 @@ When authorizing a recurring task, name the action, recipients, trigger, and sch
 
 - **Wallet payments.** Even when an admin enables Wallet and a member gives their dot an ongoing instruction, the member must review and approve each Wallet payment using biometrics.
 
-<a name="section-2769"></a>
+<a name="section-3037"></a>
 
 #### Example: Sending the same external email through three routes
 
-These routes use the owner’s email account. The updated Enterprise email experience limits messages sent from [the dot’s own address](codex-manual.md#section-367) to the owner.
+These routes use the owner’s email account. The updated Enterprise email experience limits messages sent from [the dot’s own address](codex-manual.md#section-417) to the owner.
 
 - Suppose the owner authorizes a dot to email the approved project update to Lee at the customer every Friday, with no attachments. Compare that send with adding a new recipient. A new recipient needs fresh authorization. If company policy prohibits the recipient, even the owner’s approval cannot authorize delivery.
 
@@ -15475,13 +15645,13 @@ These routes use the owner’s email account. The updated Enterprise email exper
 
 - See [App permissions](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt), [Cloud browser sessions](dots/computers-and-apps.md), [Computer Use approvals](computer-use.md), and [Agent Security](enterprise/agent-security.md).
 
-<a name="section-2770"></a>
+<a name="section-3038"></a>
 
 #### Review browser, network, and device access
 
 _Example cloud computer settings; toggle positions illustrate one workspace configuration._
 
-<a name="section-2771"></a>
+<a name="section-3039"></a>
 
 #### Dot’s cloud computer
 
@@ -15499,7 +15669,7 @@ _Example cloud computer settings; toggle positions illustrate one workspace conf
 
 - **Network rules:** For example, blocking a hostname for terminal commands on a laptop restricts that command path. Test the cloud browser, plugins, and web search separately if they could reach the same destination. See [Connect computers and apps to your dot](dots/computers-and-apps.md).
 
-<a name="section-2772"></a>
+<a name="section-3040"></a>
 
 #### How sign-in works in the cloud browser
 
@@ -15513,7 +15683,7 @@ Taking over gives you control of the cloud browser. If corporate SSO requires a 
 
 The cloud browser keeps its own cookies, separate from the browser on your device. This includes authorization tokens to retain signed-in states for saved sessions, as applicable. To sign out of a site and end that saved session, clear the site’s cookies in Settings → Cloud browser → Browser data.
 
-<a name="section-2773"></a>
+<a name="section-3041"></a>
 
 #### Connected employee computer
 
@@ -15523,7 +15693,7 @@ The cloud browser keeps its own cookies, separate from the browser on your devic
 
 - **Device permissions:** Camera, microphone, and screen access also depend on the connected computer and the permissions granted to the ChatGPT app in device settings. See the [dots privacy and safety FAQ](https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs) for device permissions.
 
-<a name="section-2774"></a>
+<a name="section-3042"></a>
 
 #### Review memory, retention, and deletion
 
@@ -15539,7 +15709,7 @@ The cloud browser keeps its own cookies, separate from the browser on your devic
 
 - **ChatGPT Memory:** Turning off ChatGPT Memory stops new sharing with the dot. The dot keeps context it already received. After you delete a dot, ChatGPT Memory automatically removes information it learned only from that dot’s conversations at the next refresh. Memories from other ChatGPT conversations stay in place. See [Memory in ChatGPT](https://help.openai.com/en/articles/8590148-memory-in-chatgpt).
 
-<a name="section-2775"></a>
+<a name="section-3043"></a>
 
 #### Data retention by category
 
@@ -15554,12 +15724,12 @@ The cloud browser keeps its own cookies, separate from the browser on your devic
 | Cloud computer files and browser state                 | The dot’s cloud disk can retain files and browser state. Snapshot expiry depends on workspace configuration.                                                                                                                                                                                                                                 | Deleting a dot deletes its cloud browser and computer.                                                                                                                                                                                                                                                                                                                                | The dot’s cloud-computer data, disk, browser state, snapshots, and backups are deleted within 30 days of dot deletion. Copies saved elsewhere follow their destination’s policy.                                                                                                                                                                                                                                                                            |
 | Cloud computer snapshots                               | In eligible workspaces with data residency or Enterprise Key Management (EKM), snapshots are short-lived. In other workspaces, snapshots may remain for as long as the dot exists.                                                                                                                                                           | OpenAI automatically expires snapshots in eligible workspaces. Deleting the dot also starts deletion of its cloud computer and snapshots.                                                                                                                                                                                                                                             | In workspaces without automatic expiry, customers can’t request an early purge. Snapshots are deleted within 30 days after the dot is deleted.                                                                                                                                                                                                                                                                                                              |
 | Backups                                                | Space backups have a separate documented window. Dot-owned backups are deleted within 30 days of dot deletion.                                                                                                                                                                                                                               | When a Space file is deleted, expires or becomes inactive, the active Compliance API stops returning it. The platform manages backup expiry.                                                                                                                                                                                                                                          | A Space backup may remain for up to 30 additional days, or longer for security or legal obligations. Dot-owned backups are deleted within 30 days of dot deletion.                                                                                                                                                                                                                                                                                          |
-| Delegated ChatGPT and Codex threads                    | Hosted [ChatGPT tasks](enterprise/chatgpt-work-cloud-security.md#data-handling-and-retention) and [Codex](auth.md#openai-authentication) threads follow the workspace’s retention policy. [Device-only records](enterprise/chatgpt-work-local-security.md#data-handling-and-retention) follow local storage and backup policies. | The workspace policy governs when hosted threads expire. For Codex Cloud, see the [workspace retention guidance](auth.md#openai-authentication). Deleting a dot leaves its delegated Codex and ChatGPT threads intact.                                                                                                                                                            | When a Codex chat is deleted in the desktop app, OpenAI schedules it for permanent deletion from its systems within 30 days, subject to [published exceptions](https://help.openai.com/en/articles/20001333-archiving-and-deleting-codex-chats-in-the-chatgpt-app). Work Cloud schedules deleted chats for permanent deletion within 30 days, subject to [published exceptions](enterprise/chatgpt-work-cloud-security.md#data-handling-and-retention). |
+| Delegated ChatGPT and Codex threads                    | Hosted [ChatGPT tasks](enterprise/chatgpt-work-cloud-security.md) and [Codex](auth.md) threads follow the workspace’s retention policy. [Device-only records](enterprise/chatgpt-work-local-security.md) follow local storage and backup policies. | The workspace policy governs when hosted threads expire. For Codex Cloud, see the [workspace retention guidance](auth.md). Deleting a dot leaves its delegated Codex and ChatGPT threads intact.                                                                                                                                                            | When a Codex chat is deleted in the desktop app, OpenAI schedules it for permanent deletion from its systems within 30 days, subject to [published exceptions](https://help.openai.com/en/articles/20001333-archiving-and-deleting-codex-chats-in-the-chatgpt-app). Work Cloud schedules deleted chats for permanent deletion within 30 days, subject to [published exceptions](enterprise/chatgpt-work-cloud-security.md). |
 | Pages in Spaces                                        | Space pages persist until someone deletes them; the workspace chat retention period does not expire them.                                                                                                                                                                                                                                    | A page’s [creator or owner](https://help.openai.com/en/articles/20001544-chatgpt-space-sharing-data-and-controls) can move it and its subpages to Trash. Delete separately saved attachments in their own location. Members can delete their own saved Space files. Compliance admins with the [required API permissions](enterprise/chatgpt-space.md) can delete eligible files. | Space purges a page when you permanently delete it or 30 days after you [move it to Trash](https://help.openai.com/en/articles/20001549-getting-started-with-space-in-chatgpt). Pages already in Trash when automatic deletion began may still need manual deletion. Deleting the page leaves separately stored attachments in place.                                                                                                                       |
 | Local files and connected-app copies                   | The device or connected service governs files, messages and exports stored there.                                                                                                                                                                                                                                                            | A person with delete permission removes the item in the source app or on the device. The organization manages any separately retained copies.                                                                                                                                                                                                                                         | These copies survive dot deletion. The destination’s retention period, backup rules and any holds determine when deletion finishes.                                                                                                                                                                                                                                                                                                                         |
 | Compliance logs and customer exports                   | The [Compliance Logs Platform](https://help.openai.com/en/articles/9261474-openai-compliance-platform-for-enterprise-and-edu-customers) retains each event for 30 days from creation. Downloaded copies follow the receiving system’s policy.                                                                                                | Platform expiry is automatic. Your organization manages deletion of downloaded copies in its own system.                                                                                                                                                                                                                                                                              | Dot deletion neither erases emitted events nor restarts their clock. An organization cannot use the Compliance API to erase OpenAI’s internal audit or security logs.                                                                                                                                                                                                                                                                                       |
 
-<a name="section-2776"></a>
+<a name="section-3044"></a>
 
 #### Access changes and deletion actions
 
@@ -15578,17 +15748,21 @@ The cloud browser keeps its own cookies, separate from the browser on your devic
 
 - **Privacy requests:** Include customer and non-user information when reviewing discovery, correction, and erasure needs.
 
-<a name="section-2777"></a>
+<a name="section-3045"></a>
 
 #### Review messaging and audience boundaries
 
+<a name="section-3046"></a>
+
 #### Slack
 
-- **Slack identities:** During offboarding, check both the dot’s Slack identity and the owner’s Slack plugin connection. ChatGPT and enabled messaging channels reach the same dot. Their conversations are separate, but [saved notes and context](dots/tasks-and-memory.md#context-and-memory) can inform work across channels.
+- **Slack identities:** During offboarding, check both the dot’s Slack identity and the owner’s Slack plugin connection. ChatGPT and enabled messaging channels reach the same dot. Their conversations are separate, but [saved notes and context](dots/tasks-and-memory.md) can inform work across channels.
 
 - **Slack setup:** Check the workspace communication permission and any required Slack app approval. The member must then complete the setup. See [Manage dots permissions and capabilities](enterprise/dots-admin-guide.md) for Slack setup.
 
 - **Audience visibility:** Anyone with access to the conversation can read the dot’s posts. Use internal Slack channels for dot-assisted work. We recommend using your dot only in channels where everyone is part of your organization. That excludes Slack Connect channels shared with customers or partners. **Sharing restrictions:** As an example, if a dot can read a private HR document, posting its salary figures in a project channel would expose them to everyone who can read that channel. Before approving a post, specify what the dot may share and confirm that everyone in the channel is authorized to see it.
+
+<a name="section-3047"></a>
 
 #### Email your dot
 
@@ -15606,11 +15780,11 @@ The dot can also start a new email to its owner, for example to share a task upd
 
 Admins can turn off email for dots in the Admin Console. Turning off Gmail or Outlook alone doesn’t disable a dot’s own email address. The [Compliance API](enterprise/compliance-api.md) shows email tool calls, such as reads, sends, and deletions. A send record alone doesn’t confirm delivery.
 
-<a name="section-2778"></a>
+<a name="section-3048"></a>
 
 #### Collect audit evidence and protect exports
 
-<a name="section-2779"></a>
+<a name="section-3049"></a>
 
 #### Choose the report for your task
 
@@ -15618,7 +15792,7 @@ Admins can turn off email for dots in the Admin Console. Turning off Gmail or Ou
 
 - **Usage metrics:** Usage counts do not show who authorized an action or whether it succeeded.
 
-<a name="section-2780"></a>
+<a name="section-3050"></a>
 
 #### Trace an action
 
@@ -15630,7 +15804,7 @@ Admins can turn off email for dots in the Admin Console. Turning off Gmail or Ou
 
 1. **Check the destination.** A tool record can identify a requested command or browser action. To verify the destination actually reached, compare it with a proxy or gateway log for that path, if available. A local OpenTelemetry collector covers supported local execution events. Cloud orchestration falls outside that collector. See [Manage dots permissions and capabilities](enterprise/dots-admin-guide.md) for supported records.
 
-<a name="section-2781"></a>
+<a name="section-3051"></a>
 
 #### Read today’s Compliance API records
 
@@ -15641,9 +15815,9 @@ Admins can turn off email for dots in the Admin Console. Turning off Gmail or Ou
 
 Compliance API exports include user prompts, dot replies, tool-call requests and responses, and background activity. To investigate an action, correlate the available records and check the connected service to verify external effects. Some links and outcomes may not be present in the export.
 
-**Agent Traces.** For supported cloud activity, [request an agent trace](enterprise/compliance-api.md#verify-your-first-agent-trace) with `event_type=AGENT_TRACES`. Follow linked steps to see what a tool returned, which tasks the dot delegated, and what it did next. Traces can be delayed, incomplete, or redacted. They don’t cover commands that run on a member’s computer.
+**Agent Traces.** For supported cloud activity, [request an agent trace](enterprise/compliance-api.md) with `event_type=AGENT_TRACES`. Follow linked steps to see what a tool returned, which tasks the dot delegated, and what it did next. Traces can be delayed, incomplete, or redacted. They don’t cover commands that run on a member’s computer.
 
-<a name="section-2782"></a>
+<a name="section-3052"></a>
 
 #### Review a personal dot’s memory summary
 
@@ -15651,7 +15825,7 @@ An activity record can show that a dot requested a file. To check what the dot r
 
 Each request generates a new summary of the dot’s current published memory. The wording can vary. The summary can omit details and excludes private research notes and earlier versions. If `available` is `false`, the dot may still have memory. The summary doesn’t let you delete individual memories.
 
-<a name="section-2783"></a>
+<a name="section-3053"></a>
 
 #### Retain and protect exports
 
@@ -15661,7 +15835,7 @@ Each request generates a new summary of the dot’s current published memory. Th
 
 - **Log permissions:** Broad compliance access and conversation-message permissions require a workspace owner’s grant. An owner or admin can grant supported narrower log permissions.
 
-<a name="section-2784"></a>
+<a name="section-3054"></a>
 
 #### Stop work, revoke access, and manage departures
 
@@ -15687,6 +15861,8 @@ Use this procedure when the employee who owns a personal dot (the dot owner) has
 
 - **Contact support.** Open the chat bubble at help.openai.com from your own account. Support can guide a user or admin through stopping a dot; it cannot directly take actions affecting dots in the customer’s workspace. Provide the workspace ID, employee email, available dot or task identifiers, actions taken, timestamps with time zone, and last observed activity.
 
+<a name="section-3055"></a>
+
 #### Related resources
 
 - Review the [dots privacy, security, and safety FAQs](https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs) for access, approvals, memory, and deletion.
@@ -15697,7 +15873,7 @@ Use this procedure when the employee who owns a personal dot (the dot owner) has
 - See [Agent Security](enterprise/agent-security.md) for policy requirements and execution settings.
 - See [Compliance API and audit events](enterprise/compliance-api.md) for access to compliance records and exports.
 
-<a name="section-2785"></a>
+<a name="section-3056"></a>
 
 ### Self-host Codex configuration for your team
 
@@ -15710,17 +15886,17 @@ Console without running your own server.
 
 If your users don't sign in to Codex with ChatGPT, you can distribute configuration to Codex CLI and the desktop app from an HTTPS server you operate. Codex loads your settings at startup, whether users connect directly to their model provider or through a gateway.
 
-<a name="section-2786"></a>
+<a name="section-3057"></a>
 
 #### Client limitations
 
 The desktop app can't prompt you to sign in to the configuration server. If your server requires a new sign-in, run `codex login` in a terminal on the same computer, then reopen the app. If the app can't load the required settings, startup pauses.
 
-<a name="section-2787"></a>
+<a name="section-3058"></a>
 
 #### Configure Codex to use the server
 
-On a test computer, create or update the system `requirements.toml`. Add a `[config_server]` table with the base URL of your configuration server. Use `/etc/codex/requirements.toml` on Linux and macOS, or `%ProgramData%\OpenAI\Codex\requirements.toml` on Windows. On macOS, you can also distribute the table through [managed preferences](enterprise/managed-configuration.md#mdm-setup-workflow).
+On a test computer, create or update the system `requirements.toml`. Add a `[config_server]` table with the base URL of your configuration server. Use `/etc/codex/requirements.toml` on Linux and macOS, or `%ProgramData%\OpenAI\Codex\requirements.toml` on Windows. On macOS, you can also distribute the table through [managed preferences](enterprise/managed-configuration.md).
 
 ```toml
 [config_server]
@@ -15729,7 +15905,7 @@ base_url = "https://codex-config.example.com/team"
 
 Only local administrator-controlled requirements can select the server. Keep this table on the computer when you move the rest of your policy to the endpoint.
 
-<a name="section-2788"></a>
+<a name="section-3059"></a>
 
 #### Authenticate to the configuration server (optional)
 
@@ -15745,7 +15921,7 @@ redirect_port = 43127
 
 The redirect URI for this example is `http://127.0.0.1:43127/callback`. You can omit `redirect_port` if your provider accepts a loopback callback on any available port. Codex sends the access token in the `Authorization` header. Your server must verify it before returning the bundle.
 
-<a name="section-2789"></a>
+<a name="section-3060"></a>
 
 #### Serve Codex configuration
 
@@ -15761,16 +15937,16 @@ With the `base_url` from the bootstrap example above, Codex sends this request:
 GET https://codex-config.example.com/team/codex/config/bundle
 ```
 
-Respond with `200 OK` and a [JSON configuration bundle](codex-manual--part-6.md#section-2790) in the response body.
+Respond with `200 OK` and a [JSON configuration bundle](codex-manual--part-6.md#section-3061) in the response body.
 
-<a name="section-2790"></a>
+<a name="section-3061"></a>
 
 #### Configuration bundle format
 
 The bundle groups TOML entries into two arrays:
 
-- `config_toml.enterprise_managed` contains the defaults to apply. Each entry's `contents` is [`config.toml` text](config-file/config-reference.md#section-6).
-- `requirements_toml.enterprise_managed` contains the requirements to enforce. Each entry's `contents` is [`requirements.toml` text](config-file/config-reference.md#section-7).
+- `config_toml.enterprise_managed` contains the defaults to apply. Each entry's `contents` is [`config.toml` text](config-file/config-reference.md#configtoml).
+- `requirements_toml.enterprise_managed` contains the requirements to enforce. Each entry's `contents` is [`requirements.toml` text](config-file/config-reference.md#requirementstoml).
 
 Each array entry has three string fields: `id`, `name` (a display name), and `contents`. Use an empty array for a category you don't need.
 
@@ -15799,18 +15975,18 @@ This example sets the web search default to `disabled` and enforces that value w
 }
 ```
 
-<a name="section-2791"></a>
+<a name="section-3062"></a>
 
 #### Verify the configuration in Codex
 
 1. On a test computer, open a terminal in your project directory and run `codex`. Complete company sign-in if prompted.
-2. At the interactive Codex CLI prompt, type [`/debug-config`](developer-commands--cli.md#cli-inspect-config-layers-with-debug-config) and press Enter.
+2. At the interactive Codex CLI prompt, type [`/debug-config`](developer-commands--cli.md) and press Enter.
 3. If you serve defaults, find their names and IDs under **Config layer stack**. With the example above, look for `enterprise-managed (Default web search, search-default) (enabled)`.
 4. If you serve requirements, find a setting you enforce under **Requirements** and check the policy source listed next to it.
 
 Codex can start with cached settings and refresh them in the background. After you change a policy on the server, wait for Codex to refresh it, then start a new session and repeat the check before rolling it out to other machines.
 
-<a name="section-2792"></a>
+<a name="section-3063"></a>
 
 ### Service accounts
 
@@ -15824,7 +16000,7 @@ Service accounts are available only on pay-as-you-go plans.
 
 A service account represents a non-human workspace identity. A [personal access token](enterprise/access-tokens.md) represents the workspace member who creates it. API Platform project service accounts and API keys use separate project access and billing.
 
-<a name="section-2793"></a>
+<a name="section-3064"></a>
 
 #### Create and set up a service account
 
@@ -15834,7 +16010,7 @@ This interactive walkthrough uses GitHub as an example: create an account, confi
 2. Select the plus (**+**) button and enter a descriptive name, such as `release-automation`.
 3. Select **Create**.
 
-<a name="section-2794"></a>
+<a name="section-3065"></a>
 
 #### Connect a plugin
 
@@ -15844,6 +16020,8 @@ Configure plugins for the service account itself. It doesn't inherit the creator
 2. Choose a plugin and confirm that it shows as configured or enabled.
 
 The **Configure** and **Manager** roles can set up plugins. The **User** role can't.
+
+<a name="section-3066"></a>
 
 #### Create an access token
 
@@ -15855,7 +16033,7 @@ Create a token from the service account's detail page. The token represents the 
 
 The full token appears only once. Workspace policies control which expirations are available.
 
-<a name="section-2795"></a>
+<a name="section-3067"></a>
 
 #### Assign roles and groups
 
@@ -15875,7 +16053,7 @@ These roles apply to people managing the account. They are separate from the wor
 
 For more about workspace permissions, see [Roles and workspace permissions](enterprise/roles-and-workspace-permissions.md).
 
-<a name="section-2796"></a>
+<a name="section-3068"></a>
 
 #### Run Codex without signing in
 
@@ -15897,7 +16075,7 @@ codex exec "Summarize the changes in the current branch."
 
 This saves the credential locally. On shared or temporary runners, use `CODEX_ACCESS_TOKEN` without saving a login.
 
-<a name="section-2797"></a>
+<a name="section-3069"></a>
 
 #### Provision service accounts with SCIM
 
@@ -15915,7 +16093,7 @@ If your workspace supports service-account provisioning through the System for C
 
 Assign the identity to the workspace and required groups, then sync it. The identity provider manages the account's name, group membership, and lifecycle. SCIM-managed accounts can't be renamed or deleted in ChatGPT. See [Groups and provisioning](enterprise/groups-and-provisioning.md).
 
-<a name="section-2798"></a>
+<a name="section-3070"></a>
 
 #### Manage service accounts with the Admin API
 
@@ -15923,7 +16101,7 @@ If your workspace has access, use a ChatGPT Admin API key to manage accounts, to
 
 Check the [Admin API reference](https://chatgpt.com/public/admin/api-reference) for available operations and current request paths.
 
-<a name="section-2799"></a>
+<a name="section-3071"></a>
 
 #### Accounts
 
@@ -15937,7 +16115,7 @@ Check the [Admin API reference](https://chatgpt.com/public/admin/api-reference) 
 
 Create accounts with `POST /v1/manage/workspaces/{workspace_id}/service-accounts`. Account updates change only `enabled`.
 
-<a name="section-2800"></a>
+<a name="section-3072"></a>
 
 #### Tokens
 
@@ -15961,7 +16139,7 @@ For example, create a Codex token that expires after 30 days:
 
 The Admin API can also list, add, update, and remove shared-account access. Its role values are `manager`, `configurer`, and `user`; `configurer` appears as **Configure** in ChatGPT.
 
-<a name="section-2801"></a>
+<a name="section-3073"></a>
 
 #### Secure and manage service accounts
 
@@ -15975,6 +16153,8 @@ The Admin API can also list, add, update, and remove shared-account access. Its 
 
 Runs are attributed to the service account. Available workspace analytics and audit records can also identify who created tokens or changed account settings. Confirm event coverage in the [Admin API reference](https://chatgpt.com/public/admin/api-reference).
 
+<a name="section-3074"></a>
+
 #### Related docs
 
 - [Authentication](auth.md)
@@ -15985,7 +16165,7 @@ Runs are attributed to the service account. Available workspace analytics and au
 - [Compliance API and audit events](enterprise/compliance-api.md)
 - [Non-interactive mode](non-interactive-mode.md)
 
-<a name="section-2802"></a>
+<a name="section-3075"></a>
 
 ### Set up and manage @ChatGPT in Slack and Microsoft Teams
 
@@ -15995,17 +16175,19 @@ In supported Slack and Microsoft Teams conversations, people can ask @ChatGPT to
 
 For everyday use, see the [Help Center user guide](https://help.openai.com/articles/20001537).
 
-ChatGPT admins connect platforms and configure surfaces, [plugins](enterprise/apps-and-connectors.md#step-2-manage-capabilities), and [workspace connections](enterprise/shared-connections.md). Slack and Teams admins manage the messaging-platform setup.
+ChatGPT admins connect platforms and configure surfaces, [plugins](enterprise/apps-and-connectors.md), and [workspace connections](enterprise/shared-connections.md). Slack and Teams admins manage the messaging-platform setup.
 
 For detailed setup, see the [Help Center setup guide](https://help.openai.com/articles/20001538).
 
-<a name="section-2803"></a>
+<a name="section-3076"></a>
 
 #### How access works
 
 Choose which plugins and workspace connections @ChatGPT’s service account can use. People who can use the surface can access those tools and data, which may differ from their personal access.
 
-@ChatGPT uses configured connections and conversation context. It does not inherit a person’s file, app, or private-channel access. [Personal plugin access](plugins.md#how-permissions-and-data-sharing-work) requires separate authorization where supported. Shared replies are visible to conversation participants.
+@ChatGPT uses configured connections and conversation context. It does not inherit a person’s file, app, or private-channel access. [Personal plugin access](plugins.md) requires separate authorization where supported. Shared replies are visible to conversation participants.
+
+<a name="section-3077"></a>
 
 #### Before you begin
 
@@ -16017,15 +16199,15 @@ Assign the following responsibilities before setup:
 
 - Slack or Teams admin: Approve permissions and install the app. Teams admins also manage audience assignment and coordinate required consent with an authorized Microsoft administrator.
 
-- **Connection owner:** Prepare approved company accounts and verify their resource and action permissions. Follow the [Workspace connections guide](enterprise/shared-connections.md#create-a-workspace-connection) for authorization.
+- **Connection owner:** Prepare approved company accounts and verify their resource and action permissions. Follow the [Workspace connections guide](enterprise/shared-connections.md) for authorization.
 
 - **Pilot owner:** Define the audience and supported conversations to test, including people who should not have access.
 
-<a name="section-2804"></a>
+<a name="section-3078"></a>
 
 #### Set up Slack
 
-<a name="section-2805"></a>
+<a name="section-3079"></a>
 
 #### 1. Plan your surface configuration
 
@@ -16033,7 +16215,7 @@ A surface defines where @ChatGPT is available and which tools it can use.
 
 Configure one surface per Slack workspace, including each connected workspace in Enterprise Grid.
 
-<a name="section-2806"></a>
+<a name="section-3080"></a>
 
 #### 2. Connect Slack in ChatGPT
 
@@ -16043,7 +16225,7 @@ Have the Slack owner or authorized app manager complete any required approval, t
 
 If your organization already uses ChatGPT in Slack, a Slack admin must approve the additional app permissions to use the new @ChatGPT experience. See the [guidance for existing Slack installations](https://help.openai.com/articles/20001536). Existing installations won’t stop working immediately at launch.
 
-<a name="section-2807"></a>
+<a name="section-3081"></a>
 
 #### 3. Create the surface and choose its scope
 
@@ -16051,15 +16233,15 @@ Create a surface for the connected Slack workspace and give it a recognizable na
 
 For a channel pilot, choose **Selected channels only** and add the approved channels. This does not block direct messages.
 
-<a name="section-2808"></a>
+<a name="section-3082"></a>
 
 #### 4. Test the experience
 
 Before adding company connections, test a request in an approved Slack channel and in a direct message.
 
-If @ChatGPT does not respond or show that it is working within a minute, follow the [setup troubleshooting checks](codex-manual.md#h.no5mkx5zlseo) below.
+If @ChatGPT does not respond or show that it is working within a minute, follow the [setup troubleshooting checks](codex-manual.md) below.
 
-<a name="section-2809"></a>
+<a name="section-3083"></a>
 
 #### Set up Microsoft Teams
 
@@ -16067,13 +16249,13 @@ Microsoft Teams admins manage app installation, user access, and any required Mi
 
 For step-by-step setup instructions, see the [Help Center setup guide](https://help.openai.com/articles/20001538).
 
-<a name="section-2810"></a>
+<a name="section-3084"></a>
 
 #### Check your surface scope
 
 Confirm the surface matches its Slack workspace or Teams tenant. Enterprise Grid needs one surface per connected workspace.
 
-<a name="section-2811"></a>
+<a name="section-3085"></a>
 
 #### Configure company access
 
@@ -16085,13 +16267,13 @@ Keep company-managed access separate from personal authorization:
 
 1. Check the surface’s connected Slack workspace or Teams tenant.
 
-2. Have the connection owner verify the approved company account’s permissions. Use the [Workspace connections guide](enterprise/shared-connections.md#create-a-workspace-connection) for setup and authorization.
+2. Have the connection owner verify the approved company account’s permissions. Use the [Workspace connections guide](enterprise/shared-connections.md) for setup and authorization.
 
 3. Add the approved plugin and select the intended workspace connection.
 
 4. Save, then have the pilot owner test the connection in its Slack or Teams conversation.
 
-<a name="section-2812"></a>
+<a name="section-3086"></a>
 
 #### Enable Codex Cloud for Slack
 
@@ -16099,9 +16281,9 @@ Codex Cloud delegation from Slack requires separate setup where available.
 
 1. Enable **Codex Cloud** for your workspace.
 
-2. Where [Codex Cloud role-based access control](enterprise/roles-and-workspace-permissions.md#review-codex-cloud-access-and-environment-administration) applies, grant access to the Slack surface’s service account and requesting users.
+2. Where [Codex Cloud role-based access control](enterprise/roles-and-workspace-permissions.md) applies, grant access to the Slack surface’s service account and requesting users.
 
-3. [Publish a cloud environment and share it with your workspace](environments/cloud-environments.md#share-within-an-enterprise-workspace).
+3. [Publish a cloud environment and share it with your workspace](environments/cloud-environments.md).
 
 4. Verify each requesting user’s access to the environment and any repositories requiring authentication.
 
@@ -16109,7 +16291,7 @@ Codex Cloud delegation from Slack requires separate setup where available.
 
 The service account finds environments; the coding task runs as the requesting user. The service account does not need GitHub access.
 
-<a name="section-2813"></a>
+<a name="section-3087"></a>
 
 #### Validate setup
 
@@ -16123,21 +16305,21 @@ Before expanding access, use approved test data to check successful requests and
 
 - **Reply visibility:** Confirm who can see responses and open linked sources or files.
 
-<a name="section-2814"></a>
+<a name="section-3088"></a>
 
 #### Maintain the surface
 
 Assign an owner to maintain platform connections, app assignment, and approved plugins. Involve platform admins for installation or consent changes and connection owners for reauthorization.
 
-After a permission or connection change, repeat the relevant [validation checks](codex-manual.md#h.ts4i3qduozr) before expanding access. Use the [Workspace connections guide](enterprise/shared-connections.md) to review company-account access and troubleshoot authorization.
+After a permission or connection change, repeat the relevant [validation checks](codex-manual.md) before expanding access. Use the [Workspace connections guide](enterprise/shared-connections.md) to review company-account access and troubleshoot authorization.
 
 Before offboarding or removing access, identify affected surfaces and connections and coordinate with their administrators.
 
-<a name="section-2815"></a>
+<a name="section-3089"></a>
 
 #### Setup FAQ
 
-<a name="section-2816"></a>
+<a name="section-3090"></a>
 
 #### Why can’t people find @ChatGPT or get a response?
 
@@ -16157,25 +16339,25 @@ For Teams surfaces:
 
 - Confirm a ChatGPT surface exists for the Teams tenant you are testing.
 
-<a name="section-2817"></a>
+<a name="section-3091"></a>
 
 #### Why is company information missing?
 
-Check the surface’s plugins and the [connected account’s access](enterprise/shared-connections.md#troubleshoot-access) in the source system.
+Check the surface’s plugins and the [connected account’s access](enterprise/shared-connections.md) in the source system.
 
-<a name="section-2818"></a>
+<a name="section-3092"></a>
 
 #### Do Slack and Teams support the same features?
 
 Conversation types and features can differ between platforms. Check the [Help Center user guide](https://help.openai.com/articles/20001537) and test each planned workflow.
 
-<a name="section-2819"></a>
+<a name="section-3093"></a>
 
 #### How does @ChatGPT interact with memory?
 
 At launch, @ChatGPT does not include memory or use a person’s ChatGPT memories.
 
-<a name="section-2820"></a>
+<a name="section-3094"></a>
 
 ### Set up and manage teams and Team Tasks
 
@@ -16183,19 +16365,19 @@ Source: [Set up and manage teams and Team Tasks](enterprise/teams.md)
 
 Teams give people in ChatGPT a shared place to organize work and collaborate. With Team Tasks, members can set up work to run on a schedule or when a specific event occurs, such as preparing a weekly report or summarizing new project updates.
 
-To get started, learn how to [set up a team](enterprise/teams.md#set-up-a-team) and [create a Team Task](enterprise/teams.md#create-a-team-task).
+To get started, learn how to [set up a team](enterprise/teams.md) and [create a Team Task](enterprise/teams.md).
 
-Enterprise admins control who can create teams and manage Team Tasks through two permissions: [Create teams and Create and manage team automations](enterprise/roles-and-workspace-permissions.md#set-the-workspace-default-then-create-targeted-custom-roles). Admins can also make [workspace connections](enterprise/shared-connections.md#create-a-workspace-connection) available to teams. Each team’s service account and configured connections determine which external accounts its tasks use.
+Enterprise admins control who can create teams and manage Team Tasks through two permissions: [Create teams and Create and manage team automations](enterprise/roles-and-workspace-permissions.md). Admins can also make [workspace connections](enterprise/shared-connections.md) available to teams. Each team’s service account and configured connections determine which external accounts its tasks use.
 
 For more on team membership and tasks, see [Teams in ChatGPT](https://help.openai.com/articles/20001541) and [Creating and managing team tasks in ChatGPT](https://help.openai.com/articles/20001540) in the Help Center.
 
-<a name="section-2821"></a>
+<a name="section-3095"></a>
 
 #### How teams and Team Tasks work
 
 [Workspace connections](enterprise/shared-connections.md) let Team Tasks use company-managed app accounts so each team member doesn't need to connect their own account.
 
-Teams can include people within a department or across functions who share a goal. A team in ChatGPT is separate from a [workspace group created manually or synced through SCIM](enterprise/groups-and-provisioning.md#compare-membership-sources).
+Teams can include people within a department or across functions who share a goal. A team in ChatGPT is separate from a [workspace group created manually or synced through SCIM](enterprise/groups-and-provisioning.md).
 
 Here are examples of scheduled and event-triggered Team Tasks:
 
@@ -16208,21 +16390,23 @@ Here are examples of scheduled and event-triggered Team Tasks:
 
 Team Tasks run in the cloud with the team's service account and configured app connections.
 
+<a name="section-3096"></a>
+
 #### Before you begin
 
 Before setting up a team or its tasks, a workspace owner should enable the following permissions for the intended users through workspace settings or custom roles:
 
-- [Create teams](enterprise/roles-and-workspace-permissions.md#set-the-workspace-default-then-create-targeted-custom-roles): Required to create a team
+- [Create teams](enterprise/roles-and-workspace-permissions.md): Required to create a team
 
-- [Create and manage team tasks](enterprise/roles-and-workspace-permissions.md#set-the-workspace-default-then-create-targeted-custom-roles): Required to create or edit team tasks
+- [Create and manage team tasks](enterprise/roles-and-workspace-permissions.md): Required to create or edit team tasks
 
-See [Roles and workspace permissions](enterprise/roles-and-workspace-permissions.md#set-the-workspace-default-then-create-targeted-custom-roles).
+See [Roles and workspace permissions](enterprise/roles-and-workspace-permissions.md).
 
-- **Workspace admin:** Set up and authorize approved workspace connections, and choose who can find and use them. Check the external account’s data and action permissions. See [Workspace connections](enterprise/shared-connections.md#create-a-workspace-connection).
+- **Workspace admin:** Set up and authorize approved workspace connections, and choose who can find and use them. Check the external account’s data and action permissions. See [Workspace connections](enterprise/shared-connections.md).
 
 - **Team owner:** After creating the team, select the available connections it needs where your permissions allow. Before scheduling a Team Task, confirm which external account each connection uses.
 
-<a name="section-2822"></a>
+<a name="section-3097"></a>
 
 #### Set up a team
 
@@ -16230,9 +16414,9 @@ See [Roles and workspace permissions](enterprise/roles-and-workspace-permissions
 
 2. **Review access and invite colleagues**. Before inviting colleagues, review access to earlier runs and generated files; individual tasks and runs cannot have separate access restrictions. Select Invite, search by Name or email, and select Add member or Add members. Members can invite coworkers and remove non-owner members. Same-workspace join links do not require owner approval.
 
-3. **Add the team’s connections.** Workspace connections use centrally managed accounts; team connections share an individually connected account with the team. As team owner, choose a connection you’re allowed to use. Review its data and action permissions, and complete any required sign-in before unattended work. Team ownership doesn’t grant workspace admin permissions. See [Workspace connections](enterprise/shared-connections.md#create-a-workspace-connection) for admin setup.
+3. **Add the team’s connections.** Workspace connections use centrally managed accounts; team connections share an individually connected account with the team. As team owner, choose a connection you’re allowed to use. Review its data and action permissions, and complete any required sign-in before unattended work. Team ownership doesn’t grant workspace admin permissions. See [Workspace connections](enterprise/shared-connections.md) for admin setup.
 
-<a name="section-2823"></a>
+<a name="section-3098"></a>
 
 #### Create a Team Task
 
@@ -16246,99 +16430,99 @@ See [Roles and workspace permissions](enterprise/roles-and-workspace-permissions
 
 5. Select **Run now** and inspect the result in **Previous runs**. Use **Edit** to change instructions or settings.
 
-<a name="section-2824"></a>
+<a name="section-3099"></a>
 
 #### Teams and Team Tasks FAQ
 
-<a name="section-2825"></a>
+<a name="section-3100"></a>
 
 #### Can team membership be imported or kept in sync with workspace groups or Slack/Microsoft Teams channels?
 
 No. ChatGPT team membership is separate from workspace groups and Slack or Microsoft Teams channels. It cannot be imported or synced; add and remove members in ChatGPT.
 
-<a name="section-2826"></a>
+<a name="section-3101"></a>
 
 #### Who can create a team, change its membership, and manage its tasks?
 
-[Workspace permissions](enterprise/roles-and-workspace-permissions.md#set-the-workspace-default-then-create-targeted-custom-roles) control team creation and task creation or updates. The creator becomes team owner without gaining workspace admin rights. Members can invite coworkers and remove non-owner members; same-workspace join links need no owner approval.
+[Workspace permissions](enterprise/roles-and-workspace-permissions.md) control team creation and task creation or updates. The creator becomes team owner without gaining workspace admin rights. Members can invite coworkers and remove non-owner members; same-workspace join links need no owner approval.
 
 Only the team owner can delete the team. Workspace admins manage approved connections and who can use them.
 
-<a name="section-2827"></a>
+<a name="section-3102"></a>
 
 #### Are these workspace controls enforced across every supported team and task creation or editing entry point?
 
 Yes. Create teams governs team creation; Create and manage team automations governs task creation and updates across supported entry points. Team membership and connection permissions still apply.
 
-<a name="section-2828"></a>
+<a name="section-3103"></a>
 
 #### What access does someone gain when they join a team?
 
-New members can see all earlier runs and generated files; individual tasks and runs cannot have separate access restrictions. [Pages and Spaces retain their own sharing permissions](space/collaboration.md#share-a-page-or-space). Joining a team, you’ll inherit any pages and spaces that are shared with the team. Joining does not share personal chats or connections. Workspace members opening a join link can see the team’s name and member list before joining.
+New members can see all earlier runs and generated files; individual tasks and runs cannot have separate access restrictions. [Pages and Spaces retain their own sharing permissions](space/collaboration.md). Joining a team, you’ll inherit any pages and spaces that are shared with the team. Joining does not share personal chats or connections. Workspace members opening a join link can see the team’s name and member list before joining.
 
-<a name="section-2829"></a>
+<a name="section-3104"></a>
 
 #### How can workspace admins review activity without joining a team?
 
-Admins can review activity through the [Compliance API](enterprise/compliance-api.md#get-started) and restrict access by role.
+Admins can review activity through the [Compliance API](enterprise/compliance-api.md) and restrict access by role.
 
-<a name="section-2830"></a>
+<a name="section-3105"></a>
 
 #### Whose account does a Team Task use?
 
-Team Tasks use the team’s service account and [configured app connections](enterprise/shared-connections.md#understand-the-connected-accounts-permissions). A connection’s account determines its data and actions, which may differ from the creator’s or editor’s personal access. See [Connecting and managing app accounts](https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt).
+Team Tasks use the team’s service account and [configured app connections](enterprise/shared-connections.md). A connection’s account determines its data and actions, which may differ from the creator’s or editor’s personal access. See [Connecting and managing app accounts](https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt).
 
-<a name="section-2831"></a>
+<a name="section-3106"></a>
 
 #### How do plugins and connections work together?
 
-[Team plugins and connections](enterprise/shared-connections.md#connections-for-teams-and-workflows) serve different purposes: plugins provide tools or skills; connections supply app access. Members need not connect the same account individually.
+[Team plugins and connections](enterprise/shared-connections.md) serve different purposes: plugins provide tools or skills; connections supply app access. Members need not connect the same account individually.
 
-<a name="section-2832"></a>
+<a name="section-3107"></a>
 
 #### Can workspace connections expose information beyond a member&#x27;s personal access?
 
 Yes. Connected accounts may access information a member’s own account cannot. Review team membership alongside each connection’s resource access.
 
-<a name="section-2833"></a>
+<a name="section-3108"></a>
 
 #### Can Team Tasks write to connected systems?
 
 Yes, if the tool and connection allow it—for example, posting to Slack. Unattended runs cannot complete a new app sign-in and remain subject to action-approval requirements.
 
-<a name="section-2834"></a>
+<a name="section-3109"></a>
 
 #### What happens when a task creator or team owner leaves?
 
-Authorized teammates can edit, pause, or resume shared tasks. Before [offboarding a creator or owner](enterprise/user-lifecycle.md#remove-a-departing-employee), review team ownership and required connections.
+Authorized teammates can edit, pause, or resume shared tasks. Before [offboarding a creator or owner](enterprise/user-lifecycle.md), review team ownership and required connections.
 
 Team-owned tasks are designed to persist after the creator leaves, but required connections may lose access.
 
 Owners must transfer ownership before leaving. Connections the new owner cannot access become disabled for the entire team.
 
-<a name="section-2835"></a>
+<a name="section-3110"></a>
 
 #### What happens to active and queued runs when a task is paused or deleted?
 
 Pausing prevents future scheduled and event-triggered runs. Neither pausing nor deleting a task should be relied on to interrupt an active run.
 
-<a name="section-2836"></a>
+<a name="section-3111"></a>
 
 #### What team and task activity can admins audit?
 
 The team’s Activity view keeps track of changes. Authorized members can inspect individual runs and results.
 
-Use supported [Compliance API](enterprise/compliance-api.md#confirm-the-administration-boundaries) records to investigate team activity. Confirm which team, task, and connection records are available before relying on them for an audit.
+Use supported [Compliance API](enterprise/compliance-api.md) records to investigate team activity. Confirm which team, task, and connection records are available before relying on them for an audit.
 
 Use the current [Admin API reference](https://chatgpt.com/public/admin/api-reference) for each event’s exact fields and supported coverage.
 
-<a name="section-2837"></a>
+<a name="section-3112"></a>
 
 #### How are Team Tasks billed?
 
 Team Tasks use workspace credits. Team spending limits are separate from user limits.
 
-<a name="section-2838"></a>
+<a name="section-3113"></a>
 
 ### Sites administration
 
@@ -16349,6 +16533,8 @@ For current workspace setup, permissions, and availability, see
 in the Help Center.
 
 Use this guide to decide who can create, change, and use sites in your workspace, and how your organization reviews and maintains them. To build or use a site, see [Sites](sites.md).
+
+<a name="section-3114"></a>
 
 #### Before you begin
 
@@ -16361,19 +16547,19 @@ Start with a specific use case. For example, an onboarding site that displays ap
 - The people responsible for the site's content, application behavior, and ongoing support.
 - The review required before first publication and after material changes.
 
-<a name="section-2839"></a>
+<a name="section-3115"></a>
 
 #### How sites work
 
-A site can contain pages, application code, and visitor information. Review what it publishes and collects before sharing it. For the builder's workflow, see [Create a site](sites/creating-a-site.md#get-started-with-sites).
+A site can contain pages, application code, and visitor information. Review what it publishes and collects before sharing it. For the builder's workflow, see [Create a site](sites/creating-a-site.md).
 
-<a name="section-2840"></a>
+<a name="section-3116"></a>
 
 #### What you can build
 
 Sites can support reference pages, forms, trackers, and interactive dashboards. The review should follow what the application does. A reference page needs a content and audience review. A form also needs a decision about which submissions to collect and who can read them. A connected dashboard needs a review of the accounts, permissions, and information used by its connections.
 
-<a name="section-2841"></a>
+<a name="section-3117"></a>
 
 #### Information stored or exposed by a site
 
@@ -16385,13 +16571,13 @@ For the builder workflow, see [Data and connections](sites/data-and-connections.
 
 For hosting and processing providers, see OpenAI's [sub-processor list](https://openai.com/policies/sub-processor-list/).
 
-<a name="section-2842"></a>
+<a name="section-3118"></a>
 
 #### Enable sites and permissions
 
 Review three levels of control: workspace permissions, the site's sharing and editing permissions, and permissions implemented by the application.
 
-<a name="section-2843"></a>
+<a name="section-3119"></a>
 
 #### Workspace admin controls
 
@@ -16401,25 +16587,25 @@ In Business workspaces, external invitations are available when sites are enable
 
 For configuration steps and current role permissions, follow the [workspace administration guidance](https://help.openai.com/en/articles/20001338-managing-chatgpt-sites-for-your-workspace).
 
-<a name="section-2844"></a>
+<a name="section-3120"></a>
 
 #### Site owner and collaborator controls
 
 The site owner chooses visitors and editors within the limits you set for the workspace.
 
-<a name="section-2845"></a>
+<a name="section-3121"></a>
 
 #### Audience and sharing
 
-When reviewing a site's audience, check individual invitations, group access, workspace-wide sharing, and public access. More than one of these methods can give the same person access. Owners can [choose who can visit](sites/publishing-and-sharing.md#choose-who-can-visit) or [invite external visitors](sites/publishing-and-sharing.md#invite-people-outside-your-workspace).
+When reviewing a site's audience, check individual invitations, group access, workspace-wide sharing, and public access. More than one of these methods can give the same person access. Owners can [choose who can visit](sites/publishing-and-sharing.md) or [invite external visitors](sites/publishing-and-sharing.md).
 
-<a name="section-2846"></a>
+<a name="section-3122"></a>
 
 #### Editors and collaboration
 
-Review who has edit access. After the owner publishes for the first time, editors can publish updates without separate owner approval. Agree on how they should request and record any review your organization requires. For editor permissions and invitations, see [Collaborate on a site](sites/publishing-and-sharing.md#collaborate-on-a-site).
+Review who has edit access. After the owner publishes for the first time, editors can publish updates without separate owner approval. Agree on how they should request and record any review your organization requires. For editor permissions and invitations, see [Collaborate on a site](sites/publishing-and-sharing.md).
 
-<a name="section-2847"></a>
+<a name="section-3123"></a>
 
 #### Application permissions
 
@@ -16427,7 +16613,7 @@ Site access and access to individual records are separate. For private applicati
 
 For example, a request tracker might let every workspace member open the site while allowing each person to see only their own requests. The application needs to check that rule when returning a record or accepting an action. Hiding a page element does not enforce the rule. Test with separate accounts that should and should not have access to the same record.
 
-<a name="section-2848"></a>
+<a name="section-3124"></a>
 
 #### Help teams create and reuse sites
 
@@ -16435,13 +16621,13 @@ Help members choose a task for their first site, such as finding project resourc
 
 As an alternative, teams can use **Remix** to adapt an existing site. Share a few useful examples with a short explanation of who each one helps and what people can do with it.
 
-Encourage teams to decide whether they need one shared site or a separate adaptation. Co-editing suits people maintaining the same project hub; remixing suits another team that wants the layout with its own milestones and resources. Point builders to the [Remix walkthrough](sites/creating-a-site.md#start-from-an-existing-site-with-remix).
+Encourage teams to decide whether they need one shared site or a separate adaptation. Co-editing suits people maintaining the same project hub; remixing suits another team that wants the layout with its own milestones and resources. Point builders to the [Remix walkthrough](sites/creating-a-site.md).
 
 Ask each team to name the intended audience and the person who will keep its site useful. Before sharing an adaptation, have someone from that audience try a real task and check that the content, links, and actions fit their needs.
 
 For current workspace controls and site permissions, use [Managing ChatGPT Sites for your workspace](https://help.openai.com/en/articles/20001338-managing-chatgpt-sites-for-your-workspace) in the Help Center.
 
-<a name="section-2849"></a>
+<a name="section-3125"></a>
 
 #### Configure connections
 
@@ -16451,40 +16637,42 @@ Include connections in the site's review. Identify which services it uses, what 
 
 Keep credentials out of prompts, attachments, and visible site content.
 
-<a name="section-2850"></a>
+<a name="section-3126"></a>
 
 #### Verify the visitor experience
 
 Keep connected sites private to their workspace. Before sharing a connected site more widely within that workspace, test with another eligible workspace member who uses their own connected account. Confirm that the site shows information appropriate to that person's existing permissions.
 
-Also test what the site shows when a visitor declines access. It should identify which features need the connection and distinguish unavailable data from a successful result. For the visitor steps, see [Let visitors choose their connections](sites/data-and-connections.md#let-visitors-choose-their-connections).
+Also test what the site shows when a visitor declines access. It should identify which features need the connection and distinguish unavailable data from a successful result. For the visitor steps, see [Let visitors choose their connections](sites/data-and-connections.md).
 
-<a name="section-2851"></a>
+<a name="section-3127"></a>
 
 #### Review and manage sites
 
-<a name="section-2852"></a>
+<a name="section-3128"></a>
 
 #### Saved versions and publishing
 
-Decide who should review a saved version before it goes live. Your organization sets this review process. An owner or eligible editor can publish without a separate approval in Sites. For the publishing steps, see [Publish an update](sites/publishing-and-sharing.md#publish-an-update).
+Decide who should review a saved version before it goes live. Your organization sets this review process. An owner or eligible editor can publish without a separate approval in Sites. For the publishing steps, see [Publish an update](sites/publishing-and-sharing.md).
 
-<a name="section-2853"></a>
+<a name="section-3129"></a>
 
 #### Shared responsibilities
 
 Assign reviewers for the site's content, access rules, generated code, and connected services. Choose people who know the data and the intended use.
 
-<a name="section-2854"></a>
+<a name="section-3130"></a>
 
 #### Review before publishing
 
-Ask the site owner to [review the site before sharing](sites/publishing-and-sharing.md#review-before-you-share). Have your reviewers run these checks before the first publication and after material changes.
+Ask the site owner to [review the site before sharing](sites/publishing-and-sharing.md). Have your reviewers run these checks before the first publication and after material changes.
 
 - Verify that the intended audience can open the site and that excluded visitors cannot.
 - Test record access with separate accounts. For example, if a form collects private requests, check whether one visitor can read or change another visitor's submission.
 - Check what forms collect, where submissions go, who can see them, and how visitors can ask questions about their data.
 - Check which services the site connects to, what access it requests, and whether pages, downloads, or error messages disclose sensitive information.
+
+<a name="section-3131"></a>
 
 #### Ongoing maintenance
 
@@ -16492,7 +16680,7 @@ Give each production site an owner and a reporting route for access, data, or se
 
 Revisit the review when the site gains a new audience, editor, data source, connection, form, or application feature. Periodically check whether the audience and editor list still match the site's purpose, whether its content is current, and whether its connections still work for intended visitors.
 
-<a name="section-2855"></a>
+<a name="section-3132"></a>
 
 #### Troubleshoot access
 
@@ -16509,13 +16697,13 @@ Start with the affected person's account, role, and attempted action. A creator'
 
 To review available workspace controls or troubleshoot access, follow the [Help Center guidance](https://help.openai.com/en/articles/20001338-managing-chatgpt-sites-for-your-workspace).
 
-<a name="section-2856"></a>
+<a name="section-3133"></a>
 
 #### Security and privacy
 
 Check current [hosting, residency, and data requirements](https://help.openai.com/en/articles/20001338-managing-chatgpt-sites-for-your-workspace) against your organization's policies before choosing what information to store in a site.
 
-<a name="section-2857"></a>
+<a name="section-3134"></a>
 
 #### Visitor privacy and personal information
 
@@ -16530,25 +16718,25 @@ For responsibilities and privacy guidance, review these resources:
 - Review [Data-protection responsibilities](https://help.openai.com/en/articles/20001340).
 - Review [Privacy-policy guidance](https://help.openai.com/en/articles/20001341).
 
-<a name="section-2858"></a>
+<a name="section-3135"></a>
 
 #### How should I plan an ownership handoff or site retirement?
 
 Before an owner changes roles or leaves, identify who will maintain the site and use the current administration guidance for available handoff options. For retirement, plan how to restrict access and handle information collected by the site. Confirm deletion and retention requirements before promising a recovery or removal timeline.
 
-<a name="section-2859"></a>
+<a name="section-3136"></a>
 
 #### Where can I confirm retention and deletion requirements?
 
 For retention or deletion questions, [contact OpenAI Support](https://help.openai.com/en/articles/6614161-how-can-i-contact-support).
 
-<a name="section-2860"></a>
+<a name="section-3137"></a>
 
 #### How do I report an access issue?
 
 For access questions, [contact OpenAI Support](https://help.openai.com/en/articles/6614161-how-can-i-contact-support). Include the site URL, workspace, affected role, attempted action, time, and error details. Omit secrets and access tokens.
 
-<a name="section-2861"></a>
+<a name="section-3138"></a>
 
 ### Skill controls
 
@@ -16562,7 +16750,7 @@ package skills have separate lifecycle and access controls.
 For the complete administration model, see
 [Roles and workspace permissions](enterprise/roles-and-workspace-permissions.md).
 
-<a name="section-2862"></a>
+<a name="section-3139"></a>
 
 #### Skill distribution and administration
 
@@ -16583,7 +16771,7 @@ They aren't available in the IDE extension.
 Those supported surfaces draw public plugins from one universal directory
 shared by ChatGPT and Codex.
 
-<a name="section-2863"></a>
+<a name="section-3140"></a>
 
 #### Owning controls
 
@@ -16598,6 +16786,8 @@ Plugin installation doesn't grant access to a connector, MCP server, or
 connected service. Configure each capability through the control surface that
 owns it.
 
+<a name="section-3141"></a>
+
 #### Related docs
 
 - [Skills and plugins](skills-and-plugins.md)
@@ -16607,7 +16797,7 @@ owns it.
 - [Admin rollout guide](enterprise/admin-setup.md)
 - [Plugin controls](enterprise/apps-and-connectors.md)
 
-<a name="section-2864"></a>
+<a name="section-3142"></a>
 
 ### Understand ChatGPT education plans
 
@@ -16615,7 +16805,7 @@ Source: [Understand ChatGPT education plans](enterprise/education-plans.md)
 
 Understand what your plan includes, how members get access, and how to use multiple workspaces. Your OpenAI account team can help confirm the plan and terms for each institutional workspace.
 
-<a name="section-2865"></a>
+<a name="section-3143"></a>
 
 #### Compare plans
 
@@ -16635,7 +16825,7 @@ ChatGPT Edu includes file uploads, data analysis, web browsing, custom GPTs, and
 
 Plus and Pro links describe usage levels. Institution-managed pricing, promotions, and features can differ. Before changing plans, confirm how content, credits, and usage will be handled with your OpenAI account team.
 
-<a name="section-2866"></a>
+<a name="section-3144"></a>
 
 #### Use multiple workspaces
 
@@ -16647,7 +16837,7 @@ Each workspace has one plan type and its own members, settings, and content. Dif
 
 2. Confirm the intended workspace is active before opening or creating work.
 
-<a name="section-2867"></a>
+<a name="section-3145"></a>
 
 #### Common scenarios
 
@@ -16663,7 +16853,7 @@ Each workspace has one plan type and its own members, settings, and content. Dif
 
 Related guidance: [Switch workspaces](https://help.openai.com/en/articles/8265430-what-is-a-chatgpt-enterprise-workspace-how-can-i-switch-workspaces) · [User lifecycle management](enterprise/user-lifecycle.md) · [Pricing and usage](pricing.md)
 
-<a name="section-2868"></a>
+<a name="section-3146"></a>
 
 ### Usage insights for ChatGPT and Codex
 
@@ -16673,7 +16863,7 @@ Insights in the Admin Console helps you understand what teams use ChatGPT and Co
 
 Use these views to identify workflows to assess with the people responsible for them. Pair usage and spend with team records to understand whether the work takes less effort, meets quality standards, or produces better results.
 
-<a name="section-2869"></a>
+<a name="section-3147"></a>
 
 #### Analytics views
 
@@ -16681,7 +16871,7 @@ The [Admin Console](https://admin.openai.com) includes analytics for ChatGPT and
 
 If you're looking at tokens, use the token measures available in Usage. Message share, credit share, and token share describe different things; keep those labels intact when comparing or sharing a result.
 
-<a name="section-2870"></a>
+<a name="section-3148"></a>
 
 #### Open Insights
 
@@ -16689,7 +16879,7 @@ In the [Admin Console](https://admin.openai.com), select your workspace and open
 
 Check the workspace, date range, and available filters before reading the results. Keep them consistent when comparing activity. Insights history is available only from when classification began.
 
-<a name="section-2871"></a>
+<a name="section-3149"></a>
 
 #### Use cases and tasks
 
@@ -16699,7 +16889,7 @@ Select a use case or task in the chart to open its details. Use the Use cases ta
 
 A category may include several workflows. Check its tasks before treating it as a single business process. If some activity is unclassified, note that limitation when describing the results.
 
-<a name="section-2872"></a>
+<a name="section-3150"></a>
 
 #### Messages, credits, and active users
 
@@ -16715,7 +16905,7 @@ If a category accounts for a large share of credits, check its tasks, models, an
 
 If a category has few active users, ask them how they're using it and where they're having difficulty. They may have a workflow worth sharing or need more support.
 
-<a name="section-2873"></a>
+<a name="section-3151"></a>
 
 #### Category details
 
@@ -16727,6 +16917,8 @@ Where available, review plugin and skill invocations for the category or task. T
 
 Keep estimates labeled as estimates when you share a finding. Plugin and skill credit allocations can overlap, so don't add those views together to calculate total investment. For more on interpreting credits and billing impact, see [ChatGPT usage and cost](enterprise/chatgpt-work-usage-and-cost.md).
 
+<a name="section-3152"></a>
+
 #### Code review
 
 If you're reviewing engineering work, open **Code review** to see the review measures available to your workspace.
@@ -16737,7 +16929,7 @@ If you're reviewing engineering work, open **Code review** to see the review mea
 
 A zero count can reflect no activity or a gap in reporting. Check the date range and whether the relevant reviews are included before interpreting the count.
 
-<a name="section-2874"></a>
+<a name="section-3153"></a>
 
 #### Assessing value
 
@@ -16745,7 +16937,7 @@ Choose a workflow your team uses in ChatGPT or Codex. Agree with the business ow
 
 Use a consistent reporting period and check any sampling notice. Categories can include several workflows, and activity counts don't measure completed work. The examples below show how to investigate value using both usage data and evidence from the workflow.
 
-<a name="section-2875"></a>
+<a name="section-3154"></a>
 
 #### Fixing bugs
 
@@ -16760,7 +16952,7 @@ Choose a recurring bug type in one service, such as incorrect input handling. Re
 3. **Confirm the result.** Check that the test reproduces the bug and passes with the fix. Ask what engineers corrected, and note reopened issues or regressions.
 4. **If confirmed fixes need less total effort, share the workflow.** If rework stays high, improve the reproduction steps or repository context and compare again.
 
-<a name="section-2876"></a>
+<a name="section-3155"></a>
 
 #### Adding tests
 
@@ -16775,7 +16967,7 @@ Choose a module with a known coverage gap. Agree which behaviors and failure cas
 3. **Inspect the tests.** Have an engineer check that assertions catch the intended failures. Note flaky results, added runtime, and time spent rewriting or maintaining the tests.
 4. **Reuse the approach if useful tests take less effort to land.** If they pass without catching the failure, clarify the expected behavior and try again.
 
-<a name="section-2877"></a>
+<a name="section-3156"></a>
 
 #### Refactoring code
 
@@ -16790,7 +16982,7 @@ Choose one bounded change, such as replacing a deprecated API across a package. 
 3. **Validate the change.** Review the diff, run the relevant checks, and look for missed call sites or behavior changes. Include review, corrections, and follow-up fixes in the effort.
 4. **Expand to another package if the refactor meets the agreed checks.** If too much cleanup remains, narrow the change or provide a working example first.
 
-<a name="section-2878"></a>
+<a name="section-3157"></a>
 
 #### Account research
 
@@ -16805,7 +16997,7 @@ Choose a sales team that prepares briefs regularly. Agree what each brief should
 3. **Review the briefs with sellers.** Check the facts against source records and assess whether the research helps prepare for the conversation. Include corrections in the effort, and track whether time saved goes into customer conversations or follow-up.
 4. **Share the approach if accurate briefs take less effort.** If important context is missing, improve the source material or provide a shared skill. Use CRM records to assess any later change in qualified opportunities or sales; Insights alone doesn't establish that connection.
 
-<a name="section-2879"></a>
+<a name="section-3158"></a>
 
 #### Inventory planning
 
@@ -16828,7 +17020,7 @@ Before raising usage limits, review current limits, consumption, and the work th
 
 Usage insights are one part of understanding the return on your investment in ChatGPT and Codex. They show usage and credit consumption within the selected scope. The teams doing the work can explain what changed, whether results improved, and what that improvement is worth. Use both to decide which workflows to expand and where the team needs more support.
 
-<a name="section-2880"></a>
+<a name="section-3159"></a>
 
 ### User lifecycle management
 
@@ -16849,7 +17041,7 @@ Manage employee access across three lifecycle milestones:
 - **Move:** Update the employee's groups and remove only obsolete direct roles.
 - **Leave:** Remove workspace access, revoke tokens, and review connected systems.
 
-<a name="section-2881"></a>
+<a name="section-3160"></a>
 
 #### Verify prerequisites and assign owners
 
@@ -16907,7 +17099,7 @@ For current prerequisites and supported identity patterns, see
 [Identity and provisioning](https://help.openai.com/en/articles/9672121)
 and [Manage members, seat types, roles, and access](https://help.openai.com/en/articles/8266401-managing-members-seat-types-roles-and-access-in-chatgpt-enterprise).
 
-<a name="section-2882"></a>
+<a name="section-3161"></a>
 
 #### Choose how employees join the workspace
 
@@ -16933,7 +17125,7 @@ depending on the approved identity setup. Keep each workspace and product
 assignment explicit. A shared directory connection doesn't automatically grant
 or remove access across every workspace or Platform API organization.
 
-<a name="section-2883"></a>
+<a name="section-3162"></a>
 
 #### Connect a provisioning group to the correct workspace
 
@@ -16977,7 +17169,7 @@ assignment. See the [SCIM integration FAQ](https://help.openai.com/en/articles/1
 and [Configure role-based access control](https://help.openai.com/en/articles/11750701-rbac)
 for current provider-specific steps and availability.
 
-<a name="section-2884"></a>
+<a name="section-3163"></a>
 
 #### Provision a new employee
 
@@ -17007,7 +17199,7 @@ For the current role-assignment procedure, see
 [Roles and workspace permissions](enterprise/roles-and-workspace-permissions.md)
 and [Configure role-based access control](https://help.openai.com/en/articles/11750701-rbac).
 
-<a name="section-2885"></a>
+<a name="section-3164"></a>
 
 #### Update access when an employee changes teams
 
@@ -17030,7 +17222,7 @@ new access level:
 5. Have a workspace owner open the employee's profile, review **Direct roles**,
    and remove outdated direct role assignments.
 6. Review the employee's
-   [effective permissions](enterprise/roles-and-workspace-permissions.md#set-the-workspace-default-then-create-targeted-custom-roles)
+   [effective permissions](enterprise/roles-and-workspace-permissions.md)
    across all direct and group-assigned roles before approving the team change.
 7. If the workspace supports more than one seat type, have a workspace owner open
    **Workspace settings > Members > Change seat type** and review the
@@ -17048,7 +17240,7 @@ approved owner. Removing the employee's local Codex permission suspends that
 employee's Codex tokens but doesn't revoke them. Restoring the permission
 reactivates those tokens, so revoke credentials that must lose access permanently.
 
-<a name="section-2886"></a>
+<a name="section-3165"></a>
 
 #### Remove a departing employee
 
@@ -17071,7 +17263,7 @@ Don't rely on a workspace-side removal when the identity provider still assigns
 the employee to a SCIM-managed group. A later synchronization can add the
 employee back to the workspace.
 
-<a name="section-2887"></a>
+<a name="section-3166"></a>
 
 #### Revoke Codex access tokens and transfer automation
 
@@ -17117,15 +17309,15 @@ workflow doesn't require. The following example shows the scoped interface:
 Workspace owners and admins can revoke any token in their workspace. A member
 with access-token permission can revoke only tokens they created. For current
 token permissions and rotation steps, see
-[Access tokens](enterprise/access-tokens.md#rotate-or-revoke-a-token).
+[Access tokens](enterprise/access-tokens.md).
 
-<a name="section-2888"></a>
+<a name="section-3167"></a>
 
 #### Review connected systems and retained data
 
 If the member used Local computer access with Work Cloud, include the **Allow local computer access** permission and connected computers in the offboarding review. Check workspace and role assignments as well as access in each connected system.
 
-Disabling local computer access [interrupts running Work turns](enterprise/admin-setup.md#if-you-need-to-turn-local-computer-access-off).
+Disabling local computer access [interrupts running Work turns](enterprise/admin-setup.md).
 Review workspace membership, connected credentials, and stored data separately.
 
 Review three separate outcomes after revocation:
@@ -17178,7 +17370,7 @@ Sensitive compliance scopes can require a workspace owner. For the product
 overview, see [Compliance API and audit events](enterprise/compliance-api.md).
 Don't infer event coverage, fields, or retention periods from this guide.
 
-<a name="section-2889"></a>
+<a name="section-3168"></a>
 
 #### Troubleshoot missing or unexpected access
 
@@ -17217,7 +17409,7 @@ For provider-specific setup and synchronization behavior, use the current
 For sign-in and identity errors, see
 [Troubleshooting authentication](https://help.openai.com/en/articles/10489721-login-and-authentication-faq-s-and-troubleshooting-sso-scim-and-domain-verification).
 
-<a name="section-2890"></a>
+<a name="section-3169"></a>
 
 #### Verify the complete employee lifecycle
 
@@ -17234,6 +17426,8 @@ Record who approved each change, what you verified, and which owner is
 responsible for resolving any remaining access exceptions. Schedule recurring
 access reviews according to your organization's identity and security policies.
 
+<a name="section-3170"></a>
+
 #### Related docs
 
 - [Admin rollout guide](enterprise/admin-setup.md)
@@ -17246,7 +17440,7 @@ access reviews according to your organization's identity and security policies.
 - [Managed configuration](enterprise/managed-configuration.md)
 - [Compliance API and audit events](enterprise/compliance-api.md)
 
-<a name="section-2891"></a>
+<a name="section-3171"></a>
 
 ### Using the Admin plugin in ChatGPT
 
@@ -17254,13 +17448,13 @@ Source: [Using the Admin plugin in ChatGPT](enterprise/admin-plugin.md)
 
 Use this guide to understand how the Admin plugin supports common administration work, prepare for a task, and try prompts for key use cases with the right approvals and context.
 
-<a name="section-2892"></a>
+<a name="section-3172"></a>
 
 #### 1. Understand what the Admin plugin is for
 
 The Admin plugin is designed to help manage settings, permissions, and controls directly inside ChatGPT. You describe the goal in everyday language, and the plugin gathers the right inputs, reads the current state, explains what it finds, and guides the next supported step.
 
-<a name="section-2893"></a>
+<a name="section-3173"></a>
 
 #### What the Admin plugin is designed to solve
 
@@ -17271,7 +17465,7 @@ The Admin plugin is designed to help manage settings, permissions, and controls 
 
 The plugin uses selected admin APIs and approved connected data sources behind the scenes. It does not combine every admin system, expand your permissions, or make every API action available in ChatGPT. The system that owns the data still controls what the plugin can read or change.
 
-<a name="section-2894"></a>
+<a name="section-3174"></a>
 
 #### What admin APIs are designed to solve
 
@@ -17279,19 +17473,21 @@ An admin API gives software a structured way to request data or a supported acti
 
 You do not need to build an API workflow to use this guide. The rest of the guide is centered on the Admin plugin. ChatGPT workspace administration and OpenAI API Platform administration also remain separate, with their own permissions and authentication requirements.
 
-<a name="section-2895"></a>
+<a name="section-3175"></a>
 
 #### Keep credentials private
 
 Use only your organization’s approved connections and secret-storage systems. Never paste a real admin API key into ChatGPT, Codex, a document, or a source file.
 
-<a name="section-2896"></a>
+<a name="section-3176"></a>
 
 #### 2. Prepare to use the Admin plugin
 
 Use the Admin plugin for a supported, one-time task when you want to work through the request in everyday language. Describe the goal and provide the stable IDs or approved reporting context. The plugin shows what it found or what it plans to change before you decide whether to continue.
 
 The plugin uses only the sources, credentials, and actions authorized for that task. It does not combine every admin system or give you broader permissions. The original system remains the source of truth.
+
+<a name="section-3177"></a>
 
 #### Before you begin
 
@@ -17307,15 +17503,15 @@ The plugin cannot create roles, change a role’s permissions, or confirm access
 
 The analytics use cases need access to connected, approved data sources. ROI analysis also needs approved business or engineering results; usage records alone are not enough.
 
-<a name="section-2897"></a>
+<a name="section-3178"></a>
 
 #### 3. Explore key Admin plugin use cases
 
 Pick a use case, replace each placeholder with a value from your approved request, and follow the steps in order. Start with a read-only request unless the task is a supported change that already has approval.
 
-Use [Migrate custom GPTs in bulk](migrate-custom-gpts.md#admin-bulk-migration) to inventory GPTs, migrate eligible batches, and coordinate owner testing and access checks.
+Use [Migrate custom GPTs in bulk](migrate-custom-gpts.md) to inventory GPTs, migrate eligible batches, and coordinate owner testing and access checks.
 
-<a name="section-2898"></a>
+<a name="section-3179"></a>
 
 #### List workspace roles
 
@@ -17332,7 +17528,7 @@ List the roles in workspace {workspace_id}. Separate built-in and custom roles. 
 3. **Review:** Check the role types, feature access, and assignments.
 4. **Verify:** Look into anything unexpected without making changes.
 
-<a name="section-2899"></a>
+<a name="section-3180"></a>
 
 #### Review one role
 
@@ -17349,7 +17545,7 @@ Review role {role_id}. Explain its permissions in plain language, show who has i
 3. **Review:** Check that the permissions and assignments match what the role is supposed to do.
 4. **Verify:** Write down any questions for the role owner. Remember, the plugin cannot create the role or edit its permissions.
 
-<a name="section-2900"></a>
+<a name="section-3181"></a>
 
 #### Understand a user’s or group’s access
 
@@ -17366,7 +17562,7 @@ Help me understand the access for user {user_id} or group {group_id}. Show their
 3. **Review:** Check which roles are assigned and what access they provide. Note any overlaps or gaps.
 4. **Verify:** If the plugin cannot see something, mark it as unknown instead of guessing.
 
-<a name="section-2901"></a>
+<a name="section-3182"></a>
 
 #### Assign an existing role to a group
 
@@ -17383,7 +17579,7 @@ Before making a change, show the current roles for group {group_id} and explain 
 3. **Review:** Approve only if the plan matches the approved request.
 4. **Verify:** After the assignment, check the group again to confirm that the existing role was added as approved.
 
-<a name="section-2902"></a>
+<a name="section-3183"></a>
 
 #### Check general connector permission
 
@@ -17400,7 +17596,7 @@ Check whether user {user_id} has general connector access through their assigned
 3. **Review:** Check the assigned role and the permission used for the answer.
 4. **Verify:** Use this only as a general check. It does not prove access to a specific connector or connected item.
 
-<a name="section-2903"></a>
+<a name="section-3184"></a>
 
 #### Troubleshoot an approved change
 
@@ -17417,7 +17613,7 @@ Review approved change {change_record_id}. Compare the requested result with the
 3. **Review:** Check the workspace and role. Next, verify the record owner.
 4. **Verify:** Use the current workspace state as the source of truth before choosing the next step.
 
-<a name="section-2904"></a>
+<a name="section-3185"></a>
 
 #### Optimize cost and model mix
 
@@ -17434,7 +17630,7 @@ For {date_range} in workspace {workspace_id}, group verified token use and cost 
 3. **Review:** Separate what the data shows from assumptions, missing inputs, and tradeoffs.
 4. **Verify:** Check possible savings with Finance and the workflow owners before acting.
 
-<a name="section-2905"></a>
+<a name="section-3186"></a>
 
 #### Discover usage and adoption
 
@@ -17451,7 +17647,7 @@ Analyze workspace {workspace_id} during {date_range}. Show tasks and token use b
 3. **Review:** Check which requested fields are available. Leave missing activity out rather than guessing.
 4. **Verify:** High usage does not prove advanced use, business value, or individual performance.
 
-<a name="section-2906"></a>
+<a name="section-3187"></a>
 
 #### Measure business value and ROI
 
@@ -17468,7 +17664,7 @@ For workspace {workspace_id} in {date_range}, combine verified usage and cost wi
 3. **Review:** Check every source and assumption. Note each limit or missing input.
 4. **Verify:** Usage alone cannot prove ROI or causation. Review the result with Finance and business owners.
 
-<a name="section-2907"></a>
+<a name="section-3188"></a>
 
 #### Assess Codex ROI
 
@@ -17485,7 +17681,7 @@ For workspace {workspace_id}, combine verified Codex usage and cost from {date_r
 3. **Review:** Distinguish observed patterns from assumptions. Protect user and repository data.
 4. **Verify:** Review recommendations and outcome baselines with Engineering.
 
-<a name="section-2908"></a>
+<a name="section-3189"></a>
 
 #### 4. When an API workflow may make sense
 
@@ -17493,14 +17689,16 @@ Some organizations build their own admin processes or external tools with the AP
 
 Start with a defined admin task: identify the required inputs and permissions, review points, expected result, and how the outcome will be recorded. If your organization automates it, involve the appropriate engineering, security, and governance teams; keep credentials in approved secret storage; and test the workflow before deployment.
 
+<a name="section-3190"></a>
+
 #### Related resources
 
 - [ChatGPT workspace Admin API reference](https://chatgpt.com/public/admin/api-reference)
-- [Administration boundaries](enterprise/roles-and-workspace-permissions.md#understand-the-control-boundaries)
+- [Administration boundaries](enterprise/roles-and-workspace-permissions.md)
 - [ChatGPT workspace Analytics API](enterprise/analytics-api.md)
 - [ChatGPT workspace Compliance API](enterprise/compliance-api.md)
 
-<a name="section-2909"></a>
+<a name="section-3191"></a>
 
 ### Workspace analytics
 
@@ -17514,7 +17712,7 @@ These reporting surfaces don't grant product access or set runtime policy. See
 [Roles and workspace permissions](enterprise/roles-and-workspace-permissions.md)
 for the administration boundaries.
 
-<a name="section-2910"></a>
+<a name="section-3192"></a>
 
 #### Choose a reporting surface
 
@@ -17525,7 +17723,7 @@ for the administration boundaries.
 | Analytics API               | Programmatic, aggregated Codex reporting                      | The [Codex Analytics API reference](https://chatgpt.com/public/admin/api-reference#tag/Codex%20Enterprise%20Analytics) |
 | Compliance API              | Audit, security, legal, and investigation records             | The [Admin API reference](https://chatgpt.com/public/admin/api-reference)                                              |
 
-<a name="section-2911"></a>
+<a name="section-3193"></a>
 
 #### Review ChatGPT workspace analytics
 
@@ -17540,7 +17738,7 @@ Apply the organization's access, storage, and retention policy instead of
 assuming that an export has the same privacy characteristics as an aggregated
 dashboard.
 
-<a name="section-2912"></a>
+<a name="section-3194"></a>
 
 #### Read Chat and Work usage in the combined view
 
@@ -17560,9 +17758,9 @@ Adding the two counts can overstate the number of unique users. To review
 Codex activity, open the **Codex** tab.
 
 These counts measure activity. To estimate costs, check
-[how your plan bills each request](enterprise/chatgpt-work-usage-and-cost.md#explain-usage-in-the-combined-composer).
+[how your plan bills each request](enterprise/chatgpt-work-usage-and-cost.md).
 
-<a name="section-2913"></a>
+<a name="section-3195"></a>
 
 #### Review Codex analytics
 
@@ -17580,7 +17778,7 @@ For automated reporting, use the [Analytics API](enterprise/analytics-api.md)
 and follow its API reference. For auditable records, use the
 [Compliance API](enterprise/compliance-api.md).
 
-<a name="section-2914"></a>
+<a name="section-3196"></a>
 
 #### Interpret reporting data
 
@@ -17595,33 +17793,39 @@ Keep these boundaries in mind:
 - [ChatGPT usage limits and spend controls](enterprise/usage-limits.md) are
   a separate, plan-dependent workspace boundary.
 
+<a name="section-3197"></a>
+
 ### Workspace connections
 
 Source: [Workspace connections](enterprise/shared-connections.md)
 
 A workspace connection lets an eligible Team Task or @ChatGPT surface use a company-managed app account without each participant connecting a personal account.
 
-For background, see [how plugin permissions and data sharing work](plugins.md#how-permissions-and-data-sharing-work).
+For background, see [how plugin permissions and data sharing work](plugins.md).
 
 Workspace admins authorize supported app accounts, manage saved connections, and control who can find and use them. The provider controls each account’s data and action permissions.
 
 See [Connecting and managing app accounts](https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt) for account authorization, and [Creating and managing team tasks in ChatGPT](https://help.openai.com/articles/20001540) for recurring work.
 
+<a name="section-3198"></a>
+
 #### How it works
 
-Use connections for [@ChatGPT](enterprise/chatgpt-slack-and-teams.md) or [Team Tasks](enterprise/teams.md#create-a-team-task) that need company-managed accounts. Admins approve access; team owners select available connections where permitted. Connections can be reused across eligible teams and workflows.
+Use connections for [@ChatGPT](enterprise/chatgpt-slack-and-teams.md) or [Team Tasks](enterprise/teams.md) that need company-managed accounts. Admins approve access; team owners select available connections where permitted. Connections can be reused across eligible teams and workflows.
 
 A **connection** authenticates an app to an account.
 
-<a name="section-2915"></a>
+<a name="section-3199"></a>
 
 #### Set up a connection
+
+<a name="section-3200"></a>
 
 #### Before you begin
 
 Confirm the app and authentication method are available in your workspace, then assign these responsibilities:
 
-**Workspace administrator:** With [permission to manage plugins](enterprise/apps-and-connectors.md#step-1-enable-plugin-availability) (workspace owner or admin), create and authorize the connection and configure who can find, use, and manage it.
+**Workspace administrator:** With [permission to manage plugins](enterprise/apps-and-connectors.md) (workspace owner or admin), create and authorize the connection and configure who can find, use, and manage it.
 
 **Provider administrator:** Provision accounts and approve source-service access. For Notion and Linear, involve the provider administrator; this person may differ from the account authenticating the connection.
 
@@ -17633,7 +17837,7 @@ Provider requirements differ: Gmail may need a separate user account, Drive acce
 
 **Team or workflow owner:** Agree on required resources and actions with the admin, then select and test the connection in the task or @ChatGPT surface.
 
-<a name="section-2916"></a>
+<a name="section-3201"></a>
 
 #### Create a workspace connection
 
@@ -17647,17 +17851,17 @@ Provider requirements differ: Gmail may need a separate user account, Drive acce
 
 5. Grant access to approved users, teams, or service accounts. Review use and management permissions separately, then hand off to the team or workflow owner for selection and testing.
 
-<a name="section-2917"></a>
+<a name="section-3202"></a>
 
 #### Set up each app
 
 Use the method offered for your app, then configure access and test it in the intended workflow.
 
-<a name="section-2918"></a>
+<a name="section-3203"></a>
 
 #### Google Drive
 
-<a name="section-2919"></a>
+<a name="section-3204"></a>
 
 #### Authorize an account
 
@@ -17667,7 +17871,7 @@ Use an approved Google account with access to the required files or shared drive
 
 2. Confirm the Google account, then name the connection in ChatGPT. If the workflow creates files, test the destination and recipients’ access.
 
-<a name="section-2920"></a>
+<a name="section-3205"></a>
 
 #### Use a service account
 
@@ -17683,13 +17887,13 @@ If direct service-account authentication is offered, prepare an approved Google 
 
 For missing files, check sharing with the service-account email and the app’s allowed actions in ChatGPT. Folder sharing does not grant access across the Google Workspace domain.
 
-If Drive offers domain-wide delegation, follow the [delegated-access procedure below](enterprise/shared-connections.md#google-workspace-domain-wide-delegation).
+If Drive offers domain-wide delegation, follow the [delegated-access procedure below](enterprise/shared-connections.md).
 
-<a name="section-2921"></a>
+<a name="section-3206"></a>
 
 #### Gmail
 
-<a name="section-2922"></a>
+<a name="section-3207"></a>
 
 #### Authorize a mailbox
 
@@ -17701,11 +17905,11 @@ If OAuth is offered, authorize the designated Gmail mailbox. Ask IT for a separa
 
 Google Groups are not mailboxes. A connected mailbox subscribed to a group can receive its messages but may also expose other mail. Review its contents and allowed actions before sharing.
 
-<a name="section-2923"></a>
+<a name="section-3208"></a>
 
 #### Set up domain-wide delegation
 
-Delegation requires a verified requesting employee and uses their delegated Google permissions. Before unattended work, confirm the experience can establish that requester. [Direct Drive service-account access](enterprise/shared-connections.md#google-drive-use-a-google-service-account) works differently.
+Delegation requires a verified requesting employee and uses their delegated Google permissions. Before unattended work, confirm the experience can establish that requester. [Direct Drive service-account access](enterprise/shared-connections.md) works differently.
 
 Use delegation only where offered. It requires Google Workspace super-admin approval and an approved Google Cloud service account with its numeric OAuth client ID and complete JSON key.
 
@@ -17717,11 +17921,11 @@ Use delegation only where offered. It requires Google Workspace super-admin appr
 
 For denied requests, check the requester, approved scopes, and resource access. Do not broaden scopes just to clear an error.
 
-<a name="section-2924"></a>
+<a name="section-3209"></a>
 
 #### GitHub
 
-<a name="section-2925"></a>
+<a name="section-3210"></a>
 
 #### Authorize a user account
 
@@ -17737,19 +17941,19 @@ Use an organization-approved GitHub user account, preferably dedicated to this s
 
 If a repository is missing, check the designated account’s GitHub access and the app’s allowed actions in ChatGPT.
 
-Daybreak Defense Factory uses a personal GitHub connection. See [Set up Daybreak](security/setup.md#open-daybreak-and-connect-github).
+Daybreak Defense Factory uses a personal GitHub connection. See [Set up Daybreak](security/setup.md).
 
-<a name="section-2926"></a>
+<a name="section-3211"></a>
 
 #### Notion
 
-<a name="section-2927"></a>
+<a name="section-3212"></a>
 
 #### Prepare a dedicated Notion account
 
 Ask your Notion administrator to provision an approved dedicated account and grant only the required resource access. Confirm workspace membership. The connection uses this account’s permissions.
 
-<a name="section-2928"></a>
+<a name="section-3213"></a>
 
 #### Configure the workspace connection
 
@@ -17757,11 +17961,11 @@ In Admin Console &gt; Workspace connections, add the Notion plugin. Sign in as t
 
 Save and test a known Notion page from the intended task or surface. Test required writes separately and verify the result.
 
-<a name="section-2929"></a>
+<a name="section-3214"></a>
 
 #### Linear
 
-<a name="section-2930"></a>
+<a name="section-3215"></a>
 
 #### Prepare a dedicated Linear account
 
@@ -17787,6 +17991,8 @@ If the designated account is already a Member, ask a Linear administrator to upd
 
 - Limit membership to intended teams. Guests have normal member capabilities within those teams. See [Linear roles](https://linear.app/docs/members-roles).
 
+<a name="section-3216"></a>
+
 #### Configure the workspace connection
 
 1. In Admin Console → Workspace connections, add the Linear plugin.
@@ -17795,21 +18001,25 @@ If the designated account is already a Member, ask a Linear administrator to upd
 
 The connection uses that account’s Linear access. From the task or surface that will use it, confirm that the connection can read an issue in an intended team. Test any required write actions separately.
 
+<a name="section-3217"></a>
+
 #### Slack
+
+<a name="section-3218"></a>
 
 #### Configure the workspace connection
 
-Confirm the required Slack workspace, channels, app installation, and admin approval. Use the surface’s [shared ChatGPT in Slack connection](enterprise/chatgpt-slack-and-teams.md#configure-company-access). Personal Slack connections and the [dots Add to Slack connection](dots/channels.md#section-7) are separate.
+Confirm the required Slack workspace, channels, app installation, and admin approval. Use the surface’s [shared ChatGPT in Slack connection](enterprise/chatgpt-slack-and-teams.md). Personal Slack connections and the [dots Add to Slack connection](dots/channels.md#slack) are separate.
 
 Test a post in an approved channel and verify its workspace and sender. Test reading and search separately; a successful post does not verify either.
 
 Team and workflow owners
 
-<a name="section-2931"></a>
+<a name="section-3219"></a>
 
 #### Select and test
 
-<a name="section-2932"></a>
+<a name="section-3220"></a>
 
 #### Configure access and select the connection
 
@@ -17817,7 +18027,7 @@ Team and workflow owners
 
 **Team or workflow owner:** Select and save the available connection where permitted, then test it in the intended workflow. If missing, have the workspace admin check access and availability.
 
-<a name="section-2933"></a>
+<a name="section-3221"></a>
 
 #### What each setting controls
 
@@ -17830,25 +18040,25 @@ Enabling @ChatGPT in Slack or Microsoft Teams for a connection also enables that
 | Availability               | Can the intended users, teams, or service accounts find the connection? Check the configured audience.  |
 | Team or workflow selection | Is the connection selected and saved for the team or workflow that will use it?                         |
 
-<a name="section-2934"></a>
+<a name="section-3222"></a>
 
 #### Connections for teams and workflows
 
-<a name="section-2935"></a>
+<a name="section-3223"></a>
 
 #### Review a team's connections
 
 Check each plugin’s connection nickname, account, and resource access with the connection owner.
 
-<a name="section-2936"></a>
+<a name="section-3224"></a>
 
 #### Choose a connection for a workflow
 
-For **@ChatGPT**, open the [surface's plugin settings](enterprise/chatgpt-slack-and-teams.md#configure-company-access) and select the connection. Save, then reopen settings to check the selection.
+For **@ChatGPT**, open the [surface's plugin settings](enterprise/chatgpt-slack-and-teams.md) and select the connection. Save, then reopen settings to check the selection.
 
-For a [Team Task](enterprise/teams.md#create-a-team-task), confirm the selected connection for each app. The team service account runs the task; each app’s authentication method determines its external account. Confirm that method supports the task’s run type, especially if it requires a verified employee.
+For a [Team Task](enterprise/teams.md), confirm the selected connection for each app. The team service account runs the task; each app’s authentication method determines its external account. Confirm that method supports the task’s run type, especially if it requires a verified employee.
 
-<a name="section-2937"></a>
+<a name="section-3225"></a>
 
 #### Test the connection in your workflow
 
@@ -17860,17 +18070,17 @@ For a [Team Task](enterprise/teams.md#create-a-team-task), confirm the selected 
 
 Connection users
 
-<a name="section-2938"></a>
+<a name="section-3226"></a>
 
 #### Use workspace connections
 
-<a name="section-2939"></a>
+<a name="section-3227"></a>
 
 #### Understand the connected account's permissions
 
-Actions use the connected account’s permissions, which may exceed your personal access. OAuth uses the authorized account; direct service-account access uses that identity. Some methods require a verified requester; see [Google Workspace delegation](enterprise/shared-connections.md#google-workspace-domain-wide-delegation).
+Actions use the connected account’s permissions, which may exceed your personal access. OAuth uses the authorized account; direct service-account access uses that identity. Some methods require a verified requester; see [Google Workspace delegation](enterprise/shared-connections.md).
 
-<a name="section-2940"></a>
+<a name="section-3228"></a>
 
 #### Use an available workspace connection
 
@@ -17882,11 +18092,11 @@ A workspace connection may read sources you cannot open. Source links do not gra
 
 Connection owners and users
 
-<a name="section-2941"></a>
+<a name="section-3229"></a>
 
 #### Manage and troubleshoot
 
-<a name="section-2942"></a>
+<a name="section-3230"></a>
 
 #### Manage changes and remove access
 
@@ -17898,9 +18108,11 @@ Before disabling a connection, identify affected workflows with their owners. Af
 
 Revoke provider authorization separately; disabling the ChatGPT connection does not replace this step.
 
+<a name="section-3231"></a>
+
 #### Troubleshoot access
 
-For a missing connection, verify the workspace and use the [access troubleshooting table](enterprise/shared-connections.md#find-the-right-person-to-resolve-access) to find who can check role access and audience.
+For a missing connection, verify the workspace and use the [access troubleshooting table](enterprise/shared-connections.md) to find who can check role access and audience.
 
 | **What happens**                            | **Who can help**                                                                                                    |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
@@ -17912,13 +18124,15 @@ For a missing connection, verify the workspace and use the [access troubleshooti
 
 Before retrying a failed write or send, check the destination. The action may have completed despite the error; retrying could create duplicates.
 
+<a name="section-3232"></a>
+
 #### Related guides
 
 - [Plugin controls](enterprise/apps-and-connectors.md)
 
 - [ChatGPT cloud security](enterprise/chatgpt-work-cloud-security.md)
 
-<a name="section-2943"></a>
+<a name="section-3233"></a>
 
 ### Workspace model availability
 
@@ -17932,7 +18146,7 @@ cloud, or the OpenAI API.
 For the complete administration model, see
 [Roles and workspace permissions](enterprise/roles-and-workspace-permissions.md).
 
-<a name="section-2944"></a>
+<a name="section-3234"></a>
 
 #### Identify the model boundary
 
@@ -17948,7 +18162,7 @@ copy a model catalog or assume that a ChatGPT model-picker setting has the same
 effect for Codex in the ChatGPT desktop app, Codex CLI, IDE extension, Codex
 cloud, and the API Platform.
 
-<a name="section-2945"></a>
+<a name="section-3235"></a>
 
 #### Set a clear starting experience for employees
 
@@ -17968,11 +18182,11 @@ doesn't support changing its default model.
 
 Fast mode availability depends on the workspace, product surface, and any
 enforced `features.fast_mode` setting in
-[`requirements.toml`](config-file/config-reference.md#section-7).
+[`requirements.toml`](config-file/config-reference.md#requirementstoml).
 This setting can pin Fast mode on or off for managed local Codex clients; it
 isn't a starting default and can't override workspace or product availability.
 
-<a name="section-2946"></a>
+<a name="section-3236"></a>
 
 #### Set reasoning and speed limits
 
@@ -18000,7 +18214,7 @@ which model, reasoning, and speed options are available. If the result differs
 from the intended configuration, confirm the member's assigned roles and the
 client's support for these controls before making further changes.
 
-<a name="section-2947"></a>
+<a name="section-3237"></a>
 
 #### Admin preview for ChatGPT Enterprise models
 
@@ -18019,7 +18233,7 @@ depend on the model family.
 For example, a role with access to GPT-6.2 Astra automatically gets GPT-6.3
 Astra when the preview ends. A role with access only to Sol doesn't.
 
-<a name="section-2948"></a>
+<a name="section-3238"></a>
 
 #### Save Preview and Launch access
 
@@ -18042,7 +18256,7 @@ If the page reports that it couldn't save all changes, some changes may
 already be saved. Follow the on-screen guidance to review and save the
 remaining changes.
 
-<a name="section-2949"></a>
+<a name="section-3239"></a>
 
 #### GPT-6.2 Astra and GPT-6.2 Sol in Enterprise and Edu
 
@@ -18050,9 +18264,9 @@ Both models are off by default at launch. To give members access, enable the
 models in your [workspace model settings](https://help.openai.com/en/articles/8411955).
 Members also need the corresponding Work or Codex permissions.
 Eligible workspaces can separately enable
-[Ultrafast](agent-configuration/speed.md#gpt-62-speed-options).
+[Ultrafast](agent-configuration/speed.md).
 
-<a name="section-2950"></a>
+<a name="section-3240"></a>
 
 #### GPT-6 Sol and Luna in Enterprise
 
@@ -18062,17 +18276,17 @@ it. Review your [workspace model settings](https://help.openai.com/en/articles/8
 and confirm access on each client. Choosing a model in local configuration
 doesn't override workspace controls.
 
-<a name="section-2951"></a>
+<a name="section-3241"></a>
 
 #### GPT-6.1 Sol in Enterprise
 
 GPT-6.1 Sol is off by default in Enterprise and Edu until an administrator
 enables it.
 Check your [workspace model settings](https://help.openai.com/en/articles/8411955)
-and [model availability](pricing.md#feature-availability) before changing a
+and [model availability](pricing.md) before changing a
 workspace default. Choosing a model in local configuration doesn't grant access.
 
-<a name="section-2952"></a>
+<a name="section-3242"></a>
 
 #### GPT-6 Astra in Enterprise
 
@@ -18087,7 +18301,7 @@ confirm availability on each client your users rely on.
 Enabling access and choosing a starting model are separate decisions. Check the
 applicable seat, role, and billing arrangement before setting Astra as a default.
 See [pricing](pricing.md) for allowance and billing
-guidance and [safety monitoring](agent-approvals-security.md#safety-monitoring-and-paused-tasks)
+guidance and [safety monitoring](agent-approvals-security.md)
 for tasks that pause for review.
 
 For API-key sign-in, Astra access follows the API organization and project
@@ -18096,7 +18310,7 @@ API access. Early access with an API key also requires client configuration;
 ask your OpenAI account team for setup instructions. Selecting a
 model or changing local configuration doesn't grant access by itself.
 
-<a name="section-2953"></a>
+<a name="section-3243"></a>
 
 #### Prepare for the GPT-5.5 retirement
 
@@ -18111,11 +18325,11 @@ tasks. Check scripts and commands that explicitly select `gpt-5.5` too.
 
 Changing a default doesn't grant model access. Confirm that the replacement
 is available to the affected users on each client. See
-[Codex models](models.md#gpt-55-retirement) and
+[Codex models](models.md) and
 [managed configuration](enterprise/managed-configuration.md)
 for migration guidance.
 
-<a name="section-2954"></a>
+<a name="section-3244"></a>
 
 #### Prepare for the GPT-5.4 retirement
 
@@ -18129,11 +18343,11 @@ models available to the affected users' plans and clients:
   Enterprise and Edu, an administrator must enable Luna first.
 
 The OpenAI API and Codex authenticated with your own API key aren't affected.
-See [Codex models](models.md#deprecated-codex-models) and
+See [Codex models](models.md) and
 [managed configuration](enterprise/managed-configuration.md)
 for migration details.
 
-<a name="section-2955"></a>
+<a name="section-3245"></a>
 
 #### Separate access from runtime permissions
 
@@ -18146,7 +18360,7 @@ A permission profile can't grant model access. Model access also can't weaken
 the sandbox, approval policy, network controls, or source-system permissions
 that apply to a run.
 
-<a name="section-2956"></a>
+<a name="section-3246"></a>
 
 #### Troubleshoot model access
 
@@ -18157,7 +18371,7 @@ If a user can't select an expected model:
 - Review the current access controls for that authentication boundary.
 - Check whether the selected local client or Codex cloud supports the model.
 
-<a name="section-2957"></a>
+<a name="section-3247"></a>
 
 #### Current sources
 
@@ -18165,8 +18379,10 @@ If a user can't select an expected model:
 - [Manage workspace settings](https://help.openai.com/en/articles/8411955)
 - [Role-based access control](https://help.openai.com/en/articles/11750701-rbac)
 - [Codex models](models.md)
-- [Codex feature availability by plan](pricing.md#feature-availability)
+- [Codex feature availability by plan](pricing.md)
 - [Authentication](auth.md)
+
+<a name="section-3248"></a>
 
 #### Related docs
 
@@ -18175,7 +18391,7 @@ If a user can't select an expected model:
 - [Roles and workspace permissions](enterprise/roles-and-workspace-permissions.md)
 - [Managed configuration](enterprise/managed-configuration.md)
 
-<a name="section-2958"></a>
+<a name="section-3249"></a>
 
 ### Administration
 
@@ -18187,6 +18403,8 @@ Start with the rollout guide, then set up identity and access. Use Configuration
 
 [Start your rollout](enterprise/admin-setup.md)
 
+<a name="section-3250"></a>
+
 #### Getting started
 
 Plan your rollout and explore tools for routine administration.
@@ -18195,7 +18413,7 @@ Plan your rollout and explore tools for routine administration.
 
 - [Admin plugin](enterprise/admin-plugin.md): Use the Admin plugin for permissions, approvals, and supported administrative workflows.
 
-<a name="section-2959"></a>
+<a name="section-3251"></a>
 
 #### Feature Configuration
 
@@ -18207,15 +18425,15 @@ Choose a setup task, then review its access and security requirements.
 
 - [Sites administration](enterprise/sites.md): Enable sites, configure connections, and review hosting, access controls, and data responsibilities.
 
-- [Set up teams and Team Tasks](enterprise/teams.md#for-workspace-admins): Set team permissions, connect shared accounts, and create recurring tasks.
+- [Set up teams and Team Tasks](enterprise/teams.md): Set team permissions, connect shared accounts, and create recurring tasks.
 
 - [Set up @ChatGPT in Slack or Teams](enterprise/chatgpt-slack-and-teams.md): Review administrator responsibilities and deployment prerequisites.
 
-- [Set up a workspace connection](enterprise/shared-connections.md#set-up-a-connection): Prepare company-managed accounts and configure a workspace connection.
+- [Set up a workspace connection](enterprise/shared-connections.md): Prepare company-managed accounts and configure a workspace connection.
 
-- [Local computer access for Work Cloud and dots](enterprise/cloud-local-access.md#how-to-set-up-local-computer-access): Review shared policies and compatibility, then enable local computer access separately for Work and dots.
+- [Local computer access for Work Cloud and dots](enterprise/cloud-local-access.md): Review shared policies and compatibility, then enable local computer access separately for Work and dots.
 
-<a name="section-2960"></a>
+<a name="section-3252"></a>
 
 #### Identity and access
 
@@ -18234,6 +18452,8 @@ Manage sign-in, provisioning, roles, and credentials.
 - [Personal access tokens](enterprise/access-tokens.md): Create and manage tokens for programmatic access.
 
 - [Service accounts](enterprise/service-accounts.md): Create and manage workspace identities for automated workflows.
+
+<a name="section-3253"></a>
 
 #### Configuration
 
@@ -18257,7 +18477,7 @@ Manage app installation, updates, runtime settings, remote connections, and work
 
 - [Workspace model availability](enterprise/workspace-model-availability.md): Separate model access for ChatGPT, Codex in the ChatGPT desktop app, Codex CLI, the IDE extension, Codex cloud, and the Platform API.
 
-<a name="section-2961"></a>
+<a name="section-3254"></a>
 
 #### Advanced deployment
 
@@ -18275,7 +18495,7 @@ Configure a direct cloud connection or an organization gateway, then choose whic
 
 - [Roll out a gateway](enterprise/roll-out-a-gateway.md): Configure model routes, issue credentials, and deploy Codex through your organization’s gateway.
 
-<a name="section-2962"></a>
+<a name="section-3255"></a>
 
 #### ChatGPT EDU
 
@@ -18284,6 +18504,8 @@ Compare education plans and configure access for your institution.
 - [Education plans](enterprise/education-plans.md): Compare plans, help members get access, and manage multiple workspaces.
 
 - [Higher education setup](enterprise/higher-education-roles-and-permissions.md): Choose campus roles, compare recommended permissions, and verify access.
+
+<a name="section-3256"></a>
 
 #### ChatGPT
 
@@ -18299,7 +18521,7 @@ Review the ChatGPT task overview and administration reference.
 
 - [Admin FAQ](enterprise/work-admin-faq.md): Review access, data, governance, usage, and incident controls for ChatGPT.
 
-<a name="section-2963"></a>
+<a name="section-3257"></a>
 
 #### Collaboration and sharing
 
@@ -18307,7 +18529,7 @@ Manage GPT sharing and ownership.
 
 - [GPTs and sharing](enterprise/gpts-and-sharing.md): Manage GPT sharing, ownership, connected apps, and third-party actions across your workspace.
 
-<a name="section-2964"></a>
+<a name="section-3258"></a>
 
 #### Plugins and connections
 
@@ -18321,7 +18543,7 @@ Control plugin installation, bundled skills, connector-backed capabilities, and 
 
 - [Migrate custom GPTs to plugins](migrate-custom-gpts.md): Plan your workspace transition, migrate individual GPTs or eligible batches, and test and share replacement plugins.
 
-<a name="section-2965"></a>
+<a name="section-3259"></a>
 
 #### Usage and analytics
 
@@ -18333,7 +18555,7 @@ Review workspace usage and adoption, and automate reporting.
 
 - [Analytics API](enterprise/analytics-api.md): Automate developer activity and code review reporting with the Codex Analytics API.
 
-<a name="section-2966"></a>
+<a name="section-3260"></a>
 
 #### Security and compliance
 
@@ -18351,7 +18573,7 @@ Review workspace security policies, governance, and audit controls.
 
 - [Compliance API and audit events](enterprise/compliance-api.md): Export activity records for audit and investigation workflows.
 
-<a name="section-2967"></a>
+<a name="section-3261"></a>
 
 ### ChatGPT desktop app for Linux
 
@@ -18361,7 +18583,7 @@ The ChatGPT desktop app for Linux is available in preview. Install the package
 for your Linux distribution and processor architecture, then sign in with your
 ChatGPT account to work with projects, local files, and Codex.
 
-<a name="section-2968"></a>
+<a name="section-3262"></a>
 
 #### Supported distributions and architectures
 
@@ -18382,7 +18604,7 @@ uname -m
 The output `x86_64` identifies an x64 processor. The output `aarch64` or
 `arm64` identifies an ARM64 processor.
 
-<a name="section-2969"></a>
+<a name="section-3263"></a>
 
 #### Download the right package
 
@@ -18395,10 +18617,10 @@ for Arch Linux:
 | Ubuntu or Debian | ARM64        | [Download `.deb` for ARM64](https://persistent.oaistatic.com/codex-app-prod/linux/deb/latest/chatgpt_arm64.deb)   |
 | Fedora           | x64          | [Download `.rpm` for x64](https://persistent.oaistatic.com/codex-app-prod/linux/rpm/latest/chatgpt.x86_64.rpm)    |
 | Fedora           | ARM64        | [Download `.rpm` for ARM64](https://persistent.oaistatic.com/codex-app-prod/linux/rpm/latest/chatgpt.aarch64.rpm) |
-| Arch Linux       | x64          | [Install using the script](codex-manual--part-6.md#section-2972)                                                                |
-| Arch Linux       | ARM64        | [Install using the script](codex-manual--part-6.md#section-2972)                                                                |
+| Arch Linux       | x64          | [Install using the script](codex-manual--part-6.md#section-3266)                                                                |
+| Arch Linux       | ARM64        | [Install using the script](codex-manual--part-6.md#section-3266)                                                                |
 
-<a name="section-2970"></a>
+<a name="section-3264"></a>
 
 #### Install on Ubuntu or Debian
 
@@ -18417,7 +18639,7 @@ Open **ChatGPT** from your applications menu, or run `chatgpt` in a terminal.
 Sign in with your ChatGPT account and follow the
 [desktop app quickstart](quickstart.md).
 
-<a name="section-2971"></a>
+<a name="section-3265"></a>
 
 #### Install on Fedora
 
@@ -18436,7 +18658,7 @@ Open **ChatGPT** from your applications menu, or run `chatgpt` in a terminal.
 Sign in with your ChatGPT account and follow the
 [desktop app quickstart](quickstart.md).
 
-<a name="section-2972"></a>
+<a name="section-3266"></a>
 
 #### Install on Arch Linux
 
@@ -18455,7 +18677,7 @@ and prompts for confirmation.
 Open **ChatGPT** from your applications menu. Sign in with your ChatGPT account
 and follow the [desktop app quickstart](quickstart.md).
 
-<a name="section-2973"></a>
+<a name="section-3267"></a>
 
 #### Update the app
 
@@ -18481,19 +18703,19 @@ On Arch Linux, update the app as part of a full system upgrade:
 sudo pacman -Syu
 ```
 
-<a name="section-2974"></a>
+<a name="section-3268"></a>
 
 #### Compatibility and limitations
 
 The preview supports the desktop distributions listed in
-[Supported distributions and architectures](codex-manual--part-6.md#section-2968).
+[Supported distributions and architectures](codex-manual--part-6.md#section-3262).
 Other Linux distributions may work but aren't formally supported.
 
 Some features have separate platform requirements. For example,
 [Computer Use](computer-use.md) is available on macOS and Windows but not
 yet in the Linux preview. A future release will add Linux support.
 
-<a name="section-2975"></a>
+<a name="section-3269"></a>
 
 #### Wayland support
 
@@ -18508,13 +18730,15 @@ chatgpt --ozone-platform=wayland
 Some features, such as floating windows, window positioning, focus, and keyboard
 shortcuts, may not fully work while native Wayland support matures.
 
+<a name="section-3270"></a>
+
 #### Next steps
 
 - Follow the [desktop app quickstart](quickstart.md).
 - Set up the [Chrome extension](chrome-extension.md) for browser integration.
 - Review [permissions](permissions.md) for local projects and commands.
 
-<a name="section-2976"></a>
+<a name="section-3271"></a>
 
 ### ChatGPT desktop app for Windows
 
@@ -18522,7 +18746,7 @@ Source: [ChatGPT desktop app for Windows](windows/windows-app.md)
 
 Use the ChatGPT desktop app on Windows with native sandbox and PowerShell support
 
-<a name="section-2977"></a>
+<a name="section-3272"></a>
 
 ### Moving your custom GPT workflows to plugins
 
@@ -18532,16 +18756,16 @@ Custom GPTs helped you make ChatGPT your own. Plugins build on that work, bringi
 
 This guide is for ChatGPT Enterprise workspace admins and people migrating GPTs they created. Start with the path that fits your role:
 
-- **Workspace admins:** [Prepare your workspace](codex-manual.md#plan-your-transition), check permissions, and [migrate GPTs in bulk](codex-manual.md#admin-bulk-migration).
-- **GPT creators:** [Prepare your GPT](codex-manual.md#identify-gpts-that-may-need-extra-attention), then [migrate, test, and share it](codex-manual.md#migrate-test-and-share).
+- **Workspace admins:** [Prepare your workspace](codex-manual.md), check permissions, and [migrate GPTs in bulk](codex-manual.md).
+- **GPT creators:** [Prepare your GPT](codex-manual.md), then [migrate, test, and share it](codex-manual.md).
 
-**Using someone else’s GPT?** Ask its creator or a workspace admin to migrate it, then [install the replacement they share with you](codex-manual--part-6.md#section-2993).
+**Using someone else’s GPT?** Ask its creator or a workspace admin to migrate it, then [install the replacement they share with you](codex-manual--part-6.md#section-3288).
 
 **Create or refine a plugin**
 
 See [Build plugins](build-plugins.md) for guidance on building a new plugin or updating one after migration.
 
-<a name="section-2978"></a>
+<a name="section-3273"></a>
 
 #### Understand the change
 
@@ -18570,7 +18794,7 @@ You may need to [connect your account](https://help.openai.com/en/articles/20001
 
 Plugins with only skills and reference files need no app connection. For each required app, users need access and any account connection or action permissions the workflow needs. If an optional app is unavailable, other capabilities may still work; capabilities that require an unavailable app cannot.
 
-<a name="section-2979"></a>
+<a name="section-3274"></a>
 
 #### Example Plugin Page
 
@@ -18583,13 +18807,13 @@ With plugins, you can choose an available plugin or skill directly. In ChatGPT, 
     Select an available plugin from the composer, then describe the task you
     want it to help with.
 
-You can also describe your task: ChatGPT can [automatically use a relevant installed skill](build-skills.md#how-chatgpt-and-codex-use-skills), including a skill packaged in a plugin, when its description matches what you need.
+You can also describe your task: ChatGPT can [automatically use a relevant installed skill](build-skills.md), including a skill packaged in a plugin, when its description matches what you need.
 
 **Test how your plugin gets selected**
 
 Automatic skill selection depends on the task and available capabilities; an installed plugin won’t run on every request. After migration, test both explicit selection and a normal task request.
 
-<a name="section-2980"></a>
+<a name="section-3275"></a>
 
 #### What can a plugin do compared with a custom GPT?
 
@@ -18611,7 +18835,7 @@ What transfers to a plugin
       plan to replace them with a supported app’s read or write actions, or a
       custom MCP server.
 
-<a name="section-2981"></a>
+<a name="section-3276"></a>
 
 #### For admins: Prepare your workspace
 
@@ -18621,7 +18845,7 @@ Help your team carry its work forward: agree on migration owners, check their pe
 - **Migration.** GPT creators and workspace admins can migrate published GPTs to plugins.
 - **Custom GPT retirement.** Custom GPTs stop working. Move the workflows you want to keep to plugins and test them before retirement.
 
-<a name="section-2982"></a>
+<a name="section-3277"></a>
 
 #### Choose priority migrations
 
@@ -18641,7 +18865,7 @@ Start with GPTs your team relies on most. Agree with their creators on what to k
       request GPT names, owners, and message counts from the last 30 days to
       help prioritize.
 
-<a name="section-2983"></a>
+<a name="section-3278"></a>
 
 #### Review workspace permissions
 
@@ -18663,7 +18887,7 @@ You do not need to enable **Upload plugins** or **Upload plugins with custom MCP
 
 For current settings, see [Plugin and app admin controls](https://help.openai.com/en/articles/11509118) and [Skill admin controls](https://help.openai.com/en/articles/20001066).
 
-<a name="section-2984"></a>
+<a name="section-3279"></a>
 
 #### Check installation and app access
 
@@ -18675,7 +18899,7 @@ For workspace admins: Migrate GPTs in bulk
 
 In ChatGPT, start a chat with access to plugins. Type **@** and select [ChatGPT Admin](enterprise/admin-plugin.md). Check that its Admin app shows **Connected**. For Codex, use the open or copy button on a prompt below. Review the prompt and selected plugin before sending.
 
-<a name="section-2985"></a>
+<a name="section-3280"></a>
 
 #### 1. Run the GPT report
 
@@ -18699,7 +18923,7 @@ The report is ordered by recent use and includes owners, usage, migration status
 [@ChatGPT Admin](plugin://admin-console@openai-curated-remote) Run the GPT report and include which GPTs have knowledge files attached.
 ```
 
-<a name="section-2986"></a>
+<a name="section-3281"></a>
 
 #### 2. Export and use the results
 
@@ -18711,7 +18935,7 @@ Ask for your preferred format, such as **Excel**, **CSV**, or **Google Sheets**.
 [@ChatGPT Admin](plugin://admin-console@openai-curated-remote) Run the GPT report and export it as [preferred format].
 ```
 
-<a name="section-2987"></a>
+<a name="section-3282"></a>
 
 #### 3. Schedule a recurring report
 
@@ -18723,7 +18947,7 @@ Ask for your preferred format, such as **Excel**, **CSV**, or **Google Sheets**.
 
 [Scheduled tasks](automations.md) must be enabled, with the Admin plugin available to the task. Review the schedule and first runs in **Scheduled**.
 
-<a name="section-2988"></a>
+<a name="section-3283"></a>
 
 #### 4. Migrate selected GPTs
 
@@ -18737,7 +18961,7 @@ Bulk migration **does not copy sharing settings**. Record who needs access, then
 [@ChatGPT Admin](plugin://admin-console@openai-curated-remote) Migrate [GPT IDs or a description of the GPTs] to plugins. Show me the selection and ask for confirmation before migrating.
 ```
 
-Have owners [test the replacement plugins](codex-manual--part-6.md#section-2992) and verify access. Custom actions need to be rebuilt separately.
+Have owners [test the replacement plugins](codex-manual--part-6.md#section-3287) and verify access. Custom actions need to be rebuilt separately.
 
 Email template: Ask GPT creators to migrate
 
@@ -18770,7 +18994,7 @@ Thanks for helping your team make the switch,
 [admin name/team]
 ```
 
-<a name="section-2989"></a>
+<a name="section-3284"></a>
 
 #### For GPT creators: Prepare your GPT
 
@@ -18778,13 +19002,13 @@ Before migrating a GPT you created, save its intended audience and a few familia
 
 | If your custom GPT…                                           | What to review                                                                                                                                                                                                                                                                                                                                                    |
 | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Uses custom actions                                           | Custom actions don’t transfer. Rebuild needed integrations with a supported connector or [custom MCP connection](extend/mcp.md#replacing-a-gpt-custom-action), then test them before your team switches.                                                                                                                                                      |
+| Uses custom actions                                           | Custom actions don’t transfer. Rebuild needed integrations with a supported connector or [custom MCP connection](extend/mcp.md), then test them before your team switches.                                                                                                                                                      |
 | Depends on a model, detailed instructions, or a strict format | The selected model doesn’t carry over; Enterprise defaults apply. Compare familiar prompts and results. Check that the right skill is selected and follows your instructions and format, since behavior can differ.                                                                                                                                               |
 | Relies on files, tools, or previous chat context              | Check that files, templates, and examples are present and used correctly; transfer and retrieval may differ. Test required tools, such as web search, images, data analysis, or file creation. GPT capability settings don’t guarantee the same setup. Conversation starters and previous chats may not copy, so save useful prompts and identify needed context. |
 | Is shared with teammates or people outside your workspace     | Record the intended audience and verify they can install and use the replacement. Show users how to install or select it. Check the replacement’s sharing settings. Check access for external users: public GPTs in affected Enterprise workspaces are included, but public sharing and timelines for other plans may differ.                                     |
 | Needs updates during the transition                           | The original GPT stays usable until retirement. Maintain and test the replacement plugin as your workflow changes.                                                                                                                                                                                                                                                |
 
-<a name="section-2990"></a>
+<a name="section-3285"></a>
 
 #### For GPT creators: Migrate, test, and share
 
@@ -18792,7 +19016,7 @@ Use these steps for a published GPT you created. Workspace admins can also use t
 
 **Before you migrate:** The original GPT becomes read-only after migration. You can continue using it until retirement, but future edits must be made in the replacement plugin.
 
-<a name="section-2991"></a>
+<a name="section-3286"></a>
 
 #### Step 1: Convert your GPT
 
@@ -18800,7 +19024,7 @@ Go to **My GPTs**, find your GPT under **Created by me**, and select **Migrate t
 
 Migration turns your GPT’s instructions into a skill and brings over its knowledge files and connected apps. Rebuild custom actions separately. Save familiar prompts: conversation starters do not transfer one-to-one. The selected model does not carry over, and capability settings do not guarantee the same tools or behavior. Review migrated files and test required tools before sharing.
 
-If you don’t see **Migrate to plugin**, see [Why don’t I see the migration option?](codex-manual--part-6.md#section-3000) in the Admin FAQ.
+If you don’t see **Migrate to plugin**, see [Why don’t I see the migration option?](codex-manual--part-6.md#section-3295) in the Admin FAQ.
 
 Your new plugin starts private. Test it, then share it with the people who need access—even if they could already use the original GPT.
 
@@ -18810,7 +19034,7 @@ Your new plugin starts private. Test it, then share it with the people who need 
       Customize, then Plugins, in the left
       navigation to find your plugins.
 
-<a name="section-2992"></a>
+<a name="section-3287"></a>
 
 #### Step 2: Test with familiar work
 
@@ -18827,7 +19051,7 @@ If a required capability is missing, wait to switch that workflow until you have
 
       Test familiar workflows and refine the plugin before sharing it.
 
-<a name="section-2993"></a>
+<a name="section-3288"></a>
 
 #### Step 3: Share and verify access
 
@@ -18837,7 +19061,7 @@ Review who can access the new plugin. To share with people or groups, you need S
 
 If you can’t share or publish the plugin, ask your admin to check your permissions before announcing the switch.
 
-<a name="section-2994"></a>
+<a name="section-3289"></a>
 
 #### Step 4: Help your team switch
 
@@ -18845,13 +19069,13 @@ Share the replacement link, explain key differences, and demonstrate a familiar 
 
 After migration, the plugin’s creator or a workspace owner or admin can [edit the replacement](build-plugins.md). Rerun your important tests after each change.
 
-<a name="section-2995"></a>
+<a name="section-3290"></a>
 
 #### What happens to the original GPT?
 
 Until retirement, the original GPT stays usable, and you can continue editing an existing GPT that you have not migrated, even after new GPT creation stops. Once you migrate a GPT, the original becomes read-only. At retirement, custom GPTs stop running and leave the GPT directory.
 
-<a name="section-2996"></a>
+<a name="section-3291"></a>
 
 #### Admin FAQ
 
@@ -18859,19 +19083,19 @@ Find answers to common questions about preparing your workspace and helping your
 
 h3]:mb-5 [&>h3]:mt-12 [&>h3]:text-xl [&>h3:first-child]:mt-0 [&_summary]:gap-3 [&_summary]:px-5 [&_summary]:py-4 [&_.toggle-section-content]:px-5 [&_details[open]>.toggle-section-content]:border-t [&_details[open]>.toggle-section-content]:border-default [&_details[open]>.toggle-section-content]:pt-4 [&_details[open]>summary>span>svg]:rotate-90">
 
-<a name="section-2997"></a>
+<a name="section-3292"></a>
 
 #### Preparing your workspace
 
-<a name="section-2998"></a>
+<a name="section-3293"></a>
 
 ### Can admins migrate many GPTs at once?
 
 Yes. Workspace admins can use the [ChatGPT Admin plugin](enterprise/admin-plugin.md) to migrate selected batches. Start with the GPTs your team needs most.
 
-Use the [admin walkthrough](codex-manual.md#admin-bulk-migration) to run a report and migrate selected GPTs. Sharing settings do not carry over in bulk; share each replacement manually.
+Use the [admin walkthrough](codex-manual.md) to run a report and migrate selected GPTs. Sharing settings do not carry over in bulk; share each replacement manually.
 
-<a name="section-2999"></a>
+<a name="section-3294"></a>
 
 ### Who can migrate a GPT, and how does the process work?
 
@@ -18879,7 +19103,7 @@ The GPT’s creator or a workspace admin can start migration from a published GP
 
 Plugins must be enabled, and shared access alone does not give someone permission to migrate.
 
-<a name="section-3000"></a>
+<a name="section-3295"></a>
 
 ### Why don’t I see the migration option?
 
@@ -18889,7 +19113,7 @@ Access to use someone else’s GPT does not give you permission to migrate it.
 
 If these conditions are met and the option is still missing, contact OpenAI support with the GPT’s name, owner, and a description of what you’re seeing.
 
-<a name="section-3001"></a>
+<a name="section-3296"></a>
 
 ### Which permissions should I review before people start migrating?
 
@@ -18899,7 +19123,7 @@ People who will share plugins with others in the workspace need Share plugins, a
 
 Rebuilding a custom integration is a separate task and may require additional permissions.
 
-<a name="section-3002"></a>
+<a name="section-3297"></a>
 
 ### What do employees need to use a migrated plugin?
 
@@ -18911,7 +19135,7 @@ Employees need:
 
 Any included apps still require the appropriate app access and authorization. Connecting an account through ChatGPT does not give someone additional permissions in that app.
 
-<a name="section-3003"></a>
+<a name="section-3298"></a>
 
 ### Can employees use migrated plugins in Chat, or do they need Work?
 
@@ -18919,7 +19143,7 @@ You can use migrated plugins in ChatGPT when plugins are enabled for your accoun
 
 Check access for each task separately: using the plugin, creating or editing it, and sharing or publishing it. Before assigning maintainers, ask your admin to confirm that they can access the creation and editing experience; the built-in migration requirements do not answer that question.
 
-<a name="section-3004"></a>
+<a name="section-3299"></a>
 
 ### How should I manage access when we roll out the replacements?
 
@@ -18929,11 +19153,11 @@ An Available plugin lets eligible users install it, while an Installed plugin is
 
 The replacement starts private. Access to the original GPT does not automatically give someone access to the plugin. Share it with the intended people or groups, then ask a recipient to install and test it, unless their admin has already installed it for them. Identify who will maintain the replacement and help teammates with access.
 
-<a name="section-3005"></a>
+<a name="section-3300"></a>
 
 #### Testing and ongoing administration
 
-<a name="section-3006"></a>
+<a name="section-3301"></a>
 
 ### Will a migrated plugin behave exactly like the original GPT?
 
@@ -18945,23 +19169,23 @@ A migrated plugin may respond differently from the original GPT. Compare the sam
 
 The GPT’s selected model does not carry over; Enterprise defaults apply.
 
-<a name="section-3007"></a>
+<a name="section-3302"></a>
 
 ### What should I do about GPTs that use custom actions?
 
-Custom actions do not transfer through the migration workflow. The person maintaining that workflow will need to rebuild the integration using a supported connector or a custom MCP server. See [Replacing a GPT custom action](extend/mcp.md#replacing-a-gpt-custom-action) for the steps and a prompt you can adapt.
+Custom actions do not transfer through the migration workflow. The person maintaining that workflow will need to rebuild the integration using a supported connector or a custom MCP server. See [Replacing a GPT custom action](extend/mcp.md) for the steps and a prompt you can adapt.
 
 Identify these GPTs early so the appropriate technical and security teams have time to review the replacement and its permissions.
 
-<a name="section-3008"></a>
+<a name="section-3303"></a>
 
 ### What happens to the original GPT after migration?
 
 The original GPT remains usable until retirement. At retirement, custom GPTs stop running and leave the GPT directory.
 
-Owners should maintain the plugin going forward. See [What happens to the original GPT?](codex-manual--part-6.md#section-2995).
+Owners should maintain the plugin going forward. See [What happens to the original GPT?](codex-manual--part-6.md#section-3290).
 
-<a name="section-3009"></a>
+<a name="section-3304"></a>
 
 ### Which admin controls apply after migration?
 
@@ -18969,7 +19193,7 @@ Migrated plugins follow the workspace’s [plugin permissions](https://help.open
 
 Included apps retain their own access and action controls, so making a plugin available does not grant access to the data or actions in its apps.
 
-<a name="section-3010"></a>
+<a name="section-3305"></a>
 
 ### How should admins plan for plugin usage and costs?
 
@@ -18979,7 +19203,7 @@ Usage depends on the models and features the plugin uses and your workspace’s 
 
 Review users’ effective usage limits and workspace spending controls separately. In a credit-based workspace, a zero overage limit prevents spending beyond the shared credit allocation; it does not prevent use of remaining credits. Usage alerts notify admins but do not stop usage. See [Manage usage limits and overages](https://help.openai.com/en/articles/20001001) for the controls that apply to your workspace.
 
-<a name="section-3011"></a>
+<a name="section-3306"></a>
 
 ### Open Source
 
@@ -18989,7 +19213,7 @@ OpenAI develops key parts of Codex in the open. That work lives on GitHub so you
 
 If you maintain a widely used open-source project or want to nominate maintainers stewarding important projects, you can also [apply to the Codex for OSS program](https://developers.openai.com/community/codex-for-oss) for API credits, ChatGPT Pro with Codex, and selective access to Codex Security.
 
-<a name="section-3012"></a>
+<a name="section-3307"></a>
 
 #### Open-source components
 
@@ -19006,7 +19230,7 @@ If you maintain a widely used open-source project or want to nominate maintainer
 | Codex cloud                   | -                                                                                                         | Not open source                                         |
 | Universal cloud environment   | [openai/codex-universal](https://github.com/openai/codex-universal)                                       | Base environment used by Codex cloud                    |
 
-<a name="section-3013"></a>
+<a name="section-3308"></a>
 
 #### Where to report issues and request features
 
@@ -19022,24 +19246,24 @@ The `openai/codex` repository accepts community contributions through issues,
 including bug reports, reproduction steps, and root-cause analysis. It doesn't
 accept external code contributions or pull requests. Read its [contribution guidelines](https://github.com/openai/codex/blob/main/docs/contributing.md) for details.
 
-<a name="section-3014"></a>
+<a name="section-3309"></a>
 
 ### Run Codex with an NFS home directory
 
 Source: [Run Codex with an NFS home directory](environments/network-file-systems.md)
 
-If Linux hosts share a [Codex home](config-file/config-advanced.md#config-and-state-locations) (`~/.codex` by default) over Network File System (NFS), migrate its SQLite databases before using the CLI or the [Codex app over SSH](remote-connections.md#connect-to-an-ssh-host) across hosts. For [independent batch jobs](codex-manual--part-6.md#section-3023), keep SQLite local.
+If Linux hosts share a [Codex home](config-file/config-advanced.md) (`~/.codex` by default) over Network File System (NFS), migrate its SQLite databases before using the CLI or the [Codex app over SSH](remote-connections.md) across hosts. For [independent batch jobs](codex-manual--part-6.md#section-3318), keep SQLite local.
 
-<a name="section-3015"></a>
+<a name="section-3310"></a>
 
 #### Migrate an existing NFS home
 
-Stop Codex on **every host**, then migrate **once per shared home**. If you’re recovering from a migration error, follow the [recovery steps](codex-manual.md#section-226).
+Stop Codex on **every host**, then migrate **once per shared home**. If you’re recovering from a migration error, follow the [recovery steps](codex-manual.md#section-265).
 
 - Check `codex --version` on each host. Use a build with `codex migrate-nfs-db`, such as [Codex CLI 0.166.0](https://github.com/openai/codex/releases/tag/rust-v0.166.0).
-- Confirm that all hosts use the same [SQLite directory](config-file/environment-variables.md#core-locations). Ask your storage administrator to verify that a lock on one host blocks conflicting locks on another. If it doesn’t, keep SQLite local.
+- Confirm that all hosts use the same [SQLite directory](config-file/environment-variables.md). Ask your storage administrator to verify that a lock on one host blocks conflicting locks on another. If it doesn’t, keep SQLite local.
 
-<a name="section-3016"></a>
+<a name="section-3311"></a>
 
 #### 1. Stop Codex on every host
 
@@ -19064,7 +19288,7 @@ Do not restart anything or run the migration. Report any remaining writers.'
 
 `--no-daemon` bypasses an existing daemon and leaves it running. To stop a daemon that uses the shared home, run `codex app-server daemon stop` in your usual shell on that host.
 
-<a name="section-3017"></a>
+<a name="section-3312"></a>
 
 #### 2. Exit the helpers and migrate on one host
 
@@ -19076,17 +19300,17 @@ In the home owner’s usual shell, check that `CODEX_HOME` selects the intended 
 codex migrate-nfs-db
 ```
 
-Keep each backup directory listed under `WAL backup` intact, including the database and its sidecar files. If migration fails, leave clients stopped and follow the [recovery steps](codex-manual.md#section-226).
+Keep each backup directory listed under `WAL backup` intact, including the database and its sidecar files. If migration fails, leave clients stopped and follow the [recovery steps](codex-manual.md#section-265).
 
-<a name="section-3018"></a>
+<a name="section-3313"></a>
 
 #### Resume a conversation
 
 If the command reports `Skipped logs database`, check its location. A logs database on local disk needs no further action. If it’s on NFS, confirm it uses `DELETE` journal mode or move it to local disk before reopening Codex on another host.
 
-After migration succeeds, open the same project on another host as the same user. Resume a familiar conversation in the app or run [`codex --no-daemon resume`](developer-commands--cli.md#cli-codex-resume). Check that your last turn is there and that you can continue the conversation.
+After migration succeeds, open the same project on another host as the same user. Resume a familiar conversation in the app or run [`codex --no-daemon resume`](developer-commands--cli.md). Check that your last turn is there and that you can continue the conversation.
 
-<a name="section-3019"></a>
+<a name="section-3314"></a>
 
 #### Why NFS can break SQLite
 
@@ -19096,11 +19320,11 @@ When Codex detects Linux NFS, it creates databases in rollback-journal mode (`DE
 
 Codex also saves conversation events in `rollout-*.jsonl` files. These can already live on NFS because one process writes each rollout at a time. Migrating SQLite leaves those files in place.
 
-<a name="section-3020"></a>
+<a name="section-3315"></a>
 
 #### Run without the daemon
 
-In [daemon mode](developer-commands--cli.md#cli-manage-the-background-server-with-daemon), the CLI connects to a background server that stays running between sessions. Its Unix socket works only on the host that started it. We recommend running the CLI without the daemon when hosts share a Codex home over NFS.
+In [daemon mode](developer-commands--cli.md), the CLI connects to a background server that stays running between sessions. Its Unix socket works only on the host that started it. We recommend running the CLI without the daemon when hosts share a Codex home over NFS.
 
 To keep the CLI from starting it again, set `daemon_auto_start` to `false` under `[features]` in your shared `config.toml`.
 
@@ -19109,9 +19333,9 @@ To keep the CLI from starting it again, set `daemon_auto_start` to `false` under
 daemon_auto_start = false
 ```
 
-For a single CLI session, pass [`--no-daemon`](developer-commands--cli.md#cli-global-flags). This flag also bypasses a daemon that’s already running.
+For a single CLI session, pass [`--no-daemon`](developer-commands--cli.md). This flag also bypasses a daemon that’s already running.
 
-<a name="section-3021"></a>
+<a name="section-3316"></a>
 
 #### Move diagnostic logs to local disk
 
@@ -19129,7 +19353,7 @@ A managed `sqlite_home` keeps the SQLite logs database in the required
 directory even when you set `log_dir`. See [managed
 configuration](https://learn.chatgpt.com/docs/enterprise/managed-configuration).
 
-<a name="section-3022"></a>
+<a name="section-3317"></a>
 
 #### Enforce the journal mode across a fleet
 
@@ -19141,9 +19365,9 @@ With clients stopped, add this setting to the hosts’ [managed configuration](e
 unsafe_enforce_sqlite_journal_mode = true
 ```
 
-The setting applies to every user on the configured hosts. The next time a user opens Codex, it automatically migrates existing WAL databases as it opens them for writing on NFS. For each shared home, let the migration finish on one host before reconnecting other hosts. If migration fails, leave other clients stopped and follow the [recovery steps](codex-manual.md#section-226).
+The setting applies to every user on the configured hosts. The next time a user opens Codex, it automatically migrates existing WAL databases as it opens them for writing on NFS. For each shared home, let the migration finish on one host before reconnecting other hosts. If migration fails, leave other clients stopped and follow the [recovery steps](codex-manual.md#section-265).
 
-<a name="section-3023"></a>
+<a name="section-3318"></a>
 
 #### Run independent batch jobs
 
@@ -19160,15 +19384,17 @@ CODEX_SQLITE_HOME="/var/local/codex/jobs/job-1234" \
   codex exec "Summarize this repository's build steps."
 ```
 
+<a name="section-3319"></a>
+
 #### Frequently asked questions
 
-<a name="section-3024"></a>
+<a name="section-3320"></a>
 
 #### How can I tell whether an error is related to NFS?
 
 A migration error such as `cannot open source database exclusively` means Codex couldn’t lock the database. Another client can cause this on local disk too. On Linux, run `findmnt -T "$DB_PATH"` with the path to the affected database. If it reports `nfs` or `nfs4`, check for writers on every host and ask the storage administrator to verify cross-host locking on that mount. Stop the remaining clients before retrying.
 
-<a name="section-3025"></a>
+<a name="section-3321"></a>
 
 #### What should I look for in the migration output?
 
@@ -19176,9 +19402,9 @@ For each database, Codex prints `Migrated database:` and `WAL backup:`, or `Alre
 
 If `log_dir` was already set, the command skips the logs database. Before sharing that database across hosts, make sure it uses `DELETE` or keep it on local disk.
 
-If you see `No databases found.`, check the [effective SQLite directory](config-file/environment-variables.md#core-locations) for the user who owns the home. If local staging space is insufficient, choose a host-local directory with enough space and pass its absolute path with `--staging-dir`.
+If you see `No databases found.`, check the [effective SQLite directory](config-file/environment-variables.md) for the user who owns the home. If local staging space is insufficient, choose a host-local directory with enough space and pass its absolute path with `--staging-dir`.
 
-<a name="section-3026"></a>
+<a name="section-3322"></a>
 
 #### How do I recover after a failed migration?
 
@@ -19208,7 +19434,7 @@ Once approved, move any existing database and sidecars aside, install
 the recovered copy, and repeat both checks.'
 ```
 
-<a name="section-3027"></a>
+<a name="section-3323"></a>
 
 ### Use ChatGPT and Codex with Amazon Bedrock
 
@@ -19231,6 +19457,8 @@ that offering, see the
 [data residency and inference residency guidance in the Help Center](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt)
 .
 
+<a name="section-3324"></a>
+
 #### How it works
 
 When you configure a local ChatGPT or Codex client with Amazon Bedrock as
@@ -19241,6 +19469,8 @@ OpenAI-compatible Responses API implementation for supported OpenAI models.
 Authentication is AWS-native. Users authenticate with a Bedrock API key or AWS
 IAM credentials. They do not use ChatGPT sign-in or `OPENAI_API_KEY` for this
 provider.
+
+<a name="section-3325"></a>
 
 #### Before you start
 
@@ -19254,15 +19484,15 @@ Make sure you have:
 Check the model-specific IAM requirements. For example, GPT-6 Sol through Runtime
 also requires `bedrock:InvokeModel` on the account's default project. See AWS's [GPT-6 Sol setup instructions](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-sol.html).
 
-<a name="section-3028"></a>
+<a name="section-3326"></a>
 
 #### Set up Codex with Amazon Bedrock
 
-<a name="section-3029"></a>
+<a name="section-3327"></a>
 
 #### Choose Amazon Bedrock as your provider
 
-If Codex already uses your AWS credentials for Bedrock, [verify your connection](codex-manual--part-6.md#section-3039). For first-time setup or a signed-out CLI session:
+If Codex already uses your AWS credentials for Bedrock, [verify your connection](codex-manual--part-6.md#section-3338). For first-time setup or a signed-out CLI session:
 
 1. Start `codex`. On the sign-in screen, choose **Use Amazon Bedrock**.
 2. Choose a detected AWS profile or credentials, or select a credential method. If Codex finds no credentials, choose **AWS profile**, **AWS access keys**, **Environment variables**, or **Bedrock API key**.
@@ -19272,9 +19502,9 @@ If Codex already uses your AWS credentials for Bedrock, [verify your connection]
 
 5. On **Set up Amazon Bedrock**, open **Choose sign-in method**. Choose **AWS profile**, **AWS access keys**, or **Bedrock API key**. For an AWS profile, enter the profile name and AWS Region, then select **Continue**.
 
-6. Open a new task and [verify setup](codex-manual.md#verify-setup). If your organization supplies a configuration file, follow the [manual configuration steps](codex-manual--part-6.md#section-3030).
+6. Open a new task and [verify setup](codex-manual.md). If your organization supplies a configuration file, follow the [manual configuration steps](codex-manual--part-6.md#section-3328).
 
-<a name="section-3030"></a>
+<a name="section-3328"></a>
 
 #### Configure Bedrock manually
 
@@ -19284,7 +19514,7 @@ Choose the provider for the Amazon Bedrock endpoint you want to use: Bedrock
 Runtime for cross-Region inference (CRIS), or Bedrock Mantle for in-Region inference.
 
 Use Bedrock Runtime for new configurations. For Daybreak Blue and Daybreak Red,
-follow [Daybreak model setup](codex-manual--part-2.md#section-502) to use Mantle.
+follow [Daybreak model setup](codex-manual--part-2.md#section-555) to use Mantle.
 
 For Runtime:
 
@@ -19297,7 +19527,7 @@ For hosted web search in Codex, use [Bedrock
 Mantle](#use-mantle-for-hosted-web-search) (`amazon-bedrock`). The Codex
 Runtime provider (`amazon-bedrock-runtime`) doesn't support hosted web search.
 
-<a name="section-3031"></a>
+<a name="section-3329"></a>
 
 #### Configure AWS credentials
 
@@ -19307,7 +19537,7 @@ They check them in this order:
 1. Bedrock API key.
 2. AWS SDK credential chain.
 
-<a name="section-3032"></a>
+<a name="section-3330"></a>
 
 #### Bedrock API key
 
@@ -19326,7 +19556,7 @@ $env:AWS_BEARER_TOKEN_BEDROCK = "<your-bedrock-api-key>"
 $env:AWS_REGION = "us-east-2"
 ```
 
-<a name="section-3033"></a>
+<a name="section-3331"></a>
 
 #### Shared AWS configuration files
 
@@ -19336,7 +19566,7 @@ Configure the shared AWS `config` and `credentials` files:
 aws configure
 ```
 
-<a name="section-3034"></a>
+<a name="section-3332"></a>
 
 #### AWS access keys
 
@@ -19353,7 +19583,7 @@ For temporary credentials, also set the session token:
 export AWS_SESSION_TOKEN="<your-session-token>"
 ```
 
-<a name="section-3035"></a>
+<a name="section-3333"></a>
 
 #### AWS Management Console credentials
 
@@ -19363,7 +19593,7 @@ Log in with AWS Management Console credentials:
 aws login
 ```
 
-<a name="section-3036"></a>
+<a name="section-3334"></a>
 
 #### AWS SSO or a named profile
 
@@ -19374,7 +19604,7 @@ aws sso login --profile codex-bedrock
 export AWS_PROFILE=codex-bedrock
 ```
 
-<a name="section-3037"></a>
+<a name="section-3335"></a>
 
 #### Federated identity
 
@@ -19383,7 +19613,7 @@ For corporate SSO or OIDC federation, configure a federated identity with
 credentials. Put browser login, token exchange, caching, and refresh in your
 AWS profile's `credential_process` helper.
 
-<a name="section-3038"></a>
+<a name="section-3336"></a>
 
 #### Desktop app and IDE extension
 
@@ -19396,6 +19626,8 @@ export AWS_BEARER_TOKEN_BEDROCK="<your-bedrock-api-key>"
 export AWS_REGION=us-east-2
 ```
 
+<a name="section-3337"></a>
+
 #### Choose a model
 
 Codex uses the configured `model_provider` to choose which models appear in the
@@ -19403,13 +19635,13 @@ model picker: models supported through the Bedrock Runtime endpoint for
 `amazon-bedrock-runtime`, or through the Bedrock Mantle endpoint for
 `amazon-bedrock`.
 
-You can optionally specify a [supported model](codex-manual--part-6.md#section-3040) in the
+You can optionally specify a [supported model](codex-manual--part-6.md#section-3339) in the
 configuration file. The built-in provider supplies its own model catalog.
 When switching endpoints, change the provider and any explicit model ID together.
 
 Model availability varies by AWS Region. Refer to AWS [Regional availability by models](https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html#model-regions-openai).
 
-<a name="section-3039"></a>
+<a name="section-3338"></a>
 
 #### Verify your connection
 
@@ -19432,7 +19664,7 @@ doesn't identify the route. For rollout qualification, use a disposable folder
 with read-only permissions and verify a harmless local tool task and a follow-up
 turn.
 
-<a name="section-3040"></a>
+<a name="section-3339"></a>
 
 #### Supported models
 
@@ -19440,7 +19672,7 @@ Use an inference profile ID for Bedrock Runtime provider or a model ID for Bedro
 The selected model or profile must be available in your AWS Region and accessible to your
 AWS identity.
 
-<a name="section-3041"></a>
+<a name="section-3340"></a>
 
 #### Global and Geo cross-Region inference using the Bedrock Runtime endpoint
 
@@ -19452,7 +19684,7 @@ Use `model_provider = "amazon-bedrock-runtime"` with the optional `model` config
 `https://bedrock-runtime.{region}.amazonaws.com/openai/v1`, where `{region}` is
 the supported source AWS Region from which you send requests. Both Global and Geo CRIS use this endpoint address.
 
-<a name="section-3042"></a>
+<a name="section-3341"></a>
 
 #### Global CRIS
 
@@ -19469,7 +19701,7 @@ model_provider = "amazon-bedrock-runtime"
 model = "global.openai.gpt-6-astra"
 ```
 
-<a name="section-3043"></a>
+<a name="section-3342"></a>
 
 #### United States Geo CRIS
 
@@ -19485,7 +19717,7 @@ variants.
 Model and CRIS availability vary by source AWS Region. See AWS [Supported Regions and models for inference profiles](https://docs.aws.amazon.com/bedrock/latest/userguide/inference-profiles-support.html), which links to each model's exact inference profile IDs and regional
 availability, and AWS [Regional availability by models](https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html#model-regions-openai) before selecting a provider and a model.
 
-<a name="section-3044"></a>
+<a name="section-3343"></a>
 
 #### In-Region inference using the Bedrock Mantle endpoint
 
@@ -19500,6 +19732,8 @@ Supported models and model IDs:
 
 GPT-6 Sol and Luna are available through Mantle in `us-east-1` (N. Virginia).
 Model availability varies by AWS Region. See AWS [Regional availability by models](https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html#model-regions-openai) before selecting a provider and a model. For GPT-6 Astra, refer to the [Bedrock model page for GPT-6 Astra](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-astra.html).
+
+<a name="section-3344"></a>
 
 #### Daybreak Blue and Daybreak Red
 
@@ -19532,15 +19766,17 @@ region = "us-east-2"
 
 For approved Daybreak Red access to GPT-5.6 Cyber, replace the model ID with
 `openai.gpt-5.6-cyber` and keep the same provider and Region. Keep your
-[AWS authentication](codex-manual.md#authentication-options) configured, then
-[verify the selected provider and model](codex-manual.md#verify-setup).
+[AWS authentication](codex-manual.md) configured, then
+[verify the selected provider and model](codex-manual.md).
+
+<a name="section-3345"></a>
 
 #### Feature availability
 
 This configuration supports local ChatGPT and Codex workflows. Hosted
 ChatGPT on the web, Codex cloud, and features that depend on OpenAI-hosted
 cloud services or cloud-managed discovery aren't currently
-available. For hosted web search in Codex, [use Mantle](codex-manual--part-6.md#section-3046).
+available. For hosted web search in Codex, [use Mantle](codex-manual--part-6.md#section-3347).
 
 Codex Security CLI uses its own provider configuration. Follow its
 [Amazon Bedrock setup](security/cli/reference.md) rather than the native
@@ -19550,7 +19786,7 @@ Fast Mode isn't available with Amazon Bedrock. Fast Mode uses priority
 processing, and the initial Amazon Bedrock offering supports on-demand
 inference only.
 
-<a name="section-3045"></a>
+<a name="section-3346"></a>
 
 #### Detailed feature availability
 
@@ -19562,7 +19798,7 @@ inference only.
   Plugins that require ChatGPT authentication, connectors, or cloud-hosted
   sharing aren't available.
 
-<a name="section-3046"></a>
+<a name="section-3347"></a>
 
 #### Use Mantle for hosted web search
 
@@ -19574,6 +19810,8 @@ In `~/.codex/config.toml`, set:
 model_provider = "amazon-bedrock"
 web_search = "cached"
 ```
+
+<a name="section-3348"></a>
 
 #### Troubleshooting
 
@@ -19595,7 +19833,7 @@ This checks AWS identity, not permission to invoke a Bedrock model. Check
 `AWS_BEARER_TOKEN_BEDROCK` separately so an unintended API key doesn't select a
 different authentication path.
 
-<a name="section-3047"></a>
+<a name="section-3349"></a>
 
 #### Support boundaries
 
@@ -19606,6 +19844,8 @@ and the local product experience.
 For AWS credentials, IAM permissions, Bedrock model access, quotas, billing,
 regional availability, Bedrock request failures, AWS service logs, or Bedrock
 service behavior, contact the customer's AWS administrator or AWS Support.
+
+<a name="section-3350"></a>
 
 ### Windows sandbox
 
@@ -19630,11 +19870,13 @@ Codex supports three Windows sandbox implementations:
 - `elevated`: The preferred legacy fallback when MXC is unavailable or disabled. Requires administrator-approved setup. Commands in the sandbox run without administrator privileges.
 - `unelevated`: A legacy fallback when elevated setup is unavailable and organizational policy permits it. Has weaker network isolation than `elevated` and doesn't support denied read paths.
 
+<a name="section-3351"></a>
+
 #### Configure the Windows sandbox
 
 The Windows sandbox enforces the active filesystem and network permissions for commands and their child processes. The permission profile determines which paths are readable or writable and whether network access is allowed. Approval policy separately controls when Codex asks to run commands with more access. See [sandbox and approvals](agent-approvals-security.md).
 
-<a name="section-3048"></a>
+<a name="section-3352"></a>
 
 #### Enable MXC
 
@@ -19650,11 +19892,11 @@ prefer_mxc = true
 With `prefer_mxc = true`, Codex uses MXC for Windows commands when the device and policy support it.
 Otherwise, it uses the existing legacy selection and setup flow.
 
-For enterprises where device support or policy varies, keep `windows.sandbox` set to your organization's permitted legacy implementation, `elevated` or `unelevated`, [as a fallback](codex-manual--part-6.md#section-3051).
+For enterprises where device support or policy varies, keep `windows.sandbox` set to your organization's permitted legacy implementation, `elevated` or `unelevated`, [as a fallback](codex-manual--part-6.md#section-3355).
 
 Administrators can distribute this configuration as a default or enforce `features.prefer_mxc = true` through `requirements.toml`. Both permit legacy fallback. See [managed configuration](enterprise/managed-configuration.md) for how defaults and requirements differ.
 
-<a name="section-3049"></a>
+<a name="section-3353"></a>
 
 #### Keep MXC disabled
 
@@ -19668,7 +19910,7 @@ allow_mxc = false
 
 This blocks both automatic MXC selection and explicit `windows.sandbox = "mxc"`. Existing legacy sandbox settings and requirements still apply.
 
-<a name="section-3050"></a>
+<a name="section-3354"></a>
 
 #### MXC compatibility
 
@@ -19689,9 +19931,9 @@ Note these compatibility limits:
 
 - Managed networking requires effective `allow_local_binding = true`. MXC permits connections to and from services on host loopback. Proxy domain rules still apply to proxied traffic, but the proxy's additional private-network destination checks are removed.
 - Remaining child processes stop when the foreground command exits. Test workflows that rely on detached development servers.
-- Deny-read globs use the files that match when each sandboxed process starts, as on Linux and WSL. Matching files created later remain readable to that running process if its other permissions allow access. Long-running shells, scripts, watchers, and development servers keep that snapshot for their lifetime, not the whole Codex session. See [deny-read glob timing](permissions.md#deny-reads-with-exact-paths-or-globs).
+- Deny-read globs use the files that match when each sandboxed process starts, as on Linux and WSL. Matching files created later remain readable to that running process if its other permissions allow access. Long-running shells, scripts, watchers, and development servers keep that snapshot for their lifetime, not the whole Codex session. See [deny-read glob timing](permissions.md).
 
-<a name="section-3051"></a>
+<a name="section-3355"></a>
 
 #### Configure a legacy fallback
 
@@ -19704,14 +19946,14 @@ sandbox = "elevated" # or "unelevated"
 
 `elevated` is the preferred legacy fallback. It uses dedicated lower-privilege sandbox users, filesystem permission boundaries, firewall rules, and local policy changes needed for commands that run in the sandbox.
 
-Like MXC, `elevated` enumerates deny-read glob matches when each sandboxed process starts. Matching files created later remain readable to that running process if its other permissions allow access. See [deny-read glob timing](permissions.md#deny-reads-with-exact-paths-or-globs) for the consequences for long-running processes.
+Like MXC, `elevated` enumerates deny-read glob matches when each sandboxed process starts. Matching files created later remain readable to that running process if its other permissions allow access. See [deny-read glob timing](permissions.md) for the consequences for long-running processes.
 
 `unelevated` is a legacy fallback. It runs commands with a restricted Windows token derived from your current user, applies ACL-based filesystem boundaries, and uses environment-level offline controls instead of the dedicated offline-user firewall rule. It provides weaker network isolation than `elevated` and doesn't support denied read paths, but is still useful when administrator-approved setup is blocked by local or enterprise policy.
 
 Use MXC when the device and policy support it. Otherwise, prefer `elevated`, with `unelevated` as a secondary fallback.
 
 Enterprise administrators can constrain which legacy sandbox implementations
-Codex can use through [`requirements.toml`](enterprise/managed-configuration.md#admin-enforced-requirements-requirementstoml):
+Codex can use through [`requirements.toml`](enterprise/managed-configuration.md):
 
 ```toml
 [windows]
@@ -19720,11 +19962,11 @@ allowed_sandbox_implementations = ["elevated"]
 
 This example permits `elevated` and prevents fallback to `unelevated`. It does not restrict `mxc` when MXC is available. Other managed permission and network requirements still apply. To permit either legacy implementation, include both values; Codex prefers `elevated` when no mode is selected.
 
-See the [`requirements.toml` reference](config-file/config-reference.md#section-7) for the supported values. To block MXC as well, use the separate [`windows.allow_mxc` requirement](codex-manual--part-6.md#section-3049).
+See the [`requirements.toml` reference](config-file/config-reference.md#requirementstoml) for the supported values. To block MXC as well, use the separate [`windows.allow_mxc` requirement](codex-manual--part-6.md#section-3353).
 
 By default, both legacy sandbox modes also use a private desktop for stronger UI isolation.
 
-<a name="section-3052"></a>
+<a name="section-3356"></a>
 
 #### IT-led provisioning for the legacy elevated sandbox
 
@@ -19737,7 +19979,7 @@ codex sandbox setup --elevated --user 'DOMAIN\alice' --codex-home 'C:\Users\alic
 
 Replace the identity and path with the employee's Windows identity and `CODEX_HOME`. The command reads that user's configuration, provisions the sandbox, and saves `windows.sandbox = "elevated"`. The employee then runs Codex from a normal terminal.
 
-<a name="section-3053"></a>
+<a name="section-3357"></a>
 
 #### Sandbox permissions
 
@@ -19750,7 +19992,7 @@ never](https://learn.chatgpt.com/docs/agent-approvals-security#run-without-appro
 Codex attempt to solve problems without asking for escalated permissions,
 based on your [approval and security setup](agent-approvals-security.md).
 
-<a name="section-3054"></a>
+<a name="section-3358"></a>
 
 #### Windows version matrix
 
@@ -19768,10 +20010,10 @@ Additional environment assumptions:
 - Some enterprise-managed devices block the required setup steps even when the
   OS version itself is acceptable.
 - MXC additionally requires the native capabilities described in
-  [MXC compatibility](codex-manual--part-6.md#section-3050); this matrix doesn't establish MXC
+  [MXC compatibility](codex-manual--part-6.md#section-3354); this matrix doesn't establish MXC
   availability on a particular device.
 
-<a name="section-3055"></a>
+<a name="section-3359"></a>
 
 #### Check sandbox read access
 
@@ -19784,11 +20026,13 @@ Use the native Windows sandbox by default. Choose [WSL](windows/wsl.md)
 when you need Linux-native tooling, your workflow already lives in WSL2, or
 the available native Windows implementations don't meet your needs.
 
+<a name="section-3360"></a>
+
 #### Troubleshooting and FAQ
 
 If you are troubleshooting a managed Windows machine, start with the native
 sandbox mode, Windows version, and any policy error shown by Codex. For MXC,
-check [compatibility](codex-manual--part-6.md#section-3050) and the effective network policy.
+check [compatibility](codex-manual--part-6.md#section-3354) and the effective network policy.
 Legacy sandbox issues can come from setup, logon rights, or filesystem permissions.
 
 My legacy sandbox setup failed
@@ -19824,7 +20068,7 @@ fallback when `elevated` setup isn't available.
 - This is a useful fallback, but not the preferred long-term enterprise
   configuration.
 
-For a managed enterprise laptop, check [MXC compatibility](codex-manual--part-6.md#section-3050)
+For a managed enterprise laptop, check [MXC compatibility](codex-manual--part-6.md#section-3354)
 first. If MXC is unavailable or disabled, ask your IT team to provision
 `elevated`.
 
@@ -19889,7 +20133,7 @@ This can happen after:
 What to try:
 
 1. Restart Codex.
-2. For MXC, repeat the [compatibility probe](codex-manual--part-6.md#section-3050) and check the
+2. For MXC, repeat the [compatibility probe](codex-manual--part-6.md#section-3354) and check the
    effective network policy. For the legacy `elevated` implementation, try
    sandbox setup again.
 3. If a legacy sandbox is needed and managed policy permits it, use
@@ -19925,7 +20169,7 @@ Your system may be missing C++ development tools, which some native dependencies
 
 Then fully restart VS Code after installation.
 
-<a name="section-3056"></a>
+<a name="section-3361"></a>
 
 ### WSL
 
@@ -19939,18 +20183,20 @@ the available Windows sandbox implementations don't meet your needs.
 WSL1 was supported through Codex `0.114`. Starting in Codex `0.115`, the Linux
 sandbox moved to `bubblewrap`, so WSL1 is no longer supported.
 
-<a name="section-3057"></a>
+<a name="section-3362"></a>
 
 #### Launch VS Code from inside WSL
 
 For step-by-step instructions, see the [official VS Code WSL tutorial](https://code.visualstudio.com/docs/remote/wsl-tutorial).
+
+<a name="section-3363"></a>
 
 #### Prerequisites
 
 - Windows with WSL installed. To install WSL, open PowerShell as an administrator, then run `wsl --install` (Ubuntu is a common choice).
 - VS Code with the [WSL extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl) installed.
 
-<a name="section-3058"></a>
+<a name="section-3364"></a>
 
 #### Open VS Code from a WSL terminal
 
@@ -19962,7 +20208,7 @@ code .
 
 This opens a WSL remote window, installs the VS Code Server if needed, and ensures integrated terminals run in Linux.
 
-<a name="section-3059"></a>
+<a name="section-3365"></a>
 
 #### Confirm you're connected to WSL
 
@@ -19984,7 +20230,7 @@ If the Windows app or project picker does not show your WSL repository, type
 \\wsl$ into the file picker or Explorer, then navigate to your
 distribution's home directory.
 
-<a name="section-3060"></a>
+<a name="section-3366"></a>
 
 #### Use Codex CLI with WSL
 
@@ -20006,7 +20252,7 @@ curl -fsSL https://chatgpt.com/codex/install.sh | sh
 codex
 ```
 
-<a name="section-3061"></a>
+<a name="section-3367"></a>
 
 #### Work on code inside WSL
 
@@ -20017,6 +20263,8 @@ codex
   cd repo
   ```
 - If you need Windows access to files, they're under \\wsl$\Ubuntu\home\&lt;user&gt; in Explorer.
+
+<a name="section-3368"></a>
 
 #### Troubleshooting and FAQ
 
@@ -20037,7 +20285,7 @@ Verify the binary exists and is on `PATH` inside WSL:
 which codex || echo "codex not found"
 ```
 
-If the binary isn't found, follow the [Codex CLI setup instructions](codex-manual--part-6.md#section-3060).
+If the binary isn't found, follow the [Codex CLI setup instructions](codex-manual--part-6.md#section-3366).
 
 ---
 

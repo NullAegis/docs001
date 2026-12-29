@@ -45,7 +45,7 @@
 
 如果成员在同一天使用了两种模式，则可能同时计入两个组。将两组人数相加可能会高估去重后的用户数。要查看 Codex 使用活动，请打开 **Codex** 选项卡。
 
-这些统计数字反映的是使用活动。要估算费用，请查看[您的订阅方案如何对每个请求计费](chatgpt-work-usage-and-cost.md#explain-usage-in-the-combined-composer)。
+这些统计数字反映的是使用活动。要估算费用，请查看[您的订阅方案如何对每个请求计费](chatgpt-work-usage-and-cost.md)。
 
 <a name="section-4"></a>
 

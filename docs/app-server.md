@@ -112,7 +112,7 @@ WebSocket 传输为实验性功能，不提供支持。`ws://127.0.0.1:PORT` 等
 
 请求包含 `method`、`params` 和 `id`。
 
-请求示例使用 [GPT-6.1 Sol](models.md#gpt-6.1-sol)，已登录的账号或工作空间需要有权访问该模型。如有需要，请使用 [`model/list`](app-server.md#list-models-modellist) 选择可用模型。
+请求示例使用 [GPT-6.1 Sol](models.md)，已登录的账号或工作空间需要有权访问该模型。如有需要，请使用 [`model/list`](app-server.md) 选择可用模型。
 
 ```json
 { "method": "thread/start", "id": 10, "params": { "model": "gpt-6.1-sol" } }
@@ -991,7 +991,7 @@ end
 - `thread/resume`：按 ID 重新打开已有线程，使后续 `turn/start` 调用将轮次追加到该线程。
 - `thread/fork`：复制已存储的历史，派生具有新 ID 的线程。传入 `lastTurnId` 可复制截至该轮次（含该轮次）的历史并排除后续轮次，也可传入 `ephemeral: true` 在内存中创建派生线程。服务器为新线程发送 `thread/started`，并在可用时在返回的线程中包含 `forkedFromId`。
 - `thread/read`：按 ID 读取已存储的线程元数据，无需恢复线程。使用 `thread/turns/list` 和 `thread/items/list` 加载历史。返回的 `thread` 对象包含运行时 `status`。
-- `thread/list`：分页读取已存储的线程及其运行时状态。请参阅[分页和筛选](app-server.md#list-threads-with-pagination--filters)。
+- `thread/list`：分页读取已存储的线程及其运行时状态。请参阅[分页和筛选](app-server.md)。
 - `thread/turns/list`：分页读取已存储线程的轮次历史，无需恢复线程。`itemsView` 控制是否省略轮次条目、仅加载摘要或加载完整条目。
 - `thread/items/list`：分页读取持久化的线程条目，可将范围限定为单个 `turnId`。当前线程存储必须支持条目分页。
 - `thread/loaded/list`：列出当前已加载到内存中的线程 ID。
@@ -1959,7 +1959,7 @@ Codex 会照常发送 `turn/started` 通知，随后发送 `item/started`，其�
 } }
 ```
 
-未配置任何要求时，`result.requirements` 为 `null`。如果 `result.supportsIndependentSpeedModes` 为 `true`，`fast_mode` 和 `ultrafast_mode` 的要求分别生效。旧版服务器省略此字段，对两种模式都使用 `fast_mode` 的要求。有关支持的键和值，请参阅 [`requirements.toml` 参考](config-file/config-reference.md#section-7)。
+未配置任何要求时，`result.requirements` 为 `null`。如果 `result.supportsIndependentSpeedModes` 为 `true`，`fast_mode` 和 `ultrafast_mode` 的要求分别生效。旧版服务器省略此字段，对两种模式都使用 `fast_mode` 的要求。有关支持的键和值，请参阅 [`requirements.toml` 参考](config-file/config-reference.md#requirementstoml)。
 
 <a name="section-46"></a>
 
@@ -2648,6 +2648,8 @@ Codex 支持以下身份验证模式。`account/updated.authMode` 显示当前�
 - **外部管理的 ChatGPT 令牌（`chatgptAuthTokens`）**：此实验性模式适用于已负责用户 ChatGPT 身份验证生命周期的宿主应用。宿主应用直接提供 `accessToken`、`chatgptAccountId` 和可选的 `chatgptPlanType`，并且必须在收到请求时刷新令牌。
 - **Amazon Bedrock**：`account/read` 将 Bedrock 账号报告为 `type: "amazonBedrock"`，并指明凭据来自 Codex 管理的 Bedrock API 密钥（`credentialSource: "codexManaged"`）还是外部 AWS 凭据链（`credentialSource: "awsManaged"`）。对于 Codex 管理的 Bedrock API 密钥，`account/updated.authMode` 的值为 `bedrockApiKey`。
 
+<a name="section-71"></a>
+
 ### API 概览
 
 - `account/read`：获取当前账号信息，可选择刷新令牌。
@@ -2667,13 +2669,13 @@ Codex 支持以下身份验证模式。`account/updated.authMode` 显示当前�
 - `mcpServer/oauthLogin/completed`（通知）：`mcpServer/oauth/login` 流程结束后发送，内容包括 `{ name, threadId, loginId?, success, error? }`。旧版服务器省略 `loginId`。对于应用级或插件 OAuth 流程，`threadId` 可以是 `null`。
 - `mcpServer/startupStatus/updated`（通知）：已配置的 MCP 服务器启动状态发生变化时发送，内容包括 `{ threadId, name, status, error, failureReason }`。对于应用级启动，`threadId` 为 `null`。启动失败时，`failureReason: "reauthenticationRequired"` 表示已存储的 OAuth 凭据过期且无法刷新，此时客户端应提供重新连接服务器的选项。
 
-<a name="section-71"></a>
+<a name="section-72"></a>
 
 ### 选择 Amazon Bedrock Runtime
 
 初始化时，将 `capabilities.experimentalApi` 设为 `true`。将 `providerId: "amazon-bedrock-runtime"` 传给 `account/bedrock/setup`，或在调用 `account/login/start` 时传入该参数，并将登录类型设为 `amazonBedrock` 或 `amazonBedrockAccessKeys`。省略 `providerId` 或传入 `null` 时，会选择 Bedrock Mantle（`amazon-bedrock`）。
 
-<a name="section-72"></a>
+<a name="section-73"></a>
 
 ### 登录已配置的网关
 
@@ -2681,7 +2683,7 @@ Codex 支持以下身份验证模式。`account/updated.authMode` 显示当前�
 
 使用设备代码登录时，请先确认 `account/gatewayOAuth/read` 返回 `supportsDeviceAuth: true`。然后调用 `account/gatewayOAuth/login`，传入相同的 `modelProvider` 和 `deviceAuth: true`。如果返回的登录提示为 `null`，表示服务器已复用或刷新凭据。否则，请向用户显示 `prompt.verificationUrl` 和 `prompt.userCode`，然后等待带有匹配 `loginId` 的 `account/gatewayOAuth/changed` 通知，并据此报告登录是否成功。
 
-<a name="section-73"></a>
+<a name="section-74"></a>
 
 ### 1）检查身份验证状态
 
@@ -2755,7 +2757,7 @@ Codex 支持以下身份验证模式。`account/updated.authMode` 显示当前�
 - `requiresOpenaiAuth` 反映当前提供商的要求。为 `false` 时，Codex 无需 OpenAI 凭据即可运行。
 - Amazon Bedrock 使用 Codex 管理的 Bedrock API 密钥时，返回 `credentialSource: "codexManaged"`。使用外部 AWS 凭据链时，返回 `credentialSource: "awsManaged"`。此字段仅标识选定的凭据来源，不会验证 AWS 凭据链是否能实际解析出凭据。
 
-<a name="section-74"></a>
+<a name="section-75"></a>
 
 ### 2）使用 API 密钥登录
 
@@ -2791,7 +2793,7 @@ Codex 支持以下身份验证模式。`account/updated.authMode` 显示当前�
    }
 ```
 
-<a name="section-75"></a>
+<a name="section-76"></a>
 
 ### 3）使用 ChatGPT 登录（浏览器流程）
 
@@ -2839,7 +2841,7 @@ Codex 支持以下身份验证模式。`account/updated.authMode` 显示当前�
    }
 ```
 
-<a name="section-76"></a>
+<a name="section-77"></a>
 
 ### 3b）使用 ChatGPT 登录（设备代码流程）
 
@@ -2884,7 +2886,7 @@ Codex 支持以下身份验证模式。`account/updated.authMode` 显示当前�
    }
 ```
 
-<a name="section-77"></a>
+<a name="section-78"></a>
 
 ### 3c）使用外部管理的 ChatGPT 令牌登录（`chatgptAuthTokens`）
 
@@ -2940,7 +2942,7 @@ Codex 支持以下身份验证模式。`account/updated.authMode` 显示当前�
 
 收到刷新成功的响应后，服务器会重试原始请求。刷新请求约在 10 秒后超时。
 
-<a name="section-78"></a>
+<a name="section-79"></a>
 
 ### 4）取消 ChatGPT 登录
 
@@ -2949,7 +2951,7 @@ Codex 支持以下身份验证模式。`account/updated.authMode` 显示当前�
 { "method": "account/login/completed", "params": { "loginId": "<uuid>", "success": false, "error": "..." } }
 ```
 
-<a name="section-79"></a>
+<a name="section-80"></a>
 
 ### 5）退出登录
 
@@ -2959,7 +2961,7 @@ Codex 支持以下身份验证模式。`account/updated.authMode` 显示当前�
 { "method": "account/updated", "params": { "authMode": null, "planType": null } }
 ```
 
-<a name="section-80"></a>
+<a name="section-81"></a>
 
 ### 6）速率限制（ChatGPT）
 
@@ -3027,7 +3029,7 @@ Codex 支持以下身份验证模式。`account/updated.authMode` 显示当前�
 - 每条明细包含不透明的 `id`、`resetType`、`status`、`grantedAt`、`expiresAt`（可以是 `null`）、`title`（可以是 `null`）和 `description`（可以是 `null`）。
 - 使用一次重置额度后，请调用 `account/rateLimits/read` 获取最新限制。
 
-<a name="section-81"></a>
+<a name="section-82"></a>
 
 ### 7）Token 用量（ChatGPT）
 
@@ -3055,7 +3057,7 @@ Codex 支持以下身份验证模式。`account/updated.authMode` 显示当前�
 - `dailyUsageBuckets` 可以是 `null`。如果存在，每个日统计条目都包含 `startDate` 和 `tokens`。
 - 此端点需要由 Codex 服务支持的身份验证。支持 ChatGPT、外部 ChatGPT 令牌、智能体身份和个人访问令牌身份验证，不支持仅使用 API 密钥或使用 Bedrock 的身份验证方式。
 
-<a name="section-82"></a>
+<a name="section-83"></a>
 
 ### 8）兑换已获得的速率限制重置额度（ChatGPT）
 
@@ -3076,7 +3078,7 @@ Codex 支持以下身份验证模式。`account/updated.authMode` 显示当前�
 - `noCredit` 表示账号没有已获得且可用的重置额度。
 - 使用一次重置额度后，请调用 `account/rateLimits/read` 获取最新窗口信息，避免根据兑换响应推算。
 
-<a name="section-83"></a>
+<a name="section-84"></a>
 
 ### 9）向工作空间所有者发送限额通知
 
@@ -3089,7 +3091,7 @@ Codex 支持以下身份验证模式。`account/updated.authMode` 显示当前�
 
 工作空间额度耗尽时，使用 `creditType: "credits"`。工作空间达到用量上限时，使用 `creditType: "usage_limit"`。如果近期已通知过所有者，响应状态为 `cooldown_active`。
 
-<a name="section-84"></a>
+<a name="section-85"></a>
 
 ### 10）工作空间消息（ChatGPT）
 

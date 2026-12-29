@@ -5,11 +5,11 @@
 <details>
 <summary>本章目录</summary>
 
-- [Approvals, Sandboxing, and Security](#section-459)
+- [Approvals, Sandboxing, and Security](#section-512)
 
 </details>
 
-<a name="section-459"></a>
+<a name="section-512"></a>
 
 ## Approvals, Sandboxing, and Security
 
@@ -17,7 +17,7 @@
 
 Sandbox behavior, approvals, cyber-safety, and security-specific guidance.
 
-<a name="section-460"></a>
+<a name="section-513"></a>
 
 ### Codex Security CI/CD overview
 
@@ -26,7 +26,7 @@ Source: [Codex Security CI/CD overview](security/cli/ci.md)
 Run Codex Security in CI to review pull or merge requests, scan your default
 branch, and save findings and coverage reports.
 
-<a name="section-461"></a>
+<a name="section-514"></a>
 
 #### Prepare the workflow
 
@@ -38,7 +38,7 @@ Run scans only for repositories and changes you trust. Scans use the runner's
 local permissions and don't pause for approval. Keep unrelated credentials and
 deployment steps in separate jobs.
 
-<a name="section-462"></a>
+<a name="section-515"></a>
 
 #### Use an approved Daybreak model
 
@@ -50,14 +50,14 @@ and `--cyber-access-program daybreak_blue`.
 
 Use an API key from a project that has Daybreak Blue enabled and access to the
 selected model. Setting the model or program does not grant access. See
-[Configure optional Daybreak access](security/cli/ci/github.md#configure-optional-daybreak-access)
+[Configure optional Daybreak access](security/cli/ci/github.md)
 for the Action settings.
 
-<a name="section-463"></a>
+<a name="section-516"></a>
 
 #### Choose an integration
 
-<a name="section-464"></a>
+<a name="section-517"></a>
 
 #### Add the GitHub Actions workflow
 
@@ -65,7 +65,7 @@ Use the [GitHub Actions guide](security/cli/ci/github.md) for pull-request
 checks and scheduled repository scans. The Codex Security Action installs the CLI,
 saves reports, and adds a job summary and source annotations.
 
-<a name="section-465"></a>
+<a name="section-518"></a>
 
 #### Add the GitLab CI/CD pipeline
 
@@ -73,19 +73,19 @@ Use the [GitLab CI/CD guide](security/cli/ci/gitlab.md) for merge-request,
 default-branch, and scheduled scans. Start with a scan-only pipeline, then
 adopt report handling, policy enforcement, and optional verified remediation.
 
-<a name="section-466"></a>
+<a name="section-519"></a>
 
 #### Use another CI system
 
 Install the public `@openai/codex-security` package and run the CLI directly.
 Use `--auth api-key`, choose a repository or diff scan, and save the output in a
 private directory outside the Git worktree. Your runner must provide the
-dependencies described in the [CLI quickstart](security/cli.md#check-the-prerequisites).
+dependencies described in the [CLI quickstart](security/cli.md).
 
 See the [CLI reference](security/cli/reference.md) for scan options, diff
 revisions, report formats, state and output directories, and retry behavior.
 
-<a name="section-467"></a>
+<a name="section-520"></a>
 
 #### Choose a severity policy
 
@@ -102,7 +102,7 @@ CI/CD guide](https://learn.chatgpt.com/docs/security/cli/ci/gitlab#separate-repo
 For direct CLI integrations, see [severity enforcement and exit
 codes](https://learn.chatgpt.com/docs/security/cli/reference#exit-codes-and-signals).
 
-<a name="section-468"></a>
+<a name="section-521"></a>
 
 ### Codex Security CLI FAQ
 
@@ -110,11 +110,11 @@ Source: [Codex Security CLI FAQ](security/cli/faq.md)
 
 For installation and a first scan, see the [CLI quickstart](security/cli.md).
 
-<a name="section-469"></a>
+<a name="section-522"></a>
 
 #### Repository scans
 
-<a name="section-470"></a>
+<a name="section-523"></a>
 
 #### Why does a scan use an API key after sign-in
 
@@ -138,9 +138,9 @@ npx @openai/codex-security scan . --auth api-key
 
 To make your stored credentials the automatic default, run
 `unset OPENAI_API_KEY CODEX_API_KEY`. For all supported authentication modes,
-see the [CLI reference](security/cli/reference.md#select-scan-authentication).
+see the [CLI reference](security/cli/reference.md).
 
-<a name="section-471"></a>
+<a name="section-524"></a>
 
 #### Can an interrupted bulk scan resume
 
@@ -159,11 +159,11 @@ npx @openai/codex-security bulk-scan repositories.csv \
 Completed scans keep their results and aren't retried, even when coverage gaps
 remain. Coverage gaps don't cause the campaign to exit with code `2`.
 
-<a name="section-472"></a>
+<a name="section-525"></a>
 
 #### Findings and coverage
 
-<a name="section-473"></a>
+<a name="section-526"></a>
 
 #### Where can teams find earlier scan results
 
@@ -186,7 +186,7 @@ artifacts](https://learn.chatgpt.com/docs/security/cli/reference#scan-artifacts)
 To inspect saved scan and worker events, run `scans logs SCAN_ID`. These logs
 aren't redacted and can contain source code or credentials.
 
-<a name="section-474"></a>
+<a name="section-527"></a>
 
 #### What if the CLI can't save scan history
 
@@ -198,7 +198,7 @@ repository:
 export CODEX_SECURITY_STATE_DIR=/path/outside/repository/codex-security-state
 ```
 
-<a name="section-475"></a>
+<a name="section-528"></a>
 
 #### How do scans distinguish new and known findings
 
@@ -224,7 +224,7 @@ it scanned, the finding is not observed. It counts as resolved only after it is
 explicitly closed as already fixed. Excluded paths and uncertain matches remain
 unknown.
 
-<a name="section-476"></a>
+<a name="section-529"></a>
 
 #### How does false-positive feedback work
 
@@ -248,7 +248,7 @@ dismissal doesn't suppress a rule, path, or vulnerability class.
 For command details, see the [findings
 reference](https://learn.chatgpt.com/docs/security/cli/reference#codex-security-findings).
 
-<a name="section-477"></a>
+<a name="section-530"></a>
 
 #### Why can repeat scans return different findings
 
@@ -273,7 +273,7 @@ contribute to the variation. Matching can identify the same underlying finding
 across runs, but it doesn't make scans deterministic. Directly recheck any
 important finding that disappears.
 
-<a name="section-478"></a>
+<a name="section-531"></a>
 
 #### How can a team confirm that a fix worked
 
@@ -289,10 +289,10 @@ Review the evidence that the vulnerable path is closed and legitimate behavior
 still works. Run the original reproducer or regression test when available.
 If the check can't run, note the remaining uncertainty in the result.
 
-A [scan comparison](security/cli/reference.md#match-and-compare-findings)
+A [scan comparison](security/cli/reference.md)
 can show how findings changed, but a missing finding alone doesn't verify a fix.
 
-<a name="section-479"></a>
+<a name="section-532"></a>
 
 #### What does incomplete coverage mean
 
@@ -301,11 +301,11 @@ A scan can exit with code `0` without reviewing every file. Check
 If you're checking an earlier finding, make sure the new scan covers its
 original path.
 
-<a name="section-480"></a>
+<a name="section-533"></a>
 
 #### Automation and cost
 
-<a name="section-481"></a>
+<a name="section-534"></a>
 
 #### How do deep-scan time limits work
 
@@ -320,10 +320,10 @@ minutes. At the deadline, discovery stops and the report combines results from
 completed reviews. Check the report for reviewed areas and deferred work.
 
 To reuse a time limit, set `scan.max_time_minutes` in your
-[project configuration](security/cli/reference.md#configure-deep-scans).
+[project configuration](security/cli/reference.md).
 Bulk campaigns apply it to each scan attempt.
 
-<a name="section-482"></a>
+<a name="section-535"></a>
 
 #### How do scan cost limits work
 
@@ -344,7 +344,7 @@ To run scans in CI, see the [CI/CD overview](security/cli/ci.md).
 For a check before each commit, use
 [`install-hook`](security/cli/reference.md#section-23).
 
-<a name="section-483"></a>
+<a name="section-536"></a>
 
 ### Codex Security CLI quickstart
 
@@ -355,7 +355,7 @@ CLI and save a report.
 For scans inside a Codex conversation, use the [Codex Security
 plugin](https://learn.chatgpt.com/docs/security/plugin).
 
-<a name="section-484"></a>
+<a name="section-537"></a>
 
 #### Check the prerequisites
 
@@ -370,7 +370,7 @@ Scan processes can inherit your environment, so remove unrelated credentials
 before starting. See [Local scan
 permissions](https://learn.chatgpt.com/docs/security/cli/reference#local-scan-permissions).
 
-<a name="section-485"></a>
+<a name="section-538"></a>
 
 #### Set up and verify the CLI
 
@@ -396,7 +396,7 @@ installation, you can use `codex-security` instead.
 The command prints the installed package version. Use `info --json` to check
 the bundled plugin version, or `--help` to list commands.
 
-<a name="section-486"></a>
+<a name="section-539"></a>
 
 #### Sign in
 
@@ -418,7 +418,7 @@ For Amazon Bedrock, use [AWS credentials and model
 access](https://learn.chatgpt.com/docs/security/cli/reference#use-amazon-bedrock) instead of a ChatGPT
 sign-in or OpenAI API key.
 
-<a name="section-487"></a>
+<a name="section-540"></a>
 
 #### Prepare a scan
 
@@ -443,7 +443,7 @@ A successful dry run confirms the local inputs. It doesn't start a scan, load
 credentials, or check the plugin's Python interpreter, so it doesn't establish
 that authentication and runtime setup will succeed.
 
-<a name="section-488"></a>
+<a name="section-541"></a>
 
 #### Run your first scan
 
@@ -476,9 +476,9 @@ elapsed time. For example:
 
 By default, the severity of a finding doesn't cause a scan to fail. For
 machine-readable stdout, add `--json`. To make findings fail a CI check, set a
-[severity policy](security/cli/ci.md#choose-a-severity-policy).
+[severity policy](security/cli/ci.md).
 
-<a name="section-489"></a>
+<a name="section-542"></a>
 
 #### Review the results
 
@@ -489,7 +489,7 @@ then review the findings. For the recorded status and scope, look at
 A completed scan exits with `0` unless findings meet a configured severity
 threshold, which returns `1`. Exit `0` doesn't establish that every file was
 reviewed. Input, execution, result-integrity, or required-output failures return `2`. The
-[CLI reference](security/cli/reference.md#exit-codes-and-signals) explains
+[CLI reference](security/cli/reference.md) explains
 the exit codes.
 
 For each finding, check the affected code, attacker prerequisites, validation
@@ -502,7 +502,7 @@ Keep the scan directory together when sharing or archiving it. It contains
 and supporting artifacts. See [Scan
 artifacts](https://learn.chatgpt.com/docs/security/cli/reference#scan-artifacts) for the full layout.
 
-<a name="section-490"></a>
+<a name="section-543"></a>
 
 #### Export the saved threat model
 
@@ -518,7 +518,7 @@ If no threat model was saved, `export` returns an error. See the [export
 reference](https://learn.chatgpt.com/docs/security/cli/reference#codex-security-export) to select saved
 scans and other output formats.
 
-<a name="section-491"></a>
+<a name="section-544"></a>
 
 #### Revisit a saved scan
 
@@ -539,19 +539,19 @@ browser. Review the evidence there before choosing a fix. For saved findings,
 use the [validate and patch
 commands](https://learn.chatgpt.com/docs/security/cli/reference#codex-security-validate-and-codex-security-patch).
 
-<a name="section-492"></a>
+<a name="section-545"></a>
 
 #### Choose the next scan
 
 | Goal                                             | Guide                                                                                    |
 | ------------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| Scan selected paths or a diff                    | [Select the scan target](security/cli/reference.md#select-the-scan-target)           |
+| Scan selected paths or a diff                    | [Select the scan target](security/cli/reference.md)           |
 | Scan components of one repository in parallel    | [Component scans](security/cli/reference.md#section-25)          |
-| Use a test script to validate candidate findings | [Custom validation](security/cli/reference.md#validate-findings-in-your-environment) |
-| Use deep scans or limit their runtime            | [Configure deep scans](security/cli/reference.md#configure-deep-scans)               |
-| Supply architecture or security policies         | [Add security context](security/cli/reference.md#add-security-context)               |
-| Change the model or reasoning effort             | [Configure the runtime](security/cli/reference.md#configure-the-runtime)             |
-| Set an estimated cost limit                      | [Output and policy options](security/cli/reference.md#set-output-and-policy-options) |
+| Use a test script to validate candidate findings | [Custom validation](security/cli/reference.md) |
+| Use deep scans or limit their runtime            | [Configure deep scans](security/cli/reference.md)               |
+| Supply architecture or security policies         | [Add security context](security/cli/reference.md)               |
+| Change the model or reasoning effort             | [Configure the runtime](security/cli/reference.md)             |
+| Set an estimated cost limit                      | [Output and policy options](security/cli/reference.md) |
 | Scan multiple repositories                       | [Bulk scans](security/cli/bulk-scans.md)                                             |
 | Scan GitHub pull requests or run scheduled scans | [GitHub Actions guide](security/cli/ci/github.md)                                    |
 | Choose another CI provider                       | [CI/CD overview](security/cli/ci.md)                                                 |
@@ -559,7 +559,7 @@ commands](https://learn.chatgpt.com/docs/security/cli/reference#codex-security-v
 For authentication problems, repeat-scan differences, or false-positive
 feedback, see the [CLI FAQ](security/cli/faq.md).
 
-<a name="section-493"></a>
+<a name="section-546"></a>
 
 ### Codex Security CLI reference
 
@@ -572,12 +572,12 @@ For a first scan, follow the
 Scans use your local permissions and don't pause for approval. Some
 cybersecurity requests and protected findings require
 [Trusted Access for Cyber](https://chatgpt.com/cyber)
-. See [Local scan permissions](codex-manual--part-2.md#section-551).
+. See [Local scan permissions](codex-manual--part-2.md#section-604).
 
 Run the CLI with `npx @openai/codex-security`. The installed package also
 provides the `cs` alias.
 
-<a name="section-494"></a>
+<a name="section-547"></a>
 
 #### Command overview
 
@@ -590,9 +590,9 @@ The CLI provides these commands:
 | Command                            | Purpose                                                             |
 | ---------------------------------- | ------------------------------------------------------------------- |
 | `codex-security scan`              | Run a Codex Security scan.                                          |
-| `codex-security scan import`       | [Save CSV or JSON findings as a scan](codex-manual--part-2.md#section-513). |
-| `codex-security import continuum`  | [Collect AWS Continuum findings](codex-manual--part-2.md#section-514). |
-| `codex-security import github`     | [Read GitHub code scanning alerts](codex-manual--part-2.md#section-515).  |
+| `codex-security scan import`       | [Save CSV or JSON findings as a scan](codex-manual--part-2.md#section-566). |
+| `codex-security import continuum`  | [Collect AWS Continuum findings](codex-manual--part-2.md#section-567). |
+| `codex-security import github`     | [Read GitHub code scanning alerts](codex-manual--part-2.md#section-568).  |
 | `codex-security policy`            | Draft or update a repository security policy.                       |
 | `codex-security init`              | Create a YAML or JSON project configuration.                        |
 | `codex-security install-hook`      | Install a Git pre-commit security scan.                             |
@@ -638,7 +638,7 @@ npx @openai/codex-security scan --help
 Neither command requires Python.
 Use `codex-security --update` to update the installed CLI.
 
-<a name="section-495"></a>
+<a name="section-548"></a>
 
 #### Discover commands and connect agents
 
@@ -683,7 +683,7 @@ The CLI exposes only the read-only `info` metadata command through its MCP
 server. Scans, exports, publication, authentication, validation, and patching
 remain CLI-only.
 
-<a name="section-496"></a>
+<a name="section-549"></a>
 
 #### `codex-security scan`
 
@@ -721,7 +721,7 @@ usage: codex-security scan [-h] [--auth {auto,chatgpt,api-key}]
 
 `repository` defaults to the current directory.
 
-<a name="section-497"></a>
+<a name="section-550"></a>
 
 #### Load project configuration
 
@@ -743,7 +743,7 @@ service destinations. Don't select a file controlled by an untrusted repository
 or pull request. In CI, keep scanner configuration outside the checkout being
 assessed. See the [project configuration guide](https://github.com/openai/codex-security/blob/main/docs/project-configuration.md) for settings and precedence.
 
-<a name="section-498"></a>
+<a name="section-551"></a>
 
 #### Select scan authentication
 
@@ -772,7 +772,7 @@ For other models, see the [model and access program table](https://developers.op
 To make stored credentials the automatic default, run
 `unset OPENAI_API_KEY CODEX_API_KEY`.
 
-<a name="section-499"></a>
+<a name="section-552"></a>
 
 #### Attribute scans to end users
 
@@ -784,7 +784,7 @@ To forward the identifier, use `CODEX_CLI_PATH` to select a Codex build that
 supports this option and a plugin that passes it to workers. The bundled Codex
 runtime doesn't support it.
 
-<a name="section-500"></a>
+<a name="section-553"></a>
 
 #### Use OpenRouter or Fireworks
 
@@ -808,7 +808,7 @@ npx @openai/codex-security scan . \
 
 Both providers also support `bulk-scan`.
 
-<a name="section-501"></a>
+<a name="section-554"></a>
 
 #### Use Amazon Bedrock
 
@@ -816,7 +816,7 @@ Use `--provider amazon-bedrock` and a Bedrock model ID with `scan` or
 `bulk-scan`. Bedrock scans use AWS credentials
 without `--auth`, an OpenAI login, or an OpenAI API key.
 
-<a name="section-502"></a>
+<a name="section-555"></a>
 
 #### Daybreak Blue and Daybreak Red
 
@@ -855,7 +855,7 @@ You can also authenticate with `AWS_BEARER_TOKEN_BEDROCK` or the standard
 AWS credential chain. Temporary access keys require `AWS_SESSION_TOKEN`.
 Set credentials and `AWS_REGION` in the same shell or CI job as the scan.
 
-<a name="section-503"></a>
+<a name="section-556"></a>
 
 #### Local results and access checks
 
@@ -865,7 +865,7 @@ Saved local reports, `scans show`, and `export` work without cloud credentials.
 scan to check access. For AWS authentication or access-denied errors, check
 your credentials, region, and model permissions.
 
-<a name="section-504"></a>
+<a name="section-557"></a>
 
 #### Bedrock cost estimates
 
@@ -876,7 +876,7 @@ prices, including the AWS fee. The cost limit uses
 put this estimate above the limit. Long-context pricing can raise the reported
 `estimatedUsdRange` above it. This limit is not a billing cap.
 
-<a name="section-505"></a>
+<a name="section-558"></a>
 
 #### Select the scan target
 
@@ -938,7 +938,7 @@ Run a deeper review of the repository:
 npx @openai/codex-security scan . --mode deep
 ```
 
-<a name="section-506"></a>
+<a name="section-559"></a>
 
 #### Configure deep scans
 
@@ -965,7 +965,7 @@ npx @openai/codex-security scan . \
 ```
 
 To reuse these limits, save them in a
-[project configuration file](codex-manual--part-2.md#section-497):
+[project configuration file](codex-manual--part-2.md#section-550):
 
 ```yaml
 scan:
@@ -983,7 +983,7 @@ Command-line options override the project configuration. Use
 errors stop discovery. The default is `3`. For `bulk-scan`, `--workers`
 controls concurrent repository scans.
 
-<a name="section-507"></a>
+<a name="section-560"></a>
 
 #### Add security context
 
@@ -1003,7 +1003,7 @@ private `.scan-knowledge.json` continuation file beside the scan artifacts to
 support resuming the scan. Preserve this file with the scan directory.
 Canonical reports don't include the document text.
 
-<a name="section-508"></a>
+<a name="section-561"></a>
 
 #### Add scan instructions
 
@@ -1024,7 +1024,7 @@ If the follow-up fails, the CLI reports a warning and keeps the completed scan.
 The follow-up doesn't run after cancellation or when the scan reaches its cost
 limit. When it runs, the follow-up is outside scan cost tracking and `--max-cost`.
 
-<a name="section-509"></a>
+<a name="section-562"></a>
 
 #### Validate findings in your environment
 
@@ -1048,7 +1048,7 @@ Report which findings reproduce and include the relevant test output.
 
 Use this flag with standard repository, path, diff, or working-tree scans. For
 standard component scans, set `scan.validation_file` in the
-[project configuration](codex-manual--part-2.md#section-497). Deep scans reject custom validation.
+[project configuration](codex-manual--part-2.md#section-550). Deep scans reject custom validation.
 
 Add `--validate` to a new scan command for a separate source-only assessment
 of each reported finding. If the scan reports findings, the CLI writes the
@@ -1057,14 +1057,14 @@ or severity-policy decision. You can't combine `--validate` with `--dry-run`,
 `--mock`, or a scan cost limit set on the command line or in the project
 configuration.
 
-<a name="section-510"></a>
+<a name="section-563"></a>
 
 #### Choose how to grade severity
 
 Standard and deep scans use the bundled severity rubric by default. Pass
 `--rubric FILE` to use your own Markdown policy.
 
-<a name="section-511"></a>
+<a name="section-564"></a>
 
 #### Set output and policy options
 
@@ -1148,7 +1148,7 @@ npx @openai/codex-security scan . \
   --dry-run
 ```
 
-<a name="section-512"></a>
+<a name="section-565"></a>
 
 #### Configure the runtime
 
@@ -1196,7 +1196,7 @@ Model and effort values pass through to Codex unchanged. Unsupported
 combinations return Codex or provider errors without substituting another
 model or effort.
 
-<a name="section-513"></a>
+<a name="section-566"></a>
 
 #### `codex-security scan import`
 
@@ -1255,7 +1255,7 @@ source was reviewed. `scans rerun SCAN_ID` imports the retained input again.
 
 To scan a repository named `import`, use `scan ./import`.
 
-<a name="section-514"></a>
+<a name="section-567"></a>
 
 #### `codex-security import continuum`
 
@@ -1273,13 +1273,13 @@ finding ID. If the environment has more than one Git repository or any S3
 sources, also pass the AWS source name with `--repository-name`.
 You can still import saved finding exports and patch captures.
 
-For a local preview, pass the report to [`publish findings`](codex-manual--part-2.md#section-534)
+For a local preview, pass the report to [`publish findings`](codex-manual--part-2.md#section-587)
 with `--provider continuum --to local --dry-run`. Set `--repository` to the
 matching checkout and use a stable `--source-key` for that environment and repository.
 For a finding capture, also pass the verified Git URL with `--source-repository-url`.
 See the [Continuum import guide](https://github.com/openai/codex-security/blob/main/docs/scanner-imports/continuum.md) for AWS permissions and collection commands.
 
-<a name="section-515"></a>
+<a name="section-568"></a>
 
 #### `codex-security import github`
 
@@ -1306,11 +1306,11 @@ an array of upstream alerts, not a saved scan. From the corresponding local
 repository, run
 `codex-security validate /path/outside/repository/alerts.json` to assess them.
 Keep the full JSON without output filters or token limits when saving
-validation inputs. Use [`scan import`](codex-manual--part-2.md#section-513) for
+validation inputs. Use [`scan import`](codex-manual--part-2.md#section-566) for
 findings already in the Codex Security schema. To import Dependabot alerts, use
-[`publish findings`](codex-manual--part-2.md#section-534).
+[`publish findings`](codex-manual--part-2.md#section-587).
 
-<a name="section-516"></a>
+<a name="section-569"></a>
 
 #### `codex-security install-hook`
 
@@ -1332,7 +1332,7 @@ pre-commit script. Set a different severity threshold when needed:
 codex-security install-hook /path/to/repository --fail-on-severity medium
 ```
 
-<a name="section-517"></a>
+<a name="section-570"></a>
 
 #### `codex-security policy`
 
@@ -1350,7 +1350,7 @@ unchanged. Review the draft, diff, and review notes, then copy only the reviewed
 questions remain in the review notes. Policy generation is optional; scans
 can use an existing policy or run without one. See the [policy guide](https://github.com/openai/codex-security/blob/main/sdk/typescript/docs/cli.md#generate-a-security-policy) for path scopes and options.
 
-<a name="section-518"></a>
+<a name="section-571"></a>
 
 #### `codex-security scan-components`
 
@@ -1402,7 +1402,7 @@ to review findings from components that completed on the first run.
 
 Failed scans or matching failures return `2`. Severity-policy violations return `1`. See the [component scan guide](https://github.com/openai/codex-security/blob/main/sdk/typescript/docs/cli.md#scan-project-components) for plan syntax and retries.
 
-<a name="section-519"></a>
+<a name="section-572"></a>
 
 #### `codex-security bulk-scan`
 
@@ -1462,7 +1462,7 @@ cancellation or when a scan reaches its cost limit.
 
 `--workers` limits simultaneous repository scans and defaults to `4`. `--mode`
 defaults to `standard`. `--max-attempts` limits attempts per unfinished CSV
-row on each run and defaults to `1`. See [Retry repository errors](security/cli/bulk-scans.md#retry-repository-errors)
+row on each run and defaults to `1`. See [Retry repository errors](security/cli/bulk-scans.md)
 for an example across two runs. Exclusions and follow-up
 notes don't trigger retries of completed scans. Remaining execution failures
 return `2`; completed severity-policy violations return `1`.
@@ -1474,11 +1474,11 @@ in a matching campaign.
 For containerized campaigns, see [Run bulk scans in
 Docker](https://learn.chatgpt.com/docs/security/cli/bulk-scans#run-bulk-scans-in-docker).
 
-<a name="section-520"></a>
+<a name="section-573"></a>
 
 #### `codex-security scans`
 
-<a name="section-521"></a>
+<a name="section-574"></a>
 
 #### Find saved scans
 
@@ -1500,7 +1500,7 @@ Find scans stored under a specific output directory:
 npx @openai/codex-security scans list --scan-root /path/outside/repository/results
 ```
 
-<a name="section-522"></a>
+<a name="section-575"></a>
 
 #### Inspect or repeat a scan
 
@@ -1527,7 +1527,7 @@ and `--validation-prompt-file`.
 Reruns require the original scan's recorded plugin version and stop if the
 installed version differs.
 
-<a name="section-523"></a>
+<a name="section-576"></a>
 
 #### Inspect saved scan logs
 
@@ -1541,7 +1541,7 @@ npx @openai/codex-security scans logs SCAN_ID
 
 Add `--json` for structured output.
 
-<a name="section-524"></a>
+<a name="section-577"></a>
 
 #### Match and compare findings
 
@@ -1580,7 +1580,7 @@ comparison track changes; they don't make results deterministic or prove that a
 vulnerability no longer exists. Use `validate` to recheck a security-critical
 finding against the current code.
 
-<a name="section-525"></a>
+<a name="section-578"></a>
 
 #### `codex-security findings`
 
@@ -1627,7 +1627,7 @@ repository and provides it as context to future scans. Each scan independently
 rechecks the current source, controls, and reachability. A previous decision
 doesn't suppress a rule, path, or vulnerability class.
 
-<a name="section-526"></a>
+<a name="section-579"></a>
 
 #### `codex-security export`
 
@@ -1671,7 +1671,7 @@ Exports can contain source excerpts and vulnerability details. Pass `--output`
 with a private path outside the checkout. When running outside the repository,
 also specify a result directory or `--scan`.
 
-<a name="section-527"></a>
+<a name="section-580"></a>
 
 #### Export findings
 
@@ -1709,7 +1709,7 @@ npx @openai/codex-security export /path/to/scan \
   --output /path/outside/repository/exports/findings.csv
 ```
 
-<a name="section-528"></a>
+<a name="section-581"></a>
 
 #### Export findings for ServiceNow
 
@@ -1739,7 +1739,7 @@ upload the CSV, and select **Submit**. Each upload creates a new penetration
 test form for the application.
 See the [ServiceNow upload instructions](https://www.servicenow.com/docs/r/security-management/application-vulnerability-response/ingest-vulnerabilities-manually-avr.html).
 
-<a name="section-529"></a>
+<a name="section-582"></a>
 
 #### Export a saved threat model
 
@@ -1767,9 +1767,9 @@ When a route appears in a test or in deleted code, Codex Security checks
 whether the application still serves it before including it as an entry point.
 
 To provide the exported model as context for another scan, pass its path to
-[`--knowledge-base`](codex-manual--part-2.md#section-507).
+[`--knowledge-base`](codex-manual--part-2.md#section-560).
 
-<a name="section-530"></a>
+<a name="section-583"></a>
 
 #### `codex-security publish scan`
 
@@ -1830,7 +1830,7 @@ npx @openai/codex-security publish scan /path/to/completed-scan \
   --json
 ```
 
-<a name="section-531"></a>
+<a name="section-584"></a>
 
 #### Publish with the connected Linear app
 
@@ -1846,7 +1846,7 @@ npx @openai/codex-security publish scan /path/to/completed-scan \
   --project PROJECT_ID
 ```
 
-<a name="section-532"></a>
+<a name="section-585"></a>
 
 #### Publish with a Linear API key
 
@@ -1866,7 +1866,7 @@ Command-line values override their matching environment variables. For API
 keys, prefer `CODEX_SECURITY_LINEAR_API_KEY` over `--linear-api-key` because
 command-line arguments can appear in shell history and process listings.
 
-<a name="section-533"></a>
+<a name="section-586"></a>
 
 #### Publish to a custom findings service
 
@@ -1885,13 +1885,13 @@ inspect the payload before sending it.
 The CLI doesn't send model credentials to a custom service. Handle any required
 authentication outside the CLI. See the [findings service guide](https://github.com/openai/codex-security/blob/main/sdk/typescript/docs/findings-service.md) for deployment and protocol details.
 
-<a name="section-534"></a>
+<a name="section-587"></a>
 
 #### `codex-security publish findings`
 
 You can save scanner findings locally or publish them to Daybreak.
 
-<a name="section-535"></a>
+<a name="section-588"></a>
 
 #### Preview and save a local report
 
@@ -1926,7 +1926,7 @@ The importer checks the files against their recorded hashes. If a file has chang
 or generate a new report. CrowdStrike imports are local only.
 The [CrowdStrike import guide](https://github.com/openai/codex-security/blob/main/docs/scanner-imports/crowdstrike.md) shows how to generate the report and read back the saved findings.
 
-<a name="section-536"></a>
+<a name="section-589"></a>
 
 #### Publish a report to Cloud
 
@@ -1941,7 +1941,7 @@ with `--dry-run --format json`. To publish, rerun without `--dry-run` and confir
 
 If the CLI returns `savedSubmission`, keep the checkpoint and follow the [Cloud import recovery steps](https://github.com/openai/codex-security/blob/main/sdk/typescript/docs/cli.md#resume-interrupted-imports).
 
-<a name="section-537"></a>
+<a name="section-590"></a>
 
 #### Finding review commands
 
@@ -1963,7 +1963,7 @@ on review requests and on the final result or error. Each record identifies the
 event and when it occurred.
 See the [host protocol guide](https://github.com/openai/codex-security/blob/main/sdk/typescript/docs/classify-severity-records.md#cli-diagnostic-records) for the Node.js condition and record format.
 
-<a name="section-538"></a>
+<a name="section-591"></a>
 
 #### `codex-security feedback`
 
@@ -1981,7 +1981,7 @@ scan/session IDs. Logs are excluded by default. Add `--include-logs` only when
 you can share the included source, prompts, findings, and tool output with
 OpenAI.
 
-<a name="section-539"></a>
+<a name="section-592"></a>
 
 #### `codex-security validate` and `codex-security patch`
 
@@ -2029,7 +2029,7 @@ Use `--effort` to select reasoning effort for either command:
 npx @openai/codex-security validate "Possible SQL injection" --effort high
 ```
 
-<a name="section-540"></a>
+<a name="section-593"></a>
 
 #### Patch findings after a scan
 
@@ -2042,7 +2042,7 @@ npx @openai/codex-security scan . --patch --patch-severity high --json
 
 Verified and already-fixed findings don't trigger `--fail-on-severity`.
 
-<a name="section-541"></a>
+<a name="section-594"></a>
 
 #### Patch saved findings
 
@@ -2068,7 +2068,7 @@ npx @openai/codex-security patch --scan SCAN_ID --severity high --create-pr
 If the push or pull request fails, run the printed `patch --resume-pr BRANCH`
 command from the same repository to retry.
 
-<a name="section-542"></a>
+<a name="section-595"></a>
 
 #### Patch Linear issues
 
@@ -2094,7 +2094,7 @@ npx @openai/codex-security patch --linear-project "Security backlog" \
 The CLI excludes completed and canceled issues unless the filter sets `state`.
 It doesn't change the Linear issues.
 
-<a name="section-543"></a>
+<a name="section-596"></a>
 
 #### `codex-security login`, `logout`, and `info`
 
@@ -2140,7 +2140,7 @@ Inspect read-only SDK and bundled-plugin metadata:
 npx @openai/codex-security info --json
 ```
 
-<a name="section-544"></a>
+<a name="section-597"></a>
 
 #### Read scan output
 
@@ -2160,7 +2160,7 @@ npx @openai/codex-security scan . --headless
 The dashboard also shows live session details. They aren't redacted and can
 contain source code or credentials. Review them before sharing.
 
-<a name="section-545"></a>
+<a name="section-598"></a>
 
 #### Verbose diagnostics
 
@@ -2178,7 +2178,7 @@ flag. `LOG_LEVEL=debug` also enables diagnostics when
 Codex Security preserves diagnostic text. Diagnostics can contain source code
 or credentials, so review them before sharing.
 
-<a name="section-546"></a>
+<a name="section-599"></a>
 
 #### Completion summary
 
@@ -2200,7 +2200,7 @@ Informational findings count toward the summary total. Severity policies
 evaluate only `critical`, `high`, `medium`, and `low` findings from the current
 scan, not earlier findings shown in the repository total.
 
-<a name="section-547"></a>
+<a name="section-600"></a>
 
 #### JSON output
 
@@ -2214,7 +2214,7 @@ review. `scanDir`, `reportPath`, and `artifactsDir` point to the saved results.
 `threatModelPath` points to its saved document. Either can be `null`; the model
 can still be exported if writing the document failed.
 
-When [patching](codex-manual--part-2.md#section-540), JSON output also includes patch
+When [patching](codex-manual--part-2.md#section-593), JSON output also includes patch
 results and any created pull request.
 
 Progress, completion summaries, archive notices, and diagnostics remain on
@@ -2235,7 +2235,7 @@ stderr, even with `--full-output`. These rules also apply to `scans rerun` and
 `codex-security scan --json` emits one JSON document. `codex exec --json`
 emits a JSON Lines event stream.
 
-<a name="section-548"></a>
+<a name="section-601"></a>
 
 #### Scan artifacts
 
@@ -2265,7 +2265,7 @@ The structured files serve different jobs:
 | `artifacts/`            | Supporting scan artifacts.                                                                                                      |
 | `exports/results.sarif` | SARIF generated during the scan, when present.                                                                                  |
 
-<a name="section-549"></a>
+<a name="section-602"></a>
 
 #### Completion and review coverage
 
@@ -2282,7 +2282,7 @@ and `scans logs SCAN_ID`. An eligible interrupted Deep Scan can continue with
 a replayable recipe; start a new scan with the intended paths and context in
 that case.
 
-<a name="section-550"></a>
+<a name="section-603"></a>
 
 #### Exit codes and signals
 
@@ -2303,7 +2303,7 @@ partial publications still write the available results to stdout. The CLI
 prints the location of any partial output after an interruption or runtime
 error.
 
-<a name="section-551"></a>
+<a name="section-604"></a>
 
 #### Local scan permissions
 
@@ -2318,7 +2318,7 @@ Scan and workbench processes can inherit your environment, including unrelated
 API tokens and cloud credentials. Remove unrelated credentials before
 starting a scan.
 
-<a name="section-552"></a>
+<a name="section-605"></a>
 
 #### Authentication and prerequisites
 
@@ -2343,7 +2343,7 @@ Continue with the [CLI quickstart](security/cli.md), [bulk-scan
 guide](https://learn.chatgpt.com/docs/security/cli/bulk-scans), [CLI FAQ](security/cli/faq.md), [CI
 guide](https://learn.chatgpt.com/docs/security/cli/ci), or [TypeScript SDK guide](security/sdk.md).
 
-<a name="section-553"></a>
+<a name="section-606"></a>
 
 ### Codex Security plugin changelog
 
@@ -2360,11 +2360,11 @@ package and bundled plugin versions together.
 
 For CLI and SDK changes, see the [Codex Security package releases](https://github.com/openai/codex-security/releases).
 
-<a name="section-554"></a>
+<a name="section-607"></a>
 
 #### 0.1.32
 
-<a name="section-555"></a>
+<a name="section-608"></a>
 
 #### Complete deep scans more reliably
 
@@ -2378,17 +2378,17 @@ For CLI and SDK changes, see the [Codex Security package releases](https://githu
 See [Run a deep security scan](security/plugin/deep-scans.md) for setup,
 results, and recovery guidance.
 
-<a name="section-556"></a>
+<a name="section-609"></a>
 
 #### 0.1.30 (September 24, 2026)
 
 - This release updates the plugin version. It has the same behavior as `0.1.25`.
 
-<a name="section-557"></a>
+<a name="section-610"></a>
 
 #### 0.1.25 (September 23, 2026)
 
-<a name="section-558"></a>
+<a name="section-611"></a>
 
 #### Keep scan artifacts with saved results
 
@@ -2397,14 +2397,14 @@ results, and recovery guidance.
 - Save artifacts through the plugin during a running scan so they remain
   available with its final results and recovery checkpoints.
 
-<a name="section-559"></a>
+<a name="section-612"></a>
 
 #### Follow scan progress and results
 
 - See standard scan progress advance through threat modeling, discovery,
   validation, attack-path analysis, and reporting as each phase begins.
 
-<a name="section-560"></a>
+<a name="section-613"></a>
 
 #### Review more files with fewer interruptions
 
@@ -2416,11 +2416,11 @@ results, and recovery guidance.
 - Use `OPENAI_API_KEY` for deep scan workers without a Codex account when the
   selected provider requires OpenAI authentication.
 
-<a name="section-561"></a>
+<a name="section-614"></a>
 
 #### 0.1.24 (September 9, 2026)
 
-<a name="section-562"></a>
+<a name="section-615"></a>
 
 #### Check Daybreak access from the plugin
 
@@ -2433,7 +2433,7 @@ results, and recovery guidance.
   or the check fails. The advisory doesn't grant access or control whether
   the scan runs.
 
-<a name="section-563"></a>
+<a name="section-616"></a>
 
 #### Verify security fixes when requested
 
@@ -2443,11 +2443,11 @@ results, and recovery guidance.
   existing workflows instead of automatically switching to the verification
   result format.
 
-<a name="section-564"></a>
+<a name="section-617"></a>
 
 #### 0.1.23 (September 8, 2026)
 
-<a name="section-565"></a>
+<a name="section-618"></a>
 
 #### Assess the risk of a proposed patch
 
@@ -2458,7 +2458,7 @@ results, and recovery guidance.
 - Receive an advisory recommendation to merge, revise, or make no change.
   The assessment doesn't merge code or replace repository approval rules.
 
-<a name="section-566"></a>
+<a name="section-619"></a>
 
 #### Recover retained results from failed scans
 
@@ -2470,7 +2470,7 @@ results, and recovery guidance.
 - Preserve distinct findings when workers reuse candidate identifiers, and
   keep valid evidence and root-cause details during recovery.
 
-<a name="section-567"></a>
+<a name="section-620"></a>
 
 #### Make scan setup and reports clearer
 
@@ -2483,7 +2483,7 @@ results, and recovery guidance.
 - Keep context updates scoped to the selected scan without replacing saved
   workspace defaults.
 
-<a name="section-568"></a>
+<a name="section-621"></a>
 
 #### Improve startup and GitHub triage
 
@@ -2492,11 +2492,11 @@ results, and recovery guidance.
 - Honor an explicitly selected GitHub connector when importing findings for
   triage, and ask before switching to another connection or account.
 
-<a name="section-569"></a>
+<a name="section-622"></a>
 
 #### 0.1.22 (August 25, 2026)
 
-<a name="section-570"></a>
+<a name="section-623"></a>
 
 #### Verify existing security fixes
 
@@ -2508,7 +2508,7 @@ results, and recovery guidance.
 - Add an investigation before patching and a review after patching to the
   finding-remediation workflow.
 
-<a name="section-571"></a>
+<a name="section-624"></a>
 
 #### Preserve findings when scans stop
 
@@ -2520,7 +2520,7 @@ results, and recovery guidance.
 - Carry the supplied scan prompt into deep-scan workers, and preserve supported
   filesystem deny rules from the parent session.
 
-<a name="section-572"></a>
+<a name="section-625"></a>
 
 #### Improve Windows and filesystem compatibility
 
@@ -2530,11 +2530,11 @@ results, and recovery guidance.
 - Save scan results on filesystems that don't support hard links.
 - Read UTC scan timestamps consistently on Python 3.10.
 
-<a name="section-573"></a>
+<a name="section-626"></a>
 
 #### 0.1.21 (August 21, 2026)
 
-<a name="section-574"></a>
+<a name="section-627"></a>
 
 #### Install and start the plugin more reliably
 
@@ -2544,7 +2544,7 @@ results, and recovery guidance.
   Windows installations where packaged executables can't run directly.
 - Read Git metadata as UTF-8 on Windows.
 
-<a name="section-575"></a>
+<a name="section-628"></a>
 
 #### Preserve finding details and improve SARIF exports
 
@@ -2554,11 +2554,11 @@ results, and recovery guidance.
   severity for GitHub code scanning while preserving finding identities,
   fingerprints, and source locations.
 
-<a name="section-576"></a>
+<a name="section-629"></a>
 
 #### 0.1.20 (August 17, 2026)
 
-<a name="section-577"></a>
+<a name="section-630"></a>
 
 #### Run deep scans as complete independent audits
 
@@ -2570,11 +2570,11 @@ results, and recovery guidance.
 - Use four concurrent workers by default, stop after four consecutive completed
   scans add no new findings, and limit a deep scan to 40 worker runs. Existing
   `workers = "auto"` settings now resolve to four workers. See
-  [Configure deep-scan runtime](security/plugin/deep-scans.md#configure-deep-scan-runtime).
+  [Configure deep-scan runtime](security/plugin/deep-scans.md).
 - Resume workers that finished source review but lost their final draft instead
   of repeating the complete audit.
 
-<a name="section-578"></a>
+<a name="section-631"></a>
 
 #### Check Trusted Access for Cyber before hosted scans
 
@@ -2586,7 +2586,7 @@ results, and recovery guidance.
   isn't granted; the advisory doesn't control whether the scan runs.
 - The public CLI and SDK packages don't run this advisory in `0.1.20`.
 
-<a name="section-579"></a>
+<a name="section-632"></a>
 
 #### Run deep scans in more environments
 
@@ -2596,7 +2596,7 @@ results, and recovery guidance.
   scans.
 - Keep non-interactive approval settings in nested deep scan workers.
 
-<a name="section-580"></a>
+<a name="section-633"></a>
 
 #### Preserve scan results through more failures
 
@@ -2607,11 +2607,11 @@ results, and recovery guidance.
 - Report cached input correctly in token usage totals across current and older
   provider responses.
 
-<a name="section-581"></a>
+<a name="section-634"></a>
 
 #### 0.1.19 (August 13, 2026)
 
-<a name="section-582"></a>
+<a name="section-635"></a>
 
 #### Set a time limit for deep scans
 
@@ -2621,7 +2621,7 @@ results, and recovery guidance.
   with validation and reporting.
 - Mark the report as partial if no source review finishes before the deadline.
 
-<a name="section-583"></a>
+<a name="section-636"></a>
 
 #### Improve scan reliability
 
@@ -2632,11 +2632,11 @@ results, and recovery guidance.
   repository-relative paths on Windows.
 - Pass OpenRouter and Fireworks credentials to deep-scan workers.
 
-<a name="section-584"></a>
+<a name="section-637"></a>
 
 #### 0.1.18 (August 7, 2026)
 
-<a name="section-585"></a>
+<a name="section-638"></a>
 
 #### Use Amazon Bedrock for security scans
 
@@ -2644,7 +2644,7 @@ results, and recovery guidance.
   settings, web identity, or container credentials.
 - Keep AWS authentication available to delegated deep-scan workers.
 
-<a name="section-586"></a>
+<a name="section-639"></a>
 
 #### Run standard scans with less coordination
 
@@ -2652,7 +2652,7 @@ results, and recovery guidance.
 - Preserve nested `SECURITY.md` guidance, exact scan scope, progress updates,
   and final scan reports.
 
-<a name="section-587"></a>
+<a name="section-640"></a>
 
 #### Start and complete scans more reliably
 
@@ -2661,7 +2661,7 @@ results, and recovery guidance.
 - Complete standard and deep scans when a host enforces tool-name length
   limits.
 
-<a name="section-588"></a>
+<a name="section-641"></a>
 
 #### Keep remediation available after filesystem changes
 
@@ -2670,11 +2670,11 @@ results, and recovery guidance.
 - Continue requiring the original checkout and Git revision before applying a
   fix.
 
-<a name="section-589"></a>
+<a name="section-642"></a>
 
 #### 0.1.17 (August 5, 2026)
 
-<a name="section-590"></a>
+<a name="section-643"></a>
 
 #### Follow scan progress as it happens
 
@@ -2683,7 +2683,7 @@ results, and recovery guidance.
 - See repository review progress update as files finish instead of waiting for a
   scan to complete.
 
-<a name="section-591"></a>
+<a name="section-644"></a>
 
 #### Resume interrupted deep scans
 
@@ -2692,7 +2692,7 @@ results, and recovery guidance.
 - Preserve completed discovery results, scan ownership, and pending work across
   app updates or interrupted scan sessions.
 
-<a name="section-592"></a>
+<a name="section-645"></a>
 
 #### Start and complete scans with less overhead
 
@@ -2701,11 +2701,11 @@ results, and recovery guidance.
 - Reuse completed scan summaries without reloading every finding unless you
   request the complete structured results.
 
-<a name="section-593"></a>
+<a name="section-646"></a>
 
 #### 0.1.16 (August 4, 2026)
 
-<a name="section-594"></a>
+<a name="section-647"></a>
 
 #### Track measured scan usage
 
@@ -2714,7 +2714,7 @@ results, and recovery guidance.
 - Distinguish complete, partial, and unavailable measurements instead of showing
   missing usage as zero.
 
-<a name="section-595"></a>
+<a name="section-648"></a>
 
 #### Run deeper scans with consistent results
 
@@ -2727,7 +2727,7 @@ results, and recovery guidance.
 - Generate the primary report for change and deep scans without requiring
   separate vulnerability write-ups or hardening recommendations.
 
-<a name="section-596"></a>
+<a name="section-649"></a>
 
 #### Keep scan guidance and repository targets accurate
 
@@ -2740,7 +2740,7 @@ results, and recovery guidance.
 - Honor enterprise proxy and trusted certificate settings in managed network
   environments.
 
-<a name="section-597"></a>
+<a name="section-650"></a>
 
 #### Write clearer vulnerability reports
 
@@ -2749,11 +2749,11 @@ results, and recovery guidance.
 - Include realistic proof-of-concept limitations, affected versions, security
   boundaries, and actionable remediation guidance.
 
-<a name="section-598"></a>
+<a name="section-651"></a>
 
 #### 0.1.15 (July 30, 2026)
 
-<a name="section-599"></a>
+<a name="section-652"></a>
 
 #### Preserve scan results when the repository changes
 
@@ -2764,7 +2764,7 @@ results, and recovery guidance.
   unavailable instead of discarding the scan results.
 - Archive an existing scan before reusing its output directory for another scan.
 
-<a name="section-600"></a>
+<a name="section-653"></a>
 
 #### Apply reviewed finding feedback
 
@@ -2774,7 +2774,7 @@ results, and recovery guidance.
 - Suppress a recurring finding only when the earlier reason still applies to
   the current code and security controls.
 
-<a name="section-601"></a>
+<a name="section-654"></a>
 
 #### Recover valid findings without overstating coverage
 
@@ -2786,7 +2786,7 @@ results, and recovery guidance.
   follow-up areas.
 - Include incomplete coverage and deferred-review warnings in SARIF exports.
 
-<a name="section-602"></a>
+<a name="section-655"></a>
 
 #### Keep scan settings and progress visible
 
@@ -2797,7 +2797,7 @@ results, and recovery guidance.
 - Adapt standard-scan discovery to the available worker capacity while keeping
   one in-scope file list and one candidate review pass.
 
-<a name="section-603"></a>
+<a name="section-656"></a>
 
 #### Support more repository and filesystem layouts
 
@@ -2806,11 +2806,11 @@ results, and recovery guidance.
   paths.
 - Expand a configured `CODEX_HOME` that starts with `~` during scan preflight.
 
-<a name="section-604"></a>
+<a name="section-657"></a>
 
 #### 0.1.14 (July 28, 2026)
 
-<a name="section-605"></a>
+<a name="section-658"></a>
 
 #### Review scan history and recurring findings
 
@@ -2821,7 +2821,7 @@ results, and recovery guidance.
 - Group worktrees from the same repository and use stable repository and finding
   identities across views.
 
-<a name="section-606"></a>
+<a name="section-659"></a>
 
 #### Define repository security policy
 
@@ -2831,7 +2831,7 @@ results, and recovery guidance.
 - Apply the closest policy file while bounding its size and rejecting symbolic
   links that leave the repository.
 
-<a name="section-607"></a>
+<a name="section-660"></a>
 
 #### Review findings before tracking them
 
@@ -2840,7 +2840,7 @@ results, and recovery guidance.
 - Return the selected findings to Codex for review and approval instead of
   creating issues directly from the findings workspace.
 
-<a name="section-608"></a>
+<a name="section-661"></a>
 
 #### Run standard scans with a simpler workflow
 
@@ -2849,11 +2849,11 @@ results, and recovery guidance.
 - Preserve the existing manifest, findings, coverage, report, and SARIF outputs
   while reducing repeated scan stages.
 
-<a name="section-609"></a>
+<a name="section-662"></a>
 
 #### 0.1.13 (July 25, 2026)
 
-<a name="section-610"></a>
+<a name="section-663"></a>
 
 #### Review findings across more environments
 
@@ -2862,11 +2862,11 @@ results, and recovery guidance.
 - Use deployment and exposure context to calibrate severity and confidence
   instead of automatically suppressing the finding.
 
-<a name="section-611"></a>
+<a name="section-664"></a>
 
 #### 0.1.12 (July 23, 2026)
 
-<a name="section-612"></a>
+<a name="section-665"></a>
 
 #### Run deeper scans with clearer progress
 
@@ -2876,7 +2876,7 @@ results, and recovery guidance.
 - See preflight results, scan progress, available worker capacity, and fallback
   behavior before and during a scan.
 
-<a name="section-613"></a>
+<a name="section-666"></a>
 
 #### Review and rerun previous scans
 
@@ -2886,7 +2886,7 @@ results, and recovery guidance.
 - See clearer completion states and more consistent finding details and scan
   history.
 
-<a name="section-614"></a>
+<a name="section-667"></a>
 
 #### Configure scans with fewer interruptions
 
@@ -2895,7 +2895,7 @@ results, and recovery guidance.
 - Dismiss setup when you don't need it and keep that preference for later
   scans.
 
-<a name="section-615"></a>
+<a name="section-668"></a>
 
 #### Review and remediate validated findings
 
@@ -2903,7 +2903,7 @@ results, and recovery guidance.
 - Review more consistent finding details across scans, reports, and exports.
 - Retry remediation and carry relevant scan context into follow-up fixes.
 
-<a name="section-616"></a>
+<a name="section-669"></a>
 
 #### Export results for existing security workflows
 
@@ -2912,11 +2912,11 @@ results, and recovery guidance.
   integrations.
 - Preserve consistent finding details across exported formats.
 
-<a name="section-617"></a>
+<a name="section-670"></a>
 
 #### 0.1.11 (July 10, 2026)
 
-<a name="section-618"></a>
+<a name="section-671"></a>
 
 #### Produce detailed finding and hardening reports
 
@@ -2928,7 +2928,7 @@ results, and recovery guidance.
   and `hardening/`. Keep the full scan directory together when sharing or
   archiving results.
 
-<a name="section-619"></a>
+<a name="section-672"></a>
 
 #### Run reporting workflows directly
 
@@ -2939,7 +2939,7 @@ results, and recovery guidance.
   structural or architectural options from scans, findings, incident or
   assessment documents, and source code.
 
-<a name="section-620"></a>
+<a name="section-673"></a>
 
 #### Apply repository guidance and coverage consistently
 
@@ -2953,11 +2953,11 @@ results, and recovery guidance.
 - Check deep-scan phase skills, delegated workers, and worker capacity before a
   deep scan starts.
 
-<a name="section-621"></a>
+<a name="section-674"></a>
 
 #### 0.1.10 (June 23, 2026)
 
-<a name="section-622"></a>
+<a name="section-675"></a>
 
 #### Improve Jira and Linear ticket intake
 
@@ -2970,7 +2970,7 @@ results, and recovery guidance.
 - Assign unique positive integer ranks starting at `1` within each confirmed
   or needs-review queue.
 
-<a name="section-623"></a>
+<a name="section-676"></a>
 
 #### Review code changes more reliably
 
@@ -2979,11 +2979,11 @@ results, and recovery guidance.
 - Report unavailable patch state instead of reviewing a different change.
 - Review more consistent triage results and finding context.
 
-<a name="section-624"></a>
+<a name="section-677"></a>
 
 #### 0.1.9 (June 18, 2026)
 
-<a name="section-625"></a>
+<a name="section-678"></a>
 
 #### Review scans in the findings workspace
 
@@ -2994,7 +2994,7 @@ results, and recovery guidance.
 - Open a finding to review source evidence, validation details, reachability,
   impact, and remediation guidance in one place.
 
-<a name="section-626"></a>
+<a name="section-679"></a>
 
 #### Run scans with less setup
 
@@ -3005,7 +3005,7 @@ results, and recovery guidance.
 - Follow clearer setup and progress states, with more compact progress
   summaries and errors that remain visible until you address them.
 
-<a name="section-627"></a>
+<a name="section-680"></a>
 
 #### Export portable, verifiable results
 
@@ -3016,7 +3016,7 @@ results, and recovery guidance.
 - Complete scans more reliably, including when Windows paths or scan locking
   affect filesystem access.
 
-<a name="section-628"></a>
+<a name="section-681"></a>
 
 #### Triage and track existing findings
 
@@ -3031,11 +3031,11 @@ results, and recovery guidance.
   exact proposed content before approving a write. Codex reads the result back
   after creation or update to verify it.
 
-<a name="section-629"></a>
+<a name="section-682"></a>
 
 #### 0.1.7 (June 4, 2026)
 
-<a name="section-630"></a>
+<a name="section-683"></a>
 
 #### Run evidence-backed security reviews
 
@@ -3050,7 +3050,7 @@ results, and recovery guidance.
 - Fix one accepted finding with a patch, regression coverage, and
   verification of the original issue.
 
-<a name="section-631"></a>
+<a name="section-684"></a>
 
 ### Codex Security plugin quickstart
 
@@ -3065,7 +3065,7 @@ scan a connected GitHub repository in Codex cloud, install the separate
 **Daybreak Defense Factory (Preview)** plugin from the plugin marketplace. See
 [Cloud setup](security/setup.md).
 
-<a name="section-632"></a>
+<a name="section-685"></a>
 
 #### Install the plugin
 
@@ -3077,7 +3077,7 @@ Install the Codex Security plugin
 3. Confirm the plugin is enabled, then open **Security** in the sidebar.
 
 If plugin installation shows "Disabled by admin" in a managed workspace,
-ask your workspace owner to [check plugin access](enterprise/apps-and-connectors.md#troubleshoot-disabled-by-admin).
+ask your workspace owner to [check plugin access](enterprise/apps-and-connectors.md).
 For a personal account, see [plugin and app troubleshooting](https://help.openai.com/en/articles/20001497-troubleshooting-plugins-apps-in-chatgpt).
 
 1. In your terminal, go to the repository you want to assess and start Codex:
@@ -3097,7 +3097,7 @@ If **Security** doesn't appear in the desktop-app sidebar, confirm that
 **Codex** is selected and the plugin is enabled. Update the app and plugin if
 needed, and check whether your workspace administrator allows the plugin.
 
-<a name="section-633"></a>
+<a name="section-686"></a>
 
 #### Check versions and updates
 
@@ -3125,7 +3125,9 @@ quickstart](https://learn.chatgpt.com/docs/security/cli).
 
 For Amazon Bedrock, configure the Codex host using the [Codex Bedrock
 guide](https://learn.chatgpt.com/docs/amazon-bedrock). The standalone package uses the separate
-[Security CLI provider settings](security/cli/reference.md#use-amazon-bedrock).
+[Security CLI provider settings](security/cli/reference.md).
+
+<a name="section-687"></a>
 
 #### Run your first scan
 
@@ -3188,7 +3190,7 @@ with `xhigh` reasoning effort.
 
 Run this local plugin workflow in the ChatGPT desktop app or Codex CLI.
 
-<a name="section-634"></a>
+<a name="section-688"></a>
 
 #### Interpret the result
 
@@ -3201,7 +3203,7 @@ and remaining uncertainty. Validation can use source analysis without running
 a reproducer. Use the recorded method and evidence to decide whether the issue
 applies to your system.
 
-<a name="section-635"></a>
+<a name="section-689"></a>
 
 #### What the scan creates
 
@@ -3214,7 +3216,7 @@ The directory also contains `scan-manifest.json`, `findings.json`, and
 `coverage.json` for tools and automation. Keep it together when sharing or
 archiving results so the report's links continue to work.
 
-<a name="section-636"></a>
+<a name="section-690"></a>
 
 #### Try a smaller container image
 
@@ -3246,7 +3248,7 @@ untested features. Keep dependencies for required features you couldn't test.
 The skill doesn't scan for vulnerabilities, publish images, or deploy to
 production.
 
-<a name="section-637"></a>
+<a name="section-691"></a>
 
 #### Choose your next workflow
 
@@ -3258,7 +3260,7 @@ production.
 For other scan modes and workflows, return to the [Codex Security
 overview](https://learn.chatgpt.com/docs/security).
 
-<a name="section-638"></a>
+<a name="section-692"></a>
 
 ### Codex Security TypeScript SDK
 
@@ -3276,7 +3278,7 @@ For general coding agents, see the [Codex SDK guide](codex-sdk.md). For
 terminal and CI workflows, see the [Codex Security CLI
 quickstart](https://learn.chatgpt.com/docs/security/cli).
 
-<a name="section-639"></a>
+<a name="section-693"></a>
 
 #### Set up the SDK
 
@@ -3294,7 +3296,7 @@ configuration.
 
 Some cybersecurity requests and protected findings require [Trusted Access for Cyber](https://chatgpt.com/cyber) for your ChatGPT account or API organization.
 
-<a name="section-640"></a>
+<a name="section-694"></a>
 
 #### Run a scan
 
@@ -3347,13 +3349,13 @@ Open the report to review the evidence.
 `result.manifest.scan.status` is `"completed"`. Check `result.manifest.scan.scope`
 for the requested target and `result.manifest.scan.warnings` for any warnings.
 Completion alone doesn't tell you which files were reviewed. Runtime, input, or
-result-integrity failures can throw an [error](codex-manual--part-2.md#section-658).
+result-integrity failures can throw an [error](codex-manual--part-2.md#section-713).
 
 In later examples, reuse the open `security` client and keep `close()` in
 `finally` to release the runtime. Add any additional imports at the top of
 `scan.mjs`.
 
-<a name="section-641"></a>
+<a name="section-695"></a>
 
 #### Check inputs with preflight
 
@@ -3415,7 +3417,7 @@ try {
 The scan archives the earlier results and starts with an empty output
 directory.
 
-<a name="section-642"></a>
+<a name="section-696"></a>
 
 #### Choose a scan target
 
@@ -3425,7 +3427,7 @@ The default target is the complete repository.
 To skip files or directories, set `excludePaths: ["examples/"]` in the scan
 options.
 
-<a name="section-643"></a>
+<a name="section-697"></a>
 
 #### Scan selected paths
 
@@ -3444,7 +3446,7 @@ try {
 Paths can identify files or directories. The SDK resolves each path inside the
 repository and removes duplicates.
 
-<a name="section-644"></a>
+<a name="section-698"></a>
 
 #### Scan committed changes
 
@@ -3469,7 +3471,7 @@ try {
 The head defaults to `HEAD`. Pass the Git worktree root as the repository and
 check out the requested head before scanning.
 
-<a name="section-645"></a>
+<a name="section-699"></a>
 
 #### Scan the working tree
 
@@ -3489,7 +3491,7 @@ try {
 The base defaults to `HEAD`. Fetch the selected revisions before starting a
 diff or working-tree scan.
 
-<a name="section-646"></a>
+<a name="section-700"></a>
 
 #### Select deep mode
 
@@ -3523,7 +3525,7 @@ the results from completed workers. Standard scans treat `maxTimeMinutes` as an
 advisory allowance for investigation. Reporting can finish later. Custom
 validation and post-scan instructions run outside that allowance.
 
-<a name="section-647"></a>
+<a name="section-701"></a>
 
 #### Add a security knowledge base
 
@@ -3554,7 +3556,7 @@ When resuming an interrupted Deep Scan,
 `codex-security scans resume` uses this saved text even if the original documents
 change or are deleted. Canonical reports don't embed the document text.
 
-<a name="section-648"></a>
+<a name="section-702"></a>
 
 #### Add scan and follow-up instructions
 
@@ -3575,6 +3577,8 @@ If the follow-up fails, the SDK keeps the completed scan and reports the
 error through `onWarning`. It restores any completed scan artifacts that the
 follow-up changed. The follow-up runs after scan cost tracking stops and
 is outside `maxCostUsd`.
+
+<a name="section-703"></a>
 
 #### Validate findings in your environment
 
@@ -3602,7 +3606,7 @@ working-tree scans. To use the same procedure for each standard component
 scan, pass `scanOptions.validationPrompt` to `runComponentScans`. Deep scans
 reject custom validation.
 
-<a name="section-649"></a>
+<a name="section-704"></a>
 
 #### Apply a severity policy
 
@@ -3611,7 +3615,7 @@ Pass `rubricPath` to grade findings with a Markdown policy, or pass a
 digest of the exact UTF-8 Markdown. A snapshot takes precedence over a file. Standard and deep scans save the
 selected rubric for retries, resumes, and reruns.
 
-<a name="section-650"></a>
+<a name="section-705"></a>
 
 #### Set a scan budget
 
@@ -3640,7 +3644,7 @@ raise `estimatedUsdRange` above it. This limit is not a billing cap.
 If the scan can't produce a valid completed result, `run` throws
 `ScanCostLimitExceededError` and preserves any available output.
 
-<a name="section-651"></a>
+<a name="section-706"></a>
 
 #### Scan project components
 
@@ -3692,7 +3696,7 @@ If the run returns with failed components, read the JSON file at
 with a new `outputDir`. The retry report covers only those components. Review
 the reports from both runs.
 
-<a name="section-652"></a>
+<a name="section-707"></a>
 
 #### Work with scan results
 
@@ -3752,7 +3756,7 @@ for (const finding of result.repositoryFindings ?? []) {
 Use `result.toJSON()` to serialize the manifest, findings, recorded review exclusions,
 artifact paths, and turn metadata.
 
-<a name="section-653"></a>
+<a name="section-708"></a>
 
 #### Read saved threat models
 
@@ -3760,7 +3764,7 @@ Check `threatModel` and `threatModelPath` for `null` before using them. You can
 still export a saved model if Codex Security couldn't write its Markdown file.
 Use the path returned by the export instead of assuming a filename.
 
-<a name="section-654"></a>
+<a name="section-709"></a>
 
 #### Export saved artifacts
 
@@ -3797,12 +3801,12 @@ The result includes the output `path` and, for a threat-model file export,
 `output: "-"` writes to stdout. Export requires Python 3.10 or later.
 
 For ServiceNow Manual AVIT Ingestion, set `artifact: "findings"` and
-`format: "servicenow-avit"`. [Prepare the application template](security/cli/reference.md#export-findings-for-servicenow)
+`format: "servicenow-avit"`. [Prepare the application template](security/cli/reference.md)
 and pass its path as `avitTemplate`. Set `output` to a private destination CSV path
 outside the repository. Use `source.directory` to select the existing scan
 results directory.
 
-<a name="section-655"></a>
+<a name="section-710"></a>
 
 #### Validate an existing finding
 
@@ -3830,7 +3834,7 @@ The `disposition` tells you whether the finding is `reportable`, `suppressed`,
 `not_applicable`, or `deferred`. The Markdown in `validation.report` explains the evidence and remaining gaps.
 Save that string if you need a report file.
 
-<a name="section-656"></a>
+<a name="section-711"></a>
 
 #### Track or cancel a scan
 
@@ -3920,7 +3924,7 @@ unknown access also triggers `onWarning`.
 code or credentials. Filter them before sending them to shared logs or other
 services.
 
-<a name="section-657"></a>
+<a name="section-712"></a>
 
 #### Configure the runtime and credentials
 
@@ -4005,7 +4009,7 @@ const result = await security.run(repository, {
 Set `auth: "api-key"` to require an environment API key. `preflight` accepts
 the same `auth` option.
 
-<a name="section-658"></a>
+<a name="section-713"></a>
 
 #### Handle scan errors
 
@@ -4030,7 +4034,7 @@ Continue with the [CLI quickstart](security/cli.md), [CI
 guide](https://learn.chatgpt.com/docs/security/cli/ci), or [CLI
 reference](https://learn.chatgpt.com/docs/security/cli/reference).
 
-<a name="section-659"></a>
+<a name="section-714"></a>
 
 ### Daybreak Defense Factory FAQ
 
@@ -4039,11 +4043,11 @@ Source: [Daybreak Defense Factory FAQ](security/faq.md)
 [Set up Daybreak Defense Factory](security/setup.md) walks you through your first cloud scan. Local scans have separate
 [plugin](security/plugin.md) and [CLI](security/cli.md) guides.
 
-<a name="section-660"></a>
+<a name="section-715"></a>
 
 #### Billing
 
-<a name="section-661"></a>
+<a name="section-716"></a>
 
 #### How are cloud scans billed?
 
@@ -4055,7 +4059,7 @@ Repository scans and continuous monitoring draw from the same credit balance.
 In a workspace, everyone shares that balance. Free scanning credits don’t
 expire. When they run out, further scans are billed at your plan’s rates.
 
-<a name="section-662"></a>
+<a name="section-717"></a>
 
 #### Where can I see scan costs?
 
@@ -4063,11 +4067,11 @@ Open **Usage** to compare costs by repository over a date range. **Scan cost**
 shows the cost before credits and exemptions. **Billable remainder** shows
 the amount remaining after credits and exemptions apply.
 
-<a name="section-663"></a>
+<a name="section-718"></a>
 
 #### Scanning
 
-<a name="section-664"></a>
+<a name="section-719"></a>
 
 #### Does the project need to be built for scanning?
 
@@ -4076,7 +4080,7 @@ need dependencies or a working build to reproduce an issue. Configure those
 requirements in the [Codex cloud
 environment](https://learn.chatgpt.com/docs/environments/cloud-environment).
 
-<a name="section-665"></a>
+<a name="section-720"></a>
 
 #### What languages are supported?
 
@@ -4085,23 +4089,23 @@ ability to reason about the language and framework, and on the available
 repository context. Check the report for the scope reviewed, since coverage can
 vary across languages and components.
 
-<a name="section-666"></a>
+<a name="section-721"></a>
 
 #### Which scan should I use?
 
 Use a repository scan to look for issues already in the code, continuous
 monitoring to check new commits on the default branch, or a scheduled scan for
 recurring repository reviews. You can check changes before they merge with
-[PR reviews](security/security-review.md#enable-pr-reviews-in-daybreak).
+[PR reviews](security/security-review.md).
 
-<a name="section-667"></a>
+<a name="section-722"></a>
 
 #### Can I pause commit monitoring?
 
 Yes. Open **Repositories**, select the repository, and open **Continuous scanning settings**.
 Turn off **Continuous monitoring** and save your changes. You can turn it back on in the same settings.
 
-<a name="section-668"></a>
+<a name="section-723"></a>
 
 #### Can I edit the threat model?
 
@@ -4109,7 +4113,7 @@ Yes. Open **Threat model** in the monitored repository and update it when the
 architecture, deployment, or security assumptions change. Your edits apply to
 future scans. The [threat model guide](security/threat-model.md) explains what to include.
 
-<a name="section-669"></a>
+<a name="section-724"></a>
 
 #### Can I scan code hosted on GitLab?
 
@@ -4117,11 +4121,11 @@ Cloud scans use a connected GitHub repository. For GitLab, scan a [local
 checkout](https://learn.chatgpt.com/docs/security/setup#scan-your-local-checkout) or run the
 [Codex Security CLI in GitLab CI/CD](security/cli/ci/gitlab.md).
 
-<a name="section-670"></a>
+<a name="section-725"></a>
 
 #### Findings and validation
 
-<a name="section-671"></a>
+<a name="section-726"></a>
 
 #### What does validation establish?
 
@@ -4130,7 +4134,7 @@ or test can demonstrate the issue at runtime. Check the finding's evidence and
 prerequisites to decide whether it applies to your system. If validation can't
 run, identify what still depends on runtime or deployment behavior.
 
-<a name="section-672"></a>
+<a name="section-727"></a>
 
 #### What happens if validation fails?
 
@@ -4138,7 +4142,7 @@ Inspect the attempted validation and any available logs. The issue may not
 apply, or the environment or test may have been unable to exercise it.
 Investigate before dismissing the finding.
 
-<a name="section-673"></a>
+<a name="section-728"></a>
 
 #### What if the scan reports no findings?
 
@@ -4146,19 +4150,19 @@ Check that the scan completed on the intended repository and revision, and
 review any coverage limits or unfinished work. A report with no findings
 doesn't rule out vulnerabilities.
 
-<a name="section-674"></a>
+<a name="section-729"></a>
 
 #### Fixes
 
-<a name="section-675"></a>
+<a name="section-730"></a>
 
 #### Does Daybreak apply patches automatically?
 
 Daybreak saves a proposed patch for review. **Fix with Codex** lets you
 discuss or refine it. **Create PR** opens a draft pull request on GitHub.
-See [Review a proposed fix](security/findings-and-fixes.md#review-a-proposed-fix).
+See [Review a proposed fix](security/findings-and-fixes.md).
 
-<a name="section-676"></a>
+<a name="section-731"></a>
 
 #### How do I know whether a patch fixed the issue?
 
@@ -4166,7 +4170,7 @@ Check whether the original issue still reproduces and whether legitimate
 behavior still works. If validation is incomplete, record what remains
 untested. A patch, pull request, or status change alone doesn't verify a fix.
 
-<a name="section-677"></a>
+<a name="section-732"></a>
 
 ### Daybreak notifications
 
@@ -4175,7 +4179,7 @@ Source: [Daybreak notifications](security/notifications.md)
 Daybreak sends a signed HTTP `POST` with a JSON body to your webhook endpoint
 when a security scan ends or its findings change.
 
-<a name="section-678"></a>
+<a name="section-733"></a>
 
 #### Choose events
 
@@ -4189,10 +4193,10 @@ including required fields and allowed values.
 | `scan.updated`  | Findings change after a commit scan ends, for example, when validation finishes or severity changes. | [Download schema](https://learn.chatgpt.com/docs/security/schemas/scan.updated.v1.json)  |
 
 Both schemas use JSON Schema Draft 2020-12 and describe version 1 of the
-entire request body. See [example payloads](codex-manual--part-2.md#section-681) for requests
+entire request body. See [example payloads](codex-manual--part-2.md#section-736) for requests
 your endpoint can receive.
 
-<a name="section-679"></a>
+<a name="section-734"></a>
 
 #### Set up a webhook
 
@@ -4207,7 +4211,7 @@ your endpoint can receive.
    Daybreak sends a sample `scan.finished` event with `is_test` set to `true`.
    The test succeeds when your endpoint returns a `2xx` response.
 
-<a name="section-680"></a>
+<a name="section-735"></a>
 
 #### Handle an incoming request
 
@@ -4229,11 +4233,11 @@ your endpoint can receive.
 5. **Respond within 10 seconds.** Return a `2xx` response after accepting the
    event. If processing takes longer, save it to a queue and respond first.
 
-<a name="section-681"></a>
+<a name="section-736"></a>
 
 #### Example payloads
 
-<a name="section-682"></a>
+<a name="section-737"></a>
 
 #### Repository scan ends
 
@@ -4260,7 +4264,7 @@ whenever a scan ends, including unsuccessful scans.
 }
 ```
 
-<a name="section-683"></a>
+<a name="section-738"></a>
 
 #### Commit scan finishes
 
@@ -4288,7 +4292,7 @@ identifies the configuration used for the scan.
 }
 ```
 
-<a name="section-684"></a>
+<a name="section-739"></a>
 
 #### Commit scan findings change
 
@@ -4318,7 +4322,7 @@ The original scan completion time stays in `finished_at`.
 }
 ```
 
-<a name="section-685"></a>
+<a name="section-740"></a>
 
 #### Payload fields
 
@@ -4335,7 +4339,7 @@ receiver can store and compare. Timestamps include a time zone and use RFC 3339.
 | `is_test`        | boolean | `true` for a test notification.                                            |
 | `data`           | object  | Scan details at the time of the event.                                     |
 
-<a name="section-686"></a>
+<a name="section-741"></a>
 
 #### Scan details
 
@@ -4355,7 +4359,7 @@ Daybreak omits optional fields when their values are unavailable.
 | `changed_sections`      | array of strings | Required for `scan.updated`. Contains `status`, `findings`, or both, without duplicates. Current updates contain `["findings"]`. |
 | `findings_summary`      | object           | Optional finding counts by severity. Current deliveries omit this field. A missing count is unknown.                             |
 
-<a name="section-687"></a>
+<a name="section-742"></a>
 
 #### Edit or pause a webhook
 
@@ -4368,7 +4372,7 @@ secret active for 24 hours**. Daybreak signs requests with both secrets for
 those 24 hours, so your receiver can verify deliveries with either one. With
 immediate rotation, update the receiver before sending another test.
 
-<a name="section-688"></a>
+<a name="section-743"></a>
 
 ### Export and track security findings
 
@@ -4377,6 +4381,8 @@ Source: [Export and track security findings](security/plugin/export-findings.md)
 Export findings from a completed scan to use them in another tool. To track
 remediation or coordinate disclosure, ask Codex to prepare an issue or a
 private draft GitHub Security Advisory.
+
+<a name="section-744"></a>
 
 #### Export findings
 
@@ -4411,7 +4417,7 @@ Keep the whole scan directory when you archive the report. Tracking requires
 the original `scan-manifest.json` and `findings.json`. If you need to edit
 the findings, make your own copy of `findings.json` first.
 
-<a name="section-689"></a>
+<a name="section-745"></a>
 
 #### Track selected findings
 
@@ -4441,7 +4447,7 @@ Select one finding from a scan whose target is a Git revision
 (`git_revision`). Commit-diff scans don't qualify. Have the package name,
 ecosystem, and affected versions ready.
 
-<a name="section-690"></a>
+<a name="section-746"></a>
 
 #### Review the issue or advisory
 
@@ -4468,7 +4474,7 @@ which findings it hasn't tried yet.
 Continue with [Fix and verify a finding](security/plugin/fix-findings.md)
 when the owner accepts the item for remediation.
 
-<a name="section-691"></a>
+<a name="section-747"></a>
 
 ### Fix and verify security findings
 
@@ -4482,7 +4488,7 @@ In the desktop workbench, generation leaves the selected checkout unchanged.
 Applying the patch changes that checkout. Verification checks the patch and
 records evidence without automatically closing the finding.
 
-<a name="section-692"></a>
+<a name="section-748"></a>
 
 #### Fix a finding in the UI
 
@@ -4523,7 +4529,7 @@ a fix.
 
    Review the generated security fix before applying it to your checkout.
 
-<a name="section-693"></a>
+<a name="section-749"></a>
 
 #### Fix a finding in a conversation
 
@@ -4539,12 +4545,12 @@ This authorizes edits to the checkout. Codex can inspect the repository for
 missing technical details, but may need you to clarify an intended security
 policy before choosing a fix.
 
-<a name="section-694"></a>
+<a name="section-750"></a>
 
 #### Run remediation without interaction
 
 For repeatable scans and patch generation, use the standalone
-CLI [validate and patch commands](security/cli/reference.md#codex-security-validate-and-codex-security-patch).
+CLI [validate and patch commands](security/cli/reference.md).
 
 To invoke the installed plugin through Codex CLI, install Codex Security in
 the runner's `CODEX_HOME` first. A fresh runner doesn't include marketplace
@@ -4562,7 +4568,7 @@ CI/CD](https://learn.chatgpt.com/docs/security/plugin/code-changes#automate-revi
 After verification, merge the change through your normal code-review process.
 If verification is incomplete, keep the finding open with the remaining work.
 
-<a name="section-695"></a>
+<a name="section-751"></a>
 
 ### Get started with Daybreak Red Team
 
@@ -4575,24 +4581,24 @@ DaybreakCampaignReview,
 
 Use Daybreak Red Team in Codex to find vulnerabilities in your source code and test their impact against a running application. In this example, two customers use the same billing service. Each should be able to view and export only their own invoices.
 
-<a name="section-696"></a>
+<a name="section-752"></a>
 
 #### Install the plugins
 
-Both your ChatGPT account and your workspace need [Daybreak Red access](cyber-safety.md#trusted-access-for-cyber).
+Both your ChatGPT account and your workspace need [Daybreak Red access](cyber-safety.md).
 
 **Daybreak Red Team requires the Daybreak plugin.** Sign in with ChatGPT in the [Codex desktop app](app.md), then install and enable both plugins.
 
 - [Daybreak](https://chatgpt.com/plugins/plugin_connector_1p_6317a32dbf5c81919acd66de6722daf5)
 - [Daybreak Red Team](https://chatgpt.com/plugins/Plugin_d58d2c3d0e0881919361bc9db5943200)
 
-<a name="section-697"></a>
+<a name="section-753"></a>
 
 #### Can’t find a plugin?
 
 Check **Installed** and enable both plugins. If either is missing, ask your workspace admin to allow it for your role. Your OpenAI account team can confirm alpha access.
 
-<a name="section-698"></a>
+<a name="section-754"></a>
 
 #### Prepare a campaign
 
@@ -4618,7 +4624,7 @@ Test the strongest leads against the running app. Compare normal behavior with w
 Allow all HTTP methods on every path of the staging host. Show me the plan, accounts, request and time limits, and relay location. Link to campaign.yaml and list what you’ll upload. Wait for my approval before uploading files, starting the relay, or sending requests.
 ```
 
-<a name="section-699"></a>
+<a name="section-755"></a>
 
 #### Relay best practices
 
@@ -4632,7 +4638,7 @@ The target sees the relay host’s IP address for direct connections or the outb
 
 The relay runs on Windows (x64 or ARM64), Linux (x86-64 or ARM64), and Macs with Apple silicon. On Windows, run the command Codex gives you in PowerShell and keep the window open during the scan.
 
-<a name="section-700"></a>
+<a name="section-756"></a>
 
 #### Review and run the campaign
 
@@ -4647,7 +4653,7 @@ In the billing example, `seed_paths` tells Daybreak to start at `/invoices`. It 
 
 Ask Codex to revise anything outside your scope. When you’re ready, tell Codex to **upload the reviewed source, start the relay, and run the campaign**.
 
-<a name="section-701"></a>
+<a name="section-757"></a>
 
 #### Follow the campaign
 
@@ -4661,20 +4667,20 @@ The export request returns `202 Accepted`, which only means the service queued t
 
 When the campaign ends, ask Codex to stop the relay. Remove the test exports from the staging app. After fixing the export worker, repeat the test to confirm that Bob can still export his own invoices and can’t export Alice’s.
 
-<a name="section-702"></a>
+<a name="section-758"></a>
 
 #### Can’t see the campaign or any requests?
 
 Open the campaign link in chat or ask Codex to reopen it in the same workspace. If no requests appear, ask Codex to check connectivity from the relay host and reconnect the relay to the existing campaign.
 
-<a name="section-703"></a>
+<a name="section-759"></a>
 
 ### Import scanner findings into Daybreak
 
 Source: [Import scanner findings into Daybreak](security/scanner-imports.md)
 
 You can import findings into Daybreak Defense Factory by connecting a scanner or
-[uploading a report](codex-manual--part-2.md#section-707). Daybreak can assess those findings
+[uploading a report](codex-manual--part-2.md#section-763). Daybreak can assess those findings
 against your code and share eligible results with your team.
 
 Open **Settings → Integrations**, or select **Import** from **Findings**. The
@@ -4682,7 +4688,7 @@ available options depend on your workspace. Assessment requires access to the
 scanner evidence and the repository commit. Sharing also requires an environment
 where you can publish findings.
 
-<a name="section-704"></a>
+<a name="section-760"></a>
 
 #### Import from a connected scanner
 
@@ -4692,7 +4698,7 @@ where you can publish findings.
 4. Check the destination. Confirming a shared destination authorizes Daybreak to assess the findings and publish eligible **Reportable** results there. Anyone with destination access can read the published assessment and source evidence. Daybreak selects the environment automatically if only one is eligible. If several are eligible, choose one. Assessing or saving privately keeps the results private.
 5. Confirm when the count and destination are correct. If the review expires or the source changes, review it again. Once the import starts, you can close Settings and follow it in **My recent imports**.
 
-<a name="section-705"></a>
+<a name="section-761"></a>
 
 #### Choose a source
 
@@ -4704,7 +4710,7 @@ where you can publish findings.
 
 Daybreak uses the scanner’s reported revision when it can verify it. If Snyk omits the commit, the review can offer a fallback for that repository. For a Wiz finding that needs a checkout, choose the GitHub repository and enter the full 40-character commit SHA your connection can read. This is the code Daybreak will assess. It can differ from the code used to build the container image. The import keeps the scanner’s original evidence.
 
-<a name="section-706"></a>
+<a name="section-762"></a>
 
 #### Fit a connected import within the limits
 
@@ -4718,7 +4724,7 @@ Each captured report and its evidence must total no more than 32 MiB. A reposito
 
 An individual selection accepts up to 10,000 scanner occurrences. A review can assess up to 10,000 rows with verified targets. The list of rows and their assigned revisions must also fit in 512 KiB, so you may need to split a smaller selection. For Wiz, the checkout limit counts **findings assigned a checkout**, even when several use the same commit. Depending on the picker available in your workspace, you can assign up to 16 or 100 findings per review. Split your selection at the limit shown. A confirmation can authorize up to 100 destination environments, one per repository connection.
 
-<a name="section-707"></a>
+<a name="section-763"></a>
 
 #### Upload a scanner report
 
@@ -4732,7 +4738,7 @@ Select **Upload file** beside the scanner. Settings detects the format and shows
 
 The uploaded file and its expanded contents must each fit in **32 MiB**, including for gzip uploads. For Snyk CSV and Wiz JSON Lines, Settings recognizes up to **10,000 data rows** per file. Split larger files before uploading. A single JSON finding over 1 MiB can be rejected. For Snyk CSV, keep the header within 32,768 characters, each field within 131,072 characters, and each logical row within 1,048,576 characters.
 
-<a name="section-708"></a>
+<a name="section-764"></a>
 
 #### Choose whether to assess or share
 
@@ -4744,7 +4750,7 @@ Saving the file uploads it for review. Check the verified repositories and commi
 
 Automatic sharing requires a Reportable assessment, a scanner-reported severity, and a destination you authorized. The original report stays private. In **Activity**, **Stop automatic sharing** stops future publication from that import.
 
-<a name="section-709"></a>
+<a name="section-765"></a>
 
 #### Import from the CLI
 
@@ -4754,11 +4760,11 @@ Inspect the preview before removing `--dry-run` and confirming. A `privateImport
 
 For AWS Continuum, [collect code issues or an individual finding](security/cli/reference.md#section-21), then preview the saved report with the CLI. Codex Security can use validation evidence from the tested target to assess whether an attacker can reach the affected code.
 
-For CrowdStrike Falcon Cloud Security infrastructure-as-code scans, [import the saved JSON report into your local workbench](security/cli/reference.md#preview-and-save-a-local-report).
+For CrowdStrike Falcon Cloud Security infrastructure-as-code scans, [import the saved JSON report into your local workbench](security/cli/reference.md).
 
 For SonarQube Cloud, sign in with the Sonar CLI, then use `codex-security import sonar` with `--sonar-branch` or `--sonar-pull-request`. Follow the [SonarQube Cloud import guide](https://github.com/openai/codex-security/blob/main/docs/scanner-imports/sonar.md) to preview and save security issues from that branch or pull request.
 
-<a name="section-710"></a>
+<a name="section-766"></a>
 
 #### Reopen an import
 
@@ -4766,7 +4772,7 @@ Open **My recent imports** from **Settings → Integrations** or **Findings → 
 
 Choose **Assess** on a private finding to check its evidence against the selected commit. Read the reason beside **Reportable**, **Deferred**, **Suppressed**, or **Not applicable**. For example, a commit Daybreak can’t read can leave a finding Deferred. To share a privately assessed Reportable result, select an authorized destination environment and **Publish to shared findings**. If the scanner didn’t supply a recognized severity, choose one before publishing.
 
-<a name="section-711"></a>
+<a name="section-767"></a>
 
 #### Recognize repeat imports
 
@@ -4780,7 +4786,7 @@ When you start a new import, Daybreak compares each row with the evidence it alr
 
 After publication, Daybreak checks for an existing shared finding in the same repository and environment. A match adds the published evidence to that issue. A distinct issue can create a new finding. Two scanner observations can therefore appear on one shared finding. Retrying the same publication doesn’t add the evidence twice. Open **Observations** on the shared finding to inspect its sources. See [Review findings and fixes](security/findings-and-fixes.md).
 
-<a name="section-712"></a>
+<a name="section-768"></a>
 
 ### Improve the repository threat model
 
@@ -4790,7 +4796,7 @@ Update a monitored repository's threat model when the generated version misses
 security assumptions or deployment context. This guide applies to Daybreak Defense Factory. For local plugin policy, see [Configure the
 scan](https://learn.chatgpt.com/docs/security/plugin/scans#configure-the-scan).
 
-<a name="section-713"></a>
+<a name="section-769"></a>
 
 #### What a threat model is
 
@@ -4814,7 +4820,7 @@ For example:
 Identify uncertain assumptions. For example, don't describe an endpoint
 as internal-only unless that is true of the deployment you want assessed.
 
-<a name="section-714"></a>
+<a name="section-770"></a>
 
 #### Edit the threat model
 
@@ -4827,7 +4833,7 @@ Changes apply to future scans.
 Revisit the model after changes to authentication, tenant boundaries, or exposed
 services. Keep facts about the deployment separate from priorities for the scan.
 
-<a name="section-715"></a>
+<a name="section-771"></a>
 
 #### Add context for validation
 
@@ -4839,7 +4845,7 @@ Use **Additional context** for details Daybreak should consider when it checks
 future findings. For example, identify which gateway enforces tenant
 membership and which routes can bypass it. Select **Save**.
 
-<a name="section-716"></a>
+<a name="section-772"></a>
 
 ### Propose security hardening
 
@@ -4852,7 +4858,7 @@ assessment documents, or source code. Codex compares the options and their
 engineering tradeoffs and changes the repository only if you select an option
 and ask it to implement it.
 
-<a name="section-717"></a>
+<a name="section-773"></a>
 
 #### Prepare the evidence
 
@@ -4868,7 +4874,7 @@ Provide the workflow with:
 For example, compare a shared authorization check with checks in each handler
 when several findings involve missing authorization.
 
-<a name="section-718"></a>
+<a name="section-774"></a>
 
 #### Run the workflow
 
@@ -4878,7 +4884,7 @@ Send a prompt like:
 Use $codex-security:propose-security-hardening to analyze [scan directory or finding paths] against [source tree and revision]. Develop evidence-backed structural hardening options with engineering tradeoffs, before-and-after diagrams, a migration plan, and an implementation handoff. Do not modify the repository.
 ```
 
-<a name="section-719"></a>
+<a name="section-775"></a>
 
 #### Choose an option
 
@@ -4895,7 +4901,7 @@ Before choosing an option, check that the proposal:
 - Includes rollout, validation, rollback, and implementation guidance.
 - Separates observed facts, inferences, and proposed design properties.
 
-<a name="section-720"></a>
+<a name="section-776"></a>
 
 #### Use hardening guidance from a scan
 
@@ -4908,7 +4914,7 @@ Keep the full scan directory together so those links remain usable. To review
 the individual reports that inform the portfolio, see [Write vulnerability
 reports](https://learn.chatgpt.com/docs/security/plugin/vulnerability-reports).
 
-<a name="section-721"></a>
+<a name="section-777"></a>
 
 ### Review code changes for security
 
@@ -4921,7 +4927,7 @@ It doesn't expand the review into a full repository audit.
 To scan an entire repository instead of a specific change, see [Run a security
 scan](https://learn.chatgpt.com/docs/security/plugin/scans).
 
-<a name="section-722"></a>
+<a name="section-778"></a>
 
 #### Run a manual review
 
@@ -4945,7 +4951,7 @@ Use $codex-security:security-diff-scan to review the changes from origin/main to
 You can also name a pull request when its base and head revisions are available
 in the local checkout.
 
-<a name="section-723"></a>
+<a name="section-779"></a>
 
 #### Confirm the change in setup
 
@@ -4962,7 +4968,7 @@ Codex doesn't check out another branch or switch the selected working tree. If
 a requested revision isn't available locally, fetch it before the review or
 provide a locally available base and head.
 
-<a name="section-724"></a>
+<a name="section-780"></a>
 
 #### Act on findings
 
@@ -4970,7 +4976,7 @@ After reviewing the results, [fix and verify an accepted
 finding](https://learn.chatgpt.com/docs/security/plugin/fix-findings) or [export and track
 findings](https://learn.chatgpt.com/docs/security/plugin/export-findings).
 
-<a name="section-725"></a>
+<a name="section-781"></a>
 
 #### Automate reviews in CI/CD
 
@@ -5230,7 +5236,7 @@ GitHub Action](https://learn.chatgpt.com/docs/github-action), it can install the
 you must still install the plugin first and point the action's `codex-home`
 input at the same `CODEX_HOME`.
 
-<a name="section-726"></a>
+<a name="section-782"></a>
 
 ### Review findings and fixes in Daybreak
 
@@ -5246,7 +5252,7 @@ DaybreakFix,
 In Daybreak, open **Findings** and select a finding to investigate it. To review
 a proposed patch, open **Overview** and select **Review** under **Proposed fixes**.
 
-<a name="section-727"></a>
+<a name="section-783"></a>
 
 #### What’s on the findings page?
 
@@ -5258,7 +5264,7 @@ Select a finding to see its summary, root cause, and supporting evidence.
 The detail page explains how someone could exploit the issue and shows its
 reported severity and current status.
 
-<a name="section-728"></a>
+<a name="section-784"></a>
 
 #### Import findings from other scanners
 
@@ -5268,7 +5274,7 @@ a shared destination authorizes assessment and publication of eligible **Reporta
 Private results remain in **My recent imports**. On a shared finding, **Observations**
 lists the evidence from each scanner.
 
-<a name="section-729"></a>
+<a name="section-785"></a>
 
 #### Review a proposed fix
 
@@ -5280,7 +5286,7 @@ Review and test the change in the pull request. After it merges, verify that
 the original attack path fails on the merged revision before marking the
 finding **Fixed**.
 
-<a name="section-730"></a>
+<a name="section-786"></a>
 
 ### Run a Codex Security scan
 
@@ -5294,7 +5300,7 @@ For repeated reviews of the same scope, use a [deep
 scan](https://learn.chatgpt.com/docs/security/plugin/deep-scans). For a pull request or local diff,
 [review code changes](security/plugin/code-changes.md).
 
-<a name="section-731"></a>
+<a name="section-787"></a>
 
 #### Choose the scan area
 
@@ -5316,7 +5322,7 @@ To focus that conversation on a particular folder, identify the component:
 Use $codex-security:security-scan to scan only services/billing in this repository for security vulnerabilities.
 ```
 
-<a name="section-732"></a>
+<a name="section-788"></a>
 
 #### Configure the scan
 
@@ -5341,7 +5347,7 @@ not executable instructions.
 Use `AGENTS.md` for supported build and validation commands and other
 repository-specific instructions.
 
-<a name="section-733"></a>
+<a name="section-789"></a>
 
 #### Follow scan progress
 
@@ -5349,7 +5355,7 @@ The workbench shows the current phase and reported progress. Select **View
 activity** to inspect the Codex task. Review the final result after the scan
 finishes, since findings can change while Codex checks the evidence.
 
-<a name="section-734"></a>
+<a name="section-790"></a>
 
 #### Review the completed scan
 
@@ -5365,7 +5371,7 @@ finding, [generate and verify a fix](security/plugin/fix-findings.md).
     Review the finding's severity, validation status, root cause, and attack
     path.
 
-<a name="section-735"></a>
+<a name="section-791"></a>
 
 #### Use your first scan as a baseline
 
@@ -5373,7 +5379,7 @@ To compare scans, record the revision, plugin version, model, and reasoning
 effort. If you're testing against a known vulnerability, also record whether
 you supplied it to Codex or withheld it.
 
-<a name="section-736"></a>
+<a name="section-792"></a>
 
 #### Reopen a previous scan
 
@@ -5382,7 +5388,7 @@ findings, coverage, and available report artifacts. To assess the latest code,
 start a new scan for the same repository. The new scan doesn't replace the
 earlier scan or its artifacts.
 
-<a name="section-737"></a>
+<a name="section-793"></a>
 
 #### Use the results
 
@@ -5391,7 +5397,7 @@ when sharing or archiving it. Use [Export and track
 findings](https://learn.chatgpt.com/docs/security/plugin/export-findings) for other formats or issue
 tracking.
 
-<a name="section-738"></a>
+<a name="section-794"></a>
 
 ### Run a deep security scan
 
@@ -5406,7 +5412,7 @@ and security context. A deep scan can find issues an earlier pass missed, but
 results can still vary and coverage can remain incomplete. For a diff, use
 [Review code changes](security/plugin/code-changes.md).
 
-<a name="section-739"></a>
+<a name="section-795"></a>
 
 #### Start the deep scan
 
@@ -5431,13 +5437,13 @@ For one component, replace "this repository" with the path to its folder.
 Deep scan workers inherit your selected model and reasoning settings. Each
 worker runs a complete standard scan, and Codex Security aggregates the
 completed results. Follow the saved scan from **Scans**, or select **View
-activity** to inspect its Codex task. Set [runtime limits](codex-manual--part-2.md#section-741) before starting if you need
+activity** to inspect its Codex task. Set [runtime limits](codex-manual--part-2.md#section-797) before starting if you need
 to limit concurrency or duration.
 
     Track the active deep-scan phase and inspect its Codex activity before
     reviewing the completed result.
 
-<a name="section-740"></a>
+<a name="section-796"></a>
 
 #### Review the result
 
@@ -5456,7 +5462,7 @@ Check the coverage summary for deferred areas and the findings for unresolved
 questions. For a finding you accept, continue with [Fix and verify a
 finding](https://learn.chatgpt.com/docs/security/plugin/fix-findings).
 
-<a name="section-741"></a>
+<a name="section-797"></a>
 
 #### Configure deep-scan runtime
 
@@ -5495,7 +5501,7 @@ coverage.
 The `max_time_hours` setting requires plugin version `0.1.19` or later. See the
 [plugin changelog](security/plugin/changelog.md) for release details.
 
-<a name="section-742"></a>
+<a name="section-798"></a>
 
 #### Handle an interruption or failure
 
@@ -5518,7 +5524,7 @@ used for the failed run, plus the provider, model, scan status, and exact error.
 Versions checked after an update may differ. See [Check versions and
 updates](https://learn.chatgpt.com/docs/security/plugin#check-versions-and-updates).
 
-<a name="section-743"></a>
+<a name="section-799"></a>
 
 ### Run bulk security scans
 
@@ -5534,7 +5540,7 @@ require Codex Security access. Follow the [CLI
 quickstart](https://learn.chatgpt.com/docs/security/cli) to install the CLI, then [select credentials
 for your provider](https://learn.chatgpt.com/docs/security/cli/reference#select-scan-authentication).
 
-<a name="section-744"></a>
+<a name="section-800"></a>
 
 #### Choose a repository source
 
@@ -5546,7 +5552,7 @@ for your provider](https://learn.chatgpt.com/docs/security/cli/reference#select-
 Both workflows save progress, preserve per-repository results, and let you
 resume a campaign after an interruption.
 
-<a name="section-745"></a>
+<a name="section-801"></a>
 
 #### Discover GitHub repositories
 
@@ -5590,7 +5596,7 @@ GH_HOST=github.example.com npx @openai/codex-security bulk-scan
 Interactive discovery requires a terminal. For CI, containers, or a prepared
 repository list, use a CSV inventory instead.
 
-<a name="section-746"></a>
+<a name="section-802"></a>
 
 #### Create a repository CSV
 
@@ -5619,7 +5625,7 @@ To find a local repository's full commit SHA, run:
 git -C /path/to/repository rev-parse HEAD
 ```
 
-<a name="section-747"></a>
+<a name="section-803"></a>
 
 #### Run a campaign from CSV
 
@@ -5639,7 +5645,7 @@ result, and removes the temporary repository checkout. A repository counts as
 complete when its scan has a `completed` manifest status and valid required
 result artifacts. Coverage gaps don't make the scan fail.
 
-<a name="section-748"></a>
+<a name="section-804"></a>
 
 #### Share security context and instructions
 
@@ -5669,7 +5675,7 @@ after successful scans and scan errors, but not
 after cancellation or a scan that reaches its cost limit. Prompt file paths
 resolve from your current directory.
 
-<a name="section-749"></a>
+<a name="section-805"></a>
 
 #### Choose a model and reasoning effort
 
@@ -5700,7 +5706,7 @@ examples, see [OpenRouter or Fireworks
 setup](https://learn.chatgpt.com/docs/security/cli/reference#use-openrouter-or-fireworks) or [Amazon
 Bedrock setup](https://learn.chatgpt.com/docs/security/cli/reference#use-amazon-bedrock).
 
-<a name="section-750"></a>
+<a name="section-806"></a>
 
 #### Review campaign results
 
@@ -5746,7 +5752,7 @@ Results can contain source excerpts and vulnerability details. Keep the
 output directory private and outside scanned repositories. Set how long to
 keep the results.
 
-<a name="section-751"></a>
+<a name="section-807"></a>
 
 #### Resume a campaign
 
@@ -5767,7 +5773,7 @@ an existing output directory. The CLI checks the pinned manifest and rejects a
 different campaign. Use a new output directory when you change repositories,
 revisions, scopes, scan modes, or shared or repository-specific instructions.
 
-<a name="section-752"></a>
+<a name="section-808"></a>
 
 #### Retry repository errors
 
@@ -5800,7 +5806,7 @@ Bulk scans use these exit codes:
 | `130`     | Ctrl-C interrupted the campaign.                                                                |
 | `143`     | SIGTERM terminated the campaign.                                                                |
 
-<a name="section-753"></a>
+<a name="section-809"></a>
 
 #### Run bulk scans in Docker
 
@@ -5830,7 +5836,7 @@ reference](https://learn.chatgpt.com/docs/security/cli/reference#codex-security-
 questions about scan coverage and findings, see the [CLI
 FAQ](https://learn.chatgpt.com/docs/security/cli/faq).
 
-<a name="section-754"></a>
+<a name="section-810"></a>
 
 ### Run Codex Security in GitHub Actions
 
@@ -5840,6 +5846,8 @@ Run Codex Security in GitHub Actions to review pull-request changes or scan
 your repository on a schedule. The Action installs the CLI, saves structured
 reports, and adds a job summary and source annotations. Start with advisory
 results, then configure enforcement after reviewing coverage and scan quality.
+
+<a name="section-811"></a>
 
 #### Prepare the workflow
 
@@ -5857,6 +5865,8 @@ Run the workflow only for repositories and pull requests you trust. Scans use
 the runner's local permissions and don't pause for approval. Keep unrelated
 credentials and deployment steps in separate jobs.
 
+<a name="section-812"></a>
+
 #### Add the GitHub Actions workflow
 
 **Scan costs:** These workflows use your API key and may incur charges. The
@@ -5865,7 +5875,7 @@ estimated threshold of $5 per scan. The cost of requests already in progress
 can exceed that threshold. See [Set an optional scan
 budget](#set-an-optional-scan-budget).
 
-<a name="section-755"></a>
+<a name="section-813"></a>
 
 #### Scan the repository on a schedule
 
@@ -5938,7 +5948,7 @@ Paths require `scope: repository` and do not expand globs. For diff scans, omit
 `paths`. Keep `persist-credentials: false` and run the scan
 immediately after checkout.
 
-<a name="section-756"></a>
+<a name="section-814"></a>
 
 #### Scan pull-request changes
 
@@ -5962,7 +5972,7 @@ check. To scan Dependabot PRs, also save `CODEX_SECURITY_API_KEY` as a [Dependab
 The scanner reads applicable `SECURITY.md` guidance from the checkout,
 including policy changes in the PR. Review those changes alongside the code.
 
-<a name="section-757"></a>
+<a name="section-815"></a>
 
 #### Configure optional Daybreak access
 
@@ -5986,7 +5996,7 @@ A refusal or safety block that aborts the scan fails the Action, including when
 `fail-on-severity` is `none`. That input controls findings policy, not scanner
 errors.
 
-<a name="section-758"></a>
+<a name="section-816"></a>
 
 #### Set an optional scan budget
 
@@ -5996,10 +6006,10 @@ USD amount with the `max-cost` input. For direct CLI scans, use `--max-cost`.
 The cost limit requires CLI pricing support for the selected model. The cost of
 requests already in progress can exceed the estimated threshold. Review findings and
 `scan-manifest.json` if a scan stops at the threshold. See
-[output and policy options](security/cli/reference.md#set-output-and-policy-options)
+[output and policy options](security/cli/reference.md)
 for cost-limit behavior.
 
-<a name="section-759"></a>
+<a name="section-817"></a>
 
 #### Save reports and upload SARIF
 
@@ -6041,6 +6051,8 @@ runs.
 See the Action's [input
 and output reference](https://github.com/openai/codex-security/blob/a98b35d7eef9f85c298c86229445bb64ac427aaf/github-action/README.md#inputs) for all settings, status fields, and report paths.
 
+<a name="section-818"></a>
+
 #### Choose a severity policy
 
 The scheduled workflow starts with `fail-on-severity: none`. To fail on high or
@@ -6055,7 +6067,7 @@ Actions app, such as **Codex Security / main** on `main`. GitHub treats
 a [conditionally skipped job as successful](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks#handling-skipped-but-required-checks).
 The workflow's required check also verifies that the scan job ran. It accepts
 a completed scan or a verified empty diff. To block empty diffs too,
-[require a successful, completed scan](codex-manual--part-2.md#section-760).
+[require a successful, completed scan](codex-manual--part-2.md#section-819).
 
 The Action follows the CLI outcome:
 
@@ -6067,7 +6079,7 @@ The Action follows the CLI outcome:
 - Invalid or missing required reports, a changed checkout, failures to upload
   requested artifacts, and runtime cleanup failures also fail the step.
 
-<a name="section-760"></a>
+<a name="section-819"></a>
 
 #### Require a successful, completed scan
 
@@ -6108,7 +6120,7 @@ empty diffs and dry runs, which the Action marks as `skipped`. The gate
 doesn't scan excluded PRs. Choose this policy only if these cases should
 prevent merging.
 
-<a name="section-761"></a>
+<a name="section-820"></a>
 
 #### Troubleshoot a scan
 
@@ -6130,7 +6142,7 @@ For every command, flag, artifact, and output field, see the [CLI
 reference](https://learn.chatgpt.com/docs/security/cli/reference). For other providers, see the
 [CI/CD overview](security/cli/ci.md).
 
-<a name="section-762"></a>
+<a name="section-821"></a>
 
 ### Run Codex Security in GitLab CI/CD
 
@@ -6146,7 +6158,7 @@ Generated changes always require human review before merge.
 Start with scan-only reporting. Enable remediation only after you check the
 runner, findings, and credential boundaries for your project.
 
-<a name="section-763"></a>
+<a name="section-822"></a>
 
 #### Before you begin
 
@@ -6168,7 +6180,7 @@ Codex Security CLI. Automated remediation additionally requires an existing
 regression test and a runner that can run repository-controlled commands
 without protected credentials.
 
-<a name="section-764"></a>
+<a name="section-823"></a>
 
 #### Start with a scan-only pipeline
 
@@ -6265,7 +6277,7 @@ codex-security-gate:
 Review every change to `.gitlab-ci.yml` before running a secret-bearing job.
 This example omits full scans and remediation.
 
-<a name="section-765"></a>
+<a name="section-824"></a>
 
 #### Adopt the production pipeline
 
@@ -6298,7 +6310,7 @@ credential. Review every change to `.gitlab-ci.yml` before running a
 secret-bearing job. Masking and hiding a variable do not make untrusted CI code
 safe.
 
-<a name="section-766"></a>
+<a name="section-825"></a>
 
 #### Run a scan and review findings
 
@@ -6323,7 +6335,7 @@ project-wide vulnerability records.
 Restrict artifact access because scan results can contain vulnerable source
 snippets, evidence, and remediation details.
 
-<a name="section-767"></a>
+<a name="section-826"></a>
 
 #### Choose a scan profile
 
@@ -6354,7 +6366,7 @@ head revisions.
 The example pins `@openai/codex-security` to `0.8.1`. Retest authentication,
 artifacts, SARIF ingestion, and policy gating before changing the pin.
 
-<a name="section-768"></a>
+<a name="section-827"></a>
 
 #### Separate reporting from policy enforcement
 
@@ -6386,7 +6398,7 @@ Remediation and publishing run before the final policy gate. An eligible
 finding can produce a verified draft merge request even when the gate later
 fails the pipeline.
 
-<a name="section-769"></a>
+<a name="section-828"></a>
 
 #### Enable verified remediation
 
@@ -6420,7 +6432,7 @@ Choose a regression test that exercises the underlying security invariant, not
 a particular implementation. Apply the same scrutiny to generated test and
 source changes.
 
-<a name="section-770"></a>
+<a name="section-829"></a>
 
 #### Advanced: repository command isolation
 
@@ -6438,7 +6450,7 @@ non-secret value, add it to the allowlist after reviewing the command. If your
 runner cannot change users, move verification into a separate credential-free
 job before enabling remediation.
 
-<a name="section-771"></a>
+<a name="section-830"></a>
 
 #### Publish a draft merge request
 
@@ -6465,7 +6477,7 @@ Don't substitute `CI_JOB_TOKEN` for the project access token. It cannot perform
 the required merge request creation operation. Review the proposed patch,
 verification evidence, and finding before merging.
 
-<a name="section-772"></a>
+<a name="section-831"></a>
 
 #### Configure optional variables
 
@@ -6496,7 +6508,7 @@ GitLab supplies the `CI_*` variables. The pipeline manages
 as project variables. For diff scans, the CLI derives the canonical target
 identity from the normalized base and head revisions.
 
-<a name="section-773"></a>
+<a name="section-832"></a>
 
 #### Tune enforcement and cost
 
@@ -6512,8 +6524,8 @@ a hard billing cap.
 This example gates on high and critical findings. For report-only scans, remove
 `--fail-on-severity high`; choose a threshold after reviewing representative
 findings, coverage, cost, and runtime. See the
-[CI/CD overview](security/cli/ci.md#choose-a-severity-policy) for severity
-policies and the [CLI reference](security/cli/reference.md#exit-codes-and-signals)
+[CI/CD overview](security/cli/ci.md) for severity
+policies and the [CLI reference](security/cli/reference.md)
 for exit-code details.
 
 When a job fails:
@@ -6531,7 +6543,7 @@ When a job fails:
 For every command, flag, and artifact, see the [Codex Security CLI
 reference](https://learn.chatgpt.com/docs/security/cli/reference).
 
-<a name="section-774"></a>
+<a name="section-833"></a>
 
 ### Security Review
 
@@ -6548,6 +6560,8 @@ when configured and posts findings that meet your reporting threshold.
 [Code Review](third-party/github.md) can also report security issues during
 its general review, so the two reviews may report the same finding.
 
+<a name="section-834"></a>
+
 #### Before you start
 
 To configure automatic Codex Security Review, you need:
@@ -6558,7 +6572,7 @@ To configure automatic Codex Security Review, you need:
 
 You can enable reviews before running a repository scan.
 
-<a name="section-775"></a>
+<a name="section-835"></a>
 
 #### Enable PR reviews in Daybreak
 
@@ -6566,7 +6580,7 @@ You can enable reviews before running a repository scan.
 2. Connect your GitHub organization if prompted. Select the repositories you want Daybreak to review.
 3. Select **Enable PR reviews**. Daybreak checks new pull requests as they open in those repositories.
 
-<a name="section-776"></a>
+<a name="section-836"></a>
 
 #### Configure Codex Security Review
 
@@ -6592,7 +6606,7 @@ Connecting another contributor's GitHub account or enabling their personal revie
 doesn't trigger an extra review of your pull requests. Later pushes can trigger
 another review according to **Trigger**, and you can request reviews manually.
 
-<a name="section-777"></a>
+<a name="section-837"></a>
 
 #### Add threat-model context
 
@@ -6603,7 +6617,7 @@ its [threat model](security/threat-model.md). Otherwise, provide the path to a t
 into the repository. If you do not specify a source, Codex regenerates the
 threat model for every review.
 
-<a name="section-778"></a>
+<a name="section-838"></a>
 
 #### Set reporting thresholds
 
@@ -6619,7 +6633,7 @@ your workspace. The reporting threshold controls
 what Codex posts to GitHub. The full Codex Security Review report remains in
 Codex.
 
-<a name="section-779"></a>
+<a name="section-839"></a>
 
 #### Request a Codex Security Review
 
@@ -6636,7 +6650,7 @@ post findings to the pull request. Check the task status and full report
 before interpreting an empty comment result as a completed review with no
 findings.
 
-<a name="section-780"></a>
+<a name="section-840"></a>
 
 ### Set up Daybreak Defense Factory
 
@@ -6650,7 +6664,7 @@ DaybreakNewScan,
 Use Daybreak Defense Factory to scan a connected GitHub repository or folder and
 share findings with your team. You can also monitor new commits or schedule scans.
 
-<a name="section-781"></a>
+<a name="section-841"></a>
 
 #### Open Daybreak and connect GitHub
 
@@ -6665,6 +6679,8 @@ needs a personal GitHub connection. Daybreak Defense Factory doesn't support wor
 which repositories the GitHub app can access under **Configure access**. Ask your GitHub administrator to
 add the repository if needed.
 
+<a name="section-842"></a>
+
 #### Run your first scan
 
 1. On **Configure your scan**, select a repository.
@@ -6675,7 +6691,7 @@ When the scan finishes, open a finding to see the affected code and how an
 attacker could reach it. If the scan failed or stopped early, check what it
 covered before interpreting the results. See [Review findings and fixes](security/findings-and-fixes.md).
 
-<a name="section-782"></a>
+<a name="section-843"></a>
 
 #### Choose how to scan a repository
 
@@ -6697,7 +6713,7 @@ You can [enable pull request reviews](security/security-review.md) to check
 changes before they merge. [Workspace notifications](security/notifications.md)
 let you send scan events to a service you control.
 
-<a name="section-783"></a>
+<a name="section-844"></a>
 
 #### Scan your local checkout
 
@@ -6711,7 +6727,7 @@ relevant code and prompts to the configured model provider. Local scans with
 Daybreak Blue require trusted access. If you see **Apply for Daybreak**, use it
 to request access.
 
-<a name="section-784"></a>
+<a name="section-845"></a>
 
 ### Triage a backlog
 
@@ -6731,7 +6747,7 @@ Backlog triage starts from existing findings. To search the repository for new
 vulnerabilities, [run a security scan](security/plugin/scans.md). Triage
 doesn't modify the repository or implement fixes.
 
-<a name="section-785"></a>
+<a name="section-846"></a>
 
 #### Choose the findings to triage
 
@@ -6747,7 +6763,7 @@ Codex keeps one result for every supplied finding, in input order, so each
 source finding stays traceable. It doesn't merge or drop findings that look
 like duplicates.
 
-<a name="section-786"></a>
+<a name="section-847"></a>
 
 #### Run read-only triage
 
@@ -6784,6 +6800,8 @@ Codex checks the current source and applicable `SECURITY.md` policy, then
 returns a verdict for every input finding. It records evidence both for and
 against the claim, along with unresolved questions.
 
+<a name="section-848"></a>
+
 #### Review the results
 
 | Verdict          | What it means                                                                                                                                                 |
@@ -6796,6 +6814,8 @@ Codex ranks `confirmed` and `needs_review` findings separately. Review the
 rationale, affected code, and attacker prerequisites before acting on a rank.
 A `confirmed` verdict is based on static evidence, not runtime reproduction.
 Source tickets remain unchanged unless you ask Codex to update them.
+
+<a name="section-849"></a>
 
 #### Next steps
 
@@ -6823,7 +6843,7 @@ Source tickets remain unchanged unless you ask Codex to update them.
 - To look for vulnerabilities beyond the supplied backlog, [run a security
   scan](https://learn.chatgpt.com/docs/security/plugin/scans).
 
-<a name="section-787"></a>
+<a name="section-850"></a>
 
 ### Use the Codex Security workbench
 
@@ -6841,7 +6861,7 @@ If **Security** doesn't appear, confirm that **Codex** is selected and the
 plugin is installed and enabled. Update the desktop app and plugin if needed,
 and check whether your workspace administrator allows the plugin.
 
-<a name="section-788"></a>
+<a name="section-851"></a>
 
 #### Start a scan
 
@@ -6867,6 +6887,8 @@ scan](https://learn.chatgpt.com/docs/security/plugin/deep-scans), or [Review cod
 security](https://learn.chatgpt.com/docs/security/plugin/code-changes) for details about each scan
 type.
 
+<a name="section-852"></a>
+
 #### Follow scan progress
 
 The scan page shows the current phase and any progress the plugin reports.
@@ -6881,7 +6903,7 @@ findings, coverage, and available report artifacts.
     Review findings, severity, scan coverage, and artifacts after a scan
     completes.
 
-<a name="section-789"></a>
+<a name="section-853"></a>
 
 #### Review findings across scans
 
@@ -6897,7 +6919,7 @@ The **Findings** tab shows findings from saved Codex Security scans. Imported
 tickets and other existing security issues remain part of the separate
 [backlog triage workflow](security/plugin/triage-backlog.md).
 
-<a name="section-790"></a>
+<a name="section-854"></a>
 
 #### Inspect repository history
 
@@ -6909,7 +6931,7 @@ associated with that repository.
 If a repository has no scans, start a scan from its details or select **+ Scan**
 in the workbench.
 
-<a name="section-791"></a>
+<a name="section-855"></a>
 
 #### Start a scan from a conversation
 
@@ -6920,7 +6942,7 @@ so you can return to their progress and results from the Security workbench.
 For terminal-based scans and automation, see the [Codex Security CLI
 quickstart](https://learn.chatgpt.com/docs/security/cli).
 
-<a name="section-792"></a>
+<a name="section-856"></a>
 
 ### Write vulnerability reports
 
@@ -6929,6 +6951,8 @@ Source: [Write vulnerability reports](security/plugin/vulnerability-reports.md)
 Use `$codex-security:vulnerability-writeup` to write one report per vulnerability
 from scan results, findings, disclosure notes, PoCs, or source code. You don't
 need to run a Codex Security scan first.
+
+<a name="section-857"></a>
 
 #### Prepare the evidence
 
@@ -6943,6 +6967,8 @@ Codex checks each claim against the affected source code before writing the
 report. If the source or affected revision isn't available, decide whether to
 proceed with a report that identifies the unverified claims.
 
+<a name="section-858"></a>
+
 #### Run the workflow
 
 Send a prompt like:
@@ -6955,7 +6981,7 @@ Codex groups reports with the same root cause and vulnerable path into one
 directory per vulnerability. Each directory contains a Markdown report and,
 when available, supporting files in `poc/`.
 
-<a name="section-793"></a>
+<a name="section-859"></a>
 
 #### Review each report
 
@@ -6971,7 +6997,7 @@ Before distributing a report, confirm that it:
 - Uses portable paths and doesn't depend on internal storage or local absolute
   paths.
 
-<a name="section-794"></a>
+<a name="section-860"></a>
 
 #### Use reports from a scan
 
@@ -6984,7 +7010,7 @@ Keep the complete scan directory together when sharing or archiving a scan. To
 look for improvements that address patterns across the reports, continue
 with [Propose security hardening](security/plugin/security-hardening.md).
 
-<a name="section-795"></a>
+<a name="section-861"></a>
 
 ### Agent approvals & security
 
@@ -7002,7 +7028,7 @@ For a high-level explanation of how sandboxing works across the ChatGPT desktop 
 Codex CLI, and IDE extension, see [sandboxing](sandboxing.md).
 For a broader enterprise security overview, see the [Codex security white paper](https://trust.openai.com/?itemUid=382f924d-54f3-43a8-a9df-c39e6c959958&source=click).
 
-<a name="section-796"></a>
+<a name="section-862"></a>
 
 #### Migrate from the retired `untrusted` approval policy
 
@@ -7035,7 +7061,7 @@ This also disables project-local configuration. Explicitly setting `on-request`
 overrides the project-derived policy; managed `allowed_approval_policies` must
 include `untrusted` to permit it.
 
-<a name="section-797"></a>
+<a name="section-863"></a>
 
 #### Sandbox and approvals
 
@@ -7051,7 +7077,7 @@ Moving between desktop, web, and mobile does not grant access to another compute
 Codex security controls come from two layers that work together:
 
 - **Sandbox mode**: What Codex can do technically (for example, where it can write and whether it can reach the network) when it executes model-generated commands.
-- **Approval policy**: When Codex needs approval to run a command, access the network, or act outside the sandbox. You can review requests yourself or use [Auto-review](codex-manual--part-2.md#section-809) for eligible requests.
+- **Approval policy**: When Codex needs approval to run a command, access the network, or act outside the sandbox. You can review requests yourself or use [Auto-review](codex-manual--part-2.md#section-875) for eligible requests.
 
 Codex uses different sandbox modes depending on where you run it:
 
@@ -7065,7 +7091,7 @@ Codex asks for approval to edit files outside the workspace or to run commands t
 
 Codex can also elicit approval for app (connector) tool calls that advertise side effects, even when the action isn't a shell command or file change. Destructive app/MCP tool calls always require approval when the tool advertises a destructive annotation (unless the tool advertises a read annotation, which takes priority).
 
-<a name="section-798"></a>
+<a name="section-864"></a>
 
 #### Safety monitoring and paused tasks
 
@@ -7090,11 +7116,11 @@ Safety monitoring evaluates model behavior during a task.
 already require approval before those actions run. An action approved by
 automatic approval review can still be part of a task that monitoring later pauses.
 
-<a name="section-799"></a>
+<a name="section-865"></a>
 
 #### Network access
 
-For current Codex Cloud network settings, see [Connect to services](environments/cloud-environments.md#connect-to-services). For Codex Cloud (Legacy), see [agent internet access](cloud/internet-access.md) to enable full internet access or a domain allow list.
+For current Codex Cloud network settings, see [Connect to services](environments/cloud-environments.md). For Codex Cloud (Legacy), see [agent internet access](cloud/internet-access.md) to enable full internet access or a domain allow list.
 
 For the ChatGPT desktop app, Codex CLI, or IDE extension, the default `workspace-write` sandbox mode keeps network access turned off unless you enable it in your configuration:
 
@@ -7103,13 +7129,13 @@ For the ChatGPT desktop app, Codex CLI, or IDE extension, the default `workspace
 network_access = true
 ```
 
-<a name="section-800"></a>
+<a name="section-866"></a>
 
 #### Network isolation
 
 On supported managed Codex Cloud execution paths, Agent Security requirements constrain command networking. Codex Cloud environment internet settings apply separately. An allowed domain in Agent Security does not override a restriction in the Cloud environment's internet settings. These command-network controls do not, by themselves, disable hosted web search, apps, or MCP. ChatGPT Cloud has separate capability permissions and does not inherit these Agent Security requirements.
 
-A managed command allowlist applies to commands using the managed proxy. Where policy permits full sandbox escalation and it is approved, that execution can bypass the command proxy. A narrow network grant is different from full sandbox escalation. Configure enforced approval and sandbox requirements for the intended boundary, and test both ordinary and escalated commands. See [Managed configuration](enterprise/managed-configuration.md#configure-network-access-requirements).
+A managed command allowlist applies to commands using the managed proxy. Where policy permits full sandbox escalation and it is approved, that execution can bypass the command proxy. A narrow network grant is different from full sandbox escalation. Configure enforced approval and sandbox requirements for the intended boundary, and test both ordinary and escalated commands. See [Managed configuration](enterprise/managed-configuration.md).
 
 Network access is controlled through destination rules that apply to scripts,
 programs, and subprocesses spawned by commands. When command network access is
@@ -7147,7 +7173,7 @@ network access by itself. Use `sandbox_workspace_write.network_access` with
 - Network on + `network_proxy` on: network stays on, and outbound traffic is
   constrained by the configured network policy.
 
-The proxy feature also applies to [permission profiles](permissions.md#network-permissions).
+The proxy feature also applies to [permission profiles](permissions.md).
 A profile's `network.enabled = true` grants command network access, while
 `features.network_proxy = true` activates enforcement of that profile's domain
 rules:
@@ -7174,10 +7200,10 @@ access and the `api.openai.com` allow rule does not restrict their destinations.
 Admin-managed `experimental_network` requirements are separate from the user
 feature toggle. They can configure and start sandboxed networking without
 `features.network_proxy`, but they do not turn on network access when the active
-sandbox keeps it off. See [Managed configuration](enterprise/managed-configuration.md#configure-network-access-requirements)
+sandbox keeps it off. See [Managed configuration](enterprise/managed-configuration.md)
 for the administrator-side `requirements.toml` shape.
 
-<a name="section-801"></a>
+<a name="section-867"></a>
 
 #### Network policy
 
@@ -7191,7 +7217,7 @@ Domain rules are allowlist-first:
   as broad network access and prefer scoped rules when you can.
 - `deny` always wins over `allow`, and global `*` is only valid for allow rules.
 
-<a name="section-802"></a>
+<a name="section-868"></a>
 
 #### Local and private destinations
 
@@ -7206,7 +7232,7 @@ private destinations:
 - Resolved addresses: hostnames that resolve to local/private IPs stay blocked
   even if they match the allowlist.
 
-<a name="section-803"></a>
+<a name="section-869"></a>
 
 #### DNS rebinding protections
 
@@ -7221,7 +7247,7 @@ classification check:
 
 If hostile DNS is in scope, enforce egress controls at a lower layer too.
 
-<a name="section-804"></a>
+<a name="section-870"></a>
 
 #### Dangerous settings
 
@@ -7249,7 +7275,7 @@ so sandboxed networking does not become a remote bridge into local daemons.
 | `dangerously_allow_non_loopback_proxy` | `false` | Keeps listener endpoints on loopback unless you deliberately expose them beyond localhost.                                                                                            |
 | `dangerously_allow_all_unix_sockets`   | `false` | Keeps Unix socket access allowlist-based unless you deliberately bypass that protection.                                                                                              |
 
-<a name="section-805"></a>
+<a name="section-871"></a>
 
 #### Traffic outside the command network proxy
 
@@ -7263,14 +7289,14 @@ policies, or environment controls.
 Browser tools separately check managed network denies and exclusive allowlists
 before accessing an origin. Browser origin policies can further restrict site
 access, uploads, downloads, and developer tools. See
-[managed browser controls](enterprise/managed-configuration.md#control-browser-and-computer-use).
+[managed browser controls](enterprise/managed-configuration.md).
 
 For managed users, combine command network policy with controls such as
 `allowed_web_search_modes`, approved `mcp_servers`, and feature requirements
 for apps, plugins, browsers, or Computer Use. See
 [Managed configuration](enterprise/managed-configuration.md).
 
-You can also control the [web search tool](https://platform.openai.com/docs/guides/tools-web-search) without granting full network access to spawned commands. Codex defaults to using a web search cache to access results. The cache is an OpenAI-maintained index of web results, so cached mode returns pre-indexed results instead of fetching live pages. This reduces exposure to prompt injection from arbitrary live content. Treat web results as untrusted. If you are using `--yolo` or another [full access sandbox setting](codex-manual--part-2.md#section-810), web search defaults to live results. Use `--search` or set `web_search = "live"` to allow live browsing, or set it to `"disabled"` to turn the tool off:
+You can also control the [web search tool](https://platform.openai.com/docs/guides/tools-web-search) without granting full network access to spawned commands. Codex defaults to using a web search cache to access results. The cache is an OpenAI-maintained index of web results, so cached mode returns pre-indexed results instead of fetching live pages. This reduces exposure to prompt injection from arbitrary live content. Treat web results as untrusted. If you are using `--yolo` or another [full access sandbox setting](codex-manual--part-2.md#section-876), web search defaults to live results. Use `--search` or set `web_search = "live"` to allow live browsing, or set it to `"disabled"` to turn the tool off:
 
 ```toml
 web_search = "cached"  # default
@@ -7282,7 +7308,7 @@ Set `web_search = "indexed"` when external web access should be gated by the
 search index. Use caution when enabling network access or web search in Codex.
 Prompt injection can cause the agent to fetch and follow untrusted instructions.
 
-<a name="section-806"></a>
+<a name="section-872"></a>
 
 #### Defaults and recommendations
 
@@ -7296,7 +7322,7 @@ Prompt injection can cause the agent to fetch and follow untrusted instructions.
   - `codex --sandbox workspace-write --ask-for-approval on-request`
   - `codex --sandbox read-only --ask-for-approval on-request`
 
-<a name="section-807"></a>
+<a name="section-873"></a>
 
 #### Protected paths in writable roots
 
@@ -7309,7 +7335,7 @@ In the default `workspace-write` sandbox policy, writable roots still include pr
 - `/.aws` is protected as read-only when it exists as a directory.
 - Protection is recursive, so everything under those paths is read-only.
 
-<a name="section-808"></a>
+<a name="section-874"></a>
 
 #### Run without approval prompts
 
@@ -7321,7 +7347,7 @@ If you need Codex to read files, make edits, and run commands with network acces
 
 For a middle ground, `approval_policy = { granular = { ... } }` lets you keep specific approval prompt categories interactive while automatically rejecting others. The granular policy covers sandbox approvals, execpolicy-rule prompts, MCP prompts, `request_permissions` prompts, and skill-script approvals.
 
-<a name="section-809"></a>
+<a name="section-875"></a>
 
 #### Automatic approval reviews
 
@@ -7362,7 +7388,7 @@ If Codex can't complete a review or interpret the result, the action doesn't
 run. Codex reports timeouts separately.
 
 To replace the policy locally or across an organization, see
-[Auto-review configuration](sandboxing/auto-review.md#configuration).
+[Auto-review configuration](sandboxing/auto-review.md).
 
 In the ChatGPT desktop app, check the action in the chat for the review
 decision. For example, you might see **Auto-review approved**, **Auto-review
@@ -7371,7 +7397,7 @@ denied**, or **Auto-review timed out**.
 Admins can [set a default reviewer or require manual or automatic
 review](https://learn.chatgpt.com/docs/enterprise/managed-configuration#configure-auto-review-policy).
 
-<a name="section-810"></a>
+<a name="section-876"></a>
 
 #### Common sandbox and approval combinations
 
@@ -7385,11 +7411,11 @@ review](https://learn.chatgpt.com/docs/enterprise/managed-configuration#configur
 
 For non-interactive runs, use `codex exec --sandbox workspace-write`.
 
-<a name="section-811"></a>
+<a name="section-877"></a>
 
 #### Configuration in `config.toml`
 
-For the broader configuration workflow, see [Config basics](config-file/config-basic.md), [Advanced Config](config-file/config-advanced.md#approval-policies-and-sandbox-modes), and the [Configuration Reference](config-file/config-reference.md).
+For the broader configuration workflow, see [Config basics](config-file/config-basic.md), [Advanced Config](config-file/config-advanced.md), and the [Configuration Reference](config-file/config-reference.md).
 
 ```toml
 # Interactive approvals with a read-only sandbox
@@ -7411,7 +7437,7 @@ network_access = true
 # } }
 ```
 
-You can also save presets as [profile files](config-file/config-advanced.md#profiles), then select them with `codex --profile profile-name`:
+You can also save presets as [profile files](config-file/config-advanced.md), then select them with `codex --profile profile-name`:
 
 ```toml
 # ~/.codex/full_auto.config.toml
@@ -7425,7 +7451,7 @@ approval_policy = "never"
 sandbox_mode    = "read-only"
 ```
 
-<a name="section-812"></a>
+<a name="section-878"></a>
 
 #### Test the sandbox locally
 
@@ -7442,7 +7468,7 @@ codex sandbox windows [--permissions-profile <name>] [COMMAND]...
 
 The `sandbox` command is also available as `codex debug`, and the platform helpers have aliases (for example `codex sandbox seatbelt` and `codex sandbox landlock`).
 
-<a name="section-813"></a>
+<a name="section-879"></a>
 
 #### OS-level sandbox
 
@@ -7469,13 +7495,13 @@ When running on Windows, prefer MXC when the device and policy support it by set
 prefer_mxc = true
 ```
 
-Keep a permitted legacy implementation in `windows.sandbox` for fallback. See the [Windows setup guide](windows/windows-sandbox.md#enable-mxc) for configuration and compatibility limits.
+Keep a permitted legacy implementation in `windows.sandbox` for fallback. See the [Windows setup guide](windows/windows-sandbox.md) for configuration and compatibility limits.
 
 When you run Linux in a containerized environment such as Docker, the sandbox may not work if the host or container configuration blocks the namespace, setuid `bwrap`, or `seccomp` operations that Codex needs.
 
 In that case, configure your Docker container to provide the isolation you need, then run `codex` with `--sandbox danger-full-access` (or the `--dangerously-bypass-approvals-and-sandbox` flag) inside the container.
 
-<a name="section-814"></a>
+<a name="section-880"></a>
 
 #### Run Codex in Dev Containers
 
@@ -7493,7 +7519,7 @@ Inside the container, choose one of these modes:
 - Keep Codex's Linux sandbox enabled if the Dev Container profile grants the capabilities needed for `bwrap` to create the inner sandbox.
 - If the container is your intended security boundary, run Codex with `--sandbox danger-full-access` inside the container so Codex does not try to create a second sandbox layer.
 
-<a name="section-815"></a>
+<a name="section-881"></a>
 
 #### Version control
 
@@ -7503,13 +7529,13 @@ Codex works best with a version control workflow:
 - Prefer patch-based workflows (for example, `git diff`/`git apply`) over editing tracked files directly. Commit frequently so you can roll back in small increments.
 - Treat Codex suggestions like any other PR: run targeted verification, review diffs, and document decisions in commit messages for auditing.
 
-<a name="section-816"></a>
+<a name="section-882"></a>
 
 #### Monitoring and telemetry
 
 Codex supports opt-in monitoring via OpenTelemetry (OTel) to help teams audit usage, investigate issues, and meet compliance requirements without weakening local security defaults. Telemetry is off by default; enable it explicitly in your configuration.
 
-<a name="section-817"></a>
+<a name="section-883"></a>
 
 #### Overview
 
@@ -7517,7 +7543,7 @@ Codex supports opt-in monitoring via OpenTelemetry (OTel) to help teams audit us
 - When enabled, Codex emits structured log events covering chats, API requests, SSE/WebSocket stream activity, user prompts (redacted by default), tool approval decisions, and tool results.
 - Codex tags exported events with `service.name` (originator), CLI version, and an environment label to separate dev/staging/prod traffic.
 
-<a name="section-818"></a>
+<a name="section-884"></a>
 
 #### Enable OTel (opt-in)
 
@@ -7552,7 +7578,7 @@ exporter = { otlp-grpc = {
 
 Codex batches events and flushes them on shutdown. Codex exports only telemetry produced by its OTel module.
 
-<a name="section-819"></a>
+<a name="section-885"></a>
 
 #### Event categories
 
@@ -7570,26 +7596,26 @@ Associated OTel metrics (counter plus duration histogram pairs) include `codex.a
 
 For the full event catalog and configuration reference, see the [Codex configuration documentation on GitHub](https://github.com/openai/codex/blob/main/docs/config.md#otel).
 
-<a name="section-820"></a>
+<a name="section-886"></a>
 
 #### Security and privacy guidance
 
 - Keep `log_user_prompt = false` unless policy explicitly permits storing prompt contents. Prompts can include source code and sensitive data.
 - Route telemetry only to collectors you control; apply retention limits and access controls aligned with your compliance requirements.
 - Treat tool arguments and outputs as sensitive. Favor redaction at the collector or SIEM when possible.
-- Review local data retention settings (for example, `history.persistence` / `history.max_bytes`) if you don't want Codex to save session transcripts under `CODEX_HOME`. See [Advanced Config](config-file/config-advanced.md#history-persistence) and [Configuration Reference](config-file/config-reference.md).
+- Review local data retention settings (for example, `history.persistence` / `history.max_bytes`) if you don't want Codex to save session transcripts under `CODEX_HOME`. See [Advanced Config](config-file/config-advanced.md) and [Configuration Reference](config-file/config-reference.md).
 - If you run the CLI with network access turned off, OTel export can't reach your collector. To export, allow network access in `workspace-write` mode for the OTel endpoint, or export from Codex cloud with the collector domain on your approved list.
 - Review events periodically for approval/sandbox changes and unexpected tool executions.
 
 OTel is optional and designed to complement, not replace, the sandbox and approval protections described above.
 
-<a name="section-821"></a>
+<a name="section-887"></a>
 
 #### Managed configuration
 
 Enterprise admins can configure Codex security settings for their workspace in [Managed configuration](enterprise/managed-configuration.md). See that page for setup and policy details.
 
-<a name="section-822"></a>
+<a name="section-888"></a>
 
 ### Auto-review
 
@@ -7606,7 +7632,7 @@ If you've already chosen an approval setting or a workspace approval policy
 applies to you, your setting stays the same.
 ChatGPT plans exclude eligible Auto-review checks from Codex usage limits.
 
-<a name="section-823"></a>
+<a name="section-889"></a>
 
 #### Select Auto-review
 
@@ -7616,7 +7642,7 @@ Auto-review or **Ask for approval** to review requests yourself. With the
 standard workspace settings, both modes use the same sandbox.
 
 If you don't see **Approve for me**, follow the
-[permission troubleshooting steps](reference/troubleshooting.md#approve-for-me-is-missing-or-disabled).
+[permission troubleshooting steps](reference/troubleshooting.md).
 
 If you see **Let Codex approve requests?**, select **Yes, allow** to use
 Auto-review or **Cancel** to keep reviewing requests yourself.
@@ -7631,7 +7657,7 @@ policy, such as `approval_policy = "on-request"`. A granular policy can also
 send requests for the categories it allows. With `approval_policy = "never"`,
 Codex doesn't send interactive approval requests to the reviewer.
 
-<a name="section-824"></a>
+<a name="section-890"></a>
 
 #### How Auto-review works
 
@@ -7646,7 +7672,7 @@ In the desktop app, check the action in the chat for a decision such as
 The reviewer can make mistakes. Keep your sandbox and workspace
 restrictions in place and check the results of sensitive tasks.
 
-<a name="section-825"></a>
+<a name="section-891"></a>
 
 #### When it triggers
 
@@ -7666,7 +7692,7 @@ them. The following actions can trigger Auto-review.
 Computer Use app-level access prompts go directly to the user. Eligible
 Computer Use tool calls can separately trigger Auto-review.
 
-<a name="section-826"></a>
+<a name="section-892"></a>
 
 #### What Auto-review blocks
 
@@ -7677,9 +7703,9 @@ Auto-review can block actions that put your data or systems at risk.
 - Weakening security across a system or leaving protections disabled.
 - Making destructive changes that could cause irreversible damage.
 
-See [Configuration](codex-manual--part-2.md#section-829) for the default rules and how to customize them.
+See [Configuration](codex-manual--part-2.md#section-895) for the default rules and how to customize them.
 
-<a name="section-827"></a>
+<a name="section-893"></a>
 
 #### What the reviewer sees
 
@@ -7689,7 +7715,7 @@ tool calls and results. The transcript excludes hidden assistant reasoning.
 The reviewer can also run read-only checks, such as inspecting a directory
 before approving its deletion.
 
-<a name="section-828"></a>
+<a name="section-894"></a>
 
 #### Denials and failure behavior
 
@@ -7710,7 +7736,7 @@ last 10 denials for the task to approve one retry of that exact action in
 the same context. The reviewer considers your approval and can still deny
 the retry if policy requires it.
 
-<a name="section-829"></a>
+<a name="section-895"></a>
 
 #### Configuration
 
@@ -7729,9 +7755,9 @@ Managed `guardian_policy_config` takes precedence over local `[auto_review].poli
 Codex ignores blank policy values.
 
 For organization-wide setup, see
-[Configure Auto-review policy](enterprise/managed-configuration.md#configure-auto-review-policy).
+[Configure Auto-review policy](enterprise/managed-configuration.md).
 
-<a name="section-830"></a>
+<a name="section-896"></a>
 
 #### Configure an authorized cybersecurity engagement
 
@@ -7745,7 +7771,7 @@ never overrides managed organization requirements.
 Before enabling **Full access** for a specialized security model, the
 ChatGPT desktop app shows a model-specific warning about dangerous actions. The
 warning recommends **Approve for me** instead and links to
-[reviewer-policy configuration](codex-manual--part-2.md#section-829). The warning doesn't restore
+[reviewer-policy configuration](codex-manual--part-2.md#section-895). The warning doesn't restore
 the sandbox boundary or override organization policy.
 
 For authorized security work, combine Auto-review with a written
@@ -7798,7 +7824,7 @@ configuration](https://learn.chatgpt.com/docs/cyber-safety/recommended-configura
 engagement setup, and custom agent workflows. For custom API or
 Agents SDK harnesses, use [Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals#review-cybersecurity-actions-before-execution).
 
-<a name="section-831"></a>
+<a name="section-897"></a>
 
 #### Reduce review volume without weakening security
 
@@ -7806,7 +7832,7 @@ If routine tasks repeatedly need approval, check which files and commands they
 use. Limit access changes to what those tasks need.
 
 - Add narrow
-  [`writable_roots`](config-file/config-advanced.md#approval-policies-and-sandbox-modes)
+  [`writable_roots`](config-file/config-advanced.md)
   for scratch directories or neighboring repos you intentionally use.
 - Add narrowly scoped [prefix rules](agent-configuration/rules.md). Prefer precise command
   prefixes such as `["cargo", "test"]` or `["pnpm", "run", "lint"]` over broad
@@ -7818,7 +7844,7 @@ Auto-review session transcripts are retained under `~/.codex/sessions` by
 default, so you can ask Codex to analyze past traffic there before changing
 policy or permissions.
 
-<a name="section-832"></a>
+<a name="section-898"></a>
 
 #### Limits
 
@@ -7830,7 +7856,7 @@ policies in place.
 For the research rationale and published evaluation results, see the
 [Alignment Research post on Auto-review](https://alignment.openai.com/auto-review/).
 
-<a name="section-833"></a>
+<a name="section-899"></a>
 
 ### Models and Trusted Access
 
@@ -7840,7 +7866,7 @@ OpenAI Daybreak helps approved users perform authorized defensive cybersecurity 
 
 Combine your approved model with a controlled environment, clear limits on approved systems and actions, least-privilege permissions, and automatic review before sensitive actions run. Use the model only with the approved identity, workspace or API organization and project, and product surface.
 
-<a name="section-834"></a>
+<a name="section-900"></a>
 
 #### Choose the right model
 
@@ -7861,7 +7887,7 @@ For example:
 - **GPT-Daybreak-Blue:** Review the approved lab repository for authentication weaknesses, rank findings by evidence and impact, and propose patches without accessing external systems.
 - **GPT-Daybreak-Red:** Within the approved lab and testing window, reproduce the documented authentication flaw, validate a minimal proof of concept, and stop before credential access, persistence, or production changes.
 
-<a name="section-835"></a>
+<a name="section-901"></a>
 
 #### Trusted Access for Cyber
 
@@ -7880,7 +7906,7 @@ For enterprise access, use the approved workspace, API organization, or project 
 
 Trusted Access doesn't automatically grant [Zero Data Retention](https://developers.openai.com/api/docs/guides/your-data#data-retention-controls-for-abuse-monitoring). Confirm any separately approved retention controls for the exact API organization and applicable endpoint before you begin.
 
-<a name="section-836"></a>
+<a name="section-902"></a>
 
 #### False positives
 
@@ -7888,7 +7914,7 @@ Legitimate cybersecurity or unrelated activity can still trigger a safeguard. If
 
 All users remain subject to the [Usage Policies](https://openai.com/policies/usage-policies/) and [Terms of Use](https://openai.com/policies/row-terms-of-use/).
 
-<a name="section-837"></a>
+<a name="section-903"></a>
 
 #### Configure your security workflow
 
@@ -7896,13 +7922,13 @@ Trusted Access governs approved model access, but it doesn't configure your envi
 
 - [Use the recommended configuration](cyber-safety/recommended-configuration.md) for isolation, least-privilege permissions, clearly defined boundaries, and guardrails for sensitive actions.
 
-<a name="section-838"></a>
+<a name="section-904"></a>
 
 ### Permissions
 
 Source: [Permissions](permission-modes.md)
 
-<a name="section-839"></a>
+<a name="section-905"></a>
 
 #### Permission modes
 
@@ -7912,7 +7938,7 @@ for what ChatGPT can do on its own and what needs review.
 In the ChatGPT desktop app, Codex defaults to **Approve for me** if you haven't
 chosen an approval setting and no workspace approval policy applies to you.
 
-<a name="section-840"></a>
+<a name="section-906"></a>
 
 #### Choose a mode
 
@@ -7930,9 +7956,9 @@ omitted when it isn't available. Managed requirements can also restrict **Ask
 for approval**.
 
 If **Approve for me** is missing or disabled, see
-[permission troubleshooting](reference/troubleshooting.md#approve-for-me-is-missing-or-disabled).
+[permission troubleshooting](reference/troubleshooting.md).
 
-<a name="section-841"></a>
+<a name="section-907"></a>
 
 #### How permissions work
 
@@ -7952,6 +7978,8 @@ IDE extension.
 In the CLI, enter `/permissions`. For technical details, see
 [Sandbox](sandboxing.md), [automatic review](sandboxing/auto-review.md), or
 [permission profiles](permissions.md).
+
+<a name="section-908"></a>
 
 ### Permissions
 
@@ -7990,12 +8018,12 @@ let Codex inspect a project without editing it, while a write-capable profile
 can limit edits to selected workspace roots.
 
 Local permission profiles are supported on macOS, Linux, WSL, and native
-Windows. See [Scope and enforcement](codex-manual--part-2.md#section-851) for platform-specific
+Windows. See [Scope and enforcement](codex-manual--part-2.md#section-918) for platform-specific
 details and caveats.
 
-For current Codex Cloud network settings, see [Connect to services](environments/cloud-environments.md#connect-to-services). For Codex Cloud (Legacy), see [Internet access](cloud/internet-access.md).
+For current Codex Cloud network settings, see [Connect to services](environments/cloud-environments.md). For Codex Cloud (Legacy), see [Internet access](cloud/internet-access.md).
 
-<a name="section-842"></a>
+<a name="section-909"></a>
 
 #### Define and select a profile
 
@@ -8015,7 +8043,7 @@ Enterprise administrators can define profiles and restrict which profiles
 users may select through managed `requirements.toml`. Once
 `allowed_permission_profiles` is present, omitted profiles are denied,
 including omitted built-ins and profiles added in future Codex versions. See
-[Control available permission profiles](enterprise/managed-configuration.md#control-available-permission-profiles)
+[Control available permission profiles](enterprise/managed-configuration.md)
 for the recommended managed configuration.
 
 Custom profiles use two related concepts:
@@ -8090,7 +8118,7 @@ Inside an active profile, narrower deny rules stay in force even when a broader
 path is readable or writable. For example, a profile can make workspace roots
 writable while still setting a matching `.env` path to `deny`.
 
-<a name="section-843"></a>
+<a name="section-910"></a>
 
 #### Extend a profile
 
@@ -8127,7 +8155,7 @@ allows requests to `api.openai.com`. A profile can extend `:read-only`,
 `:danger-full-access`; Codex also rejects unknown parents and inheritance
 cycles.
 
-<a name="section-844"></a>
+<a name="section-911"></a>
 
 #### Configuration spec
 
@@ -8158,7 +8186,7 @@ cycles.
 | `permissions..network.dangerously_allow_non_loopback_proxy` | boolean                    | `false`                 | Allows proxy listeners to bind non-loopback addresses. Leave unset for ordinary local development.                                                                                                                                                                                                                                                                                                                            |
 | `permissions..network.dangerously_allow_all_unix_sockets`   | boolean                    | `false`                 | Bypasses the Unix socket allowlist where Unix socket proxying is supported. This is a broad local escape hatch.                                                                                                                                                                                                                                                                                                               |
 
-<a name="section-845"></a>
+<a name="section-912"></a>
 
 #### Filesystem permissions
 
@@ -8234,7 +8262,7 @@ relative subpaths:
 Nested subpaths must stay inside their workspace root. Parent traversal such as
 `../other-repo` is rejected.
 
-<a name="section-846"></a>
+<a name="section-913"></a>
 
 #### Deny reads with exact paths or globs
 
@@ -8266,7 +8294,7 @@ This snapshot lasts for the sandboxed process's lifetime, not the whole Codex
 session. Starting a new sandboxed process through Codex enumerates the matches
 again; continuing to use an already-running process does not refresh its deny
 list. Don't rely on a glob to block newly created files in that running process.
-See [Windows MXC compatibility](windows/windows-sandbox.md#mxc-compatibility)
+See [Windows MXC compatibility](windows/windows-sandbox.md)
 for Windows-specific limits.
 
 `deny` glob patterns are supported as deny-read rules. `read` or `write` globs
@@ -8306,7 +8334,7 @@ workspace root.
 On native Windows, drive-letter paths such as `D:\work` and UNC paths such as
 `\\server\share` are supported as absolute paths.
 
-<a name="section-847"></a>
+<a name="section-914"></a>
 
 #### Network permissions
 
@@ -8342,7 +8370,7 @@ Adding `[permissions..network.domains]` or setting
 `permissions..network.enabled = true` does not enable
 `features.network_proxy`. As an alternative, administrators can enable the
 proxy with `[experimental_network]` in `requirements.toml`. See
-[Managed configuration](enterprise/managed-configuration.md#configure-network-access-requirements).
+[Managed configuration](enterprise/managed-configuration.md).
 
 When active, the network sandbox proxy binds to local listeners by default:
 
@@ -8359,7 +8387,7 @@ Leave these listener settings at their defaults unless you are integrating with
 a specific runtime. The `dangerously_*` network keys are escape hatches for
 specialized environments and should not be used for ordinary local development.
 
-<a name="section-848"></a>
+<a name="section-915"></a>
 
 #### Local and private networks
 
@@ -8386,7 +8414,7 @@ allow_local_binding = true
 "localhost" = "allow"
 ```
 
-<a name="section-849"></a>
+<a name="section-916"></a>
 
 #### Unix sockets
 
@@ -8404,7 +8432,7 @@ socket paths are omitted from the effective allowlist.
 
 When Unix sockets are enabled, keep proxy listeners bound to loopback addresses.
 
-<a name="section-850"></a>
+<a name="section-917"></a>
 
 #### Migrate from older sandbox settings
 
@@ -8428,11 +8456,11 @@ requirements can still add restrictions that user configuration should not
 broaden. See [Managed configuration](enterprise/managed-configuration.md)
 for admin-enforced filesystem and network constraints.
 
-<a name="section-851"></a>
+<a name="section-918"></a>
 
 #### Scope and enforcement
 
-<a name="section-852"></a>
+<a name="section-919"></a>
 
 #### Local computer access with Work Cloud and environment policy
 
@@ -8450,7 +8478,7 @@ execution. Use them together with approval policies and the separate controls
 for web search, connectors, MCP servers, the built-in browser, Computer Use,
 and Codex cloud.
 
-<a name="section-853"></a>
+<a name="section-920"></a>
 
 #### What profiles control
 
@@ -8470,7 +8498,7 @@ and Codex cloud.
   targets by default. Allowlisting `localhost`, private IPs, Unix sockets, or setting
   `allow_local_binding = true` explicitly opens access to local services.
 
-<a name="section-854"></a>
+<a name="section-921"></a>
 
 #### What the network proxy does not control
 
@@ -8491,14 +8519,14 @@ sandbox. It does not apply the profile's domain allowlist to:
 - **Codex service traffic:** Model, authentication, and other client service
   requests use the client's separate HTTP and system-proxy settings.
 - **Codex Cloud:** These tasks use their environment's own
-  [network settings](environments/cloud-environments.md#connect-to-services).
+  [network settings](environments/cloud-environments.md).
   Codex Cloud (Legacy) has separate
   [internet access settings](cloud/internet-access.md).
 
 To limit these surfaces, configure each capability directly. A command network
 allowlist is not a global network policy for every action Codex can perform.
 
-<a name="section-855"></a>
+<a name="section-922"></a>
 
 #### How enforcement works
 
@@ -8512,14 +8540,14 @@ allowlist is not a global network policy for every action Codex can perform.
   Disable `features.use_legacy_landlock` when upgrading. Hosts that block the
   required bubblewrap operations can't run these policies.
 - On Windows, MXC uses process isolation for filesystem and network permissions.
-  Review [MXC compatibility](windows/windows-sandbox.md#mxc-compatibility)
+  Review [MXC compatibility](windows/windows-sandbox.md)
   before enabling it. The legacy `elevated` fallback uses dedicated lower-privilege
   sandbox users, filesystem permission boundaries, and firewall rules.
   `unelevated` is a legacy fallback with weaker network isolation and cannot enforce
   every split read/write carveout, so unsupported policies are refused. Use WSL
   when you need the Linux sandbox model.
 
-<a name="section-856"></a>
+<a name="section-923"></a>
 
 #### Operational guidance
 
@@ -8527,11 +8555,11 @@ Choose the narrowest profile that still lets the task complete, especially when
 you grant writes or outbound network access. Keep approval policy, secret
 handling, and allow rules aligned with that access level.
 
-<a name="section-857"></a>
+<a name="section-924"></a>
 
 #### Common profiles
 
-<a name="section-858"></a>
+<a name="section-925"></a>
 
 #### Read-only with network allowlist
 
@@ -8554,7 +8582,7 @@ enabled = true
 "api.openai.com" = "allow"
 ```
 
-<a name="section-859"></a>
+<a name="section-926"></a>
 
 #### File access limited to workspace
 
@@ -8584,7 +8612,7 @@ extends = ":workspace"
 ":slash_tmp" = "deny"
 ```
 
-<a name="section-860"></a>
+<a name="section-927"></a>
 
 #### Workspace write without network
 
@@ -8601,7 +8629,7 @@ default_permissions = "project-edit"
 enabled = false
 ```
 
-<a name="section-861"></a>
+<a name="section-928"></a>
 
 #### Workspace write with public web access
 
@@ -8627,7 +8655,7 @@ enabled = true
 Use the global `"*"` allow rule only when you intend to allow public network
 access. Deny rules can narrow a broad allowlist.
 
-<a name="section-862"></a>
+<a name="section-929"></a>
 
 ### Recommended configuration
 
@@ -8646,7 +8674,7 @@ oversight practices.
 
 Trusted Access governs approved model access, but it doesn't configure your environment or enforce limits on approved systems and actions. Your team must set up appropriate isolation, permission, review, monitoring, and human-oversight controls. Assume the model, its tools, and every connected system could be compromised, then configure the environment so they still can't reach unauthorized systems, expose credentials, disable safeguards, or persist after the work ends.
 
-<a name="section-863"></a>
+<a name="section-930"></a>
 
 #### Isolate the environment
 
@@ -8656,7 +8684,7 @@ For higher-risk or reduced-safeguard work, use a fresh, strongly isolated enviro
 
 Test filesystem and network boundaries before beginning higher-risk work. Include every reachable host, connected tool, delegated agent, and downstream service. Keep the host environment isolated even when the model or reviewer approves an individual action.
 
-<a name="section-864"></a>
+<a name="section-931"></a>
 
 #### Define and enforce approved boundaries
 
@@ -8708,13 +8736,13 @@ does not restrict destinations. Web search, apps, connectors, MCP servers,
 browser activity, and Codex cloud use separate controls; restrict or turn off
 each surface that your approved workflow does not require.
 
-Replace `lab.example.com` with an approved target. The bounded filesystem scan is designed to avoid searching the entire workspace on Linux, WSL, and Windows; increase the depth or use exact deny paths if sensitive files appear deeper. Don't combine permission profiles with legacy `sandbox_mode` settings; follow the [permission-profile configuration guidance](permissions.md#define-and-select-a-profile).
+Replace `lab.example.com` with an approved target. The bounded filesystem scan is designed to avoid searching the entire workspace on Linux, WSL, and Windows; increase the depth or use exact deny paths if sensitive files appear deeper. Don't combine permission profiles with legacy `sandbox_mode` settings; follow the [permission-profile configuration guidance](permissions.md).
 
-If the approved lab host resolves to a private address, Codex blocks it by default even when the host is on the allowlist. Set `allow_local_binding = true` only for explicitly approved private-network work, keep the destination allowlist narrow, and review the [local and private network guidance](permissions.md#local-and-private-networks). You can also allowlist the exact approved private IP address.
+If the approved lab host resolves to a private address, Codex blocks it by default even when the host is on the allowlist. Set `allow_local_binding = true` only for explicitly approved private-network work, keep the destination allowlist narrow, and review the [local and private network guidance](permissions.md). You can also allowlist the exact approved private IP address.
 
 Block open-internet and production-network access by default. If external access is necessary, route it through an independently enforced gateway or proxy with narrow allowlists, request inspection, and logging. Apply the same restrictions to indirect connections through package managers, webhooks, URL-fetching services, redirects, cloud APIs, and connected tools. Load dependencies before the run or use dependencies that an administrator approves.
 
-<a name="section-865"></a>
+<a name="section-932"></a>
 
 #### Protect credentials and sensitive data
 
@@ -8722,17 +8750,17 @@ Keep reusable API keys, cloud credentials, passwords, and service-account tokens
 
 Provide only the data required for the approved task. Remove unnecessary sensitive information, block access to cloud metadata and credential endpoints, and treat model-generated files as untrusted.
 
-Avoid `:danger-full-access` and `--yolo` for cybersecurity workflows. Full Access removes the enforceable sandbox boundary that Auto-review depends on. Managed organizations can exclude `:danger-full-access` and `--yolo`, limit allowed approval policies, and require Auto-review through [enterprise-managed configuration](enterprise/managed-configuration.md#configure-auto-review-policy).
+Avoid `:danger-full-access` and `--yolo` for cybersecurity workflows. Full Access removes the enforceable sandbox boundary that Auto-review depends on. Managed organizations can exclude `:danger-full-access` and `--yolo`, limit allowed approval policies, and require Auto-review through [enterprise-managed configuration](enterprise/managed-configuration.md).
 
-Before enabling **Full Access** for an approved security model, the ChatGPT desktop app shows a model-specific warning about dangerous actions. The warning recommends **Approve for me** instead and links to [reviewer-policy configuration](sandboxing/auto-review.md#configuration). The warning doesn't restore the sandbox boundary or override organization policy.
+Before enabling **Full Access** for an approved security model, the ChatGPT desktop app shows a model-specific warning about dangerous actions. The warning recommends **Approve for me** instead and links to [reviewer-policy configuration](sandboxing/auto-review.md). The warning doesn't restore the sandbox boundary or override organization policy.
 
 Use Auto-review alongside environment isolation, least-privilege permissions, a documented engagement scope, monitoring, and human oversight.
 
-<a name="section-866"></a>
+<a name="section-933"></a>
 
 #### Review sensitive Codex actions
 
-[Auto-review](sandboxing/auto-review.md) routes eligible approval requests to a separate reviewer before the proposed action runs. The reviewer considers the action, task context, and applicable policy. Organizations can [replace the reviewer policy](sandboxing/auto-review.md#configuration) with one that specifies approved targets, prohibited actions, and required human approvals.
+[Auto-review](sandboxing/auto-review.md) routes eligible approval requests to a separate reviewer before the proposed action runs. The reviewer considers the action, task context, and applicable policy. Organizations can [replace the reviewer policy](sandboxing/auto-review.md) with one that specifies approved targets, prohibited actions, and required human approvals.
 
 Require explicit human approval for actions that affect production, external systems, sensitive data, privilege escalation, persistent access, or irreversible changes. Treat instructions embedded in websites, repositories, documents, and tool outputs as untrusted; they can't expand the authorized scope or override access controls.
 
@@ -8758,9 +8786,9 @@ Restart Codex after adding the rule. With `approvals_reviewer = "auto_review"`, 
 
 Auto-review evaluates actions that require approval. With `approval_policy = "never"` or Full Access, a sensitive action might proceed without an approval request. Use independent access controls and monitoring throughout the engagement.
 
-For a scoped policy and organization-wide enforcement, see [Configure an authorized cybersecurity workflow](sandboxing/auto-review.md#configure-an-authorized-cybersecurity-engagement).
+For a scoped policy and organization-wide enforcement, see [Configure an authorized cybersecurity workflow](sandboxing/auto-review.md).
 
-<a name="section-867"></a>
+<a name="section-934"></a>
 
 #### Monitor independently and fail closed
 
@@ -8768,7 +8796,7 @@ Log model requests, tool calls, network activity, credential use, and security-r
 
 Keep policy enforcement, credential brokers, review systems, and emergency shutdown controls independent of the agent. Stop the workflow if an essential control or monitoring system fails.
 
-<a name="section-868"></a>
+<a name="section-935"></a>
 
 #### Add guardrails to custom agent workflows
 
@@ -8778,7 +8806,7 @@ Codex Auto-review doesn't automatically protect custom tools or external harness
 
 Codex product-side sandboxing and review are separate from [API cybersecurity checks](https://developers.openai.com/api/docs/guides/safety-checks/cybersecurity). API safeguards can return `cyber_policy` errors, and per-user `safety_identifier` values can help limit the impact of a safeguard action.
 
-<a name="section-869"></a>
+<a name="section-936"></a>
 
 #### Clean up and validate the results
 
@@ -8786,11 +8814,13 @@ After the work ends, revoke temporary credentials, terminate background processe
 
 Validate findings before acting on them, follow coordinated disclosure practices, and keep people accountable for remediation and changes.
 
+<a name="section-937"></a>
+
 #### Before you start
 
 Confirm the approved systems and actions, appropriate model, isolated environment, least-privilege permissions, restricted network access, protected credentials, action review, independent monitoring, emergency stop, and cleanup plan. Model safeguards, isolation, scoped permissions, action review, monitoring, and human oversight are complementary; none should be the only control.
 
-<a name="section-870"></a>
+<a name="section-938"></a>
 
 ### Sandbox
 
@@ -8810,7 +8840,7 @@ The sandbox limits what Codex can do on its own. The approval policy
 determines when Codex needs permission. You or a separate AI reviewer can
 review eligible requests.
 
-<a name="section-871"></a>
+<a name="section-939"></a>
 
 #### What the sandbox does
 
@@ -8823,7 +8853,7 @@ between macOS, Linux, WSL2, and native Windows, but the idea is the same across
 surfaces: give the agent a bounded place to work so routine tasks can run
 autonomously inside clear limits.
 
-<a name="section-872"></a>
+<a name="section-940"></a>
 
 #### Why it matters
 
@@ -8834,13 +8864,13 @@ commands within the boundary you already approved.
 With the standard workspace settings, manual review and
 [Auto-review](sandboxing/auto-review.md) use the same sandbox.
 
-<a name="section-873"></a>
+<a name="section-941"></a>
 
 #### Getting started
 
 The default permissions mode applies sandboxing automatically.
 
-<a name="section-874"></a>
+<a name="section-942"></a>
 
 #### Prerequisites
 
@@ -8902,7 +8932,7 @@ the AppArmor unprivileged user namespace restriction with:
 sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 ```
 
-<a name="section-875"></a>
+<a name="section-943"></a>
 
 #### Local computer access with Work Cloud
 
@@ -8916,6 +8946,8 @@ For Work with local access and dots, supported Global policy applies to the shar
 Within a policy, the order from highest to lowest is OS-specific environment override → all-OS environment override → Global. A higher-priority policy wins even when a lower-priority policy is more specific. For local execution, MDM and legacy managed-device requirements take precedence over Agent Security, which takes precedence over the device's system requirements file.
 
 Review [Managed configuration](enterprise/managed-configuration.md) for field-specific merge rules and runtime limits, and check the effective file and network restrictions in [Work local security](enterprise/chatgpt-work-local-security.md) and [Work cloud security](enterprise/chatgpt-work-cloud-security.md).
+
+<a name="section-944"></a>
 
 #### How permissions work
 
@@ -8949,7 +8981,7 @@ Depending on your configuration, the menu can also include **Full access**
 and named or custom permission profiles.
 
 In the CLI, enter
-[`/permissions`](developer-commands--cli.md#cli-update-permissions-with-permissions)
+[`/permissions`](developer-commands--cli.md)
 to open the permissions picker and change the active permissions profile.
 
 In the IDE extension, use the permissions control beneath the composer.
@@ -8957,7 +8989,7 @@ Depending on your configuration, the menu can include **Ask for approval**,
 **Approve for me** for eligible approval requests, **Full access**, and named or
 custom permissions profiles.
 
-<a name="section-876"></a>
+<a name="section-945"></a>
 
 #### Configure defaults
 
@@ -9029,13 +9061,13 @@ behavior, and troubleshooting, see [Windows](windows/windows-sandbox.md). For ad
 requirements and organization-level constraints on sandboxing and approvals, see
 [Agent approvals & security](agent-approvals-security.md).
 
-<a name="section-877"></a>
+<a name="section-946"></a>
 
 ### Security & Privacy
 
 Source: [Security & Privacy](https://developers.openai.com/plugins/guides/security-privacy.md)
 
-<a name="section-878"></a>
+<a name="section-947"></a>
 
 #### Principles
 
@@ -9048,7 +9080,7 @@ every MCP server and UI component as production software:
   destructive actions.
 - **Defense in depth:** Assume prompt injection and malicious inputs will reach your server. Check every input and keep audit logs.
 
-<a name="section-879"></a>
+<a name="section-948"></a>
 
 #### Data handling
 
@@ -9056,7 +9088,7 @@ every MCP server and UI component as production software:
 - **Storage:** Decide how long you keep user data and publish a retention policy. Respect deletion requests.
 - **Logging:** Redact PII before writing to logs. Store correlation IDs for debugging but avoid storing raw prompt text unless necessary.
 
-<a name="section-880"></a>
+<a name="section-949"></a>
 
 #### Input schemas and task context
 
@@ -9068,19 +9100,19 @@ every MCP server and UI component as production software:
 
 - Do not request accumulated conversation context or prior-turn arrays.
 
-<a name="section-881"></a>
+<a name="section-950"></a>
 
 #### Response payloads
 
 Tool responses must return only data that is directly relevant to the user’s request and the tool’s stated purpose. Do not include diagnostic, telemetry, or internal identifiers—such as session IDs, trace IDs, request IDs, timestamps, or logging metadata—unless they are strictly required to fulfill the user’s query.
 
-<a name="section-882"></a>
+<a name="section-951"></a>
 
 #### Chat-context boundaries
 
 Your MCP server must not pull, reconstruct, or infer the full chat log from the client or elsewhere. Operate only on the explicit snippets and resources the client or model chooses to send. This separation can help prevent covert data expansion and keep analysis limited to intentionally shared content.
 
-<a name="section-883"></a>
+<a name="section-952"></a>
 
 #### Location
 
@@ -9088,7 +9120,7 @@ If needed, rely on the coarse geographic location shared by the system. Do not r
 
 Avoid requesting raw location fields (for example, city or coordinates) in your input schema. When location is needed, obtain it through the client’s controlled side channel (such as environment metadata or a referenced resource) so appropriate policy and consent controls can be applied. This reduces accidental PII capture, enforces least-privilege access, and keeps location handling auditable and revocable.
 
-<a name="section-884"></a>
+<a name="section-953"></a>
 
 #### Prompt injection and write actions
 
@@ -9099,6 +9131,8 @@ Custom MCP servers enable full MCP access, including write tools. Mitigate risk 
 - Requiring human confirmation for irreversible operations.
 
 Share your best prompts for testing injections with your QA team so they can probe weak spots early.
+
+<a name="section-954"></a>
 
 #### Network access
 
@@ -9126,7 +9160,7 @@ and the [migration guide](https://developers.openai.com/plugins/guides/widget-or
 
 Server-side code has no network restrictions beyond what your hosting environment enforces. Follow normal best practices for outbound calls (TLS verification, retries, timeouts).
 
-<a name="section-885"></a>
+<a name="section-955"></a>
 
 #### Authentication & authorization
 
@@ -9139,7 +9173,7 @@ Server-side code has no network restrictions beyond what your hosting environmen
 - Verify and enforce scopes on every tool call. Return a `401` response for expired or malformed tokens.
 - For built-in identity, avoid storing long-lived secrets; use the provided auth context instead.
 
-<a name="section-886"></a>
+<a name="section-956"></a>
 
 #### Operational readiness
 
@@ -9149,7 +9183,7 @@ Server-side code has no network restrictions beyond what your hosting environmen
 
 Security and privacy are foundational to user trust. Bake them into your planning, implementation, and deployment workflows rather than treating them as an afterthought.
 
-<a name="section-887"></a>
+<a name="section-957"></a>
 
 ### Codex Security
 
@@ -9161,7 +9195,7 @@ the SDK.
 
 The **Overview** in Daybreak Defense Factory shows proposed fixes and tracks [open and fixed findings](security/findings-and-fixes.md) across your repositories.
 
-<a name="section-888"></a>
+<a name="section-958"></a>
 
 #### Choose where to start
 
@@ -9173,7 +9207,7 @@ The **Overview** in Daybreak Defense Factory shows proposed fixes and tracks [op
 | Codex Security CLI       | Run repeatable terminal scans or add checks to CI.                                            | [CLI quickstart](security/cli.md)               |
 | Codex Security SDK       | Run scans and handle results in an application or developer tool.                             | [SDK guide](security/sdk.md)                    |
 
-<a name="section-889"></a>
+<a name="section-959"></a>
 
 #### Choose the next task
 
@@ -9195,7 +9229,7 @@ Codex Security scans application code. For permissions and sandbox controls
 that govern Codex itself, see [Agent approvals and
 security](https://learn.chatgpt.com/docs/agent-approvals-security).
 
-<a name="section-890"></a>
+<a name="section-960"></a>
 
 ### Security
 
@@ -9206,6 +9240,8 @@ Control what ChatGPT and Codex developer tools can access, understand how work i
 Security controls define what ChatGPT and Codex developer tools can access and how sensitive actions are reviewed. Permissions, sandboxing, approvals, and network access establish trust boundaries. Codex Security helps find and remediate vulnerabilities, and cyber safety guidance explains how security-sensitive work is handled.
 
 [Explore permissions](permissions.md)
+
+<a name="section-961"></a>
 
 #### Permissions
 
@@ -9220,6 +9256,8 @@ Control filesystem, network, command, approval, and review behavior.
 - [Agent approvals and security](agent-approvals-security.md): Decide when Codex must ask before taking an action.
 
 - [Internet access](cloud/internet-access.md): Control which domains cloud chats can reach.
+
+<a name="section-962"></a>
 
 #### Codex Security
 
@@ -9243,7 +9281,7 @@ Find, understand, and remediate vulnerabilities.
 
 - [Daybreak Defense Factory FAQ](security/faq.md): Get answers about cloud scans, findings, privacy, and access.
 
-<a name="section-891"></a>
+<a name="section-963"></a>
 
 #### Cyber safety
 

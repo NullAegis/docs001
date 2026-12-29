@@ -5,31 +5,33 @@
 <details>
 <summary>本章目录</summary>
 
-- [打造专属 dot](#section-1)
-- [给 dot 发消息或打电话](#section-2)
-- [dot 的工作方式](#section-3)
-- [何时使用 ChatGPT、Codex 或 dot](#section-9)
-- [与 dot 一起工作](#section-10)
-- [使用条件](#section-15)
-- [参考指南](#section-16)
+- [打造专属 dot](#section-17)
+- [给 dot 发消息或打电话](#section-18)
+- [dot 的工作方式](#section-19)
+- [何时使用 ChatGPT、Codex 或 dot](#section-25)
+- [与 dot 一起工作](#section-26)
+- [使用条件](#section-31)
+- [参考指南](#section-32)
 
 </details>
 
 您的 dot 是一个始终在线的智能体，可以在您使用的各种工具和项目中持续推进工作。您可以在它工作时继续和它交谈。有了结果，或遇到需要您做决定的事，它会主动联系您。
 
-如果您是第一次把工作交给智能体，可以先阅读[与智能体协作](working-with-agents.md)。
+如果您是第一次把工作交给智能体，可以先阅读[与智能体协作](working-with-agents.md) 。
 
 我们正在将 GPT-6.1 Terra 加入为 dot 提供支持的前沿模型系列。您的 dot 可以使用不同的模型处理工作中的不同环节。GPT-6.1 Terra 延续了 GPT-6 系列在模型对齐方面的改进，并采用了为 GPT-6 Astra 开发的安全措施。
 
 dot 在云端运行，有自己的计算机和浏览器。即使您的计算机已关机，您也可以联系它，它也可以继续工作。它可以参考以往对话中的相关信息和您的偏好，开展研究、分析数据、准备文档和开发软件。
 
-有关套餐、地区和工作空间的要求，请参阅[可用范围与使用条件](dots.md#access)。
+有关套餐、地区和工作空间的要求，请参阅[可用范围与使用条件](dots.md) 。
 
-<a name="section-1"></a>
+<a name="打造专属-dot"></a>
+
+<a name="section-17"></a>
 
 ## 打造专属 dot
 
-您可以在 ChatGPT 移动应用、桌面应用或桌面浏览器中创建 dot。在手机上，您可以为它取名、自定义外观并连接插件。在桌面应用中，您还可以连接自己的计算机。设置步骤请参阅[入门指南](dots/getting-started.md#create-your-dot)。
+您可以在 ChatGPT 移动应用、桌面应用或桌面浏览器中创建 dot。在手机上，您可以为它取名、自定义外观并连接插件。在桌面应用中，您还可以连接自己的计算机。设置步骤请参阅[入门指南](dots/getting-started.md) 。
 
 dot 会先做自我介绍，再根据已有的上下文，建议可以帮您做些什么。在它逐步了解您的工作时，您就可以开始和它交谈。
 
@@ -37,13 +39,15 @@ dot 会先做自我介绍，再根据已有的上下文，建议可以帮您做�
 
 dot 最初会有一个类似 @yourname-dot 的账号标识。为它取名后，标识会随之更新。例如，名为 Alfred 的 dot 可以使用 @tibo-alfred 作为标识。
 
-<a name="section-2"></a>
+<a name="给-dot-发消息或打电话"></a>
+
+<a name="section-18"></a>
 
 ## 给 dot 发消息或打电话
 
 您可以在 ChatGPT 移动应用、桌面应用或桌面浏览器中创建 dot 并与它交谈。您可以从其中任一端开始，再换一台设备继续和同一个 dot 交谈。目前不支持移动网页版。
 
-在桌面端今天上午 9:41帮我们比较三个适合团队外出活动的场地。我会比较这三个场地的可容纳人数、交通便利程度和价格。发送消息![](https://learn.chatgpt.com/images/codex/icons/app-mic.svg)在移动应用中![](https://learn.chatgpt.com/images/codex/dots/sidebar-menu.svg)今天上午 9:41我会比较这三个场地的可容纳人数、交通便利程度和价格。总费用要低于 5,000 美元。我会按这个预算比较三个场地。给 Alfred 发消息![](https://learn.chatgpt.com/images/codex/chatgpt/microphone-regular-24.svg) 
+在桌面端今天上午 9:41帮我们比较三个适合团队外出活动的场地。我会比较这三个场地的可容纳人数、交通便利程度和价格。发送消息![](images/29f92174c1e7dc9ed61f87db.svg)在移动应用中![](images/7fc26907ce26c5aa562e14d3.svg)今天上午 9:41我会比较这三个场地的可容纳人数、交通便利程度和价格。总费用要低于 5,000 美元。我会按这个预算比较三个场地。给 Alfred 发消息![](images/a3e182179f065c1b5ac81eb6.svg) 
 
 您可以给 dot 发消息或打电话，讨论工作、调整优先级或做决定。在 ChatGPT 中，打开与 dot 的对话，选择电话按钮即可发起通话。您也可以在通话时输入文字消息。通话结束后，您交办的工作仍可继续。
 
@@ -51,11 +55,13 @@ dot 最初会有一个类似 @yourname-dot 的账号标识。为它取名后，�
 
 告诉 dot 各类更新应发到哪里。例如，您可以让它在 ChatGPT 中汇报日常进展，遇到需要您决定的事项时通过 Slack 联系您。请说明哪些变化需要您关注，例如某项工作可能无法按期完成。
 
-打开 dot 的个人资料，选择添加，即可连接可用的联系方式。文本消息功能目前处于测试阶段，正在逐步向美国、加拿大和墨西哥的 ChatGPT Pro 用户开放。您可以了解如何通过 iMessage 或 Android 上的 RCS [设置文本消息](dots/channels.md#texting)。其他联系方式请参阅[给 dot 发消息](dots/channels.md)。
+打开 dot 的个人资料，选择添加，即可连接可用的联系方式。文本消息功能目前处于测试阶段，正在逐步向美国、加拿大和墨西哥的 ChatGPT Pro 用户开放。您可以了解如何通过 iMessage 或 Android 上的 RCS [设置文本消息](dots/channels.md) 。其他联系方式请参阅[给 dot 发消息](dots/channels.md) 。
 
-在 Slack 中，您可以给 dot 发私信，也可以在已添加它的频道中提及它。默认情况下，它会回复您。您也可以指示它与其他人互动。它分享信息和执行操作时，仍须遵守现有权限和安全措施。请告诉它要关注哪些频道和事件。仅将它添加到频道并不会启动监控。设置步骤请参阅[在 Slack 中给 dot 发消息](dots/channels.md#section-7)。
+在 Slack 中，您可以给 dot 发私信，也可以在已添加它的频道中提及它。默认情况下，它会回复您。您也可以指示它与其他人互动。它分享信息和执行操作时，仍须遵守现有权限和安全措施。请告诉它要关注哪些频道和事件。仅将它添加到频道并不会启动监控。设置步骤请参阅[在 Slack 中给 dot 发消息](dots/channels.md#slack) 。
 
-<a name="section-3"></a>
+<a name="dot-的工作方式"></a>
+
+<a name="section-19"></a>
 
 ## dot 的工作方式
 
@@ -67,25 +73,29 @@ dot 可以自行决定何时暂停、何时恢复工作，您无需为每次跟�
 
 例如，如果 dot 正在帮您筹备团队外出活动，它可以在参加者陆续确认时更新人数，并在向场地方索取新报价前征求您的意见。
 
-<a name="section-4"></a>
+<a name="记忆与上下文"></a>
+
+<a name="section-20"></a>
 
 ### 记忆与上下文
 
 dot 会参考当前对话、相关的 ChatGPT 记忆，以及它自己保存的笔记，其中记录了您的偏好、已做的决定和正在进行的工作。无论您开始新的对话还是更换联系方式，它都可以继续参考这些笔记，在工作发生变化时接着之前讨论的内容往下做。
 
-它还可以查阅已连接来源中的信息，并用私密笔记记录下来，以确定接下来可以做什么。查阅信息是只读操作，采取后续行动则需要相应权限。请参阅[任务与记忆](dots/tasks-and-memory.md)。
+它还可以查阅已连接来源中的信息，并用私密笔记记录下来，以确定接下来可以做什么。查阅信息是只读操作，采取后续行动则需要相应权限。请参阅[任务与记忆](dots/tasks-and-memory.md) 。
 
-<a name="section-5"></a>
+<a name="dot-的计算机和您的计算机"></a>
+
+<a name="section-21"></a>
 
 ### dot 的计算机和您的计算机
 
-dot 在云端有自己的计算机和浏览器，可以用来开展研究、处理文件和运行软件。即使您的设备已关机，云端工作也可以继续。如果需要查看浏览器或亲自完成某个步骤，请打开 dot 的计算机并选择接管。准备好让 dot 继续工作时，请选择交还控制权。有关连接方式的详细信息，请参阅[计算机与应用](dots/computers-and-apps.md)。
+dot 在云端有自己的计算机和浏览器，可以用来开展研究、处理文件和运行软件。即使您的设备已关机，云端工作也可以继续。如果需要查看浏览器或亲自完成某个步骤，请打开 dot 的计算机并选择接管。准备好让 dot 继续工作时，请选择交还控制权。有关连接方式的详细信息，请参阅[计算机与应用](dots/computers-and-apps.md) 。
 
 Alfred 的计算机车辆登记续期dmv.ca.gov/portal/vehicle-registration/vehicle-registration-renewal/![加州机动车辆管理局网站的车辆登记在线续期页面，列出了办理前需要核对的事项。](images/722da4122849c4dcfaa45de7.jpg)![](images/edd4bff84bfc49fd9ae653d9.webp)![](images/7c011d4af0ad8a10374a751c.webp)![](images/b01a85591a3c873be1507b85.webp)当前由 Alfred 控制
 
-在 dot 的个人资料中连接一次您的计算机，dot 就可以在工作时使用这台计算机上的本地文件、代码和应用。您可以[连接多台计算机](dots/computers-and-apps.md#connect-your-computer)，并告诉 dot 使用哪一台来执行某项任务。任务结束后，连接仍会保留。dot 要使用某台计算机，该计算机必须在线，并且 ChatGPT 应用必须保持打开。此项授权与将计算机连接到 Codex 或启用 Work Sync 相互独立。
+在 dot 的个人资料中连接一次您的计算机，dot 就可以在工作时使用这台计算机上的本地文件、代码和应用。您可以[连接多台计算机](dots/computers-and-apps.md) ，并告诉 dot 使用哪一台来执行某项任务。任务结束后，连接仍会保留。dot 要使用某台计算机，该计算机必须在线，并且 ChatGPT 应用必须保持打开。此项授权与将计算机连接到 Codex 或启用 Work Sync 相互独立。
 
-dot 可以使用您的账号已安装并启用的受支持[插件](plugins.md)，通过插件已连接的账号，在现有权限范围内工作。例如，它可以用 Gmail 查找相关邮件，用 Google Drive 处理文档，用 GitHub 排查代码问题并准备修改。每个插件都必须已连接，并拥有执行您所请求操作的权限。使用本地技能需要连接计算机。连接消息渠道不会自动授予访问您的应用或计算机的权限。
+dot 可以使用您的账号已安装并启用的受支持[插件](plugins.md) ，通过插件已连接的账号，在现有权限范围内工作。例如，它可以用 Gmail 查找相关邮件，用 Google Drive 处理文档，用 GitHub 排查代码问题并准备修改。每个插件都必须已连接，并拥有执行您所请求操作的权限。使用本地技能需要连接计算机。连接消息渠道不会自动授予访问您的应用或计算机的权限。
 
 不同连接的用途如下：
 
@@ -97,13 +107,17 @@ dot 可以使用您的账号已安装并启用的受支持[插件](plugins.md)�
 
 连接消息渠道并不会同时连接您的收件箱、其他应用或本地计算机。dot 的云端计算机独立于您的设备，也不会共享这些设备上已登录的浏览器会话。
 
-<a name="section-6"></a>
+<a name="登录网站"></a>
+
+<a name="section-22"></a>
 
 ### 登录网站
 
-dot 需要登录网站时，会向您发送登录请求。您可以[使用 1Password 登录或安全地输入登录凭据](browser.md#web-sign-in-to-a-website)。
+dot 需要登录网站时，会向您发送登录请求。您可以[使用 1Password 登录或安全地输入登录凭据](browser.md) 。
 
-<a name="section-7"></a>
+<a name="任务与对话"></a>
+
+<a name="section-23"></a>
 
 ### 任务与对话
 
@@ -111,19 +125,23 @@ dot 可以使用后台智能体、发起新的云端对话，也可以在已连�
 
 每个云端对话都会在桌面应用、网页版和移动应用中单独显示，您可以在相应对话中查看结果并给出进一步指令。本地 Codex 任务会显示在已连接的计算机上。在这些任务运行期间，您可以继续与 dot 交谈。
 
-[活动](dots/controls.md#review-work)中会显示 dot 各项工作的最新进展和需要您答复的事项。打开原始任务即可查看相关文件和结果。dot 可以检查自己创建的任务的结果，并向这些任务发送后续指令。有关任务在哪里运行以及如何继续处理任务，请参阅[任务与记忆](dots/tasks-and-memory.md#assigned-work)。
+[活动](dots/controls.md) 中会显示 dot 各项工作的最新进展和需要您答复的事项。打开原始任务即可查看相关文件和结果。dot 可以检查自己创建的任务的结果，并向这些任务发送后续指令。有关任务在哪里运行以及如何继续处理任务，请参阅[任务与记忆](dots/tasks-and-memory.md) 。
 
 连接计算机后，dot 就可以处理该计算机上的任务和文件。这并不会授予 dot 访问每个应用中所有对话的权限。
 
-<a name="section-8"></a>
+<a name="权限与审批"></a>
+
+<a name="section-24"></a>
 
 ### 权限与审批
 
 内置安全措施、您现有的 ChatGPT 应用权限和自动审批检查从一开始就会生效。在某项操作影响您的账号或分享信息之前，系统会先审查该操作，判断 dot 能否继续、是否需要您审批，或是否必须将某个步骤交给您完成。
 
-您可以添加指令，说明希望 dot 怎样工作，例如要求它先让您查看草稿，再发送内容。如果想更具体地规定 dot 在后续工作中可以做什么，您还可以设置自定义规则。指令和自定义规则都不能覆盖内置安全要求。请参阅[管理您的 dot](dots/controls.md)。
+您可以添加指令，说明希望 dot 怎样工作，例如要求它先让您查看草稿，再发送内容。如果想更具体地规定 dot 在后续工作中可以做什么，您还可以设置自定义规则。指令和自定义规则都不能覆盖内置安全要求。请参阅[管理您的 dot](dots/controls.md) 。
 
-<a name="section-9"></a>
+<a name="何时使用-chatgptcodex-或-dot"></a>
+
+<a name="section-25"></a>
 
 ## 何时使用 ChatGPT、Codex 或 dot
 
@@ -133,13 +151,17 @@ dot 可以使用后台智能体、发起新的云端对话，也可以在已连�
 | Codex | 您希望直接使用代码和开发者工具来构建、调试、测试或审查软件。 |
 | 您的 dot | 您希望智能体持续跟进一项工作，在情况变化时判断下一步该做什么，并在两次对话之间继续推进。它可以通过 ChatGPT 或 Slack 向您同步进展，也可以将任务交给 ChatGPT 或 Codex。 |
 
-<a name="section-10"></a>
+<a name="与-dot-一起工作"></a>
+
+<a name="section-26"></a>
 
 ## 与 dot 一起工作
 
 可以从您经常需要检查或更新的工作开始。说明要让 dot 负责什么，并分享它需要的原始资料。然后查看它的工作成果，告诉它哪些地方需要调整。
 
-<a name="section-11"></a>
+<a name="交给-dot-一项工作"></a>
+
+<a name="section-27"></a>
 
 ### 交给 dot 一项工作
 
@@ -149,7 +171,9 @@ dot 可以使用后台智能体、发起新的云端对话，也可以在已连�
 
 先查看 dot 第一次提交的结果，补全遗漏的细节，再扩大它负责的范围。
 
-<a name="section-12"></a>
+<a name="指定联系时间和渠道"></a>
+
+<a name="section-28"></a>
 
 ### 指定联系时间和渠道
 
@@ -157,19 +181,23 @@ dot 可以使用后台智能体、发起新的云端对话，也可以在已连�
 
 定时跟进接下来四周，每周一至周五上午 9 点（美国中部时间）查看已连接的活动筹备频道。如有变化，更新团队外出活动清单。如果某件事可能无法按期完成，或需要我做决定，就在 ChatGPT 中给我发消息。常规进展记在清单里即可。请确认这个时间安排。 接下来四周，每周一至周五上午 9 点（美国中部时间）查看已连接的活动筹备频道。如有变化，更新团队外出活动清单。如果某件事可能无法按期完成，或需要我做决定，就在 ChatGPT 中给我发消息。常规进展记在清单里即可。请确认这个时间安排。
 
-<a name="section-13"></a>
+<a name="查看进展并调整方向"></a>
+
+<a name="section-29"></a>
 
 ### 查看进展并调整方向
 
 优先级变化时，请告诉 dot 如何调整已经开始的工作。
 
-打开[活动](dots/controls.md#review-work)，即可了解 dot 的一次性任务和持续性工作的最新进展。您也可以问 dot 正在做什么、哪些事项需要您给出意见，以及哪些工作已安排执行。
+打开[活动](dots/controls.md) ，即可了解 dot 的一次性任务和持续性工作的最新进展。您也可以问 dot 正在做什么、哪些事项需要您给出意见，以及哪些工作已安排执行。
 
-选择暂停可停止 dot 当前的主任务。已委派的工作需要在原始任务中单独停止，周期性任务则需要在计划任务中单独取消。结束语音通话不一定会停止已交办的工作。请参阅[停止工作](dots/controls.md#stop-work)。
+选择暂停可停止 dot 当前的主任务。已委派的工作需要在原始任务中单独停止，周期性任务则需要在计划任务中单独取消。结束语音通话不一定会停止已交办的工作。请参阅[停止工作](dots/controls.md) 。
 
 请核查重要结果及其来源。dot 可能会出错，停止任务也不会撤销它已完成的操作。
 
-<a name="section-14"></a>
+<a name="与-dot-协作的场景"></a>
+
+<a name="section-30"></a>
 
 ### 与 dot 协作的场景
 
@@ -181,11 +209,13 @@ dot 可以使用后台智能体、发起新的云端对话，也可以在已连�
 - 根据新结果更新研究。 分享研究资料和新的测量数据。让 dot 更新对比图表，说明重复测量的结果与首批结果有何不同，并起草研究结果摘要、提出下一轮测试建议，供您审阅。 
 - 跟进软件反馈。 连接反馈来源和代码项目。请 dot 调查用户报告的问题，例如侧边栏中缺少某个条目，并准备修复代码，在合并前提交审查。 
 
-<a name="section-15"></a>
+<a name="使用条件"></a>
+
+<a name="section-31"></a>
 
 ## 使用条件
 
-工作空间管理员请注意： 有关工作空间设置、权限以及安全与治理的指导，请参阅[在工作空间中设置 dot](enterprise/dots-admin-guide.md)。
+工作空间管理员请注意： 有关工作空间设置、权限以及安全与治理的指导，请参阅[在工作空间中设置 dot](enterprise/dots-admin-guide.md) 。
 
 能否使用 dot 取决于您的套餐、所在地区和工作空间设置。
 
@@ -193,24 +223,26 @@ dot 可以使用后台智能体、发起新的云端对话，也可以在已连�
 - Plus： 在 ChatGPT 支持的地区（包括欧洲经济区、英国和瑞士），dot 正在逐步向年满 18 周岁的用户开放。即使账号符合条件，也可能暂时无法使用 dot。 
 - Business Premium： 在 ChatGPT 支持的地区可用，前提是工作空间符合条件。 
 - Business Standard： 在受支持的地区，符合条件的 ChatGPT Business Standard 成员可以使用 dot。每位成员可以在自己的 Business 工作空间中创建一个个人 dot。使用量有限制。 
-- Enterprise、Edu 和医疗保健版： dot 已在符合条件的工作空间中正式推出。有关当前的工作空间使用条件和支持的地区，请参阅[dot 入门指南](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)和[ChatGPT 的数据驻留和推理驻留](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt)。在管理员预览期间，管理员可以为您所在的角色启用 dot。自 2026 年 11 月 18 日起，除非您的工作空间选择退出，否则将默认启用 dot。 
+- Enterprise、Edu 和医疗保健版： dot 已在符合条件的工作空间中正式推出。有关当前的工作空间使用条件和支持的地区，请参阅[dot 入门指南](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) 和[ChatGPT 的数据驻留和推理驻留](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt) 。在管理员预览期间，管理员可以为您所在的角色启用 dot。自 2026 年 11 月 18 日起，除非您的工作空间选择退出，否则将默认启用 dot。 
 
-对于 Pro 和 Business Premium 用户，与 dot 交谈不会占用您的 ChatGPT 使用额度。dot 在 ChatGPT 或 Codex 中发起或管理的任务会照常计入相应产品的使用额度。您的套餐包含用于深入开展工作的额度。有关 Enterprise 定价和委派任务的费用，请参阅 [Enterprise 预览与计费](enterprise/dots-admin-guide.md#enterprise-preview-and-billing)。
+对于 Pro 和 Business Premium 用户，与 dot 交谈不会占用您的 ChatGPT 使用额度。dot 在 ChatGPT 或 Codex 中发起或管理的任务会照常计入相应产品的使用额度。您的套餐包含用于深入开展工作的额度。有关 Enterprise 定价和委派任务的费用，请参阅 [Enterprise 预览与计费](enterprise/dots-admin-guide.md) 。
 
 您可以在 ChatGPT 移动应用、桌面应用或桌面浏览器中创建 dot。在移动设备上设置时，请使用最新版移动应用。目前不支持移动网页版。
 
-<a name="section-16"></a>
+<a name="参考指南"></a>
+
+<a name="section-32"></a>
 
 ## 参考指南
 
 | 指南 | 内容 |
 | --- | --- |
-| [入门指南](dots/getting-started.md) | 完成设置、开始首次对话和交办工作。 |
-| [消息与通话](dots/channels.md) | 通过 ChatGPT、电话、文本消息或 Slack 联系 dot。 |
-| [会议](dots/meetings.md) | 记录会议内容、私下提问和会后跟进。 |
-| [任务与记忆](dots/tasks-and-memory.md) | 已交办的工作、周期性任务、上下文和主动研究。 |
-| [计算机与应用](dots/computers-and-apps.md) | 云端工作、本地访问、插件和网站登录。 |
-| [控制选项](dots/controls.md) | 查看活动、管理权限和停止工作。 |
+| [入门指南](dots/getting-started.md)  | 完成设置、开始首次对话和交办工作。 |
+| [消息与通话](dots/channels.md)  | 通过 ChatGPT、电话、文本消息或 Slack 联系 dot。 |
+| [会议](dots/meetings.md)  | 记录会议内容、私下提问和会后跟进。 |
+| [任务与记忆](dots/tasks-and-memory.md)  | 已交办的工作、周期性任务、上下文和主动研究。 |
+| [计算机与应用](dots/computers-and-apps.md)  | 云端工作、本地访问、插件和网站登录。 |
+| [控制选项](dots/controls.md)  | 查看活动、管理权限和停止工作。 |
 
 ---
 

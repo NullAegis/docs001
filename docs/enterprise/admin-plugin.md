@@ -77,7 +77,7 @@
 
 选择一个使用场景，将每个占位符替换为已获批请求中的对应值，然后按顺序操作。除非任务属于插件支持且已获批的变更，否则请先发起只读请求。
 
-请参阅[批量迁移自定义 GPT](../migrate-custom-gpts.md#admin-bulk-migration)，了解如何清点 GPT、分批迁移符合条件的 GPT，以及如何协调所有者开展测试和访问权限检查。
+请参阅[批量迁移自定义 GPT](../migrate-custom-gpts.md)，了解如何清点 GPT、分批迁移符合条件的 GPT，以及如何协调所有者开展测试和访问权限检查。
 
 <a name="section-8"></a>
 
@@ -262,7 +262,7 @@
 ### 相关资源
 
 - [ChatGPT 工作空间管理 API 参考](https://chatgpt.com/public/admin/api-reference)
-- [管理权限的边界](roles-and-workspace-permissions.md#understand-the-control-boundaries)
+- [管理权限的边界](roles-and-workspace-permissions.md)
 - [ChatGPT 工作空间分析 API](analytics-api.md)
 - [ChatGPT 工作空间合规 API](compliance-api.md)
 

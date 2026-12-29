@@ -11,7 +11,7 @@
 
 </details>
 
-如果自动生成的威胁模型遗漏了安全假设或部署上下文，请更新该受监控代码仓库的威胁模型。本指南适用于 Daybreak Defense Factory。有关本地插件的策略，请参阅[配置扫描](plugin/scans.md#configure-the-scan)。
+如果自动生成的威胁模型遗漏了安全假设或部署上下文，请更新该受监控代码仓库的威胁模型。本指南适用于 Daybreak Defense Factory。有关本地插件的策略，请参阅[配置扫描](plugin/scans.md)。
 
 <a name="section-1"></a>
 

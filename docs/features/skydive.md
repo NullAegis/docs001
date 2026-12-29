@@ -5,11 +5,11 @@
 <details>
 <summary>本章目录</summary>
 
-- [使用资格](#section-1)
-- [开始使用](#section-2)
-- [随时打断和引导 Skydive](#section-3)
-- [配置](#section-4)
-- [亲自试试](#section-5)
+- [使用资格](#section-8)
+- [开始使用](#section-9)
+- [随时打断和引导 Skydive](#section-10)
+- [配置](#section-11)
+- [亲自试试](#section-12)
 
 </details>
 
@@ -17,7 +17,9 @@ Skydive 为您提供了一种与计算机交互的新方式，能将您的话语
 
 在语音模式下，Skydive 能实时看到您的屏幕画面，听到麦克风采集的声音。您还没说完，它就能开始点击、输入或滚动。
 
-<a name="section-1"></a>
+<a name="使用资格"></a>
+
+<a name="section-8"></a>
 
 ## 使用资格
 
@@ -26,13 +28,17 @@ ChatGPT 桌面应用在 macOS 26 或更高版本以及 Windows 10 版本 2004（
 - ChatGPT Pro： Pro 100、Pro 200 和 Pro 500 均可使用“默认”模型速度。只有 Pro 500 可使用“最快”模型速度。Skydive 推出初期，除欧洲经济区（EEA）、英国和瑞士外，其他所有支持 ChatGPT 的地区的 Pro 用户均可使用此功能。 
 - ChatGPT Business： 在所有支持 ChatGPT 的地区，拥有 Business Premium 席位的成员均可使用“默认”模型速度。 
 
-<a name="section-2"></a>
+<a name="开始使用"></a>
+
+<a name="section-9"></a>
 
 ## 开始使用
 
-将 [ChatGPT 桌面应用](../app.md)更新至最新版本。在侧边栏中，选择个人资料旁的 Skydive。
+将 [ChatGPT 桌面应用](../app.md) 更新至最新版本。在侧边栏中，选择个人资料旁的 Skydive。
 
 如果看不到该按钮，请退出应用并重新打开。在 Windows 上，您可能要等到此功能向您的账户开放后才能看到该按钮。
+
+<a name="skydive-setup-label"></a>
 
  操作系统         
 
@@ -41,6 +47,8 @@ ChatGPT 桌面应用在 macOS 26 或更高版本以及 Windows 10 版本 2004（
 1. 要停止聆听，请选择波形图标。 
 
 要重新打开 Skydive，请使用设置 → 集成 → Skydive 中显示的键盘快捷键。
+
+<a name="guide-keys"></a>
 
 使用方向键暂停演示、逐个查看控件或重播演示。演示绝不会访问您的屏幕或麦克风。          
 
@@ -57,7 +65,9 @@ ChatGPT 桌面应用在 macOS 26 或更高版本以及 Windows 10 版本 2004（
 
 即使您没有说话，Skydive 在后台聆听的时间也会计入您的用量。
 
-<a name="section-3"></a>
+<a name="随时打断和引导-skydive"></a>
+
+<a name="section-10"></a>
 
 ## 随时打断和引导 Skydive
 
@@ -67,7 +77,9 @@ Skydive 采用低延迟设计，因此无论它正在执行什么操作，您都
 
 您随时都能掌控操作。 移动鼠标或在其他应用中开始输入即可接管操作。您暂停操作后，Skydive 可以继续执行任务。点击停止可取消当前操作。您也可以在 1 秒内按两次 Esc 键来停止 Skydive。在 Windows 上，请先将焦点移出 Skydive 文本框，再执行此操作。
 
-<a name="section-4"></a>
+<a name="配置"></a>
+
+<a name="section-11"></a>
 
 ## 配置
 
@@ -78,7 +90,9 @@ Skydive 采用低延迟设计，因此无论它正在执行什么操作，您都
 - 鼠标速度。 如果您希望有更多时间跟上操作并引导 Skydive，可以选择较慢的速度。 
 Skydive   Open Skydive   ⌃Space     Custom instructions   Edit…    Model speed Applies next time you stop Skydive.   Fastest     Mouse speed   Fast     Keep focus in Skydive Type to Skydive while it controls your apps   Automatic     Memory    Reset Skydive's memory     
 
-<a name="section-5"></a>
+<a name="亲自试试"></a>
+
+<a name="section-12"></a>
 
 ## 亲自试试
 

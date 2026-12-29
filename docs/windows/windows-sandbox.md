@@ -5,20 +5,20 @@
 <details>
 <summary>本章目录</summary>
 
-- [配置 Windows 沙盒](#section-1)
-- [故障排查与常见问题](#section-10)
+- [配置 Windows 沙盒](#section-14)
+- [故障排查与常见问题](#section-23)
 
 </details>
 
-在 Windows 上，您可以通过原生 [ChatGPT 桌面应用](windows-app.md)、[CLI](../codex/cli.md) 或 [IDE 扩展程序](../codex/ide.md)使用 Codex。
+在 Windows 上，您可以通过原生 [ChatGPT 桌面应用](windows-app.md) 、[CLI](../codex/cli.md)  或 [IDE 扩展程序](../codex/ide.md) 使用 Codex。
 
 Windows 版 ChatGPT 桌面应用支持并行聊天、工作树、计划任务、Git 功能、内置浏览器、文件预览、插件和技能等核心功能。
 
 该应用可使用 Windows 沙盒直接在 PowerShell 中运行，无需 WSL 或虚拟机。这样，您可以在 Windows 原生工作流中使用 Codex，同时由沙盒限制其文件系统和网络访问权限。
 
-有关企业安装的说明，请参阅 [Windows 部署指南](../enterprise/windows-deployment.md)。
+有关企业安装的说明，请参阅 [Windows 部署指南](../enterprise/windows-deployment.md) 。
 
-![](https://learn.chatgpt.com/images/codex/icons/app-unlock.svg)设置 Agent 沙盒以继续设置提出进一步修改的要求6 Sol中![](https://learn.chatgpt.com/images/codex/icons/app-mic.svg)![](https://learn.chatgpt.com/images/codex/icons/app-stop.svg)本地默认权限master         [    ![None](https://learn.chatgpt.com/images/codex/codex-banner-icon.webp)   在 Windows 上使用 ChatGPT 桌面应用 使用 Windows 原生应用处理多个项目、同时进行多个聊天，并集中查看结果。       ](/zh-Hans/docs/windows/windows-app)  
+![](../images/d8905c459b8b3ebbfd7ea7b9.svg)设置 Agent 沙盒以继续设置提出进一步修改的要求6 Sol中![](../images/29f92174c1e7dc9ed61f87db.svg)![](../images/bbf3a955167cbe58a8e89c4b.svg)本地默认权限master         ![None](../images/e0ec0b759b893e0c45981dab.webp) [在 Windows 上使用 ChatGPT 桌面应用 使用 Windows 原生应用处理多个项目、同时进行多个聊天，并集中查看结果。](windows-app.md)   
 
 Codex 支持三种 Windows 沙盒实现：
 
@@ -26,13 +26,21 @@ Codex 支持三种 Windows 沙盒实现：
 - `elevated`：当 MXC 不可用或已禁用时，这是首选的旧版后备方案。设置时需要管理员批准。沙盒中的命令以非管理员权限运行。 
 - `unelevated`：当无法以提升的权限完成设置且组织策略允许时，可使用这一旧版后备方案。其网络隔离弱于 `elevated`，且不支持禁止读取指定路径。 
 
-<a name="section-1"></a>
+<a name="windows-sandbox"></a>
+
+<a name="配置-windows-沙盒"></a>
+
+<a name="section-14"></a>
 
 ## 配置 Windows 沙盒
 
-Windows 沙盒对命令及其子进程强制执行当前生效的文件系统和网络权限。权限配置决定哪些路径可读或可写，以及是否允许访问网络。审批策略单独控制 Codex 何时请求以更高权限运行命令。请参阅[沙盒与审批](../agent-approvals-security.md)。
+Windows 沙盒对命令及其子进程强制执行当前生效的文件系统和网络权限。权限配置决定哪些路径可读或可写，以及是否允许访问网络。审批策略单独控制 Codex 何时请求以更高权限运行命令。请参阅[沙盒与审批](../agent-approvals-security.md) 。
 
-<a name="section-2"></a>
+<a name="prefer-mxc-with-legacy-fallback"></a>
+
+<a name="启用-mxc"></a>
+
+<a name="section-15"></a>
 
 ### 启用 MXC
 
@@ -47,11 +55,13 @@ prefer_mxc = true
 
 设置 `prefer_mxc = true` 后，如果设备支持且策略允许，Codex 就会使用 MXC 运行 Windows 命令。否则，Codex 会沿用现有流程选择并设置旧版沙盒。
 
-如果企业内各设备对 MXC 的支持情况或适用策略不同，请确保 `windows.sandbox` 仍设为组织允许的旧版实现，即 `elevated` 或 `unelevated`，[作为后备方案](windows-sandbox.md#configure-a-legacy-fallback)。
+如果企业内各设备对 MXC 的支持情况或适用策略不同，请确保 `windows.sandbox` 仍设为组织允许的旧版实现，即 `elevated` 或 `unelevated`，[作为后备方案](windows-sandbox.md) 。
 
-管理员可以将此配置作为默认设置分发，也可以强制要求 `features.prefer_mxc = true`，并在 `requirements.toml` 中指定这一要求。两种方式都允许回退到旧版沙盒。有关默认设置与强制要求的区别，请参阅[托管配置](../enterprise/managed-configuration.md)。
+管理员可以将此配置作为默认设置分发，也可以强制要求 `features.prefer_mxc = true`，并在 `requirements.toml` 中指定这一要求。两种方式都允许回退到旧版沙盒。有关默认设置与强制要求的区别，请参阅[托管配置](../enterprise/managed-configuration.md) 。
 
-<a name="section-3"></a>
+<a name="保持-mxc-禁用状态"></a>
+
+<a name="section-16"></a>
 
 ### 保持 MXC 禁用状态
 
@@ -64,7 +74,9 @@ allow_mxc = false
 
 此设置既会阻止自动选择 MXC，也会阻止通过 `windows.sandbox = "mxc"` 显式选择 MXC。现有的旧版沙盒设置和要求仍然适用。
 
-<a name="section-4"></a>
+<a name="mxc-兼容性"></a>
+
+<a name="section-17"></a>
 
 ### MXC 兼容性
 
@@ -85,9 +97,11 @@ $LASTEXITCODE
 
 - 使用托管网络时，`allow_local_binding = true` 必须实际生效。MXC 允许连接主机回环接口上的服务，也允许这些服务发起连接。代理域名规则仍适用于经代理转发的流量，但代理不再对专用网络目标执行额外检查。 
 - 前台命令退出时，仍在运行的子进程会停止。如果工作流依赖与前台命令分离运行的开发服务器，请测试该工作流。 
-- 与 Linux 和 WSL 一样，每个沙盒进程启动时，禁止读取规则会根据 glob 模式确定当时匹配的文件。如果该进程的其他权限允许访问，它仍可读取之后创建的匹配文件。长期运行的 shell、脚本、文件监视程序和开发服务器会在各自的生命周期内保留这份快照。快照的有效期以进程的生命周期为准，而非整个 Codex 会话。请参阅[禁止读取规则的 glob 匹配时机](../permissions.md#deny-reads-with-exact-paths-or-globs)。 
+- 与 Linux 和 WSL 一样，每个沙盒进程启动时，禁止读取规则会根据 glob 模式确定当时匹配的文件。如果该进程的其他权限允许访问，它仍可读取之后创建的匹配文件。长期运行的 shell、脚本、文件监视程序和开发服务器会在各自的生命周期内保留这份快照。快照的有效期以进程的生命周期为准，而非整个 Codex 会话。请参阅[禁止读取规则的 glob 匹配时机](../permissions.md) 。 
 
-<a name="section-5"></a>
+<a name="配置旧版后备方案"></a>
+
+<a name="section-18"></a>
 
 ### 配置旧版后备方案
 
@@ -100,13 +114,13 @@ sandbox = "elevated" # or "unelevated"
 
 `elevated` 是首选的旧版后备方案。它使用权限较低的专用沙盒用户，限制文件系统访问，并应用在沙盒内运行命令所需的防火墙规则和本地策略更改。
 
-与 MXC 一样，`elevated` 会在每个沙盒进程启动时列出与禁止读取规则的 glob 模式匹配的文件。如果该进程的其他权限允许访问，它仍可读取之后创建的匹配文件。有关这对长期运行的进程有何影响，请参阅[禁止读取规则的 glob 匹配时机](../permissions.md#deny-reads-with-exact-paths-or-globs)。
+与 MXC 一样，`elevated` 会在每个沙盒进程启动时列出与禁止读取规则的 glob 模式匹配的文件。如果该进程的其他权限允许访问，它仍可读取之后创建的匹配文件。有关这对长期运行的进程有何影响，请参阅[禁止读取规则的 glob 匹配时机](../permissions.md) 。
 
 `unelevated` 是一种旧版后备方案。它使用基于当前用户生成的受限 Windows 访问令牌运行命令，通过访问控制列表（ACL）限制文件系统访问，并在环境层面实施离线控制，不使用针对专用离线用户的防火墙规则。其网络隔离弱于 `elevated`，且不支持禁止读取指定路径。如果本地或企业策略不允许执行需要管理员批准的设置，仍可使用这一方案。
 
 如果设备支持且策略允许，请使用 MXC。否则，请优先使用 `elevated`，将 `unelevated` 作为次选后备方案。
 
-企业管理员可以通过 [`requirements.toml`](../enterprise/managed-configuration.md#admin-enforced-requirements-requirementstoml) 限制 Codex 可使用的旧版沙盒实现：
+企业管理员可以通过 [`requirements.toml`](../enterprise/managed-configuration.md)  限制 Codex 可使用的旧版沙盒实现：
 
 ````
 [windows]
@@ -115,11 +129,13 @@ allowed_sandbox_implementations = ["elevated"]
 
 此示例允许使用 `elevated`，并阻止回退到 `unelevated`。当 MXC 可用时，此设置不会限制 `mxc`。其他托管权限和网络要求仍然适用。要允许使用任一旧版实现，请同时列出两个值。如果未选择模式，Codex 会优先使用 `elevated`。
 
-有关支持的值，请参阅 [`requirements.toml` 参考文档](../config-file/config-reference.md#section-7)。要同时禁止使用 MXC，请使用单独的 [`windows.allow_mxc` 要求](windows-sandbox.md#keep-mxc-disabled)。
+有关支持的值，请参阅 [`requirements.toml` 参考文档](../config-file/config-reference.md#requirementstoml) 。要同时禁止使用 MXC，请使用单独的 [`windows.allow_mxc` 要求](windows-sandbox.md) 。
 
 默认情况下，两种旧版沙盒模式还会使用专用桌面来加强用户界面隔离。
 
-<a name="section-6"></a>
+<a name="由-it-团队预配旧版-elevated-沙盒"></a>
+
+<a name="section-19"></a>
 
 ### 由 IT 团队预配旧版 elevated 沙盒
 
@@ -131,13 +147,17 @@ codex sandbox setup --elevated --user 'DOMAIN\alice' --codex-home 'C:\Users\alic
 
 请将示例中的用户标识和路径分别替换为员工的 Windows 用户标识和 `CODEX_HOME`。该命令会读取此用户的配置、预配沙盒，并保存 `windows.sandbox = "elevated"` 设置。随后，员工即可在普通终端中运行 Codex。
 
-<a name="section-7"></a>
+<a name="沙盒权限"></a>
+
+<a name="section-20"></a>
 
 ### 沙盒权限
 
-在完全访问权限模式下运行时，Codex 的访问范围不限于您的项目目录，可能会意外执行破坏性操作，导致数据丢失。为了更安全地执行自动化任务，请保留沙盒的访问限制，并使用[规则](../agent-configuration/rules.md)指定个别例外。您也可以将[审批策略设为从不请求审批](../agent-approvals-security.md#run-without-approval-prompts)，让 Codex 根据您的[审批和安全设置](../agent-approvals-security.md)尝试解决问题，而不请求提升权限。
+在完全访问权限模式下运行时，Codex 的访问范围不限于您的项目目录，可能会意外执行破坏性操作，导致数据丢失。为了更安全地执行自动化任务，请保留沙盒的访问限制，并使用[规则](../agent-configuration/rules.md) 指定个别例外。您也可以将[审批策略设为从不请求审批](../agent-approvals-security.md) ，让 Codex 根据您的[审批和安全设置](../agent-approvals-security.md) 尝试解决问题，而不请求提升权限。
 
-<a name="section-8"></a>
+<a name="windows-版本支持情况"></a>
+
+<a name="section-21"></a>
 
 ### Windows 版本支持情况
 
@@ -152,21 +172,27 @@ codex sandbox setup --elevated --user 'DOMAIN\alice' --codex-home 'C:\Users\alic
 - 系统应提供 `winget`。如果缺少该工具，请先更新 Windows 或安装 Windows 程序包管理器，再设置 Codex。 
 - 设置旧版 `elevated` 沙盒需要管理员批准。 
 - 即使操作系统版本符合要求，某些由企业管理的设备也会阻止执行必要的设置步骤。 
-- MXC 还需要具备 [MXC 兼容性](windows-sandbox.md#mxc-compatibility)一节所述的原生功能。仅凭此表无法确定某台设备能否使用 MXC。 
+- MXC 还需要具备 [MXC 兼容性](windows-sandbox.md) 一节所述的原生功能。仅凭此表无法确定某台设备能否使用 MXC。 
 
-<a name="section-9"></a>
+<a name="检查沙盒的读取权限"></a>
+
+<a name="section-22"></a>
 
 ### 检查沙盒的读取权限
 
 如果某条命令无法读取目录，请检查当前生效的权限配置、托管要求和 Windows 文件权限。在 CLI 中，使用 `/status` 和 `/debug-config` 查看当前会话和配置。如果遇到托管限制，请让管理员检查该限制，避免禁用沙盒。
 
-默认使用 Windows 原生沙盒。如果您需要 Linux 原生工具、现有工作流已在 WSL2 中运行，或可用的 Windows 原生沙盒实现无法满足您的需求，请选择 [WSL](wsl.md)。
+<a name="windows-subsystem-for-linux"></a>
 
-<a name="section-10"></a>
+默认使用 Windows 原生沙盒。如果您需要 Linux 原生工具、现有工作流已在 WSL2 中运行，或可用的 Windows 原生沙盒实现无法满足您的需求，请选择 [WSL](wsl.md) 。
+
+<a name="故障排查与常见问题"></a>
+
+<a name="section-23"></a>
 
 ## 故障排查与常见问题
 
-如果您正在排查受管理的 Windows 设备上的问题，请先确认原生沙盒模式、Windows 版本以及 Codex 显示的策略错误。对于 MXC，请检查[兼容性](windows-sandbox.md#mxc-compatibility)和实际生效的网络策略。旧版沙盒的问题可能与设置过程、登录权限或文件系统权限有关。
+如果您正在排查受管理的 Windows 设备上的问题，请先确认原生沙盒模式、Windows 版本以及 Codex 显示的策略错误。对于 MXC，请检查[兼容性](windows-sandbox.md) 和实际生效的网络策略。旧版沙盒的问题可能与设置过程、登录权限或文件系统权限有关。
 
 如果 Codex 无法完成 `elevated` 沙盒设置，最常见的原因如下：
 
@@ -188,7 +214,7 @@ codex sandbox setup --elevated --user 'DOMAIN\alice' --codex-home 'C:\Users\alic
 - 此模式仍会通过 ACL 限制文件系统访问，但不会像 `elevated` 那样通过单独的沙盒用户实施隔离，网络隔离也较弱。 
 - 此模式适合作为后备方案，但并非企业长期使用的首选配置。 
 
-如果您使用的是由企业管理的笔记本电脑，请先检查 [MXC 兼容性](windows-sandbox.md#mxc-compatibility)。如果 MXC 不可用或已禁用，请让 IT 团队预配 `elevated`。
+如果您使用的是由企业管理的笔记本电脑，请先检查 [MXC 兼容性](windows-sandbox.md) 。如果 MXC 不可用或已禁用，请让 IT 团队预配 `elevated`。
 
 如果沙盒中的命令因错误 `1385` 而失败，说明 Windows 拒绝了沙盒用户启动该命令所需的登录类型。
 
@@ -231,7 +257,7 @@ Codex 可能会发出警告，指出 `Everyone` 对某些文件夹具有写入�
 您可以尝试以下步骤：
 
 1. 重启 Codex。 
-1. 如果使用 MXC，请重新运行[兼容性测试](windows-sandbox.md#mxc-compatibility)，并检查实际生效的网络策略。如果使用旧版 `elevated` 实现，请重新设置沙盒。 
+1. 如果使用 MXC，请重新运行[兼容性测试](windows-sandbox.md) ，并检查实际生效的网络策略。如果使用旧版 `elevated` 实现，请重新设置沙盒。 
 1. 如果需要旧版沙盒，且托管策略允许，请使用 `unelevated` 作为临时后备方案。 
 1. 收集沙盒日志以供检查。 
 

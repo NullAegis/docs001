@@ -5,22 +5,22 @@
 <details>
 <summary>本章目录</summary>
 
-- [ChatGPT 和语音通话](#section-1)
-- [在 Apple Watch 上使用您的 dot](#section-2)
-- [给您的 dot 发邮件](#section-6)
-- [Slack](#section-7)
-- [通过 Mac 菜单栏使用您的 dot](#section-8)
-- [在 iOS 上回复消息和分享内容](#section-9)
-- [iOS 小组件和快捷指令](#section-10)
-- [短信](#section-13)
+- [ChatGPT 和语音通话](#section-2)
+- [在 Apple Watch 上使用您的 dot](#section-3)
+- [给您的 dot 发邮件](#section-7)
+- [Slack](#section-8)
+- [通过 Mac 菜单栏使用您的 dot](#section-9)
+- [在 iOS 上回复消息和分享内容](#section-10)
+- [iOS 小组件和快捷指令](#section-11)
+- [短信](#section-14)
 
 </details>
 
-无论使用哪种已连接的联系方式，您联系的都是同一个 dot。切换渠道不会重置它的记忆。Slack 中的对话只显示在 Slack 中收发的消息，不会同步其他渠道的所有消息。您的 dot 可以利用这些对话中的相关上下文。在向他人分享私密对话中的信息之前，它会先确认您已允许分享。请参阅[上下文和记忆](tasks-and-memory.md#context-and-memory)。
+无论使用哪种已连接的联系方式，您联系的都是同一个 dot。切换渠道不会重置它的记忆。Slack 中的对话只显示在 Slack 中收发的消息，不会同步其他渠道的所有消息。您的 dot 可以利用这些对话中的相关上下文。在向他人分享私密对话中的信息之前，它会先确认您已允许分享。请参阅[上下文和记忆](tasks-and-memory.md)。
 
 打开 dot 的个人资料，选择**添加**，即可查看并连接可用的联系方式。如果希望 dot 在执行任务时使用应用或您的电脑，请分别连接它们。
 
-<a name="section-1"></a>
+<a name="section-2"></a>
 
 ## ChatGPT 和语音通话
 
@@ -30,15 +30,15 @@
 
 > Illustration: 与 dot 进行语音通话的示例。旁边的聊天消息展示了如何为产品发布评审做准备，并梳理待决定的事项。
 
-<a name="section-2"></a>
+<a name="section-3"></a>
 
 ## 在 Apple Watch 上使用您的 dot
 
 请使用 watchOS 26 或更高版本，并在与手表配对的 iPhone 上使用最新版 ChatGPT 应用。在 Apple Watch 上，您只能使用自己的 dot。
 
-您需要订阅 Plus、Pro 或 Business，年满 18 周岁，并且位于[支持的地区](../dots.md#access)。目前不支持高级账户安全，也不支持要求单点登录的工作空间。
+您需要订阅 Plus、Pro 或 Business，年满 18 周岁，并且位于[支持的地区](../dots.md)。目前不支持高级账户安全，也不支持要求单点登录的工作空间。
 
-<a name="section-3"></a>
+<a name="section-4"></a>
 
 ### 设置手表
 
@@ -50,7 +50,7 @@
 
 轻点聊天按钮即可阅读消息。轻点麦克风后开始说话。轻点“发送”即可发送消息，轻点“取消”则会放弃这条消息。要发起通话，请在电话按钮可用时轻点该按钮。
 
-<a name="section-4"></a>
+<a name="section-5"></a>
 
 ### 将您的 dot 添加到表盘
 
@@ -64,13 +64,13 @@
 
 在带有文字标签的表盘上，**开始听写**会显示为**发消息**。即使通话功能不可用，您仍然可以使用听写。
 
-<a name="section-5"></a>
+<a name="section-6"></a>
 
 ### 通知
 
 手表可以通过 Wi-Fi 或蜂窝网络联网。要接收提醒，请确保 iPhone 保持联网。当 iPhone 锁定或处于睡眠状态时，通知通常会发送到已解锁的手表上。您可以在 **Watch** > **我的手表** > **通知**中管理提醒。
 
-<a name="section-6"></a>
+<a name="section-7"></a>
 
 ## 给您的 dot 发邮件
 
@@ -90,7 +90,7 @@
 
 <a id="slack"></a>
 
-<a name="section-7"></a>
+<a name="section-8"></a>
 
 ## Slack
 
@@ -104,7 +104,7 @@
 
 > Illustration: Slack 私信和回复消息串示例：Alex 转发了一份发布计划。第二天早上，dot 提醒 Alex 发布时间可能推迟，Alex 随后在消息串中审阅了跟进消息的草稿。
 
-<a name="section-8"></a>
+<a name="section-9"></a>
 
 ## 通过 Mac 菜单栏使用您的 dot
 
@@ -124,7 +124,7 @@
 
 如果打开迷你界面后，dot 从菜单栏中消失，请在 dot 的设置中重新开启 **Show in menu bar**。
 
-<a name="section-9"></a>
+<a name="section-10"></a>
 
 ## 在 iOS 上回复消息和分享内容
 
@@ -132,13 +132,13 @@
 
 要将照片分享给 dot，请打开照片，轻点**分享**，然后选择您的 dot。在消息输入框中查看照片，按需附上一条消息，然后轻点**发送**。您也可以从其他使用 iOS 分享菜单的应用中分享内容。
 
-<a name="section-10"></a>
+<a name="section-11"></a>
 
 ## iOS 小组件和快捷指令
 
-您可以从 iPhone 主屏幕打开 dot，也可以使用 Apple 的快捷指令选择开始对话的方式。请使用最新版 ChatGPT iOS 应用，并登录您设置 dot 时使用的账号。这些功能随 ChatGPT iOS 版 1.2026.279 逐步推出，需要具备 [dot 使用权限](../dots.md#access)。
+您可以从 iPhone 主屏幕打开 dot，也可以使用 Apple 的快捷指令选择开始对话的方式。请使用最新版 ChatGPT iOS 应用，并登录您设置 dot 时使用的账号。这些功能随 ChatGPT iOS 版 1.2026.279 逐步推出，需要具备 [dot 使用权限](../dots.md)。
 
-<a name="section-11"></a>
+<a name="section-12"></a>
 
 ### 添加“您的 dot”小组件
 
@@ -156,7 +156,7 @@
 
 如果小组件提示您登录或设置 dot，请打开 ChatGPT 完成相应步骤。如果账号尚无 dot 使用权限，添加小组件也不会让该账号获得此权限。
 
-<a name="section-12"></a>
+<a name="section-13"></a>
 
 ### 创建 Apple 快捷指令
 
@@ -179,7 +179,7 @@ ChatGPT 提供了一个**打开您的 dot** 操作，有三种**模式**可选�
 
 此操作会打开 ChatGPT，并要求验证身份。如果您切换了账号，运行已保存的快捷指令时提示该 dot 不再可用，请登录该 dot 所属的账号。
 
-<a name="section-13"></a>
+<a name="section-14"></a>
 
 ## 短信
 
@@ -187,7 +187,7 @@ ChatGPT 提供了一个**打开您的 dot** 操作，有三种**模式**可选�
 
 您的 dot 可以利用您在 ChatGPT 和其他已连接渠道中的相关对话上下文，也可以使用您已连接的插件。
 
-<a name="section-14"></a>
+<a name="section-15"></a>
 
 ### 设置短信
 

@@ -5,17 +5,21 @@
 <details>
 <summary>本章目录</summary>
 
-- [选择项目或直接开始聊天](#section-1)
-- [在项目中工作](#section-2)
-- [在项目目录中工作](#section-3)
-- [在工作空间中工作](#section-4)
-- [整理项目和聊天](#section-5)
-- [使用已锁定的聊天](#section-6)
-- [使用本地项目处理文件夹和代码库](#section-7)
-- [不使用项目，直接发起聊天](#section-8)
-- [在 ChatGPT 中快速提问](#section-9)
-- [引入其他工具和上下文](#section-10)
-- [后续步骤](#section-11)
+- [选择项目或直接开始聊天](#section-14)
+- [选择项目或直接开始聊天](#section-15)
+- [在项目中工作](#section-16)
+- [在项目中工作](#section-17)
+- [在项目目录中工作](#section-18)
+- [在工作空间中工作](#section-19)
+- [整理项目和聊天](#section-20)
+- [整理项目和聊天](#section-21)
+- [使用已锁定的聊天](#section-22)
+- [使用本地项目处理文件夹和代码库](#section-23)
+- [不使用项目，直接发起聊天](#section-24)
+- [不使用项目，直接发起聊天](#section-25)
+- [在 ChatGPT 中快速提问](#section-26)
+- [引入其他工具和上下文](#section-27)
+- [后续步骤](#section-28)
 
 </details>
 
@@ -23,7 +27,7 @@
 
 使用项目来整理相关聊天，并为 ChatGPT 提供所需的上下文。ChatGPT 桌面应用的**项目**视图中既有 ChatGPT 项目，也有连接到您计算机上文件夹的本地项目。
 
-<a name="section-1"></a>
+<a name="section-14"></a>
 
 ## 选择项目或直接开始聊天
 
@@ -32,6 +36,8 @@
 **web**
 
 使用项目来集中管理相关聊天、文件、指令和来源。
+
+<a name="section-15"></a>
 
 ## 选择项目或直接开始聊天
 
@@ -53,7 +59,7 @@ IDE 扩展程序将您在 IDE 中打开的文件夹或工作空间作为本地�
 
 **app**
 
-<a name="section-2"></a>
+<a name="section-16"></a>
 
 ## 在项目中工作
 
@@ -65,13 +71,15 @@ IDE 扩展程序将您在 IDE 中打开的文件夹或工作空间作为本地�
 
 **web**
 
+<a name="section-17"></a>
+
 ## 在项目中工作
 
 同一 ChatGPT 项目中的聊天可以使用相同的已上传文件、项目指令和已连接的来源。您可以在项目的**聊天**区域找到自己的对话。为每项预期成果单独发起聊天，让其中的消息和结果都围绕同一个目标，同时通过项目保留共享上下文。
 
 **cli**
 
-<a name="section-3"></a>
+<a name="section-18"></a>
 
 ## 在项目目录中工作
 
@@ -81,7 +89,7 @@ IDE 扩展程序将您在 IDE 中打开的文件夹或工作空间作为本地�
 
 **ide**
 
-<a name="section-4"></a>
+<a name="section-19"></a>
 
 ## 在工作空间中工作
 
@@ -96,7 +104,7 @@ IDE 扩展程序将您在 IDE 中打开的文件夹或工作空间作为本地�
 
 <a id="organize-projects-and-tasks"></a>
 
-<a name="section-5"></a>
+<a name="section-20"></a>
 
 ## 整理项目和聊天
 
@@ -116,6 +124,8 @@ IDE 扩展程序将您在 IDE 中打开的文件夹或工作空间作为本地�
 
 <a id="organize-projects-and-tasks-1"></a>
 
+<a name="section-21"></a>
+
 ## 整理项目和聊天
 
 您可以让正在进行的工作更容易找到，并将已完成的工作归档：
@@ -134,7 +144,7 @@ IDE 扩展程序将您在 IDE 中打开的文件夹或工作空间作为本地�
 
 **app,web**
 
-<a name="section-6"></a>
+<a name="section-22"></a>
 
 ## 使用已锁定的聊天
 
@@ -162,11 +172,11 @@ IDE 扩展程序将您在 IDE 中打开的文件夹或工作空间作为本地�
 
 **app**
 
-<a name="section-7"></a>
+<a name="section-23"></a>
 
 ## 使用本地项目处理文件夹和代码库
 
-如果您需要在[跨设备继续聊天](use-chatgpt-for-work.md#continue-work-across-devices)时使用已获准访问的项目文件夹，请在工作空间启用本地计算机访问权限后，新建一个云任务。请让存放该文件夹的计算机保持在线并维持连接。
+如果您需要在[跨设备继续聊天](use-chatgpt-for-work.md)时使用已获准访问的项目文件夹，请在工作空间启用本地计算机访问权限后，新建一个云任务。请让存放该文件夹的计算机保持在线并维持连接。
 
 同步对话和访问项目文件是两回事：
 
@@ -191,7 +201,7 @@ IDE 扩展程序将您在 IDE 中打开的文件夹或工作空间作为本地�
 
 <a id="start-a-task-without-a-project"></a>
 
-<a name="section-8"></a>
+<a name="section-24"></a>
 
 ## 不使用项目，直接发起聊天
 
@@ -200,6 +210,8 @@ IDE 扩展程序将您在 IDE 中打开的文件夹或工作空间作为本地�
 **web**
 
 <a id="start-a-task-without-a-project-1"></a>
+
+<a name="section-25"></a>
 
 ## 不使用项目，直接发起聊天
 
@@ -214,13 +226,13 @@ IDE 扩展程序将您在 IDE 中打开的文件夹或工作空间作为本地�
 <a id="use-quick-chat-for-a-quick-conversation"></a>
 <a id="use-quick-chat-for-a-quick-question"></a>
 
-<a name="section-9"></a>
+<a name="section-26"></a>
 
 ## 在 ChatGPT 中快速提问
 
 在桌面应用中选择 **ChatGPT**，然后选择**新建聊天**。在消息输入框中选择**即时**，即可快速获得回答。要返回编程项目，请选择 **Codex**。
 
-<a name="section-10"></a>
+<a name="section-27"></a>
 
 ## 引入其他工具和上下文
 
@@ -251,7 +263,7 @@ IDE 扩展程序将您在 IDE 中打开的文件夹或工作空间作为本地�
 - 安装[插件](plugins.md)，以使用其他服务提供的上下文和操作。
 - 如果[记忆](customization/memories.md)功能可用，您可以在后续聊天中利用以往工作中的有用上下文。
 
-<a name="section-11"></a>
+<a name="section-28"></a>
 
 ## 后续步骤
 

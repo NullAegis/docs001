@@ -378,7 +378,7 @@ npx @openai/codex-security scan . \
   --max-time 90
 ```
 
-要重复使用这些限制，请将其保存到[项目配置文件](reference.md#load-project-configuration)中：
+要重复使用这些限制，请将其保存到[项目配置文件](reference.md)中：
 
 ```yaml
 scan:
@@ -439,7 +439,7 @@ npx @openai/codex-security scan . \
 报告哪些发现项可以复现，并附上相关测试输出。
 ```
 
-此标志适用于标准模式下的代码仓库、路径、提交差异或工作树扫描。对于标准组件扫描，请设置 `scan.validation_file`，具体设置位置见[项目配置](reference.md#load-project-configuration)。深度扫描不接受自定义验证。
+此标志适用于标准模式下的代码仓库、路径、提交差异或工作树扫描。对于标准组件扫描，请设置 `scan.validation_file`，具体设置位置见[项目配置](reference.md)。深度扫描不接受自定义验证。
 
 在新的扫描命令中添加 `--validate`，可仅依据源代码单独评估每个报告的发现项。如果扫描报告了发现项，CLI 会将评估结果写入扫描目录中的报告。这些评估不会改变发现项或严重程度策略的判定结果。`--validate` 不能与 `--dry-run`、`--mock` 或通过命令行或项目配置设置的扫描费用限制一起使用。
 
@@ -745,11 +745,11 @@ service,https://github.com/example/service.git,0123456789abcdef0123456789abcdef0
 
 使用 `--knowledge-base PATH` 可让所有代码仓库共用安全文档。使用 `--scan-prompt-file FILE` 添加共享扫描指令，CSV 的 `prompt` 列可在共享提示词之后追加特定代码仓库的指令。`--post-scan-prompt-file FILE` 会在每次扫描后执行后续指令，包括返回错误的扫描。扫描取消或达到费用限制后不会执行后续指令。
 
-`--workers` 限制同时扫描的代码仓库数，默认为 `4`。`--mode` 默认为 `standard`。每次运行时，`--max-attempts` 限制每个未完成的 CSV 行最多可尝试多少次，默认为 `1`。有关分两次运行的示例，请参阅[代码仓库出错后重试](bulk-scans.md#retry-repository-errors)。排除项和后续备注不会触发对已完成扫描的重试。如果仍有执行失败的任务，则返回 `2`。如果已完成的扫描违反严重程度策略，则返回 `1`。
+`--workers` 限制同时扫描的代码仓库数，默认为 `4`。`--mode` 默认为 `standard`。每次运行时，`--max-attempts` 限制每个未完成的 CSV 行最多可尝试多少次，默认为 `1`。有关分两次运行的示例，请参阅[代码仓库出错后重试](bulk-scans.md)。排除项和后续备注不会触发对已完成扫描的重试。如果仍有执行失败的任务，则返回 `2`。如果已完成的扫描违反严重程度策略，则返回 `1`。
 
 再次运行同一命令即可从已有输出目录恢复扫描。CLI 会跳过已完成的扫描。使用 `--recover` 可在匹配的批量扫描任务中重试失败或中断的扫描。
 
-有关容器化批量扫描任务，请参阅[在 Docker 中运行批量扫描](bulk-scans.md#run-bulk-scans-in-docker)。
+有关容器化批量扫描任务，请参阅[在 Docker 中运行批量扫描](bulk-scans.md)。
 
 <a name="section-27"></a>
 
@@ -989,7 +989,7 @@ npx @openai/codex-security export --scan SCAN_ID \
 
 如果某条路由出现在测试或已删除的代码中，Codex Security 会先检查应用是否仍处理该路由的请求，确认后才将其列为入口点。
 
-要将导出的模型用作另一次扫描的上下文，请将其路径传给 [`--knowledge-base`](reference.md#add-security-context)。
+要将导出的模型用作另一次扫描的上下文，请将其路径传给 [`--knowledge-base`](reference.md)。
 
 <a name="section-37"></a>
 

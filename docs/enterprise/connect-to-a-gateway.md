@@ -5,25 +5,27 @@
 <details>
 <summary>本章目录</summary>
 
-- [检查现有配置](#section-1)
-- [获取网关连接信息](#section-2)
-- [配置模型提供方](#section-3)
-- [配置模型目录](#section-4)
-- [选择身份验证方式](#section-5)
-- [通过网关使用 ChatGPT 登录](#section-10)
-- [启动客户端](#section-14)
-- [验证连接](#section-18)
-- [排查连接问题](#section-19)
-- [使用现有网关部署](#section-20)
-- [相关文档](#section-21)
+- [检查现有配置](#section-24)
+- [获取网关连接信息](#section-25)
+- [配置模型提供方](#section-26)
+- [配置模型目录](#section-27)
+- [选择身份验证方式](#section-28)
+- [通过网关使用 ChatGPT 登录](#section-33)
+- [启动客户端](#section-37)
+- [验证连接](#section-41)
+- [排查连接问题](#section-42)
+- [使用现有网关部署](#section-43)
+- [相关文档](#section-44)
 
 </details>
 
-使用网关团队提供的模型提供方设置和身份验证方式，将 Codex 连接到您组织的模型网关。网关可以使用提供方的凭据向 Amazon Bedrock 等服务发送请求。如果网关将模型请求发送到 `https://chatgpt.com/backend-api/codex`，由 OpenAI 直接提供推理服务，请[通过网关使用 ChatGPT 登录](connect-to-a-gateway.md#sign-in-with-chatgpt-through-a-gateway)，以应用工作空间策略。
+使用网关团队提供的模型提供方设置和身份验证方式，将 Codex 连接到您组织的模型网关。网关可以使用提供方的凭据向 Amazon Bedrock 等服务发送请求。如果网关将模型请求发送到 `https://chatgpt.com/backend-api/codex`，由 OpenAI 直接提供推理服务，请[通过网关使用 ChatGPT 登录](connect-to-a-gateway.md) ，以应用工作空间策略。
 
-如需在整个组织中部署网关，请参阅[部署网关](roll-out-a-gateway.md)。有关 API 必须支持的行为，请参阅[网关兼容性](gateway-compatibility.md)。如需直接连接 Bedrock 而不经过网关，请参阅 [Amazon Bedrock](../amazon-bedrock.md)。
+如需在整个组织中部署网关，请参阅[部署网关](roll-out-a-gateway.md) 。有关 API 必须支持的行为，请参阅[网关兼容性](gateway-compatibility.md) 。如需直接连接 Bedrock 而不经过网关，请参阅 [Amazon Bedrock](../amazon-bedrock.md) 。
 
-<a name="section-1"></a>
+<a name="检查现有配置"></a>
+
+<a name="section-24"></a>
 
 ## 检查现有配置
 
@@ -33,9 +35,11 @@
 - 对于 macOS 应用，请检查 `~/.codex/config.toml` 或组织下发的托管配置。 
 - 对于 Windows 应用，请检查 `%USERPROFILE%\.codex\config.toml` 或组织下发的系统配置。 
 
-如果预期的网关提供方和模型已经生效，请先完成管理员要求的登录步骤，然后[验证连接](connect-to-a-gateway.md#verify-the-connection)。避免在受管理的计算机上再添加一份提供方配置。如果当前设置与管理员提供的说明不符，请先向管理员确认这些设置应由哪一层配置提供，再编辑本地文件。
+如果预期的网关提供方和模型已经生效，请先完成管理员要求的登录步骤，然后[验证连接](connect-to-a-gateway.md) 。避免在受管理的计算机上再添加一份提供方配置。如果当前设置与管理员提供的说明不符，请先向管理员确认这些设置应由哪一层配置提供，再编辑本地文件。
 
-<a name="section-2"></a>
+<a name="获取网关连接信息"></a>
+
+<a name="section-25"></a>
 
 ## 获取网关连接信息
 
@@ -45,13 +49,17 @@
 
 - 网关的 HTTPS 基础 URL，需包含 API 路径，例如 `https://gateway.example.com/v1`。 
 - 要使用的模型名称和提供方 ID。 
-- 身份验证方式：[网关原生 OAuth](connect-to-a-gateway.md#use-native-gateway-oauth)、限定权限范围的 API 密钥及其对应的环境变量，或已安装的凭据助手。 
+- 身份验证方式：[网关原生 OAuth](connect-to-a-gateway.md) 、限定权限范围的 API 密钥及其对应的环境变量，或已安装的凭据助手。 
 - 对于 OAuth，需要授权 URL、令牌 URL、公共客户端 ID，以及所需的授权范围（如有）。如果网关使用 cookie 或自定义请求头，还需要相应的 cookie 名称或请求头名称。 
 - 所需的模型目录 URL，或者模型目录文件及其在本地的绝对路径。 
 
-<a name="section-3"></a>
+<a name="配置模型提供方"></a>
+
+<a name="section-26"></a>
 
 ## 配置模型提供方
+
+<a name="gateway-provider-setup-label"></a>
 
  按客户端查看网关提供方配置步骤         
 
@@ -64,13 +72,13 @@
 ![CLI 网关表单包含名称、基础 URL 和 API 密钥变量字段。](../images/41dca5df146e738dab0333ff.webp)
 
 1. 如果组织允许您更改默认提供方，请将光标移到您的网关上，然后按空格键。 
-1. 使用 `/new` 开始聊天，并[验证连接](connect-to-a-gateway.md#verify-the-connection)。 
+1. 使用 `/new` 开始聊天，并[验证连接](connect-to-a-gateway.md) 。 
 
 要编辑已保存的网关，请打开网关详情。如果有编辑配置选项，请选择该选项。
 
 要在登录 CLI 时设置网关，请运行 `codex --enable gateway_setup_wizard`，然后选择使用其他方式登录 > 使用自定义提供方或网关。此可选登录流程默认关闭。启用后，只有在 CLI 尚未登录、使用内嵌的 App Server，且同时满足以下条件时，才会显示此流程：默认提供方为 OpenAI，允许使用 API 密钥登录，且托管设置和启动时的覆盖设置均未指定提供方。
 
-打开设置，选择模型提供商。如果列表中已有您的网关，请打开该网关的菜单，并在有切换提供方选项时选择该选项。如果网关已经是当前提供方，请跳过切换步骤。然后开始新的聊天并[验证连接](connect-to-a-gateway.md#verify-the-connection)。
+打开设置，选择模型提供商。如果列表中已有您的网关，请打开该网关的菜单，并在有切换提供方选项时选择该选项。如果网关已经是当前提供方，请跳过切换步骤。然后开始新的聊天并[验证连接](connect-to-a-gateway.md) 。
 
 如果列表中没有您的网关，且您有权添加提供方，请按以下步骤操作。
 
@@ -84,7 +92,7 @@
 
 ![已填写的网关表单使用示例基础 URL 和环境变量身份验证，并已开启“设为当前提供方”。](../images/0db6e33781d8f65fd0dd7bdf.webp)
 
-1. 使用该网关开始新的聊天，并[验证连接](connect-to-a-gateway.md#verify-the-connection)。 
+1. 使用该网关开始新的聊天，并[验证连接](connect-to-a-gateway.md) 。 
 
 如需手动配置或设置其他身份验证选项，请打开 `config.toml`。在 macOS 或 Linux 上，文件路径为 `~/.codex/config.toml`，在 Windows 上则为 `%USERPROFILE%\.codex\config.toml`。
 
@@ -104,19 +112,21 @@ wire_api = "responses"
 requires_openai_auth = false
 ````
 
-然后添加网关团队提供的[身份验证设置](connect-to-a-gateway.md#choose-an-authentication-method)。
+然后添加网关团队提供的[身份验证设置](connect-to-a-gateway.md) 。
 
 `enterprise-gateway` 是示例提供方 ID。请在 `model_provider`、对应的提供方表和身份验证表中使用同一个 ID。本示例在首次测试连接时禁用了网页搜索。管理员应先确认网关支持此功能，再将其启用。
 
-<a name="section-4"></a>
+<a name="配置模型目录"></a>
+
+<a name="section-27"></a>
 
 ## 配置模型目录
 
 请与网关团队确认 Codex 通过哪种方式获取所选模型的能力信息和指令：
 
 - 内置名称： 如果网关接受当前 Codex 版本内置的完整模型名称，并将请求路由到与该名称匹配的模型，请将 `model` 设为该名称。Codex 已内置该模型的元数据。 
-- 目录端点： 如果网关提供与 Codex 兼容的元数据，请使用完整的目录 URL。该 URL 可以指向 `/v1/models` 端点，前提是该端点按 [Codex 目录响应格式](roll-out-a-gateway.md#implement-the-catalog-endpoint)返回数据。仅列出模型 ID 的响应无法满足自定义别名的要求。 
-- 目录文件： 如果网关使用自定义别名，且管理员分发了目录文件，请参照[本地 models.json 示例](roll-out-a-gateway.md#start-with-a-local-modelsjson-file)进行配置。 
+- 目录端点： 如果网关提供与 Codex 兼容的元数据，请使用完整的目录 URL。该 URL 可以指向 `/v1/models` 端点，前提是该端点按 [Codex 目录响应格式](roll-out-a-gateway.md) 返回数据。仅列出模型 ID 的响应无法满足自定义别名的要求。 
+- 目录文件： 如果网关使用自定义别名，且管理员分发了目录文件，请参照[本地 models.json 示例](roll-out-a-gateway.md) 进行配置。 
 
 如果管理员提供了模型目录 URL，请将其添加到已有的 `[model_providers.enterprise-gateway]` 表中：
 
@@ -126,7 +136,7 @@ model_catalog_url = "https://gateway.example.com/codex/models.json"
 
 如果您通过 `Authorization` 发送网关令牌，或使用网关凭据导出命令，目录 URL 的协议、主机和端口必须与 `base_url` 一致。如果使用网关原生 OAuth，请先登录网关，以便 Codex 使用您的网关会话获取目录。
 
-移除所有已生效的 `model_catalog_json` 设置，因为它们的优先级高于目录 URL。管理员可在[设置远程模型目录](roll-out-a-gateway.md#serve-a-remote-catalog)中查看端点要求。
+移除所有已生效的 `model_catalog_json` 设置，因为它们的优先级高于目录 URL。管理员可在[设置远程模型目录](roll-out-a-gateway.md) 中查看端点要求。
 
 如果管理员提供的是本地模型目录文件，请先保存文件，再将 `model_catalog_json` 添加到第一个 TOML 表之前，并将其值设为文件的绝对路径。自定义模型别名必须有相匹配的目录元数据。例如：
 
@@ -136,15 +146,21 @@ model_catalog_json = "/etc/codex/gateway-models.json"
 
 请使用管理员配套提供的模型名称和目录。只有确认文件位于指定位置后，才可添加目录路径。
 
-<a name="section-5"></a>
+<a name="选择身份验证方式"></a>
+
+<a name="section-28"></a>
 
 ## 选择身份验证方式
 
 如需通过浏览器或设备代码登录，请使用网关原生 OAuth。如需使用限定权限范围的凭据，请使用 API 密钥。如果组织提供了获取凭据的命令，请使用凭据助手。
 
+<a name="gateway-authentication-label"></a>
+
  网关身份验证方式         
 
-<a name="section-6"></a>
+<a name="使用网关原生-oauth"></a>
+
+<a name="section-29"></a>
 
 ### 使用网关原生 OAuth
 
@@ -175,7 +191,7 @@ delivery = { kind = "cookie", name = "auth-openid" }
 delivery = { kind = "header", name = "X-Gateway-Token", scheme = "Bearer" }
 ````
 
-如果您还使用 ChatGPT 登录，请[配置向网关发送凭据的方式](connect-to-a-gateway.md#configure-how-credentials-are-sent-to-the-gateway)。
+如果您还使用 ChatGPT 登录，请[配置向网关发送凭据的方式](connect-to-a-gateway.md) 。
 
 如果网关仅接受静态 API 密钥，必须先让网关支持 OAuth 令牌及其传递方式，才能使用此流程。网关仍自行管理上游凭据，例如用于访问 Bedrock 的 AWS 凭据。
 
@@ -193,7 +209,9 @@ ssh -L 43127:127.0.0.1:43127 user@remote
 
 在该 SSH 会话中启动 `codex`，并在本地浏览器中打开网关登录 URL。在容器中使用浏览器登录流程时，也需要确保浏览器可以访问回调地址。如果浏览器无法访问该地址，请使用设备授权、API 密钥或凭据助手。
 
-<a name="section-7"></a>
+<a name="使用-api-密钥"></a>
+
+<a name="section-30"></a>
 
 ### 使用 API 密钥
 
@@ -207,7 +225,9 @@ env_key = "CODEX_GATEWAY_API_KEY"
 
 通过组织的机密分发机制，在启动 Codex 的进程环境中设置 `CODEX_GATEWAY_API_KEY`，将其值设为网关凭据。不要将凭据写入 TOML 文件或代码仓库。从桌面启动的应用可能无法读取在终端中设置的变量。
 
-<a name="section-8"></a>
+<a name="使用自定义身份验证请求头"></a>
+
+<a name="section-31"></a>
 
 ### 使用自定义身份验证请求头
 
@@ -217,13 +237,15 @@ env_key = "CODEX_GATEWAY_API_KEY"
 env_http_headers = { "X-API-Key" = "CODEX_GATEWAY_API_KEY" }
 ````
 
-请求头名称必须与管理员提供的名称完全一致。Codex 会从指定的环境变量中读取值，请勿将凭据写入配置文件。请参阅[配置参考](../config-file/config-reference.md)，了解 `model_providers.<id>.env_http_headers` 的用法。
+请求头名称必须与管理员提供的名称完全一致。Codex 会从指定的环境变量中读取值，请勿将凭据写入配置文件。请参阅[配置参考](../config-file/config-reference.md) ，了解 `model_providers.<id>.env_http_headers` 的用法。
 
 使用 ChatGPT 登录时，请通过自定义请求头传递网关密钥，以便 Codex 在 `Authorization` 中发送用户的 ChatGPT 凭据。
 
 如果自定义请求头是您唯一的身份验证方式，请使用 `model_catalog_json`。在这种情况下，Codex 不会执行远程目录发现。
 
-<a name="section-9"></a>
+<a name="使用组织提供的凭据助手"></a>
+
+<a name="section-32"></a>
 
 ### 使用组织提供的凭据助手
 
@@ -237,7 +259,7 @@ timeout_ms = 30000
 refresh_interval_ms = 300000
 ````
 
-[自定义提供方身份验证参考](../config-file/config-advanced.md#custom-model-providers)说明了命令、参数、超时时间、刷新间隔及令牌输出要求。如果助手无法再获取令牌，请向管理员询问如何重新登录。
+[自定义提供方身份验证参考](../config-file/config-advanced.md) 说明了命令、参数、超时时间、刷新间隔及令牌输出要求。如果助手无法再获取令牌，请向管理员询问如何重新登录。
 
 如果您使用 ChatGPT 登录，同时通过助手获取网关令牌，请省略提供方的 `auth` 表，并设置 `requires_openai_auth = true`。配置网关凭据导出命令，并指定网关接受的请求头或 cookie：
 
@@ -252,25 +274,29 @@ args = ["print-token"]
 
 该命令必须向标准输出写入一个访问令牌。首次需要令牌时，Codex 会运行该命令，并将令牌缓存在内存中。如果网关返回 HTTP 401 拒绝推理请求，Codex 会再次运行该命令，然后重试一次请求。使用 `credential_export` 时，请省略 OAuth 客户端 ID 和端点设置。
 
-您也可以在启动 Codex 之前运行助手，并通过[自定义网关请求头](connect-to-a-gateway.md#use-a-custom-authentication-header)传递令牌。令牌过期后，请更新令牌并重新启动 Codex。
+您也可以在启动 Codex 之前运行助手，并通过[自定义网关请求头](connect-to-a-gateway.md) 传递令牌。令牌过期后，请更新令牌并重新启动 Codex。
 
 助手可执行文件和模型目录文件都应使用解析后的绝对路径。
 
-<a name="section-10"></a>
+<a name="通过网关使用-chatgpt-登录"></a>
+
+<a name="section-33"></a>
 
 ## 通过网关使用 ChatGPT 登录
 
-使用 ChatGPT 登录后，工作空间的管控设置会生效，开发者可以使用其工作空间提供的功能，例如第一方插件。[比较可用功能](../pricing.md#feature-availability)。
+使用 ChatGPT 登录后，工作空间的管控设置会生效，开发者可以使用其工作空间提供的功能，例如第一方插件。[比较可用功能](../pricing.md) 。
 
-只有由 OpenAI 直接提供推理服务时，才支持 ChatGPT 登录。 网关必须将模型请求发送到 `https://chatgpt.com/backend-api/codex`，并[转发开发者的 ChatGPT 凭据](connect-to-a-gateway.md#handle-credentials-at-the-gateway)。
+只有由 OpenAI 直接提供推理服务时，才支持 ChatGPT 登录。 网关必须将模型请求发送到 `https://chatgpt.com/backend-api/codex`，并[转发开发者的 ChatGPT 凭据](connect-to-a-gateway.md) 。
 
 使用第三方提供方或 OpenAI 项目 API 密钥时，不支持 ChatGPT 登录。在这些情况下，请将网关配置为使用提供方的 API 凭据。
 
-<a name="section-11"></a>
+<a name="配置向网关发送凭据的方式"></a>
+
+<a name="section-34"></a>
 
 ### 配置向网关发送凭据的方式
 
-如果您使用 ChatGPT 登录，同时使用[网关原生 OAuth](connect-to-a-gateway.md#use-native-gateway-oauth) 或[网关凭据导出命令](connect-to-a-gateway.md#use-an-organization-credential-helper)，Codex 会在每次发送模型请求时，将您的网关访问令牌和 ChatGPT 访问令牌一并发送给网关。
+如果您使用 ChatGPT 登录，同时使用[网关原生 OAuth](connect-to-a-gateway.md)  或[网关凭据导出命令](connect-to-a-gateway.md) ，Codex 会在每次发送模型请求时，将您的网关访问令牌和 ChatGPT 访问令牌一并发送给网关。
 
 要继续通过 `Authorization` 发送网关令牌，请使用 `openai_delivery`，通过单独的请求头发送 ChatGPT 令牌。
 
@@ -300,13 +326,15 @@ delivery = { kind = "header", name = "X-Gateway-Token" }
 # delivery = { kind = "cookie", name = "auth-openid" }
 ````
 
-如果使用静态网关 API 密钥，请使用[自定义身份验证请求头](connect-to-a-gateway.md#use-a-custom-authentication-header)。请将 `Authorization` 请求头专用于传递 ChatGPT 凭据。
+如果使用静态网关 API 密钥，请使用[自定义身份验证请求头](connect-to-a-gateway.md) 。请将 `Authorization` 请求头专用于传递 ChatGPT 凭据。
 
-登录管理员指定的 ChatGPT 工作空间。如果系统提示您登录网关，请先完成网关登录，然后[验证连接](connect-to-a-gateway.md#verify-the-connection)。
+登录管理员指定的 ChatGPT 工作空间。如果系统提示您登录网关，请先完成网关登录，然后[验证连接](connect-to-a-gateway.md) 。
 
-管理员可以[分发托管的提供方设置](roll-out-a-gateway.md#distribute-the-configuration)，并[验证凭据是否正确转发](roll-out-a-gateway.md#test-codex-through-the-gateway)。
+管理员可以[分发托管的提供方设置](roll-out-a-gateway.md) ，并[验证凭据是否正确转发](roll-out-a-gateway.md) 。
 
-<a name="section-12"></a>
+<a name="在网关上处理凭据"></a>
+
+<a name="section-35"></a>
 
 ### 在网关上处理凭据
 
@@ -362,35 +390,45 @@ Scroll or swipe to explore. Select Fit image to see the whole screenshot.
 
 Scroll or swipe to explore. Select Fit image to see the whole screenshot.
 
-<a name="section-13"></a>
+<a name="添加路由请求头可选"></a>
+
+<a name="section-36"></a>
 
 ### 添加路由请求头（可选）
 
-请使用管理员提供的路由设置。网关运维人员可以[分发这些设置](roll-out-a-gateway.md#distribute-the-configuration)，并在网关日志中查看实际选用的路由。
+请使用管理员提供的路由设置。网关运维人员可以[分发这些设置](roll-out-a-gateway.md) ，并在网关日志中查看实际选用的路由。
 
-只有发往模型提供方的请求才使用这条网关路由。[语音会话](../features/voice.md)使用单独的路由。工作空间登录、MCP 服务器和插件也可能使用其他网络路径。
+只有发往模型提供方的请求才使用这条网关路由。[语音会话](../features/voice.md) 使用单独的路由。工作空间登录、MCP 服务器和插件也可能使用其他网络路径。
 
-<a name="section-14"></a>
+<a name="启动客户端"></a>
+
+<a name="section-37"></a>
 
 ## 启动客户端
 
-如果使用 ChatGPT 登录，请启动客户端并登录提供托管配置的工作空间。如果还使用网关原生 OAuth，请在收到提示时完成组织的网关登录流程。然后[验证连接](connect-to-a-gateway.md#verify-the-connection)。
+如果使用 ChatGPT 登录，请启动客户端并登录提供托管配置的工作空间。如果还使用网关原生 OAuth，请在收到提示时完成组织的网关登录流程。然后[验证连接](connect-to-a-gateway.md) 。
 
 如果您手动编辑了 `config.toml`，请按照对应客户端的说明操作。
 
-<a name="section-15"></a>
+<a name="配置-cli"></a>
+
+<a name="section-38"></a>
 
 ### 配置 CLI
 
 在 macOS 或 Linux 上，CLI 默认读取 `~/.codex/config.toml`。保存提供方设置后，运行 `codex`。在 WSL 中，请使用 Linux 配置和路径，除非 `CODEX_HOME` 指向其他位置。
 
-<a name="section-16"></a>
+<a name="配置-macos-应用"></a>
+
+<a name="section-39"></a>
 
 ### 配置 macOS 应用
 
 macOS 应用读取同一个 `~/.codex/config.toml` 文件。保存提供方设置后，请重新启动应用。如果使用环境变量传递凭据，请确保应用进程能够读取该变量。
 
-<a name="section-17"></a>
+<a name="配置-windows-应用"></a>
+
+<a name="section-40"></a>
 
 ### 配置 Windows 应用
 
@@ -408,7 +446,9 @@ refresh_interval_ms = 300000
 
 请单独配置 MCP 服务器和插件。模型网关凭据不授予访问工具或已连接系统的权限。
 
-<a name="section-18"></a>
+<a name="验证连接"></a>
+
+<a name="section-41"></a>
 
 ## 验证连接
 
@@ -424,7 +464,9 @@ refresh_interval_ms = 300000
 
 预期回复为 `gateway-ok`。仅凭回复无法确定处理请求的路由。请让管理员确认网关已记录您的用户身份、模型别名和预期的上游路由。不要通过询问模型自身的名称来判断其身份。
 
-<a name="section-19"></a>
+<a name="排查连接问题"></a>
+
+<a name="section-42"></a>
 
 ## 排查连接问题
 
@@ -435,23 +477,27 @@ refresh_interval_ms = 300000
 | 使用 API 密钥或凭据助手进行身份验证时失败。 | 检查客户端进程能否读取存储凭据的环境变量，或已安装的助手能否获取有效令牌。请管理员确认失败的是网关身份验证还是上游身份验证。 |
 | 找不到模型。 | 核实管理员提供的模型名称，并请管理员检查该模型的路由。 |
 | 模型使用的功能与预期不符。 | 请管理员检查目录元数据是否与别名指向的模型匹配。 |
-| 流式响应停滞或后续对话失败。 | 请网关负责人检查代理缓冲设置、标志响应结束的 `response.completed` 事件，以及[网关兼容性](gateway-compatibility.md)。 |
+| 流式响应停滞或后续对话失败。 | 请网关负责人检查代理缓冲设置、标志响应结束的 `response.completed` 事件，以及[网关兼容性](gateway-compatibility.md) 。 |
 | 模型目录或凭据助手的路径无效。 | 确认在运行 Codex 的环境中，配置的绝对路径下确实存在相应文件。 |
 
 请求帮助时，请说明客户端版本、操作系统、预期使用的提供方和模型别名、身份验证方式，以及具体在哪一步失败。请附上错误消息和请求时间，以便网关负责人查找该请求。发送前请移除令牌、cookie、授权请求头和敏感提示词。不要发送凭据文件或含有机密信息的配置转储。
 
-<a name="section-20"></a>
+<a name="使用现有网关部署"></a>
+
+<a name="section-43"></a>
 
 ## 使用现有网关部署
 
-请向网关团队获取 Codex 的提供方设置和已获批准的模型别名。如果团队还需要启用 Codex 路由，请将[管理员迁移检查清单](roll-out-a-gateway.md#reuse-an-existing-gateway-deployment)发给他们。
+请向网关团队获取 Codex 的提供方设置和已获批准的模型别名。如果团队还需要启用 Codex 路由，请将[管理员迁移检查清单](roll-out-a-gateway.md) 发给他们。
 
-<a name="section-21"></a>
+<a name="相关文档"></a>
+
+<a name="section-44"></a>
 
 ## 相关文档
 
-- [Codex CLI](../codex/cli.md) 
-- [MCP 服务器](../extend/mcp.md) 
+- [Codex CLI](../codex/cli.md)  
+- [MCP 服务器](../extend/mcp.md)  
 - [插件](../plugins.md)
 
 ---

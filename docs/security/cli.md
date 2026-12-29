@@ -24,7 +24,7 @@
 
 请使用 Node.js 24 或 26。如果使用 Node.js 22，版本须为 22.13.0 或更高的 22.x 版本。您还需要 Python 3.10 或更高版本。如果使用 Python 3.10，请安装 `tomli`。处理部分网络安全请求或查看受保护的扫描发现时，需要具备 [Trusted Access for Cyber](https://chatgpt.com/cyber) 权限。
 
-CLI 以您在操作系统中的权限运行，运行过程中不会暂停等待审批。扫描进程可能会继承您的环境变量，因此请在开始扫描前移除与扫描无关的凭据。请参阅[本地扫描权限](cli/reference.md#local-scan-permissions)。
+CLI 以您在操作系统中的权限运行，运行过程中不会暂停等待审批。扫描进程可能会继承您的环境变量，因此请在开始扫描前移除与扫描无关的凭据。请参阅[本地扫描权限](cli/reference.md)。
 
 <a name="section-2"></a>
 
@@ -61,7 +61,7 @@ npx @openai/codex-security login
 
 如果机器上没有浏览器，且您的工作空间允许设备身份验证，请添加 `--device-auth`，然后按屏幕上的说明登录。如果设备身份验证已禁用，请按照 [SSH 登录说明](https://github.com/openai/codex-security/blob/main/sdk/typescript/docs/cli.md#remote-login-with-ssh-forwarding)操作。在下面的扫描命令中使用 `--auth chatgpt`，即可指定使用已登录的 ChatGPT 账户，即使环境中还配置了 API 密钥也是如此。
 
-有关 API 密钥和其他提供商的信息，请参阅[选择扫描身份验证方式](cli/reference.md#select-scan-authentication)。如果使用 Amazon Bedrock，请使用 [AWS 凭据和模型访问权限](cli/reference.md#use-amazon-bedrock)，而非 ChatGPT 登录或 OpenAI API 密钥。
+有关 API 密钥和其他提供商的信息，请参阅[选择扫描身份验证方式](cli/reference.md)。如果使用 Amazon Bedrock，请使用 [AWS 凭据和模型访问权限](cli/reference.md)，而非 ChatGPT 登录或 OpenAI API 密钥。
 
 <a name="section-4"></a>
 
@@ -111,7 +111,7 @@ npx @openai/codex-security scan "$REPOSITORY" \
   RESULTS   /path/outside/repository/codex-security-results
 ```
 
-默认情况下，扫描不会因发现问题的严重程度而失败。添加 `--json` 可让标准输出采用机器可读格式。如果希望 CI 检查在发现符合条件的问题时失败，请设置[严重程度策略](cli/ci.md#choose-a-severity-policy)。
+默认情况下，扫描不会因发现问题的严重程度而失败。添加 `--json` 可让标准输出采用机器可读格式。如果希望 CI 检查在发现符合条件的问题时失败，请设置[严重程度策略](cli/ci.md)。
 
 <a name="section-6"></a>
 
@@ -119,11 +119,11 @@ npx @openai/codex-security scan "$REPOSITORY" \
 
 打开结果目录中的 `report.md`。确认扫描目标和代码版本，然后查看发现的问题。要查看记录的扫描状态和范围，请分别查看 `scan.status` 和 `scan.scope`，这两个字段都位于 `scan-manifest.json` 中。
 
-扫描完成时通常返回 `0`。如果发现的问题达到已配置的严重程度阈值，则返回 `1`。仅凭退出码 `0` 无法确认扫描是否审查了每个文件。如果输入或执行出错、结果完整性检查失败，或未能生成必需的输出，则返回 `2`。各退出码的含义见 [CLI 参考](cli/reference.md#exit-codes-and-signals)。
+扫描完成时通常返回 `0`。如果发现的问题达到已配置的严重程度阈值，则返回 `1`。仅凭退出码 `0` 无法确认扫描是否审查了每个文件。如果输入或执行出错、结果完整性检查失败，或未能生成必需的输出，则返回 `2`。各退出码的含义见 [CLI 参考](cli/reference.md)。
 
 对于每项扫描发现，请检查受影响的代码、攻击者需要满足的条件、验证证据，以及仍不确定的地方。通过分析源代码发现的问题不一定已在运行时成功复现。请先确认现有证据支持所报告的问题，再决定修复该问题。
 
-分享或归档时，请保留完整的扫描目录。除了报告和相关材料，目录中还包含 `scan-manifest.json` 和 `findings.json`。完整的目录结构见[扫描产物](cli/reference.md#scan-artifacts)。
+分享或归档时，请保留完整的扫描目录。除了报告和相关材料，目录中还包含 `scan-manifest.json` 和 `findings.json`。完整的目录结构见[扫描产物](cli/reference.md)。
 
 <a name="section-7"></a>
 
@@ -154,7 +154,7 @@ npx @openai/codex-security scans list "$REPOSITORY"
 npx @openai/codex-security scans show SCAN_ID
 ```
 
-如果交互式扫描已完成并发现了问题，CLI 还会提供浏览这些问题的界面。请先在其中查看证据，再选择修复方案。对于已保存的扫描发现，请使用[验证和补丁命令](cli/reference.md#codex-security-validate-and-codex-security-patch)。
+如果交互式扫描已完成并发现了问题，CLI 还会提供浏览这些问题的界面。请先在其中查看证据，再选择修复方案。对于已保存的扫描发现，请使用[验证和补丁命令](cli/reference.md)。
 
 <a name="section-9"></a>
 
@@ -162,13 +162,13 @@ npx @openai/codex-security scans show SCAN_ID
 
 | 目标 | 指南 |
 | ------------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| 扫描选定的路径或代码差异 | [选择扫描目标](cli/reference.md#select-the-scan-target) |
+| 扫描选定的路径或代码差异 | [选择扫描目标](cli/reference.md) |
 | 并行扫描同一代码仓库中的多个组件 | [组件扫描](cli/reference.md#section-25) |
-| 使用测试脚本验证疑似问题 | [自定义验证](cli/reference.md#validate-findings-in-your-environment) |
-| 使用深度扫描或限制其运行时间 | [配置深度扫描](cli/reference.md#configure-deep-scans) |
-| 提供架构信息或安全策略 | [添加安全上下文](cli/reference.md#add-security-context) |
-| 更改模型或推理强度 | [配置运行环境](cli/reference.md#configure-the-runtime) |
-| 为预估费用设置上限 | [输出和策略选项](cli/reference.md#set-output-and-policy-options) |
+| 使用测试脚本验证疑似问题 | [自定义验证](cli/reference.md) |
+| 使用深度扫描或限制其运行时间 | [配置深度扫描](cli/reference.md) |
+| 提供架构信息或安全策略 | [添加安全上下文](cli/reference.md) |
+| 更改模型或推理强度 | [配置运行环境](cli/reference.md) |
+| 为预估费用设置上限 | [输出和策略选项](cli/reference.md) |
 | 扫描多个代码仓库 | [批量扫描](cli/bulk-scans.md) |
 | 扫描 GitHub Pull Request 或定时运行扫描 | [GitHub Actions 指南](cli/ci/github.md) |
 | 选择其他 CI 提供商 | [CI/CD 概览](cli/ci.md) |

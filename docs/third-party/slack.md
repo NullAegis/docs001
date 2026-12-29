@@ -5,13 +5,13 @@
 <details>
 <summary>本章目录</summary>
 
-- [设置 Slack 应用](#section-1)
-- [发起请求](#section-3)
-- [在 Codex 云端处理代码仓库工作](#section-4)
-- [处理审批并检查结果](#section-5)
-- [数据使用、隐私和安全](#section-6)
-- [切换到 ChatGPT 应用](#section-7)
-- [使用提示与故障排查](#section-8)
+- [设置 Slack 应用](#section-5)
+- [发起请求](#section-7)
+- [在 Codex 云端处理代码仓库工作](#section-8)
+- [处理审批并检查结果](#section-9)
+- [数据使用、隐私和安全](#section-10)
+- [切换到 ChatGPT 应用](#section-11)
+- [使用提示与故障排查](#section-12)
 
 </details>
 
@@ -19,7 +19,7 @@
 
 **工作空间管理员请注意：** 有关应用设置、工作空间连接和访问控制的说明，请参阅[在 Slack 和 Microsoft Teams 中设置和管理 @ChatGPT](../enterprise/chatgpt-slack-and-teams.md)。
 
-<a name="section-1"></a>
+<a name="section-5"></a>
 
 ## 设置 Slack 应用
 
@@ -27,9 +27,9 @@ ChatGPT 工作空间所有者或管理员负责为工作空间配置 Slack 部�
 
 如果您看不到这些设置项，请向 ChatGPT 工作空间管理员确认是否支持 Slack 部署。您所在的 Slack 工作空间的应用策略也适用。
 
-您的工作空间必须支持云端委派，而且必须有一个已发布并共享给该工作空间的环境。请让管理员[为 Slack 启用 Codex 云端](../enterprise/chatgpt-slack-and-teams.md#enable-codex-cloud-for-slack)。如果 Codex 云端已启用基于角色的访问控制，部署使用的服务账号和您的账号都需要有 Codex 云端访问权限。
+您的工作空间必须支持云端委派，而且必须有一个已发布并共享给该工作空间的环境。请让管理员[为 Slack 启用 Codex 云端](../enterprise/chatgpt-slack-and-teams.md)。如果 Codex 云端已启用基于角色的访问控制，部署使用的服务账号和您的账号都需要有 Codex 云端访问权限。
 
-<a name="section-2"></a>
+<a name="section-6"></a>
 
 ### 按提示连接您的账号
 
@@ -42,7 +42,7 @@ ChatGPT 工作空间所有者或管理员负责为工作空间配置 Slack 部�
 <a id="start-a-task"></a>
 <a id="start-a-chat"></a>
 
-<a name="section-3"></a>
+<a name="section-7"></a>
 
 ## 发起请求
 
@@ -66,23 +66,23 @@ ChatGPT 工作空间所有者或管理员负责为工作空间配置 Slack 部�
 
 <a id="how-codex-chooses-an-environment-and-repo"></a>
 
-<a name="section-4"></a>
+<a name="section-8"></a>
 
 ## 在 Codex 云端处理代码仓库工作
 
-云端委派需要一个符合条件的环境。该环境必须已共享给工作空间，且有已发布的版本。如果您使用的是企业工作空间，请按照[云端环境指南](../environments/cloud-environments.md)准备并发布经过测试的环境配置，然后按照说明[在企业工作空间内共享该环境](../environments/cloud-environments.md#share-within-an-enterprise-workspace)。请确认该环境可用于请求中指定的代码仓库。
+云端委派需要一个符合条件的环境。该环境必须已共享给工作空间，且有已发布的版本。如果您使用的是企业工作空间，请按照[云端环境指南](../environments/cloud-environments.md)准备并发布经过测试的环境配置，然后按照说明[在企业工作空间内共享该环境](../environments/cloud-environments.md)。请确认该环境可用于请求中指定的代码仓库。
 
 - **环境选择**：ChatGPT 会从有权访问且已共享给工作空间的云端环境中选择。使用您的账号时，ChatGPT 会在启动任务前检查您是否有权访问该环境。个人云端环境不在选择范围内。您可以在请求中指明代码仓库或共享环境，以便 ChatGPT 选择。
 - **独立的编码任务**：ChatGPT 使用您的账号，在独立任务中处理代码仓库工作。您需要有权访问所选环境，以及任务涉及的所有需要身份验证的代码仓库。
 - **后续工作**：如果同一 Slack 消息串中的相关请求使用同一账号运行，就可以在原环境中继续原来的编码任务。使用其他账号发起请求时，可能会启动独立的编码任务。如果需要使用其他环境，请发起新对话。
 
-共享环境不会授予代码仓库访问权限，也不会共享您的个人凭据值。共享前，请检查[环境自身的配置值和已准备好的文件](../environments/cloud-environments.md#share-within-an-enterprise-workspace)，因为使用该环境的人可能有权访问这些内容。
+共享环境不会授予代码仓库访问权限，也不会共享您的个人凭据值。共享前，请检查[环境自身的配置值和已准备好的文件](../environments/cloud-environments.md)，因为使用该环境的人可能有权访问这些内容。
 
-如果没有符合条件的共享环境可用，请先解决环境或访问权限问题，再重试。有关如何访问服务，请参阅[连接到服务](../environments/cloud-environments.md#connect-to-services)和[环境变量与网络密钥](../environments/cloud-environments.md#configure-environment-variables-and-network-secrets)。
+如果没有符合条件的共享环境可用，请先解决环境或访问权限问题，再重试。有关如何访问服务，请参阅[连接到服务](../environments/cloud-environments.md)和[环境变量与网络密钥](../environments/cloud-environments.md)。
 
 <a id="enterprise-data-controls"></a>
 
-<a name="section-5"></a>
+<a name="section-9"></a>
 
 ## 处理审批并检查结果
 
@@ -92,21 +92,21 @@ ChatGPT 工作空间所有者或管理员负责为工作空间配置 Slack 部�
 
 ChatGPT 会将结果发回消息串。使用或合并结果前，请检查答复、所做的更改以及任务报告的检查情况。如需更正或进一步处理，请在消息串中提及 `@ChatGPT`。
 
-<a name="section-6"></a>
+<a name="section-10"></a>
 
 ## 数据使用、隐私和安全
 
 有权访问 Slack 频道的人都可以阅读发布到该频道的回复。请让 ChatGPT 只分享适合这些人查看的信息。即使审批卡片是私密的，最终回复仍对有权访问该频道的人可见。
 
-请勿在 Slack 提示词中包含密钥等机密信息。处理代码仓库工作时，请使用环境提供的凭据管理功能。请参阅[智能体安全](../environments/cloud-environments.md#agent-security)和[部署的访问边界](../enterprise/chatgpt-slack-and-teams.md#security-faq)，并遵守工作空间的数据和应用策略。
+请勿在 Slack 提示词中包含密钥等机密信息。处理代码仓库工作时，请使用环境提供的凭据管理功能。请参阅[智能体安全](../environments/cloud-environments.md)和[部署的访问边界](../enterprise/chatgpt-slack-and-teams.md)，并遵守工作空间的数据和应用策略。
 
-<a name="section-7"></a>
+<a name="section-11"></a>
 
 ## 切换到 ChatGPT 应用
 
 如果您之前使用 `@Codex`，请在管理员启用 ChatGPT 应用后，改用 `@ChatGPT` 发起新请求。如有连接或审批提示，请按提示操作。
 
-<a name="section-8"></a>
+<a name="section-12"></a>
 
 ## 使用提示与故障排查
 

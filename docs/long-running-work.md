@@ -5,20 +5,23 @@
 <details>
 <summary>本章目录</summary>
 
-- [使用 Persistent 模式](#section-1)
-- [在其他模型上使用目标模式](#section-8)
-- [启动目标](#section-9)
-- [明确完成标准](#section-10)
-- [在目标运行期间调整任务](#section-11)
-- [调整正在运行的任务](#section-12)
-- [并行运行多个目标](#section-13)
-- [相关文档](#section-14)
+- [使用 Persistent 模式](#section-7)
+- [在其他模型上使用目标模式](#section-14)
+- [启动目标](#section-15)
+- [明确完成标准](#section-16)
+- [在目标运行期间调整任务](#section-17)
+- [调整正在运行的任务](#section-18)
+- [在目标运行期间调整任务](#section-19)
+- [在目标运行期间调整任务](#section-20)
+- [并行运行多个目标](#section-21)
+- [相关文档](#section-22)
+- [相关文档](#section-23)
 
 </details>
 
 **app**
 
-<a name="section-1"></a>
+<a name="section-7"></a>
 
 ## 使用 Persistent 模式
 
@@ -26,7 +29,7 @@
 
 **对于某些任务，Persistent 模式可能会大幅增加 Token 消耗量。** 您可能会更快达到[用量上限](pricing.md)。
 
-<a name="section-2"></a>
+<a name="section-8"></a>
 
 ### 开始使用
 
@@ -38,7 +41,7 @@ Persistent 模式默认关闭。在 ChatGPT 桌面应用中，前往**设置 > �
 
 > Illustration: 选择推理滑块旁的无穷大按钮，为 GPT-6.3 Astra 启用 Persistent 模式。
 
-<a name="section-3"></a>
+<a name="section-9"></a>
 
 ### 长时间运行的任务
 
@@ -46,7 +49,7 @@ Persistent 模式默认关闭。在 ChatGPT 桌面应用中，前往**设置 > �
 
 例如，您可以让 Codex 将一个 React Native 应用重写为两个原生应用，分别用 Kotlin 开发 Android 版，用 Swift 开发 iOS 版。Codex 可以参照现有应用，逐项迁移功能。
 
-<a name="section-4"></a>
+<a name="section-10"></a>
 
 #### `/persistent` 与 `/goal` 的区别
 
@@ -56,7 +59,7 @@ Persistent 模式默认关闭。在 ChatGPT 桌面应用中，前往**设置 > �
 
 您原有的[权限和审批](sandboxing.md)设置仍然适用。
 
-<a name="section-5"></a>
+<a name="section-11"></a>
 
 ### 等待新输入
 
@@ -64,11 +67,11 @@ Persistent 模式默认关闭。在 ChatGPT 桌面应用中，前往**设置 > �
 
 当应用显示 **Resting** 时，表示 Codex 正在等待下一次检查，期间不会消耗模型 Token。Codex 会自行恢复运行，使用 Token 检查是否有变化并采取相应操作。
 
-例如，当您审阅 [ChatGPT 资料空间中的页面](space/pages.md#comment-and-collaborate)时，Codex 可以查看是否有新评论，按您的要求修改内容，并在每个评论串中回复。处理完评论后，Codex 会等待您提出下一条修改意见，无需您在聊天中再次发送提示词。
+例如，当您审阅 [ChatGPT 资料空间中的页面](space/pages.md)时，Codex 可以查看是否有新评论，按您的要求修改内容，并在每个评论串中回复。处理完评论后，Codex 会等待您提出下一条修改意见，无需您在聊天中再次发送提示词。
 
 > Illustration: 审阅者询问有哪些可用的导出格式。Codex 在草稿中列出 CSV 和 JSON，并在评论串中回复。
 
-<a name="section-6"></a>
+<a name="section-12"></a>
 
 ### 反复改进视觉作品
 
@@ -78,11 +81,11 @@ Persistent 模式默认关闭。在 ChatGPT 桌面应用中，前往**设置 > �
 
 > Illustration: 演示同一证明的两版动画，左侧使用 Persistent 模式，右侧使用 Ultra 模式。
 
-<a name="section-7"></a>
+<a name="section-13"></a>
 
 ### 在 Codex 执行任务期间调整方向
 
-Persistent 模式有助于 Codex 在长时间的对话中始终专注于您最初的目标。当您[引导 Codex 调整方向](prompting.md#steering-and-queuing)时，它可以采纳您的反馈，并在同一轮对话中继续处理未完成的工作。
+Persistent 模式有助于 Codex 在长时间的对话中始终专注于您最初的目标。当您[引导 Codex 调整方向](prompting.md)时，它可以采纳您的反馈，并在同一轮对话中继续处理未完成的工作。
 
 例如，如果您在 Codex 修复某个错误时询问错误原因，Codex 可以解释它的发现，然后继续修复，无需等待您再次发送提示词。
 
@@ -106,7 +109,7 @@ Persistent 模式有助于 Codex 在长时间的对话中始终专注于您最�
 
 **app**
 
-<a name="section-8"></a>
+<a name="section-14"></a>
 
 ## 在其他模型上使用目标模式
 
@@ -122,7 +125,7 @@ Persistent 模式有助于 Codex 在长时间的对话中始终专注于您最�
 
 **app,cli,ide**
 
-<a name="section-9"></a>
+<a name="section-15"></a>
 
 ## 启动目标
 
@@ -132,7 +135,7 @@ Persistent 模式有助于 Codex 在长时间的对话中始终专注于您最�
 
 **app,web,cli,ide**
 
-<a name="section-10"></a>
+<a name="section-16"></a>
 
 ## 明确完成标准
 
@@ -153,7 +156,7 @@ Persistent 模式有助于 Codex 在长时间的对话中始终专注于您最�
 
 **app**
 
-<a name="section-11"></a>
+<a name="section-17"></a>
 
 ## 在目标运行期间调整任务
 
@@ -165,7 +168,7 @@ Persistent 模式有助于 Codex 在长时间的对话中始终专注于您最�
 
 <a id="steer-a-running-task"></a>
 
-<a name="section-12"></a>
+<a name="section-18"></a>
 
 ## 调整正在运行的任务
 
@@ -173,11 +176,15 @@ Persistent 模式有助于 Codex 在长时间的对话中始终专注于您最�
 
 **cli**
 
+<a name="section-19"></a>
+
 ## 在目标运行期间调整任务
 
 在同一交互式会话中发送后续消息，以补充上下文或调整约束条件。如果您希望 Codex 先总结进度再继续执行任务，可以请它汇报当前进展。
 
 **ide**
+
+<a name="section-20"></a>
 
 ## 在目标运行期间调整任务
 
@@ -189,7 +196,7 @@ Persistent 模式有助于 Codex 在长时间的对话中始终专注于您最�
 
 **app,cli,ide**
 
-<a name="section-13"></a>
+<a name="section-21"></a>
 
 ## 并行运行多个目标
 
@@ -201,7 +208,7 @@ Persistent 模式有助于 Codex 在长时间的对话中始终专注于您最�
 
 **app,cli,ide**
 
-<a name="section-14"></a>
+<a name="section-22"></a>
 
 ## 相关文档
 
@@ -210,6 +217,8 @@ Persistent 模式有助于 Codex 在长时间的对话中始终专注于您最�
 - [Git 工作树](environments/git-worktrees.md)
 
 **web**
+
+<a name="section-23"></a>
 
 ## 相关文档
 

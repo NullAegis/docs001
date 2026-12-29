@@ -28,7 +28,7 @@ Codex 会在启动时构建指令链，每次运行构建一次。在文本用�
 2. **项目范围：** Codex 从项目根目录（通常是 Git 根目录）开始，沿路径逐级查找到当前工作目录。如果找不到项目根目录，Codex 只检查当前目录。对于沿途的每个目录，Codex 先查找 `AGENTS.override.md`，再查找 `AGENTS.md`，最后查找 `project_doc_fallback_filenames` 中列出的备用文件名。每个目录最多选用一个文件。
 3. **合并顺序：** Codex 从根目录开始，逐级拼接文件内容，并用空行分隔。越靠近当前目录的文件，在合并后的提示词中位置越靠后，因此其中的指令会覆盖之前的指令。
 
-Codex 会跳过空文件。当合并后的内容大小达到 `project_doc_max_bytes` 设置的上限（默认为 32 KiB）时，Codex 就会停止添加文件。有关这些配置项的详细信息，请参阅[项目指令的查找方式](../config-file/config-advanced.md#project-instructions-discovery)。达到上限时，您可以提高上限，也可以将指令拆分到不同层级的子目录中。
+Codex 会跳过空文件。当合并后的内容大小达到 `project_doc_max_bytes` 设置的上限（默认为 32 KiB）时，Codex 就会停止添加文件。有关这些配置项的详细信息，请参阅[项目指令的查找方式](../config-file/config-advanced.md)。达到上限时，您可以提高上限，也可以将指令拆分到不同层级的子目录中。
 
 <a name="section-2"></a>
 
@@ -120,7 +120,7 @@ services/
 
 ## 添加代码审查规则
 
-要自定义 [Codex 在 GitHub 上的代码审查](../third-party/github.md#customize-what-codex-reviews)，请将 `## Code Review Rules` 一节添加到离这些规则所适用的代码最近的 `AGENTS.md` 文件中。将适用于整个代码仓库的检查规则写在根目录的文件中，将特定服务的检查规则写在相应子目录的文件中。
+要自定义 [Codex 在 GitHub 上的代码审查](../third-party/github.md)，请将 `## Code Review Rules` 一节添加到离这些规则所适用的代码最近的 `AGENTS.md` 文件中。将适用于整个代码仓库的检查规则写在根目录的文件中，将特定服务的检查规则写在相应子目录的文件中。
 
 ```md
 ## Code Review Rules
@@ -131,7 +131,7 @@ services/
   Safe path: build cohorts from assignment or exposure; report conversion as an outcome.
 ```
 
-规则应简明扼要，说明哪些行为需要标记，以及有哪些安全做法或例外情况。格式和 lint 检查交由 CI 执行。有关设置和编写规则的说明，请参阅[自定义 Codex 的审查内容](../third-party/github.md#customize-what-codex-reviews)。
+规则应简明扼要，说明哪些行为需要标记，以及有哪些安全做法或例外情况。格式和 lint 检查交由 CI 执行。有关设置和编写规则的说明，请参阅[自定义 Codex 的审查内容](../third-party/github.md)。
 
 <a name="section-5"></a>
 

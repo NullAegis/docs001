@@ -25,9 +25,9 @@
 
 ### 使用已获批准的 Daybreak 模型
 
-如果您通过[网络安全可信访问计划](../../cyber-safety.md#trusted-access-for-cyber)访问 Daybreak Blue，请将 GitHub Action 的 `model` 输入参数设为 `gpt-5.6-sol`，并将 `cyber-access-program` 设为 `daybreak_blue`。如果直接使用 CLI 运行扫描，请使用 `--model gpt-5.6-sol` 和 `--cyber-access-program daybreak_blue`。
+如果您通过[网络安全可信访问计划](../../cyber-safety.md)访问 Daybreak Blue，请将 GitHub Action 的 `model` 输入参数设为 `gpt-5.6-sol`，并将 `cyber-access-program` 设为 `daybreak_blue`。如果直接使用 CLI 运行扫描，请使用 `--model gpt-5.6-sol` 和 `--cyber-access-program daybreak_blue`。
 
-请选择已启用 Daybreak Blue 且有权访问所选模型的项目，并使用该项目的 API 密钥。仅设置模型或计划并不能获得访问权限。有关 GitHub Action 的设置，请参阅[配置可选的 Daybreak 访问权限](ci/github.md#configure-optional-daybreak-access)。
+请选择已启用 Daybreak Blue 且有权访问所选模型的项目，并使用该项目的 API 密钥。仅设置模型或计划并不能获得访问权限。有关 GitHub Action 的设置，请参阅[配置可选的 Daybreak 访问权限](ci/github.md)。
 
 <a name="section-3"></a>
 
@@ -49,7 +49,7 @@
 
 ### 使用其他 CI 系统
 
-安装公开发布的 `@openai/codex-security` 软件包，然后直接运行 CLI。使用 `--auth api-key` 进行身份验证，选择扫描代码仓库或代码差异，并将输出保存到 Git 工作树之外的私有目录中。您的运行器必须提供 [CLI 快速入门](../cli.md#check-the-prerequisites)中列出的依赖项。
+安装公开发布的 `@openai/codex-security` 软件包，然后直接运行 CLI。使用 `--auth api-key` 进行身份验证，选择扫描代码仓库或代码差异，并将输出保存到 Git 工作树之外的私有目录中。您的运行器必须提供 [CLI 快速入门](../cli.md)中列出的依赖项。
 
 有关扫描选项、差异扫描要比较的版本、报告格式、状态目录、输出目录和重试行为，请参阅 [CLI 参考文档](reference.md)。
 
@@ -61,7 +61,7 @@
 
 严重性策略只评估本次扫描发现且严重性达到或超过所设阈值的问题。以往扫描发现但尚未解决的问题不会影响本次策略判定。请单独检查扫描的完整性，因为即使扫描不完整，也可能没有报告任何问题。
 
-请按照 [GitHub Actions 指南](ci/github.md#choose-a-severity-policy)或 [GitLab CI/CD 指南](ci/gitlab.md#separate-reporting-from-policy-enforcement)配置策略执行方式。如果直接集成 CLI，请参阅[严重性策略的执行方式和退出码](reference.md#exit-codes-and-signals)。
+请按照 [GitHub Actions 指南](ci/github.md)或 [GitLab CI/CD 指南](ci/gitlab.md)配置策略执行方式。如果直接集成 CLI，请参阅[严重性策略的执行方式和退出码](reference.md)。
 
 ---
 

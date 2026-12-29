@@ -21,7 +21,7 @@
 在非交互模式下，您可以通过脚本运行 Codex，例如在持续集成（CI）作业中运行，无需打开交互式终端界面（TUI）。
 使用 `codex exec` 即可启动此模式。
 
-有关各个命令行选项的详细说明，请参阅 [`codex exec`](developer-commands--cli.md#cli-codex-exec)。
+有关各个命令行选项的详细说明，请参阅 [`codex exec`](developer-commands--cli.md)。
 
 <a name="section-1"></a>
 
@@ -56,7 +56,7 @@ codex exec "根据最近 10 次提交生成发行说明" | tee release-notes.md
 codex exec --ephemeral "检查这个代码仓库，判断哪些问题需要优先处理，并建议下一步该怎么做"
 ```
 
-如果工作节点的主目录通过网络挂载，请参阅[如何将作业状态保存在本地并保留会话运行记录](environments/network-file-systems.md#run-independent-batch-jobs)。
+如果工作节点的主目录通过网络挂载，请参阅[如何将作业状态保存在本地并保留会话运行记录](environments/network-file-systems.md)。
 
 如果您通过管道向 stdin 传入内容，同时提供提示词参数，Codex 会将提示词作为指令，将管道传入的内容作为补充上下文。
 
@@ -115,7 +115,7 @@ JSON 数据流示例（每行都是一个 JSON 对象）：
 {"type":"turn.completed","usage":{"input_tokens":24763,"cached_input_tokens":24448,"output_tokens":122,"reasoning_output_tokens":0}}
 ```
 
-如果您只需要最终消息，可以使用 `-o <path>` 或 `--output-last-message <path>` 将其写入文件。Codex 会将最终消息写入指定文件，同时仍将其输出到 `stdout`（详见 [`codex exec`](developer-commands--cli.md#cli-codex-exec)）。
+如果您只需要最终消息，可以使用 `-o <path>` 或 `--output-last-message <path>` 将其写入文件。Codex 会将最终消息写入指定文件，同时仍将其输出到 `stdout`（详见 [`codex exec`](developer-commands--cli.md)）。
 
 <a name="section-5"></a>
 

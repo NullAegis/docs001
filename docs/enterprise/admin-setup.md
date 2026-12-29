@@ -5,21 +5,21 @@
 <details>
 <summary>本章目录</summary>
 
-- [第 1 步：指定负责人并选择部署方案](#section-1)
-- [第 2 步：配置工作空间访问权限和身份管理](#section-2)
-- [为工作模式云端设置本地计算机访问权限](#section-5)
-- [第 3 步：配置本地运行时要求](#section-6)
-- [第 4 步：统一代码仓库配置](#section-7)
-- [第 5 步：配置 Codex 云端](#section-8)
-- [第 6 步：配置插件和已连接的功能](#section-9)
-- [第 7 步：设置治理和可观测性](#section-10)
-- [第 8 步：验证并维护部署](#section-11)
+- [第 1 步：指定负责人并选择部署方案](#section-9)
+- [第 2 步：配置工作空间访问权限和身份管理](#section-10)
+- [为工作模式云端设置本地计算机访问权限](#section-13)
+- [第 3 步：配置本地运行时要求](#section-14)
+- [第 4 步：统一代码仓库配置](#section-15)
+- [第 5 步：配置 Codex 云端](#section-16)
+- [第 6 步：配置插件和已连接的功能](#section-17)
+- [第 7 步：设置治理和可观测性](#section-18)
+- [第 8 步：验证并维护部署](#section-19)
 
 </details>
 
 **聊天和工作模式整合（测试版）**
 
-在[启用预览](admin-setup.md#section-4)之前，请先[检查每个角色的权限](roles-and-workspace-permissions.md#review-work-local-and-work-cloud-permissions)。对于同时拥有本地工作模式和工作模式云端权限的成员，在桌面应用中新建的任务会在云端运行。如果这些任务需要使用本地文件，请查看[本地计算机访问要求](cloud-local-access.md#enable-local-computer-access)。仅拥有本地工作模式权限的成员仍会在本地运行任务。
+在[启用预览](admin-setup.md#section-12)之前，请先[检查每个角色的权限](roles-and-workspace-permissions.md)。对于同时拥有本地工作模式和工作模式云端权限的成员，在桌面应用中新建的任务会在云端运行。如果这些任务需要使用本地文件，请查看[本地计算机访问要求](cloud-local-access.md)。仅拥有本地工作模式权限的成员仍会在本地运行任务。
 
 使用本指南规划 ChatGPT Enterprise 部署，涵盖以下管理范围：
 
@@ -48,7 +48,7 @@
 
 <a id="pre-requisites-determine-owners-and-rollout-strategy"></a>
 
-<a name="section-1"></a>
+<a name="section-9"></a>
 
 ## 第 1 步：指定负责人并选择部署方案
 
@@ -62,7 +62,7 @@
 
 确定各用户群体需要使用 ChatGPT 桌面应用、Codex CLI 或 IDE 扩展程序中适用的本地功能，还是需要使用 Codex 云端，或需要组合使用这些功能。如果工作流使用 API 密钥进行身份验证，请在组织和项目层级单独管理平台 API 访问权限。
 
-<a name="section-2"></a>
+<a name="section-10"></a>
 
 ## 第 2 步：配置工作空间访问权限和身份管理
 
@@ -77,11 +77,11 @@
 - [用户生命周期管理](user-lifecycle.md)
 - [身份验证](../auth.md)
 
-<a name="section-3"></a>
+<a name="section-11"></a>
 
 ### 聊天和工作模式整合后的默认模型设置
 
-在需要主动选择加入的 Enterprise 测试期间，符合条件的成员可在聊天和工作模式中使用同一个模型选择器。成员现有的权限仍然有效。请前往**管理控制台 > 工作空间设置 > 模型**，检查每个角色的[初始默认设置](workspace-model-availability.md#set-a-clear-starting-experience-for-employees)和[推理与速度限制](workspace-model-availability.md#set-reasoning-and-speed-limits)。
+在需要主动选择加入的 Enterprise 测试期间，符合条件的成员可在聊天和工作模式中使用同一个模型选择器。成员现有的权限仍然有效。请前往**管理控制台 > 工作空间设置 > 模型**，检查每个角色的[初始默认设置](workspace-model-availability.md)和[推理与速度限制](workspace-model-availability.md)。
 
 拥有工作模式访问权限的成员会保留原有的工作模式默认设置。他们可以选择“即时”，但您无法将其设为这些成员在工作空间中的默认选项。
 
@@ -89,11 +89,11 @@
 - **仅拥有本地工作模式权限。** 任务在成员的计算机上运行。对于 Sol 的各个推理级别，最新版 ChatGPT 桌面应用默认使用 **GPT-6.2 Sol Work**。在网页版中，成员只能使用“即时”。
 - **仅拥有聊天权限。** 成员会保留原有的聊天默认设置，并可使用“即时”以及其角色仍可使用的所有聊天思考选项。此次预览不会授予工作模式访问权限。
 
-如果某个角色同时拥有工作模式云端和本地工作模式权限，在桌面应用中新建的任务会在云端运行。成员无法将这些任务切换到本地执行。如果成员需要使用自己计算机上的文件，请检查其角色是否已启用[允许访问本地计算机](cloud-local-access.md#enable-local-computer-access)。仅授予本地工作模式权限并不能让云任务访问本地文件。
+如果某个角色同时拥有工作模式云端和本地工作模式权限，在桌面应用中新建的任务会在云端运行。成员无法将这些任务切换到本地执行。如果成员需要使用自己计算机上的文件，请检查其角色是否已启用[允许访问本地计算机](cloud-local-access.md)。仅授予本地工作模式权限并不能让云任务访问本地文件。
 
 请使用具有预期权限的成员账户测试登录和功能访问。工作空间访问权限不会授予成员在已连接服务中访问代码仓库、访问文件或执行操作的权限。
 
-<a name="section-4"></a>
+<a name="section-12"></a>
 
 ### 管理聊天和工作模式整合预览
 
@@ -118,7 +118,7 @@
 
 <a id="set-up-work-sync"></a>
 
-<a name="section-5"></a>
+<a name="section-13"></a>
 
 ## 为工作模式云端设置本地计算机访问权限
 
@@ -128,15 +128,15 @@
 
 启用同步前，请检查兼容性：
 
-- **网络策略。** 如果您在环境中使用覆盖设置，请测试[网络策略的优先级和运行时限制](managed-configuration.md#network-policy-precedence-and-runtime-limits)。即使环境设置允许访问，全局限制仍可能生效。
+- **网络策略。** 如果您在环境中使用覆盖设置，请测试[网络策略的优先级和运行时限制](managed-configuration.md)。即使环境设置允许访问，全局限制仍可能生效。
 
-- **企业钩子。** 如果部署依赖钩子，请确认[哪些处理程序会在云端编排时运行](../hooks.md#hooks-with-cloud-orchestration)。启用访问权限前，请针对部署所依赖的事件和故障情形测试钩子的行为。另请单独检查[审计记录的覆盖范围](compliance-api.md#audit-records-for-local-computer-access-with-work-cloud)。
+- **企业钩子。** 如果部署依赖钩子，请确认[哪些处理程序会在云端编排时运行](../hooks.md)。启用访问权限前，请针对部署所依赖的事件和故障情形测试钩子的行为。另请单独检查[审计记录的覆盖范围](compliance-api.md)。
 
 - 数据要求。工作模式云端访问本地计算机时无法提供严格的零数据保留。要了解目前支持哪些地区，以及适用范围有哪些要求，请参阅帮助中心的《[ChatGPT 的数据驻留和推理驻留](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt)》。如果任一云端策略启用了 `enforce_residency`，工作模式和 dot 的**允许访问本地计算机**设置都会被禁用。这项保护措施不会配置工作空间的驻留设置，也不会单独导致工作模式云端或 dot 被禁用。如果您的组织要求零数据保留（ZDR），请勿启用本地计算机访问功能。
 
 作为工作空间所有者，请检查目标用户或群组的工作模式权限。先启用工作模式云端，再开启**允许访问本地计算机**。通过分配受支持的角色授予访问权限。请参阅[角色和工作空间权限](roles-and-workspace-permissions.md)。
 
-<a name="section-6"></a>
+<a name="section-14"></a>
 
 ## 第 3 步：配置本地运行时要求
 
@@ -163,12 +163,12 @@ in_app_browser = false
 computer_use = false
 ```
 
-有关权威的配置键列表、下发机制、优先级和更多示例，请参阅[托管配置](managed-configuration.md)和 [`requirements.toml` 参考文档](../config-file/config-reference.md#section-7)。
+有关权威的配置键列表、下发机制、优先级和更多示例，请参阅[托管配置](managed-configuration.md)和 [`requirements.toml` 参考文档](../config-file/config-reference.md#requirementstoml)。
 
 <a id="team-config"></a>
 <a id="step-4-standardize-local-configuration-with-team-config"></a>
 
-<a name="section-7"></a>
+<a name="section-15"></a>
 
 ## 第 4 步：统一代码仓库配置
 
@@ -182,7 +182,7 @@ computer_use = false
 
 代码仓库配置可以提供默认设置和可复用的工作流，但无法授予工作空间、模型、平台 API 或已连接系统的访问权限。
 
-<a name="section-8"></a>
+<a name="section-16"></a>
 
 ## 第 5 步：配置 Codex 云端
 
@@ -192,18 +192,18 @@ Enterprise 工作空间默认关闭 Codex 云端。旧版 Codex 云端的**在�
 
 分别规划以下事项：
 
-1. 向目标用户授予**在云端使用 Codex** 权限。向负责创建和编辑工作空间共享环境的人员单独授予**管理工作空间环境**权限。请参阅[工作空间角色指南](roles-and-workspace-permissions.md#review-codex-cloud-access-and-environment-administration)。
+1. 向目标用户授予**在云端使用 Codex** 权限。向负责创建和编辑工作空间共享环境的人员单独授予**管理工作空间环境**权限。请参阅[工作空间角色指南](roles-and-workspace-permissions.md)。
 2. 安装并配置受支持的源系统集成。
 3. 在源系统中限制代码仓库访问权限，仅向各用户群体开放其所需的代码仓库。
 4. 为这些代码仓库配置云端环境、密钥、互联网访问权限，以及受支持的云端托管要求。
 5. 配置代码审查等可选的托管工作流。
 6. 使用有代表性的成员账户测试任务访问，并使用指定管理员的账户测试环境管理。验证每个人的工作空间、环境和代码仓库权限。
 
-云端环境不会继承本地设备策略、MDM 设置或本地网络访问权限。请分别检查受支持的云端托管要求和用户计算机上安装的要求。有关目标服务的访问权限，请参阅[连接到服务](../environments/cloud-environments.md#connect-to-services)。有关工作空间要求如何约束云端环境，请参阅[智能体安全](../environments/cloud-environments.md#agent-security)。
+云端环境不会继承本地设备策略、MDM 设置或本地网络访问权限。请分别检查受支持的云端托管要求和用户计算机上安装的要求。有关目标服务的访问权限，请参阅[连接到服务](../environments/cloud-environments.md)。有关工作空间要求如何约束云端环境，请参阅[智能体安全](../environments/cloud-environments.md)。
 
 Codex 云端遵循已连接源系统提供的代码仓库权限和保护措施。工作空间访问权限无法绕过这些控制措施。有关设置和运行时行为，请参阅[云端环境](../environments/cloud-environments.md)。
 
-<a name="section-9"></a>
+<a name="section-17"></a>
 
 ## 第 6 步：配置插件和已连接的功能
 
@@ -220,7 +220,7 @@ ChatGPT 网页版、桌面版和移动版均支持插件。您也可以在 ChatG
 
 有关完整的管理机制，请参阅[插件控制](apps-and-connectors.md)和[技能控制](skills.md)。
 
-<a name="section-10"></a>
+<a name="section-18"></a>
 
 ## 第 7 步：设置治理和可观测性
 
@@ -242,11 +242,11 @@ ChatGPT 网页版、桌面版和移动版均支持插件。您也可以在 ChatG
 - 仅允许获准人员访问下游系统和保留的数据。
 - 根据导出的合规 API 记录的敏感程度和组织的保留政策保护这些记录，并按照现行 API 规范测试收集和删除工作流。
 
-<a name="section-11"></a>
+<a name="section-19"></a>
 
 ## 第 8 步：验证并维护部署
 
-请让一位试点用户[在桌面应用中启动新的云任务，并在另一台设备上继续该任务](../use-chatgpt-for-work.md#continue-work-across-devices)。在计算机保持连接时，分别测试一项允许的操作和一项被阻止的操作，检查审批、文件系统访问权限和网络限制。随后断开该计算机的连接，开始新一轮对话。确认云端容器无法访问本地文件，且容器自身的执行要求已生效。
+请让一位试点用户[在桌面应用中启动新的云任务，并在另一台设备上继续该任务](../use-chatgpt-for-work.md)。在计算机保持连接时，分别测试一项允许的操作和一项被阻止的操作，检查审批、文件系统访问权限和网络限制。随后断开该计算机的连接，开始新一轮对话。确认云端容器无法访问本地文件，且容器自身的执行要求已生效。
 
 记录实际生效的设置和每项测试的结果。如果某项限制未按预期生效，请在用户开始依赖该限制之前解决问题。禁用同步时，请以文档说明的行为为准。请将撤销访问权限、中断任务和保留数据作为三项独立操作处理。
 
@@ -266,7 +266,7 @@ ChatGPT 网页版、桌面版和移动版均支持插件。您也可以在 ChatG
 
 <a id="if-you-need-to-turn-work-sync-off"></a>
 
-<a name="section-12"></a>
+<a name="section-20"></a>
 
 ### 如果需要关闭工作模式云端的本地计算机访问权限
 

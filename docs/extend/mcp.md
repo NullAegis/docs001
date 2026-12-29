@@ -5,14 +5,14 @@
 <details>
 <summary>本章目录</summary>
 
-- [使用插件创建器和站点构建 MCP 插件](#section-1)
-- [替换 GPT 自定义操作](#section-7)
-- [故障排查](#section-11)
-- [连接现有 MCP 服务器](#section-12)
-- [支持的 MCP 功能](#section-13)
-- [将 Codex 连接到 MCP 服务器](#section-14)
-- [在 ChatGPT 网页版中使用基于 MCP 的工具](#section-16)
-- [常用 MCP 服务器示例](#section-30)
+- [使用插件创建器和站点构建 MCP 插件](#section-4)
+- [替换 GPT 自定义操作](#section-10)
+- [故障排查](#section-14)
+- [连接现有 MCP 服务器](#section-15)
+- [支持的 MCP 功能](#section-16)
+- [将 Codex 连接到 MCP 服务器](#section-17)
+- [在 ChatGPT 网页版中使用基于 MCP 的工具](#section-19)
+- [常用 MCP 服务器示例](#section-33)
 
 </details>
 
@@ -20,8 +20,8 @@
 
 请根据您的任务选择：
 
-- **新建连接**：使用[插件创建器和站点](mcp.md#build-an-mcp-plugin)为团队的系统创建插件。
-- **使用现有服务器**：[将服务器连接到 ChatGPT 或 Codex](mcp.md#connect-an-existing-mcp-server)，并查看适用于网页版、桌面端、CLI 和 IDE 的设置选项。
+- **新建连接**：使用[插件创建器和站点](mcp.md)为团队的系统创建插件。
+- **使用现有服务器**：[将服务器连接到 ChatGPT 或 Codex](mcp.md)，并查看适用于网页版、桌面端、CLI 和 IDE 的设置选项。
 
 ![ChatGPT 将有关 123 号工单的查询通过 MCP 服务器发送给工单系统。工单系统通过服务器返回结果，ChatGPT 告知用户该工单尚未关闭。](../images/760b3bfde5aee50910bfeeef.webp)
 
@@ -29,13 +29,13 @@ _示例：在团队的支持系统中查询工单。_
 
 插件将 MCP 连接打包，供 ChatGPT 使用。插件还可以包含技能，用于提供可复用的指令。如果您只需要指令，请参阅[构建插件](../build-plugins.md)。
 
-<a name="section-1"></a>
+<a name="section-4"></a>
 
 ## 使用插件创建器和站点构建 MCP 插件
 
 使用插件创建器创建和编辑插件，并使用[站点](https://help.openai.com/en/articles/20001547-hosting-a-plugin-with-chatgpt-sites)托管插件的 MCP 服务器。
 
-<a name="section-2"></a>
+<a name="section-5"></a>
 
 ### 开始之前
 
@@ -53,7 +53,7 @@ _示例：在团队的支持系统中查询工单。_
 
 **使用插件**默认开启，两项 MCP 发布权限默认关闭。请参阅[站点访问权限](https://help.openai.com/en/articles/20001338-managing-chatgpt-sites-for-your-workspace)和[插件权限](https://help.openai.com/en/articles/20001547-hosting-a-plugin-with-chatgpt-sites)。
 
-<a name="section-3"></a>
+<a name="section-6"></a>
 
 ### 1. 创建插件
 
@@ -67,7 +67,7 @@ _示例：在团队的支持系统中查询工单。_
 
 还在申请 API 访问权限？可以先让插件创建器使用示例数据。
 
-<a name="section-4"></a>
+<a name="section-7"></a>
 
 ### 2. 连接您的系统
 
@@ -81,16 +81,16 @@ _示例：在团队的支持系统中查询工单。_
 
 如果使用其他托管服务，请先按照[构建 MCP 服务器](https://developers.openai.com/zh-Hans/plugins/build/mcp-server)中的步骤操作，再按[连接并测试插件](https://developers.openai.com/zh-Hans/plugins/deploy/connect-chatgpt)中的步骤继续。有关登录设置，请参阅[身份验证指南](https://developers.openai.com/zh-Hans/plugins/build/auth)。
 
-<a name="section-5"></a>
+<a name="section-8"></a>
 
 ### 3. 发布并安装
 
-让插件创建器通过站点发布服务器并提供插件链接，同时保留当前的访问设置。[站点必须由所有者发布](../sites/publishing-and-sharing.md#collaborate-on-a-site)才能创建对应的插件。如果您是编辑者，请联系所有者发布站点。
+让插件创建器通过站点发布服务器并提供插件链接，同时保留当前的访问设置。[站点必须由所有者发布](../sites/publishing-and-sharing.md)才能创建对应的插件。如果您是编辑者，请联系所有者发布站点。
 
 1. 打开插件卡片，或前往**插件 → 个人 → 您创建的插件**找到它。
 2. 依次选择**安装**和**连接**，并按要求完成登录。
 
-<a name="section-6"></a>
+<a name="section-9"></a>
 
 ### 4. 使用插件
 
@@ -102,9 +102,9 @@ _示例：在团队的支持系统中查询工单。_
 
 团队成员需要有权访问插件及其应用，并且至少拥有站点的查看权限。每个人都要使用自己的账户安装并连接插件。可以访问哪些记录取决于服务器的 API 连接。
 
-要编辑这个托管在站点上的插件，请返回您与插件创建器的对话，让它更新现有站点，然后发布更改。如需修改插件的详细信息、技能或随附文件，请参阅[编辑现有插件](../build-plugins.md#edit-an-existing-plugin)。
+要编辑这个托管在站点上的插件，请返回您与插件创建器的对话，让它更新现有站点，然后发布更改。如需修改插件的详细信息、技能或随附文件，请参阅[编辑现有插件](../build-plugins.md)。
 
-<a name="section-7"></a>
+<a name="section-10"></a>
 
 ## 替换 GPT 自定义操作
 
@@ -114,7 +114,7 @@ GPT 自定义操作不会随迁移转为插件。请创建一个新的站点插�
 
 发布时，站点会创建一个单独的插件，不会将连接添加到已迁移的插件中。您可以在同一对话中使用这两个插件。站点插件目前不支持编辑技能或参考文件。
 
-<a name="section-8"></a>
+<a name="section-11"></a>
 
 ### 1. 请原 GPT 编写用于重建工作流的提示词
 
@@ -130,21 +130,21 @@ GPT 自定义操作不会随迁移转为插件。请创建一个新的站点插�
 在提示词中要求构建者复用现有 API，并说明如何设置连接。
 ```
 
-<a name="section-9"></a>
+<a name="section-12"></a>
 
 ### 2. 对照操作设置检查提示词
 
 迁移前，请从 GPT 编辑器的[操作部分](https://help.openai.com/en/articles/9442513-configuring-actions-in-gpts)保存操作模式、身份验证方式和不含机密信息的连接设置。使用这些信息补全提示词，或向 GPT 所有者寻求帮助。
 
-<a name="section-10"></a>
+<a name="section-13"></a>
 
 ### 3. 创建新的站点插件
 
 新建任务。在 ChatGPT 中，选择 **@Plugin Creator**。在 Codex 中，使用 [`$plugin-creator`](https://developers.openai.com/zh-Hans/plugins/build/plugins#create-and-test-a-plugin-locally-with-an-mcp-server)。粘贴检查过的提示词，附上模式或 API 文档，并要求将服务器托管在站点上。
 
-按照[连接您的系统](mcp.md#connect-your-system)和[发布并安装](mcp.md#connect-the-server-in-chatgpt)中的步骤操作，然后在 ChatGPT 聊天中选择新插件，让它执行原来的任务。详情请参阅[迁移常见问题](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq)。
+按照[连接您的系统](mcp.md)和[发布并安装](mcp.md)中的步骤操作，然后在 ChatGPT 聊天中选择新插件，让它执行原来的任务。详情请参阅[迁移常见问题](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq)。
 
-<a name="section-11"></a>
+<a name="section-14"></a>
 
 ## 故障排查
 
@@ -156,7 +156,7 @@ GPT 自定义操作不会随迁移转为插件。请创建一个新的站点插�
 
 如果插件标记为**仅限桌面端**，请使用受支持的桌面应用，或请作者检查插件的[打包方式](../enterprise/plugin-management.md)。仅使用远程 MCP 服务器并不能保证插件兼容网页版。
 
-<a name="section-12"></a>
+<a name="section-15"></a>
 
 ## 连接现有 MCP 服务器
 
@@ -172,7 +172,7 @@ ChatGPT 桌面应用、Codex CLI 和 IDE 扩展程序均支持 MCP 服务器，�
 
 以下功能适用于在 Codex 主机上配置的 MCP 服务器。托管插件提供的工具可能具有不同的能力。
 
-<a name="section-13"></a>
+<a name="section-16"></a>
 
 ## 支持的 MCP 功能
 
@@ -186,7 +186,7 @@ ChatGPT 桌面应用、Codex CLI 和 IDE 扩展程序均支持 MCP 服务器，�
 
 如果您为 Codex 构建或维护 MCP 服务器，请在 `instructions` 中说明跨工具工作流，以及适用于整个服务器的约束和速率限制。请确保前 512 个字符能够独立表达完整意思，以便 Codex 在决定如何使用服务器时获取最重要的指引。
 
-<a name="section-14"></a>
+<a name="section-17"></a>
 
 ## 将 Codex 连接到 MCP 服务器
 
@@ -196,7 +196,7 @@ ChatGPT 桌面应用、Codex CLI 和 IDE 扩展程序共用此配置。配置好
 
 **app**
 
-<a name="section-15"></a>
+<a name="section-18"></a>
 
 ### 在 ChatGPT 桌面应用中配置
 
@@ -209,7 +209,7 @@ ChatGPT 桌面应用、Codex CLI 和 IDE 扩展程序共用此配置。配置好
 
 **web**
 
-<a name="section-16"></a>
+<a name="section-19"></a>
 
 ## 在 ChatGPT 网页版中使用基于 MCP 的工具
 
@@ -231,11 +231,11 @@ ChatGPT 网页版不会读取本地 Codex 配置文件，也不提供本地 Code
 
 **cli**
 
-<a name="section-17"></a>
+<a name="section-20"></a>
 
 ### 使用 CLI 配置
 
-<a name="section-18"></a>
+<a name="section-21"></a>
 
 #### 添加 MCP 服务器
 
@@ -249,13 +249,13 @@ codex mcp add <server-name> --env VAR1=VALUE1 --env VAR2=VALUE2 -- <stdio server
 codex mcp add context7 -- npx -y @upstash/context7-mcp
 ```
 
-<a name="section-19"></a>
+<a name="section-22"></a>
 
 #### 其他 CLI 命令
 
 运行 `codex mcp list` 可查看已配置的服务器。要查看所有可用的 MCP 命令，请运行 `codex mcp --help`。对于支持 OAuth 的服务器，请运行 `codex mcp login <server-name>` 登录。如果终端所在的环境没有本地浏览器，请运行 `codex mcp login <server-name> --no-browser`。在浏览器中打开终端输出的授权 URL 并登录。即使浏览器无法加载回调页面，也请将完整的重定向 URL 粘贴回终端。
 
-<a name="section-20"></a>
+<a name="section-23"></a>
 
 #### 终端用户界面（TUI）
 
@@ -263,7 +263,7 @@ codex mcp add context7 -- npx -y @upstash/context7-mcp
 
 **ide**
 
-<a name="section-21"></a>
+<a name="section-24"></a>
 
 ### 在 IDE 扩展程序中配置
 
@@ -276,7 +276,7 @@ MCP 服务器列表会显示哪些服务器已启用，哪些需要 OAuth。如�
 
 **app,cli,ide**
 
-<a name="section-22"></a>
+<a name="section-25"></a>
 
 ### 使用 config.toml 配置
 
@@ -288,7 +288,7 @@ MCP 服务器列表会显示哪些服务器已启用，哪些需要 OAuth。如�
 
 **app,cli,ide**
 
-<a name="section-23"></a>
+<a name="section-26"></a>
 
 #### STDIO 服务器
 
@@ -310,7 +310,7 @@ env_vars = ["LOCAL_TOKEN", { name = "REMOTE_TOKEN", source = "remote" }]
 
 **app,cli,ide**
 
-<a name="section-24"></a>
+<a name="section-27"></a>
 
 #### 流式 HTTP 服务器
 
@@ -325,7 +325,7 @@ Codex 会为当前连接缓存辅助命令提供的请求头。如果同源 POST
 
 如果无法从任何凭证来源获取凭证，Codex 可以在不进行身份验证的情况下连接服务器。请单独运行 `codex mcp login <server-name>` 发起 MCP OAuth 登录。
 
-<a name="section-25"></a>
+<a name="section-28"></a>
 
 #### 其他配置选项
 
@@ -344,7 +344,7 @@ Codex 会为当前连接缓存辅助命令提供的请求头。如果同源 POST
 
 顶层设置 `mcp_optional_startup_grace_ms` 控制 Codex 在构建初始工具目录时等待可选 MCP 服务器的时长。默认值为 `1000` 毫秒。设为 `0` 后，Codex 会改用每个服务器的 `startup_timeout_sec` 作为等待时限。必需的服务器始终使用各自的启动超时时间。
 
-<a name="section-26"></a>
+<a name="section-29"></a>
 
 #### OAuth 客户端注册与回调
 
@@ -406,7 +406,7 @@ callback_url = "http://127.0.0.1/callback"
 
 即使将范围设为空列表（`scopes = []`），OAuth 库仍可自行选择授权范围。如果授权服务器支持，OAuth 库还可以添加 `offline_access`。
 
-<a name="section-27"></a>
+<a name="section-30"></a>
 
 #### OAuth 客户端注册
 
@@ -437,7 +437,7 @@ codex mcp login <server-name> --oauth-client-registration dcr
 
 默认值为 `auto`。所选注册方式仅适用于当前登录，不会保存在 `config.toml` 中。
 
-<a name="section-28"></a>
+<a name="section-31"></a>
 
 #### config.toml 示例
 
@@ -479,7 +479,7 @@ approval_mode = "approve"
 output_token_limit = 30000
 ```
 
-<a name="section-29"></a>
+<a name="section-32"></a>
 
 ### 插件提供的 MCP 服务器
 
@@ -525,7 +525,7 @@ approval_mode = "approve"
 
 如果使用远程入口或其他代理，只要代理将回调转发给已配置的监听器，回调 URL 就可以使用与本地监听端口不同的端口。
 
-<a name="section-30"></a>
+<a name="section-33"></a>
 
 ## 常用 MCP 服务器示例
 

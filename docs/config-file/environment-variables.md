@@ -14,7 +14,7 @@
 
 Codex 使用 `config.toml` 保存长期设置。您可以使用环境变量在当前 shell 中临时覆盖设置、为自动化任务提供凭据、调整安装程序的行为或进行诊断。
 
-本页列出 Codex 直接读取的稳定、公开的环境变量。内部开发变量、测试变量，以及您通过 [`env_key`](config-advanced.md#custom-model-providers) 为特定提供商自行指定的凭据变量名均未列出。
+本页列出 Codex 直接读取的稳定、公开的环境变量。内部开发变量、测试变量，以及您通过 [`env_key`](config-advanced.md) 为特定提供商自行指定的凭据变量名均未列出。
 
 <a name="section-1"></a>
 
@@ -25,7 +25,7 @@ Codex 使用 `config.toml` 保存长期设置。您可以使用环境变量在�
 | `CODEX_HOME` | CLI、IDE 扩展程序、app-server、安装程序 | `~/.codex` | 设置 Codex 存储状态的根目录，其中包括配置、身份验证信息、日志、会话、技能和独立软件包的元数据。如果您设置此变量，指定的目录必须已经存在。 |
 | `CODEX_SQLITE_HOME` | CLI 和 app-server 的状态存储 | `CODEX_HOME` | 设置 SQLite 状态数据的存储位置。配置项 `sqlite_home` 优先。相对路径以当前工作目录为基准解析。 |
 
-有关 `CODEX_HOME` 下存储的文件，请参阅[配置和状态的存储位置](config-advanced.md#config-and-state-locations)。如果多台 Linux 主机打开同一组数据库，请参阅[使用 NFS 主目录运行 Codex](../environments/network-file-systems.md)。
+有关 `CODEX_HOME` 下存储的文件，请参阅[配置和状态的存储位置](config-advanced.md)。如果多台 Linux 主机打开同一组数据库，请参阅[使用 NFS 主目录运行 Codex](../environments/network-file-systems.md)。
 
 <a name="section-2"></a>
 
@@ -62,9 +62,9 @@ $env:CODEX_NON_INTERACTIVE=1; irm https://chatgpt.com/codex/install.ps1 | iex
 | `CODEX_CA_CERTIFICATE` | HTTPS、登录和 WebSocket 客户端 | 指向 PEM 格式的 CA 证书包，适用于企业拦截 TLS 流量或使用私有根证书的环境。此变量优先于 `SSL_CERT_FILE`。 |
 | `SSL_CERT_FILE` | HTTPS、登录和 WebSocket 客户端 | 未设置 `CODEX_CA_CERTIFICATE` 时使用的备用 PEM 格式 CA 证书包路径。 |
 
-如需使用提供商的 API 密钥，请在模型提供商配置中设置 [`env_key`](config-advanced.md#custom-model-providers)。Codex 会读取该配置项指定的变量，因此变量名由您指定，并非 Codex 预定义的环境变量名。
+如需使用提供商的 API 密钥，请在模型提供商配置中设置 [`env_key`](config-advanced.md)。Codex 会读取该配置项指定的变量，因此变量名由您指定，并非 Codex 预定义的环境变量名。
 
-有关如何在自动化任务中处理凭据，请参阅[使用 API 密钥进行身份验证](../non-interactive-mode.md#use-api-key-auth)。有关如何设置访问令牌，请参阅[访问令牌](../enterprise/access-tokens.md)。
+有关如何在自动化任务中处理凭据，请参阅[使用 API 密钥进行身份验证](../non-interactive-mode.md)。有关如何设置访问令牌，请参阅[访问令牌](../enterprise/access-tokens.md)。
 
 <a name="section-4"></a>
 

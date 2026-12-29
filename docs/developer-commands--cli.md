@@ -5,20 +5,20 @@
 <details>
 <summary>本章目录</summary>
 
-- [ChatGPT 桌面应用命令](#section-1)
-- [如何使用本参考](#section-2)
-- [全局标志](#section-3)
-- [命令概览](#section-4)
-- [命令详解](#section-5)
-- [标志组合和安全提示](#section-36)
-- [交互快捷操作](#section-37)
-- [相关资源](#section-38)
-- [内置斜杠命令](#section-39)
-- [使用斜杠命令控制会话](#section-40)
-- [绑定快捷键](#section-100)
-- [扩展程序命令](#section-101)
-- [使用斜杠命令](#section-102)
-- [可用的斜杠命令](#section-103)
+- [ChatGPT 桌面应用命令](#section-104)
+- [如何使用本参考](#section-105)
+- [全局标志](#section-106)
+- [命令概览](#section-107)
+- [命令详解](#section-108)
+- [标志组合和安全提示](#section-139)
+- [交互快捷操作](#section-140)
+- [相关资源](#section-141)
+- [内置斜杠命令](#section-142)
+- [使用斜杠命令控制会话](#section-143)
+- [绑定快捷键](#section-203)
+- [扩展程序命令](#section-204)
+- [使用斜杠命令](#section-205)
+- [可用的斜杠命令](#section-206)
 
 </details>
 
@@ -28,25 +28,31 @@ ChatGPT 网页版的编辑器有自己的命令菜单。输入 `/` 即可查看�
 
  ChatGPT desktop app  
 
-<a name="section-1"></a>
+<a name="chatgpt-桌面应用命令"></a>
+
+<a name="section-104"></a>
 
 ## ChatGPT 桌面应用命令
 
-通用[命令](reference/commands.md)页面介绍应用导航、聊天快捷键、键盘快捷键自定义，以及用于打开聊天、设置、技能、计划任务、插件和宠物的深层链接。
+通用[命令](reference/commands.md) 页面介绍应用导航、聊天快捷键、键盘快捷键自定义，以及用于打开聊天、设置、技能、计划任务、插件和宠物的深层链接。
 
-[斜杠命令](https://learn.chatgpt.com/zh-Hans/docs/reference/slash-commands)页面介绍应用编辑器中可用的命令，包括 `/feedback`、`/goal`、`/init`、`/mcp`、`/plan`、`/review` 和 `/status`。
+[斜杠命令](https://learn.chatgpt.com/zh-Hans/docs/reference/slash-commands) 页面介绍应用编辑器中可用的命令，包括 `/feedback`、`/goal`、`/init`、`/mcp`、`/plan`、`/review` 和 `/status`。
 
  Codex CLI  
 
-<a name="section-2"></a>
+<a name="如何使用本参考"></a>
+
+<a name="section-105"></a>
 
 ## 如何使用本参考
 
 本页汇总了文档中列出的所有 Codex CLI 命令和标志。您可以在交互式表格中按键名或描述搜索。各节说明选项的成熟度，并标出已弃用的选项和有风险的组合。
 
-CLI 的大多数默认设置来自 `~/.codex/config.toml`。在命令行中传入的 `-c key=value` 会在本次调用中优先生效。详情请参阅[配置基础](config-file/config-basic.md#configuration-precedence)。
+CLI 的大多数默认设置来自 `~/.codex/config.toml`。在命令行中传入的 `-c key=value` 会在本次调用中优先生效。详情请参阅[配置基础](config-file/config-basic.md) 。
 
-<a name="section-3"></a>
+<a name="全局标志"></a>
+
+<a name="section-106"></a>
 
 ## 全局标志
 
@@ -80,49 +86,55 @@ CLI 的大多数默认设置来自 `~/.codex/config.toml`。在命令行中传�
 
 这些选项适用于基础命令 `codex`，大多数也会传递给子命令。例外情况请参阅上方说明或相应命令的帮助。使用可传递的标志时，请遵循相应命令的帮助说明。例如，`codex exec --oss ...` 会将 `--oss` 应用于 `exec`。
 
-<a name="section-4"></a>
+<a name="命令概览"></a>
+
+<a name="section-107"></a>
 
 ## 命令概览
 
-成熟度列使用实验性、Beta、稳定和已弃用等功能成熟度标签。各标签的含义请参阅[功能成熟度](feature-maturity.md)。
+成熟度列使用实验性、Beta、稳定和已弃用等功能成熟度标签。各标签的含义请参阅[功能成熟度](feature-maturity.md) 。
 
 | 键名 | 成熟度 | 详细信息 |
 | --- | --- | --- |
-| [`codex`](developer-commands--cli.md#cli-codex-interactive) | 稳定 | 启动终端用户界面。支持上述全局标志，还可选择提供提示词或附加图像。 |
-| [`codex agents`](developer-commands--cli.md#cli-codex-agents) | 稳定 | 在共享的本地或远程服务器上打开智能体控制中心。 |
-| [`codex app`](developer-commands--cli.md#cli-codex-app) | 稳定 | 在 macOS 或 Windows 上启动 ChatGPT 桌面应用。在 macOS 上，Codex 可以打开工作空间路径。在 Windows 上，Codex 会输出要打开的路径。 |
-| [`codex app-server`](developer-commands--cli.md#cli-codex-app-server) | 实验性 | 启动 Codex 应用服务器，以便通过 stdio、WebSocket 或 Unix 套接字进行本地开发或调试。 |
-| [`codex archive`](developer-commands--cli.md#cli-codex-archive-and-codex-unarchive) | 稳定 | 按会话 ID 或会话名称归档已保存的交互式会话。 |
-| [`codex completion`](developer-commands--cli.md#cli-codex-completion) | 稳定 | 为 Bash、Zsh、Fish 或 PowerShell 生成 shell 补全脚本。 |
-| [`codex debug app-server send-message-v2`](developer-commands--cli.md#cli-codex-debug-app-server-send-message-v2) | 实验性 | 通过内置测试客户端发送一条 V2 消息来调试 app-server。 |
-| [`codex debug models`](developer-commands--cli.md#cli-codex-debug-models) | 实验性 | 输出 Codex 可见的原始模型目录，也可选择仅查看随附的模型目录。 |
-| [`codex debug prompt-input`](developer-commands--cli.md#cli-codex-debug-prompt-input) | 实验性 | 以 JSON 格式呈现模型可见的提示词输入列表，可选择包含提示词和图像。 |
-| [`codex delete`](developer-commands--cli.md#cli-codex-delete) | 稳定 | 按会话 ID 或会话名称永久删除已保存的交互式会话。 |
-| [`codex doctor`](developer-commands--cli.md#cli-codex-doctor) | 稳定 | 生成诊断报告，排查本地安装、配置、身份验证、运行时、Git、终端、app-server 和对话线程清单方面的问题。 |
-| [`codex exec`](developer-commands--cli.md#cli-codex-exec) | 稳定 | 以非交互方式运行 Codex。别名为 `codex e`。可将结果以流式方式输出到 stdout 或以 JSONL 格式输出，也可恢复会话或从中派生新会话。 |
-| [`codex execpolicy`](developer-commands--cli.md#cli-codex-execpolicy) | 实验性 | 评估 execpolicy 规则文件，查看命令会被允许执行、触发确认提示还是被阻止。 |
-| [`codex features`](developer-commands--cli.md#cli-codex-features) | 稳定 | 列出功能标志，并在 `config.toml` 中持久保存其启用或禁用设置。 |
-| [`codex fork`](developer-commands--cli.md#cli-codex-fork) | 稳定 | 从之前的交互式会话派生新聊天，并保留原始对话记录。 |
-| [`codex login`](developer-commands--cli.md#cli-codex-login) | 稳定 | 使用 ChatGPT OAuth、设备身份验证、API 密钥或通过管道传入 stdin 的访问令牌对 Codex 进行身份验证。 |
-| [`codex logout`](developer-commands--cli.md#cli-codex-logout) | 稳定 | 移除已保存的身份验证凭据。 |
-| [`codex mcp`](developer-commands--cli.md#cli-codex-mcp) | 稳定 | 管理模型上下文协议（MCP）服务器，可列出、添加、移除服务器或进行身份验证。 |
-| [`codex plugin`](developer-commands--cli.md#cli-codex-plugin) | 稳定 | 安装、列出和移除来自已配置市场源的插件。 |
-| [`codex plugin marketplace`](developer-commands--cli.md#cli-codex-plugin-marketplace) | 稳定 | 添加、列出、升级或移除来自 Git 或本地来源的插件市场。 |
-| [`codex queue`](developer-commands--cli.md#cli-codex-queue) | 稳定 | 通过 UUID 或完整匹配的会话名称，将一条文本消息加入现有会话的队列。 |
-| [`codex remote-control`](developer-commands--cli.md#cli-codex-remote-control) | 实验性 | 启动或管理本地 app-server 的远程控制功能，或创建短期有效的配对码。 |
-| [`codex resume`](developer-commands--cli.md#cli-codex-resume) | 稳定 | 按 ID 继续之前的交互式会话，或恢复最近一次聊天。 |
-| [`codex review`](developer-commands--cli.md#cli-codex-review) | 稳定 | 以非交互方式审查未提交的更改、与基准分支的差异或某次提交，也可按自定义指令进行审查。 |
-| [`codex sandbox`](developer-commands--cli.md#cli-codex-sandbox) | 稳定 | 在 Codex 提供的 macOS、Linux 或 Windows 沙盒中运行任意命令。 |
-| [`codex unarchive`](developer-commands--cli.md#cli-codex-archive-and-codex-unarchive) | 稳定 | 按会话 ID 或会话名称恢复已归档的交互式会话。 |
-| [`codex update`](developer-commands--cli.md#cli-codex-update) | 稳定 | 如果已安装的版本支持自行更新，则检查并应用 Codex CLI 更新。 |
+| [`codex`](developer-commands--cli.md)  | 稳定 | 启动终端用户界面。支持上述全局标志，还可选择提供提示词或附加图像。 |
+| [`codex agents`](developer-commands--cli.md)  | 稳定 | 在共享的本地或远程服务器上打开智能体控制中心。 |
+| [`codex app`](developer-commands--cli.md)  | 稳定 | 在 macOS 或 Windows 上启动 ChatGPT 桌面应用。在 macOS 上，Codex 可以打开工作空间路径。在 Windows 上，Codex 会输出要打开的路径。 |
+| [`codex app-server`](developer-commands--cli.md)  | 实验性 | 启动 Codex 应用服务器，以便通过 stdio、WebSocket 或 Unix 套接字进行本地开发或调试。 |
+| [`codex archive`](developer-commands--cli.md)  | 稳定 | 按会话 ID 或会话名称归档已保存的交互式会话。 |
+| [`codex completion`](developer-commands--cli.md)  | 稳定 | 为 Bash、Zsh、Fish 或 PowerShell 生成 shell 补全脚本。 |
+| [`codex debug app-server send-message-v2`](developer-commands--cli.md)  | 实验性 | 通过内置测试客户端发送一条 V2 消息来调试 app-server。 |
+| [`codex debug models`](developer-commands--cli.md)  | 实验性 | 输出 Codex 可见的原始模型目录，也可选择仅查看随附的模型目录。 |
+| [`codex debug prompt-input`](developer-commands--cli.md)  | 实验性 | 以 JSON 格式呈现模型可见的提示词输入列表，可选择包含提示词和图像。 |
+| [`codex delete`](developer-commands--cli.md)  | 稳定 | 按会话 ID 或会话名称永久删除已保存的交互式会话。 |
+| [`codex doctor`](developer-commands--cli.md)  | 稳定 | 生成诊断报告，排查本地安装、配置、身份验证、运行时、Git、终端、app-server 和对话线程清单方面的问题。 |
+| [`codex exec`](developer-commands--cli.md)  | 稳定 | 以非交互方式运行 Codex。别名为 `codex e`。可将结果以流式方式输出到 stdout 或以 JSONL 格式输出，也可恢复会话或从中派生新会话。 |
+| [`codex execpolicy`](developer-commands--cli.md)  | 实验性 | 评估 execpolicy 规则文件，查看命令会被允许执行、触发确认提示还是被阻止。 |
+| [`codex features`](developer-commands--cli.md)  | 稳定 | 列出功能标志，并在 `config.toml` 中持久保存其启用或禁用设置。 |
+| [`codex fork`](developer-commands--cli.md)  | 稳定 | 从之前的交互式会话派生新聊天，并保留原始对话记录。 |
+| [`codex login`](developer-commands--cli.md)  | 稳定 | 使用 ChatGPT OAuth、设备身份验证、API 密钥或通过管道传入 stdin 的访问令牌对 Codex 进行身份验证。 |
+| [`codex logout`](developer-commands--cli.md)  | 稳定 | 移除已保存的身份验证凭据。 |
+| [`codex mcp`](developer-commands--cli.md)  | 稳定 | 管理模型上下文协议（MCP）服务器，可列出、添加、移除服务器或进行身份验证。 |
+| [`codex plugin`](developer-commands--cli.md)  | 稳定 | 安装、列出和移除来自已配置市场源的插件。 |
+| [`codex plugin marketplace`](developer-commands--cli.md)  | 稳定 | 添加、列出、升级或移除来自 Git 或本地来源的插件市场。 |
+| [`codex queue`](developer-commands--cli.md)  | 稳定 | 通过 UUID 或完整匹配的会话名称，将一条文本消息加入现有会话的队列。 |
+| [`codex remote-control`](developer-commands--cli.md)  | 实验性 | 启动或管理本地 app-server 的远程控制功能，或创建短期有效的配对码。 |
+| [`codex resume`](developer-commands--cli.md)  | 稳定 | 按 ID 继续之前的交互式会话，或恢复最近一次聊天。 |
+| [`codex review`](developer-commands--cli.md)  | 稳定 | 以非交互方式审查未提交的更改、与基准分支的差异或某次提交，也可按自定义指令进行审查。 |
+| [`codex sandbox`](developer-commands--cli.md)  | 稳定 | 在 Codex 提供的 macOS、Linux 或 Windows 沙盒中运行任意命令。 |
+| [`codex unarchive`](developer-commands--cli.md)  | 稳定 | 按会话 ID 或会话名称恢复已归档的交互式会话。 |
+| [`codex update`](developer-commands--cli.md)  | 稳定 | 如果已安装的版本支持自行更新，则检查并应用 Codex CLI 更新。 |
 
-键名[`codex`](developer-commands--cli.md#cli-codex-interactive)成熟度稳定详细信息启动终端用户界面。支持上述全局标志，还可选择提供提示词或附加图像。键名[`codex agents`](developer-commands--cli.md#cli-codex-agents)成熟度稳定详细信息在共享的本地或远程服务器上打开智能体控制中心。键名[`codex app`](developer-commands--cli.md#cli-codex-app)成熟度稳定详细信息在 macOS 或 Windows 上启动 ChatGPT 桌面应用。在 macOS 上，Codex 可以打开工作空间路径。在 Windows 上，Codex 会输出要打开的路径。键名[`codex app-server`](developer-commands--cli.md#cli-codex-app-server)成熟度实验性详细信息启动 Codex 应用服务器，以便通过 stdio、WebSocket 或 Unix 套接字进行本地开发或调试。键名[`codex archive`](developer-commands--cli.md#cli-codex-archive-and-codex-unarchive)成熟度稳定详细信息按会话 ID 或会话名称归档已保存的交互式会话。键名[`codex completion`](developer-commands--cli.md#cli-codex-completion)成熟度稳定详细信息为 Bash、Zsh、Fish 或 PowerShell 生成 shell 补全脚本。键名[`codex debug app-server send-message-v2`](developer-commands--cli.md#cli-codex-debug-app-server-send-message-v2)成熟度实验性详细信息通过内置测试客户端发送一条 V2 消息来调试 app-server。键名[`codex debug models`](developer-commands--cli.md#cli-codex-debug-models)成熟度实验性详细信息输出 Codex 可见的原始模型目录，也可选择仅查看随附的模型目录。键名[`codex debug prompt-input`](developer-commands--cli.md#cli-codex-debug-prompt-input)成熟度实验性详细信息以 JSON 格式呈现模型可见的提示词输入列表，可选择包含提示词和图像。键名[`codex delete`](developer-commands--cli.md#cli-codex-delete)成熟度稳定详细信息按会话 ID 或会话名称永久删除已保存的交互式会话。键名[`codex doctor`](developer-commands--cli.md#cli-codex-doctor)成熟度稳定详细信息生成诊断报告，排查本地安装、配置、身份验证、运行时、Git、终端、app-server 和对话线程清单方面的问题。键名[`codex exec`](developer-commands--cli.md#cli-codex-exec)成熟度稳定详细信息以非交互方式运行 Codex。别名为 `codex e`。可将结果以流式方式输出到 stdout 或以 JSONL 格式输出，也可恢复会话或从中派生新会话。键名[`codex execpolicy`](developer-commands--cli.md#cli-codex-execpolicy)成熟度实验性详细信息评估 execpolicy 规则文件，查看命令会被允许执行、触发确认提示还是被阻止。键名[`codex features`](developer-commands--cli.md#cli-codex-features)成熟度稳定详细信息列出功能标志，并在 `config.toml` 中持久保存其启用或禁用设置。键名[`codex fork`](developer-commands--cli.md#cli-codex-fork)成熟度稳定详细信息从之前的交互式会话派生新聊天，并保留原始对话记录。键名[`codex login`](developer-commands--cli.md#cli-codex-login)成熟度稳定详细信息使用 ChatGPT OAuth、设备身份验证、API 密钥或通过管道传入 stdin 的访问令牌对 Codex 进行身份验证。键名[`codex logout`](developer-commands--cli.md#cli-codex-logout)成熟度稳定详细信息移除已保存的身份验证凭据。键名[`codex mcp`](developer-commands--cli.md#cli-codex-mcp)成熟度稳定详细信息管理模型上下文协议（MCP）服务器，可列出、添加、移除服务器或进行身份验证。键名[`codex plugin`](developer-commands--cli.md#cli-codex-plugin)成熟度稳定详细信息安装、列出和移除来自已配置市场源的插件。键名[`codex plugin marketplace`](developer-commands--cli.md#cli-codex-plugin-marketplace)成熟度稳定详细信息添加、列出、升级或移除来自 Git 或本地来源的插件市场。键名[`codex queue`](developer-commands--cli.md#cli-codex-queue)成熟度稳定详细信息通过 UUID 或完整匹配的会话名称，将一条文本消息加入现有会话的队列。键名[`codex remote-control`](developer-commands--cli.md#cli-codex-remote-control)成熟度实验性详细信息启动或管理本地 app-server 的远程控制功能，或创建短期有效的配对码。键名[`codex resume`](developer-commands--cli.md#cli-codex-resume)成熟度稳定详细信息按 ID 继续之前的交互式会话，或恢复最近一次聊天。键名[`codex review`](developer-commands--cli.md#cli-codex-review)成熟度稳定详细信息以非交互方式审查未提交的更改、与基准分支的差异或某次提交，也可按自定义指令进行审查。键名[`codex sandbox`](developer-commands--cli.md#cli-codex-sandbox)成熟度稳定详细信息在 Codex 提供的 macOS、Linux 或 Windows 沙盒中运行任意命令。键名[`codex unarchive`](developer-commands--cli.md#cli-codex-archive-and-codex-unarchive)成熟度稳定详细信息按会话 ID 或会话名称恢复已归档的交互式会话。键名[`codex update`](developer-commands--cli.md#cli-codex-update)成熟度稳定详细信息如果已安装的版本支持自行更新，则检查并应用 Codex CLI 更新。
+键名[`codex`](developer-commands--cli.md) 成熟度稳定详细信息启动终端用户界面。支持上述全局标志，还可选择提供提示词或附加图像。键名[`codex agents`](developer-commands--cli.md) 成熟度稳定详细信息在共享的本地或远程服务器上打开智能体控制中心。键名[`codex app`](developer-commands--cli.md) 成熟度稳定详细信息在 macOS 或 Windows 上启动 ChatGPT 桌面应用。在 macOS 上，Codex 可以打开工作空间路径。在 Windows 上，Codex 会输出要打开的路径。键名[`codex app-server`](developer-commands--cli.md) 成熟度实验性详细信息启动 Codex 应用服务器，以便通过 stdio、WebSocket 或 Unix 套接字进行本地开发或调试。键名[`codex archive`](developer-commands--cli.md) 成熟度稳定详细信息按会话 ID 或会话名称归档已保存的交互式会话。键名[`codex completion`](developer-commands--cli.md) 成熟度稳定详细信息为 Bash、Zsh、Fish 或 PowerShell 生成 shell 补全脚本。键名[`codex debug app-server send-message-v2`](developer-commands--cli.md) 成熟度实验性详细信息通过内置测试客户端发送一条 V2 消息来调试 app-server。键名[`codex debug models`](developer-commands--cli.md) 成熟度实验性详细信息输出 Codex 可见的原始模型目录，也可选择仅查看随附的模型目录。键名[`codex debug prompt-input`](developer-commands--cli.md) 成熟度实验性详细信息以 JSON 格式呈现模型可见的提示词输入列表，可选择包含提示词和图像。键名[`codex delete`](developer-commands--cli.md) 成熟度稳定详细信息按会话 ID 或会话名称永久删除已保存的交互式会话。键名[`codex doctor`](developer-commands--cli.md) 成熟度稳定详细信息生成诊断报告，排查本地安装、配置、身份验证、运行时、Git、终端、app-server 和对话线程清单方面的问题。键名[`codex exec`](developer-commands--cli.md) 成熟度稳定详细信息以非交互方式运行 Codex。别名为 `codex e`。可将结果以流式方式输出到 stdout 或以 JSONL 格式输出，也可恢复会话或从中派生新会话。键名[`codex execpolicy`](developer-commands--cli.md) 成熟度实验性详细信息评估 execpolicy 规则文件，查看命令会被允许执行、触发确认提示还是被阻止。键名[`codex features`](developer-commands--cli.md) 成熟度稳定详细信息列出功能标志，并在 `config.toml` 中持久保存其启用或禁用设置。键名[`codex fork`](developer-commands--cli.md) 成熟度稳定详细信息从之前的交互式会话派生新聊天，并保留原始对话记录。键名[`codex login`](developer-commands--cli.md) 成熟度稳定详细信息使用 ChatGPT OAuth、设备身份验证、API 密钥或通过管道传入 stdin 的访问令牌对 Codex 进行身份验证。键名[`codex logout`](developer-commands--cli.md) 成熟度稳定详细信息移除已保存的身份验证凭据。键名[`codex mcp`](developer-commands--cli.md) 成熟度稳定详细信息管理模型上下文协议（MCP）服务器，可列出、添加、移除服务器或进行身份验证。键名[`codex plugin`](developer-commands--cli.md) 成熟度稳定详细信息安装、列出和移除来自已配置市场源的插件。键名[`codex plugin marketplace`](developer-commands--cli.md) 成熟度稳定详细信息添加、列出、升级或移除来自 Git 或本地来源的插件市场。键名[`codex queue`](developer-commands--cli.md) 成熟度稳定详细信息通过 UUID 或完整匹配的会话名称，将一条文本消息加入现有会话的队列。键名[`codex remote-control`](developer-commands--cli.md) 成熟度实验性详细信息启动或管理本地 app-server 的远程控制功能，或创建短期有效的配对码。键名[`codex resume`](developer-commands--cli.md) 成熟度稳定详细信息按 ID 继续之前的交互式会话，或恢复最近一次聊天。键名[`codex review`](developer-commands--cli.md) 成熟度稳定详细信息以非交互方式审查未提交的更改、与基准分支的差异或某次提交，也可按自定义指令进行审查。键名[`codex sandbox`](developer-commands--cli.md) 成熟度稳定详细信息在 Codex 提供的 macOS、Linux 或 Windows 沙盒中运行任意命令。键名[`codex unarchive`](developer-commands--cli.md) 成熟度稳定详细信息按会话 ID 或会话名称恢复已归档的交互式会话。键名[`codex update`](developer-commands--cli.md) 成熟度稳定详细信息如果已安装的版本支持自行更新，则检查并应用 Codex CLI 更新。
 
-<a name="section-5"></a>
+<a name="命令详解"></a>
+
+<a name="section-108"></a>
 
 ## 命令详解
 
-<a name="section-6"></a>
+<a name="codex交互模式"></a>
+
+<a name="section-109"></a>
 
 ### `codex`（交互模式）
 
@@ -130,13 +142,17 @@ CLI 的大多数默认设置来自 `~/.codex/config.toml`。在命令行中传�
 
 使用 `--remote ws://host:port` 或 `--remote wss://host:port` 可将 TUI 连接到通过 `codex app-server --listen ws://IP:PORT` 启动的 App Server。对于本地 Unix 套接字，使用 `--remote unix://` 连接默认套接字，或使用 `--remote unix://PATH` 指定路径。如果服务器要求使用持有者令牌进行 WebSocket 身份验证，请添加 `--remote-auth-token-env <ENV_VAR>`。
 
-<a name="section-7"></a>
+<a name="codex-agents"></a>
+
+<a name="section-110"></a>
 
 ### `codex agents`
 
 打开命令中心，浏览共享服务器上的聊天并在智能体之间切换。使用 `--remote <URL>` 连接远程服务器，使用 `--cd <DIR>` 设置新远程任务的目录。`codex agents` 不支持 `--no-daemon`。
 
-<a name="section-8"></a>
+<a name="codex-queue"></a>
+
+<a name="section-111"></a>
 
 ### `codex queue`
 
@@ -150,7 +166,9 @@ codex queue --thread <SESSION_ID> --message "Run the remaining checks"
 
 添加 `--resume` 后，Codex 会先将消息加入队列，然后在会话尚未加载时恢复该会话。要恢复会话，必须有正在运行的本地守护进程，或使用 `--remote` 指定服务器。如果服务器要求提供令牌，请使用 `--remote-auth-token-env`。如果无法恢复会话，Codex 会输出警告，但仍以成功状态退出。
 
-<a name="section-9"></a>
+<a name="codex-app-server"></a>
+
+<a name="section-112"></a>
 
 ### `codex app-server`
 
@@ -176,7 +194,9 @@ codex queue --thread <SESSION_ID> --message "Run the remaining checks"
 
 使用 `--code-mode-host https://code-mode.example.com` 可让 App Server 进程中的所有线程通过 gRPC 连接到远程代码模式主机。`--listen` 控制客户端连接 App Server 的方式。
 
-<a name="section-10"></a>
+<a name="codex-remote-control"></a>
+
+<a name="section-113"></a>
 
 ### `codex remote-control`
 
@@ -184,7 +204,9 @@ codex queue --thread <SESSION_ID> --message "Run the remaining checks"
 
 守护进程运行后，使用 `codex remote-control pair` 生成并打印短期有效的手动配对码。向任意远程控制命令添加 `--json` 即可获得机器可读的输出。对于 `pair`，JSON 响应包含 `pairingCode`、`manualPairingCode`、`environmentId` 和 `expiresAt`。`--no-daemon` 仅适用于不带子命令的 `remote-control`，请勿将其与 `start`、`stop` 或 `pair` 组合使用。
 
-<a name="section-11"></a>
+<a name="codex-app"></a>
+
+<a name="section-114"></a>
 
 ### `codex app`
 
@@ -199,7 +221,9 @@ codex queue --thread <SESSION_ID> --message "Run the remaining checks"
 
 `codex app` 会打开已安装的 ChatGPT 桌面应用。如果尚未安装，则启动安装程序。在 macOS 上，Codex 会打开您提供的工作空间路径。在 Windows 上，它会打印安装后需要打开的路径。
 
-<a name="section-12"></a>
+<a name="codex-debug-app-server-send-message-v2"></a>
+
+<a name="section-115"></a>
 
 ### `codex debug app-server send-message-v2`
 
@@ -213,7 +237,9 @@ codex queue --thread <SESSION_ID> --message "Run the remaining checks"
 
 此调试流程使用 `experimentalApi: true` 初始化，启动线程，发起一轮交互，并以流式方式接收服务器通知。您可以用它在本地复现并检查 App Server 的协议行为。
 
-<a name="section-13"></a>
+<a name="codex-debug-models"></a>
+
+<a name="section-116"></a>
 
 ### `codex debug models`
 
@@ -227,7 +253,9 @@ codex queue --thread <SESSION_ID> --message "Run the remaining checks"
 
 如果您只想检查当前二进制文件附带的模型目录，而不从远程模型端点刷新目录，请使用 `--bundled`。
 
-<a name="section-14"></a>
+<a name="codex-debug-prompt-input"></a>
+
+<a name="section-117"></a>
 
 ### `codex debug prompt-input`
 
@@ -240,7 +268,9 @@ codex queue --thread <SESSION_ID> --message "Run the remaining checks"
 
 键名`--image, -i`类型 / 取值`path[,path...]`详细信息将一张或多张图像附加到用户提示词。多个路径可用逗号分隔，也可重复使用此标志。键名`PROMPT`类型 / 取值`string`详细信息追加到会话上下文之后的可选用户提示词。
 
-<a name="section-15"></a>
+<a name="codex-review"></a>
+
+<a name="section-118"></a>
 
 ### `codex review`
 
@@ -260,7 +290,9 @@ codex queue --thread <SESSION_ID> --message "Run the remaining checks"
 
 `--uncommitted`、`--base`、`--commit` 和自定义 `PROMPT` 互斥。`--title` 只能与 `--commit` 一起使用。
 
-<a name="section-16"></a>
+<a name="codex-archive-和-codex-unarchive"></a>
+
+<a name="section-119"></a>
 
 ### `codex archive` 和 `codex unarchive`
 
@@ -281,7 +313,9 @@ codex unarchive <SESSION>
 
 键名`--remote`类型 / 取值`ws://host:port | wss://host:port | unix:// | unix://PATH`详细信息在更改归档状态之前连接到远程 app-server 端点。键名`--remote-auth-token-env`类型 / 取值`ENV_VAR`详细信息如果 `--remote` 要求进行身份验证，则从此环境变量读取持有者令牌。键名`SESSION`类型 / 取值`session ID | session name`详细信息要归档或恢复的已保存会话。会话 ID 优先于会话名称。
 
-<a name="section-17"></a>
+<a name="codex-delete"></a>
+
+<a name="section-120"></a>
 
 ### `codex delete`
 
@@ -303,7 +337,9 @@ codex delete <SESSION_UUID> --force
 
 `--force` 只能与会话 UUID 一起使用。按名称删除会话时仍需确认，以免 Codex 在名称重复或指向不明确时直接删除会话。
 
-<a name="section-18"></a>
+<a name="codex-completion"></a>
+
+<a name="section-121"></a>
 
 ### `codex completion`
 
@@ -315,7 +351,9 @@ codex delete <SESSION_UUID> --force
 
 键名`SHELL`类型 / 取值`bash | zsh | fish | power-shell | elvish`详细信息要为其生成补全脚本的 shell。结果输出到 stdout。
 
-<a name="section-19"></a>
+<a name="codex-doctor"></a>
+
+<a name="section-122"></a>
 
 ### `codex doctor`
 
@@ -332,7 +370,9 @@ codex delete <SESSION_UUID> --force
 
 键名`--all`类型 / 取值`boolean`详细信息在便于阅读的详细报告中展开长列表。键名`--ascii`类型 / 取值`boolean`详细信息在供人阅读的输出中使用 ASCII 状态标签和分隔符。键名`--json`类型 / 取值`boolean`详细信息输出已隐去敏感信息的机器可读支持报告。键名`--network-only`类型 / 取值`boolean`详细信息仅检查配置、网络环境、与提供商的 HTTP 连接以及 Responses WebSocket 连接是否正常。键名`--no-color`类型 / 取值`boolean`详细信息在供人阅读的输出中禁用 ANSI 颜色。键名`--summary`类型 / 取值`boolean`详细信息仅显示按组排列的检查项和最终计数汇总。
 
-<a name="section-20"></a>
+<a name="codex-features"></a>
+
+<a name="section-123"></a>
 
 ### `codex features`
 
@@ -346,7 +386,9 @@ codex delete <SESSION_UUID> --force
 
 键名`Disable subcommand`类型 / 取值`codex features disable <feature>`详细信息在 `$CODEX_HOME/config.toml` 中禁用某个功能标志并持久保存此设置。键名`Enable subcommand`类型 / 取值`codex features enable <feature>`详细信息在 `$CODEX_HOME/config.toml` 中启用某个功能标志并持久保存此设置。键名`List subcommand`类型 / 取值`codex features list`详细信息显示已知的功能标志、各自所处的成熟度阶段及实际生效状态。
 
-<a name="section-21"></a>
+<a name="codex-exec"></a>
+
+<a name="section-124"></a>
 
 ### `codex exec`
 
@@ -407,7 +449,9 @@ codex exec fork <SESSION_ID> --worktree "try an alternative approach"
 
 `--worktree` 要求在本地执行。请勿将其与 `resume`、`review`、`--ephemeral` 或 `--ignore-user-config` 组合使用。
 
-<a name="section-22"></a>
+<a name="codex-execpolicy"></a>
+
+<a name="section-125"></a>
 
 ### `codex execpolicy`
 
@@ -421,7 +465,9 @@ codex exec fork <SESSION_ID> --worktree "try an alternative approach"
 
 键名`--pretty`类型 / 取值`boolean`详细信息以易读的格式输出 JSON 结果。键名`--rules, -r`类型 / 取值`path (repeatable)`详细信息要评估的 execpolicy 规则文件路径。重复使用此标志可合并多个文件中的规则。键名`COMMAND...`类型 / 取值`var-args`详细信息要根据指定策略检查的命令。
 
-<a name="section-23"></a>
+<a name="codex-login"></a>
+
+<a name="section-126"></a>
 
 ### `codex login`
 
@@ -438,13 +484,17 @@ codex exec fork <SESSION_ID> --worktree "try an alternative approach"
 
 如果存在凭据，`codex login status` 会以状态码 `0` 退出，方便自动化脚本判断登录状态。
 
-<a name="section-24"></a>
+<a name="codex-logout"></a>
+
+<a name="section-127"></a>
 
 ### `codex logout`
 
 移除为 API 密钥和 ChatGPT 身份验证保存的凭据。此命令没有标志。
 
-<a name="section-25"></a>
+<a name="codex-mcp"></a>
+
+<a name="section-128"></a>
 
 ### `codex mcp`
 
@@ -476,7 +526,9 @@ codex exec fork <SESSION_ID> --worktree "try an alternative approach"
 
 OAuth 操作（`login`、`logout`）仅适用于支持 OAuth 且使用可流式传输 HTTP 的服务器。
 
-<a name="section-26"></a>
+<a name="codex-plugin"></a>
+
+<a name="section-129"></a>
 
 ### `codex plugin`
 
@@ -493,7 +545,9 @@ OAuth 操作（`login`、`logout`）仅适用于支持 OAuth 且使用可流式�
 
 `codex plugin add --json` 输出 `pluginId`、`name`、`marketplaceName`、`version`、`installedPath` 和 `authPolicy`。`codex plugin list --json` 输出 `installed` 和 `available` 数组。数组条目包含 `pluginId`、`name`、`marketplaceName`、`version`、`installed`、`enabled`、`source`、`installPolicy` 和 `authPolicy`。如果有市场来源信息，条目还会包含 `marketplaceSource`，其中记录所配置的市场来源类型和值。`codex plugin remove --json` 输出 `pluginId`、`name` 和 `marketplaceName`。
 
-<a name="section-27"></a>
+<a name="codex-plugin-marketplace"></a>
+
+<a name="section-130"></a>
 
 ### `codex plugin marketplace`
 
@@ -514,19 +568,23 @@ OAuth 操作（`login`、`logout`）仅适用于支持 OAuth 且使用可流式�
 
 为市场的添加、列出、升级或移除命令添加 `--json`，可获得便于自动化处理的输出。添加市场的 JSON 输出包含 `marketplaceName`、`installedRoot` 和 `alreadyAdded`。列出市场的 JSON 输出包含 `marketplaces` 数组，其中各项包含 `name`、`root` 和可选的 `marketplaceSource`。升级市场的 JSON 输出包含 `selectedMarketplaces`、`upgradedRoots` 和 `errors`。移除市场的 JSON 输出包含 `marketplaceName` 和 `installedRoot`。
 
-<a name="section-28"></a>
+<a name="codex-mcp-server"></a>
+
+<a name="section-131"></a>
 
 ### `codex mcp-server`
 
-`codex mcp-server` 命令和独立的 `codex-mcp-server` 二进制文件已移除。请改用 [Codex App Server](app-server.md)。
+`codex mcp-server` 命令和独立的 `codex-mcp-server` 二进制文件已移除。请改用 [Codex App Server](app-server.md) 。
 
-<a name="section-29"></a>
+<a name="codex-resume"></a>
+
+<a name="section-132"></a>
 
 ### `codex resume`
 
 按 ID 继续交互式会话，或恢复最近的聊天。对于 `codex resume`，`--last` 默认只查找当前工作目录中的会话，除非您传入 `--all`。此命令允许覆盖模型和沙盒设置，但不接受 `--worktree`。
 
-如果当前工作目录与会话保存的目录不同，Codex 会询问要使用哪个目录。将 [`tui.resume_cwd`](config-file/config-reference.md) 设为 `"current"` 或 `"session"`，即可直接沿用该选择，无需再次询问。显式指定的 `--cd`（`-C`）优先于 `tui.resume_cwd`。
+如果当前工作目录与会话保存的目录不同，Codex 会询问要使用哪个目录。将 [`tui.resume_cwd`](config-file/config-reference.md)  设为 `"current"` 或 `"session"`，即可直接沿用该选择，无需再次询问。显式指定的 `--cd`（`-C`）优先于 `tui.resume_cwd`。
 
 | 键名 | 类型 / 取值 | 详细信息 |
 | --- | --- | --- |
@@ -537,7 +595,9 @@ OAuth 操作（`login`、`logout`）仅适用于支持 OAuth 且使用可流式�
 
 键名`--all`类型 / 取值`boolean`详细信息选择最近一次会话时，也将当前工作目录之外的会话纳入范围。键名`--include-non-interactive`类型 / 取值`boolean`详细信息在选择器中和使用 `--last` 选择会话时，均纳入非交互式会话。键名`--last`类型 / 取值`boolean`详细信息跳过选择器，恢复当前工作目录中最近一次聊天。键名`SESSION_ID`类型 / 取值`uuid | session name`详细信息恢复指定会话。省略此参数并使用 `--last` 即可继续最近一次会话。
 
-<a name="section-30"></a>
+<a name="codex-fork"></a>
+
+<a name="section-133"></a>
 
 ### `codex fork`
 
@@ -555,13 +615,17 @@ OAuth 操作（`login`、`logout`）仅适用于支持 OAuth 且使用可流式�
 
 要在托管的 Git 工作树中创建派生会话，请运行 `codex fork <SESSION_ID> --worktree`。此操作必须在本地执行并显式指定会话 ID，不支持 `--last` 或会话选择器。
 
-<a name="section-31"></a>
+<a name="codex-sandbox"></a>
+
+<a name="section-134"></a>
 
 ### `codex sandbox`
 
 使用沙盒辅助工具，在与 Codex 内部相同的策略下运行命令。
 
-<a name="section-32"></a>
+<a name="macos-seatbelt"></a>
+
+<a name="section-135"></a>
 
 #### macOS seatbelt
 
@@ -578,7 +642,9 @@ OAuth 操作（`login`、`logout`）仅适用于支持 OAuth 且使用可流式�
 
 键名`--allow-unix-socket`类型 / 取值`path`详细信息允许沙盒中的命令绑定或连接以此路径为根目录的 Unix 套接字。重复使用此标志可允许多个路径。键名`--cd, -C`类型 / 取值`DIR`详细信息用于解析配置方案和执行命令的工作目录。必须指定 `--permission-profile`。键名`--config, -c`类型 / 取值`key=value`详细信息将配置覆盖值传入沙盒运行环境（可重复使用）。键名`--include-managed-config`类型 / 取值`boolean`详细信息解析显式指定的权限配置方案时，纳入托管配置的要求。必须指定 `--permission-profile`。键名`--log-denials`类型 / 取值`boolean`详细信息在命令运行期间使用 `log stream` 捕获 macOS 沙盒拒绝访问的记录，并在命令退出后输出这些记录。键名`--permission-profile, -P`类型 / 取值`NAME`详细信息应用当前配置栈中指定名称的权限配置方案。键名`--profile, -p`类型 / 取值`NAME`详细信息在用户基础配置之上叠加 `$CODEX_HOME/NAME.config.toml`。键名`COMMAND...`类型 / 取值`var-args`详细信息要在 macOS Seatbelt 下执行的 shell 命令。`--` 之后的所有内容都会转发。
 
-<a name="section-33"></a>
+<a name="linux-沙盒"></a>
+
+<a name="section-136"></a>
 
 #### Linux 沙盒
 
@@ -593,7 +659,9 @@ OAuth 操作（`login`、`logout`）仅适用于支持 OAuth 且使用可流式�
 
 键名`--cd, -C`类型 / 取值`DIR`详细信息用于解析配置方案和执行命令的工作目录。必须指定 `--permission-profile`。键名`--config, -c`类型 / 取值`key=value`详细信息在启动沙盒之前应用的配置覆盖值（可重复使用）。键名`--include-managed-config`类型 / 取值`boolean`详细信息解析显式指定的权限配置方案时，纳入托管配置的要求。必须指定 `--permission-profile`。键名`--permission-profile, -P`类型 / 取值`NAME`详细信息应用当前配置栈中指定名称的权限配置方案。键名`--profile, -p`类型 / 取值`NAME`详细信息在用户基础配置之上叠加 `$CODEX_HOME/NAME.config.toml`。键名`COMMAND...`类型 / 取值`var-args`详细信息要在 bubblewrap 文件系统隔离和 seccomp 过滤机制下执行的命令。请在 `--` 之后指定可执行文件。
 
-<a name="section-34"></a>
+<a name="windows"></a>
+
+<a name="section-137"></a>
 
 #### Windows
 
@@ -610,13 +678,17 @@ OAuth 操作（`login`、`logout`）仅适用于支持 OAuth 且使用可流式�
 
 卸载旧版 Windows 沙盒前，请先关闭所有使用该沙盒的应用。如果已安装沙盒预配服务，也请停止该服务。然后以管理员身份运行 `codex sandbox uninstall`。此命令会移除整台计算机上的沙盒账户和网络规则，并保留 Codex 主目录，包括其中的沙盒目录和文件系统权限。
 
-<a name="section-35"></a>
+<a name="codex-update"></a>
+
+<a name="section-138"></a>
 
 ### `codex update`
 
 如果已安装的发行版本支持自更新，此命令会检查并应用 Codex CLI 更新。如果使用的是调试版本，Codex 会提示您安装发行版本。
 
-<a name="section-36"></a>
+<a name="标志组合和安全提示"></a>
+
+<a name="section-139"></a>
 
 ## 标志组合和安全提示
 
@@ -624,7 +696,9 @@ OAuth 操作（`login`、`logout`）仅适用于支持 OAuth 且使用可流式�
 - 如果需要授予 Codex 对更多目录的写入权限，请优先使用 `--add-dir`，避免强制使用 `--sandbox danger-full-access`。 
 - 在 CI 中搭配使用 `--json` 和 `--output-last-message`，可同时获取机器可读的进度信息和最终的自然语言摘要。 
 
-<a name="section-37"></a>
+<a name="交互快捷操作"></a>
+
+<a name="section-140"></a>
 
 ## 交互快捷操作
 
@@ -638,14 +712,16 @@ OAuth 操作（`login`、`logout`）仅适用于支持 OAuth 且使用可流式�
 - 在编辑器为空时按两次 Escape，可编辑上一条用户消息，并从该处派生聊天。 
 - 按 Ctrl+C 或运行 `/exit` 可关闭会话。 
 
-<a name="section-38"></a>
+<a name="相关资源"></a>
+
+<a name="section-141"></a>
 
 ## 相关资源
 
-- [Codex CLI 概览](codex/cli.md)：安装、升级和使用技巧。 
-- [配置基础](config-file/config-basic.md)：保存模型、提供方等默认设置。 
-- [高级配置](config-file/config-advanced.md)：配置方案、提供方、沙盒调优和集成。 
-- [AGENTS.md](agent-configuration/agents-md.md)：Codex 智能体能力概览和最佳实践。 
+- [Codex CLI 概览](codex/cli.md) ：安装、升级和使用技巧。 
+- [配置基础](config-file/config-basic.md) ：保存模型、提供方等默认设置。 
+- [高级配置](config-file/config-advanced.md) ：配置方案、提供方、沙盒调优和集成。 
+- [AGENTS.md](agent-configuration/agents-md.md) ：Codex 智能体能力概览和最佳实践。 
 
 使用斜杠命令，您可以直接通过键盘快速控制 Codex。在编辑器中输入 `/` 打开斜杠命令菜单，然后选择命令，Codex 就会执行相应操作，例如切换模型、调整权限或总结较长的聊天，全程无需离开终端。
 
@@ -654,7 +730,9 @@ OAuth 操作（`login`、`logout`）仅适用于支持 OAuth 且使用可流式�
 - 找到适合当前任务的内置斜杠命令 
 - 使用 `/model`、`/fast`、`/permissions`、`/approve`、`/raw`、`/agents`、`/subagents` 和 `/status` 等命令控制活跃会话 
 
-<a name="section-39"></a>
+<a name="内置斜杠命令"></a>
+
+<a name="section-142"></a>
 
 ## 内置斜杠命令
 
@@ -664,85 +742,91 @@ Codex 内置以下命令。打开斜杠命令菜单，输入命令名称即可�
 
 | 命令 | 用途 | 使用场景 |
 | --- | --- | --- |
-| [`/permissions`](developer-commands--cli.md#update-permissions-with-permissions) | 设置 Codex 无需事先询问即可执行的操作。 | 在会话中放宽或收紧审批要求，例如在自动和只读之间切换。 |
-| [`/ide`](developer-commands--cli.md#include-ide-context-with-ide) | 纳入打开的文件、当前选区和其他 IDE 上下文。 | 将编辑器上下文加入下一条提示词，无需重新说明 IDE 中打开了什么。 |
-| [`/config`](developer-commands--cli.md#change-terminal-preferences-with-config) | 搜索和更改终端偏好设置。 | 调整主题、通知、快捷键或文本选择方式。 |
-| [`/keymap`](developer-commands--cli.md#remap-tui-shortcuts-with-keymap) | 重新映射 TUI 快捷键。 | 查看自定义快捷键绑定，并将其保存到 `config.toml`。 |
-| [`/vim`](developer-commands--cli.md#toggle-vim-mode-with-vim) | 切换编辑器的 Vim 模式。 | 在 Vim 的普通和插入模式与编辑器的默认编辑方式之间切换。 |
-| [`/setup-default-sandbox`](developer-commands--cli.md#set-up-the-elevated-windows-sandbox-with-setup-default-sandbox) | 设置具有提升权限的智能体沙盒（仅限 Windows）。 | 当 Codex 提示可以设置提升权限的沙盒时，用它替换降级运行的 Windows 沙盒。 |
-| [`/agents`](developer-commands--cli.md#manage-chats-with-agents) | 打开智能体命令中心。 | 浏览已连接服务器上的聊天，并在智能体之间切换。 |
-| [`/subagents`](developer-commands--cli.md#switch-agent-threads-with-subagents) | 切换当前活跃的子智能体线程。 | 从当前会话查看或继续子智能体的工作。 |
-| [`/apps`](developer-commands--cli.md#browse-apps-with-apps) | 浏览应用（连接器）并将其插入提示词。 | 以 `$app-slug` 的形式附加应用，然后让 Codex 使用它。 |
-| [`/plugins`](developer-commands--cli.md#browse-plugins-with-plugins) | 浏览已安装的插件和可发现的插件。 | 查看插件工具、安装推荐插件或管理插件的可用状态。 |
-| [`/hooks`](developer-commands--cli.md#view-and-manage-lifecycle-hooks-with-hooks) | 查看和管理生命周期钩子。 | 检查已配置的钩子，将新增或更改过的钩子标记为可信，或在非托管钩子运行前将其禁用。 |
-| [`/clear`](developer-commands--cli.md#clear-the-terminal-and-start-a-new-chat-with-clear) | 清空终端并开始新聊天。 | 想重新开始时，同时重置可见界面和聊天上下文。 |
-| [`/rename`](developer-commands--cli.md#rename-the-current-chat-with-rename) | 重命名当前聊天。 | 直接在 TUI 中为已保存的会话起一个便于识别的名称。 |
-| [`/archive`](developer-commands--cli.md#archive-the-current-session-with-archive) | 归档当前会话。 | 将当前会话从活跃会话列表中移除，同时保留聊天记录。 |
-| [`/delete`](developer-commands--cli.md#delete-the-current-session-with-delete) | 永久删除当前会话。 | 如果归档不能满足需求，可删除聊天记录及其所有后代会话。 |
-| [`/compact`](developer-commands--cli.md#keep-transcripts-lean-with-compact) | 总结可见的聊天内容，释放 Token 空间。 | 长时间运行后保留要点，避免超出上下文窗口容量。 |
-| [`/copy`](developer-commands--cli.md#copy-the-latest-response-with-copy) | 复制回复、代码块或引文。 | 按 Ctrl+ O  可直接复制最近一条已完成的回复，无需打开菜单。 |
-| [`/diff`](developer-commands--cli.md#review-changes-with-diff) | 显示 Git 差异，包括 Git 尚未跟踪的文件。 | 在提交或运行测试前检查 Codex 的修改。 |
-| [`/exit`](developer-commands--cli.md#exit-the-cli-with-quit-or-exit) | 退出 CLI（与 `/quit` 相同）。 | 这是退出命令的另一种写法，两者均可退出会话。 |
-| [`/experimental`](developer-commands--cli.md#toggle-experimental-features-with-experimental) | 开启或关闭实验性功能。 | 启用网络代理、运行时防止休眠等选项。 |
-| [`/approve`](developer-commands--cli.md#approve-an-auto-review-denial-with-approve) | 批准重试一次最近被自动审查拒绝的操作。 | 重试自动审查拒绝的命令或操作。 |
-| [`/memories`](developer-commands--cli.md#configure-memories-with-memories) | 配置记忆的使用和生成。 | 直接在 TUI 中开启或关闭记忆注入或记忆生成。 |
-| [`/skills`](developer-commands--cli.md#use-skills-with-skills) | 浏览和使用技能。 | 选择相关的本地技能，让 Codex 更好地处理特定任务。 |
-| [`/import`](developer-commands--cli.md#import-claude-code-or-cursor-setup-with-import) | 导入 Claude Code 或 Cursor 的设置、项目和聊天。 | 将支持的外部智能体数据迁移到 Codex 配置和本地文件中。 |
-| [`/feedback`](developer-commands--cli.md#send-feedback-with-feedback) | 发送反馈或保存诊断 ZIP 文件。 | 报告问题或向支持团队提供诊断信息。 |
-| [`/init`](developer-commands--cli.md#generate-agentsmd-with-init) | 在当前目录中生成 `AGENTS.md` 模板。 | 记录适用于当前代码仓库或子目录的长期指令。 |
-| [`/logout`](developer-commands--cli.md#sign-out-with-logout) | 退出 Codex 账户。 | 在共享计算机上清除本地凭据。 |
-| [`/mcp`](developer-commands--cli.md#list-mcp-tools-with-mcp) | 列出已配置的模型上下文协议（MCP）工具。 | 查看 Codex 在会话中可调用哪些外部工具。添加 `verbose` 可查看服务器详情。 |
-| [`/mention`](developer-commands--cli.md#highlight-files-with-mention) | 将文件附加到聊天。 | 指定希望 Codex 接下来检查的文件或文件夹。 |
-| [`/model`](developer-commands--cli.md#set-the-active-model-with-model) | 选择当前模型，并在可用时选择推理强度。 | 如果您的工作空间可以使用 GPT-6.2 Sol，请选择它来完成日常编程任务。 |
-| [`/presets`](developer-commands--cli.md#reuse-prompts-and-commands-with-presets) | 保存和运行提示词或斜杠命令。 | 调出常用的命令或提示词。 |
-| [`/fast`](developer-commands--cli.md#toggle-fast-mode-with-fast) | 在模型目录提供快速服务层级时，开启或关闭该层级。 | 开启或关闭当前模型的快速服务层级，并保存选择。 |
-| [`/daybreak`](developer-commands--cli.md#toggle-daybreak) | 如果账户和模型符合条件，可开启或关闭 Daybreak。 | 在聊天中使用已获批准的网络安全访问计划。 |
-| [`/voice`](developer-commands--cli.md#talk-to-codex-with-voice) | 在语音功能可用时开始或结束语音对话。 | 在支持语音的终端版本中与 Codex 交谈。 |
-| [`/plan`](developer-commands--cli.md#switch-to-plan-mode-with-plan) | 切换到计划模式，可同时发送提示词。 | 让 Codex 在开始实施前提出执行计划。 |
-| [`/goal`](developer-commands--cli.md#set-or-view-a-task-goal-with-goal) | 设置、编辑、暂停、恢复、查看或清除任务目标。 | 为 Codex 设定一个持续有效的目标，供其在执行较大任务时跟踪。 |
-| [`/ps`](developer-commands--cli.md#check-background-terminals-with-ps) | 显示后台终端及其最近的输出。 | 无需离开主聊天记录即可查看长时间运行的命令。 |
-| [`/stop`](developer-commands--cli.md#stop-background-terminals-with-stop) | 停止所有后台终端。 | 取消当前会话启动的后台终端任务。 |
-| [`/fork`](developer-commands--cli.md#fork-the-current-chat-with-fork) | 从当前聊天派生新聊天。 | 从活跃会话派生新会话以探索其他方案，同时保留当前聊天记录。 |
-| [`/app`](developer-commands--cli.md#continue-in-the-desktop-app-with-app) | 在 ChatGPT 桌面应用中继续当前会话。 | 在 macOS 或 Windows 上从 TUI 切换到桌面应用。 |
-| [`/side`, `/btw`](developer-commands--cli.md#start-a-side-chat-with-side) | 打开旁支聊天。 | 就某个具体问题追问，同时保持主聊天记录不受影响。 |
-| [`/raw`](developer-commands--cli.md#toggle-raw-scrollback-with-raw) | 切换原始回滚模式。 | 查看较长输出时，减少格式对终端文本选择和复制的影响。 |
-| [`/resume`](developer-commands--cli.md#resume-a-saved-chat-with-resume) | 从会话列表中恢复已保存的聊天。 | 接着之前的 CLI 会话继续工作，无需从头开始。 |
-| [`/new`](developer-commands--cli.md#start-a-new-chat-with-new) | 在同一 CLI 会话中开始新聊天。 | 在同一代码仓库中重新提问时，无需离开 CLI 即可重置聊天上下文。 |
-| [`/quit`](developer-commands--cli.md#exit-the-cli-with-quit-or-exit) | 退出 CLI。 | 立即离开会话。 |
-| [`/review`](developer-commands--cli.md#ask-for-a-working-tree-review-with-review) | 让 Codex 审查工作树。 | 在 Codex 完成工作后运行，或让 Codex 再检查一遍本地更改。 |
-| [`/status`](developer-commands--cli.md#inspect-the-session-with-status) | 显示会话配置和 Token 用量。 | 确认当前模型、审批策略、可写根目录和剩余上下文容量。 |
-| [`/usage`](developer-commands--cli.md#view-account-usage-with-usage) | 查看账户 Token 用量或使用速率限制重置机会。 | 在 TUI 中查看 ChatGPT 每日、每周或累计的 Token 使用情况。 |
-| [`/debug-config`](developer-commands--cli.md#inspect-config-layers-with-debug-config) | 输出配置层和策略要求的诊断信息。 | 排查优先级和策略要求，包括实验性网络限制。 |
-| [`/statusline`](developer-commands--cli.md#configure-footer-items-with-statusline) | 交互式配置 TUI 状态栏字段。 | 选择页脚项目（模型、上下文、限制、Git、Token、会话），调整顺序并保存到 config.toml。 |
-| [`/title`](developer-commands--cli.md#configure-terminal-title-items-with-title) | 交互式配置终端窗口或标签页的标题字段。 | 选择项目、状态、线程、分支、模型、任务进度等标题项并调整顺序。 |
-| [`/theme`](developer-commands--cli.md#choose-a-syntax-theme-with-theme) | 选择语法高亮主题。 | 预览并保存终端语法高亮主题。 |
-| [`/pets`, `/pet`](developer-commands--cli.md#choose-a-terminal-pet-with-pets) | 选择或隐藏终端宠物。 | 使用内置或自定义宠物装点 TUI。 |
-| [`/tui`](developer-commands--cli.md#choose-the-terminal-mode-with-tui) | 选择下次启动时使用的终端模式。 | 在终端回滚模式和全屏聊天记录模式之间切换。 |
-| [`/export`](developer-commands--cli.md#export-a-conversation-with-export) | 将对话导出为 Markdown。 | 将完整聊天记录保存到文件或复制到剪贴板。 |
-| [`/recap`](developer-commands--cli.md#summarize-the-chat-with-recap) | 生成当前对话的摘要。 | 在保留完整上下文的情况下快速了解聊天内容。 |
-| [`/cd`](developer-commands--cli.md#change-directories-with-cd) | 更改会话的工作目录。 | 在另一个目录中继续当前空闲的主聊天。 |
-| [`/pwd`, `/cwd`](developer-commands--cli.md#change-directories-with-cd) | 显示工作目录。 | 查看活跃会话正在使用的目录。 |
-| [`/worktree`](developer-commands--cli.md#continue-in-a-worktree-with-worktree) | 在托管的 Git 工作树中开始或继续聊天。 | 在本地代码仓库的独立检出目录中工作。 |
-| [`/daemon`](developer-commands--cli.md#manage-the-background-server-with-daemon) | 打开后台服务器控制界面。 | 检查连接并管理由 Codex 负责运行的本地服务器。 |
-| [`/warnings`](developer-commands--cli.md#inspect-warnings-with-warnings) | 查看已保留的警告和诊断信息。 | 再次查看会话期间出现过的警告。 |
+| [`/permissions`](developer-commands--cli.md)  | 设置 Codex 无需事先询问即可执行的操作。 | 在会话中放宽或收紧审批要求，例如在自动和只读之间切换。 |
+| [`/ide`](developer-commands--cli.md)  | 纳入打开的文件、当前选区和其他 IDE 上下文。 | 将编辑器上下文加入下一条提示词，无需重新说明 IDE 中打开了什么。 |
+| [`/config`](developer-commands--cli.md)  | 搜索和更改终端偏好设置。 | 调整主题、通知、快捷键或文本选择方式。 |
+| [`/keymap`](developer-commands--cli.md)  | 重新映射 TUI 快捷键。 | 查看自定义快捷键绑定，并将其保存到 `config.toml`。 |
+| [`/vim`](developer-commands--cli.md)  | 切换编辑器的 Vim 模式。 | 在 Vim 的普通和插入模式与编辑器的默认编辑方式之间切换。 |
+| [`/setup-default-sandbox`](developer-commands--cli.md)  | 设置具有提升权限的智能体沙盒（仅限 Windows）。 | 当 Codex 提示可以设置提升权限的沙盒时，用它替换降级运行的 Windows 沙盒。 |
+| [`/agents`](developer-commands--cli.md)  | 打开智能体命令中心。 | 浏览已连接服务器上的聊天，并在智能体之间切换。 |
+| [`/subagents`](developer-commands--cli.md)  | 切换当前活跃的子智能体线程。 | 从当前会话查看或继续子智能体的工作。 |
+| [`/apps`](developer-commands--cli.md)  | 浏览应用（连接器）并将其插入提示词。 | 以 `$app-slug` 的形式附加应用，然后让 Codex 使用它。 |
+| [`/plugins`](developer-commands--cli.md)  | 浏览已安装的插件和可发现的插件。 | 查看插件工具、安装推荐插件或管理插件的可用状态。 |
+| [`/hooks`](developer-commands--cli.md)  | 查看和管理生命周期钩子。 | 检查已配置的钩子，将新增或更改过的钩子标记为可信，或在非托管钩子运行前将其禁用。 |
+| [`/clear`](developer-commands--cli.md)  | 清空终端并开始新聊天。 | 想重新开始时，同时重置可见界面和聊天上下文。 |
+| [`/rename`](developer-commands--cli.md)  | 重命名当前聊天。 | 直接在 TUI 中为已保存的会话起一个便于识别的名称。 |
+| [`/archive`](developer-commands--cli.md)  | 归档当前会话。 | 将当前会话从活跃会话列表中移除，同时保留聊天记录。 |
+| [`/delete`](developer-commands--cli.md)  | 永久删除当前会话。 | 如果归档不能满足需求，可删除聊天记录及其所有后代会话。 |
+| [`/compact`](developer-commands--cli.md)  | 总结可见的聊天内容，释放 Token 空间。 | 长时间运行后保留要点，避免超出上下文窗口容量。 |
+| [`/copy`](developer-commands--cli.md)  | 复制回复、代码块或引文。 | 按 Ctrl+ O  可直接复制最近一条已完成的回复，无需打开菜单。 |
+| [`/diff`](developer-commands--cli.md)  | 显示 Git 差异，包括 Git 尚未跟踪的文件。 | 在提交或运行测试前检查 Codex 的修改。 |
+| [`/exit`](developer-commands--cli.md)  | 退出 CLI（与 `/quit` 相同）。 | 这是退出命令的另一种写法，两者均可退出会话。 |
+| [`/experimental`](developer-commands--cli.md)  | 开启或关闭实验性功能。 | 启用网络代理、运行时防止休眠等选项。 |
+| [`/approve`](developer-commands--cli.md)  | 批准重试一次最近被自动审查拒绝的操作。 | 重试自动审查拒绝的命令或操作。 |
+| [`/memories`](developer-commands--cli.md)  | 配置记忆的使用和生成。 | 直接在 TUI 中开启或关闭记忆注入或记忆生成。 |
+| [`/skills`](developer-commands--cli.md)  | 浏览和使用技能。 | 选择相关的本地技能，让 Codex 更好地处理特定任务。 |
+| [`/import`](developer-commands--cli.md)  | 导入 Claude Code 或 Cursor 的设置、项目和聊天。 | 将支持的外部智能体数据迁移到 Codex 配置和本地文件中。 |
+| [`/feedback`](developer-commands--cli.md)  | 发送反馈或保存诊断 ZIP 文件。 | 报告问题或向支持团队提供诊断信息。 |
+| [`/init`](developer-commands--cli.md)  | 在当前目录中生成 `AGENTS.md` 模板。 | 记录适用于当前代码仓库或子目录的长期指令。 |
+| [`/logout`](developer-commands--cli.md)  | 退出 Codex 账户。 | 在共享计算机上清除本地凭据。 |
+| [`/mcp`](developer-commands--cli.md)  | 列出已配置的模型上下文协议（MCP）工具。 | 查看 Codex 在会话中可调用哪些外部工具。添加 `verbose` 可查看服务器详情。 |
+| [`/mention`](developer-commands--cli.md)  | 将文件附加到聊天。 | 指定希望 Codex 接下来检查的文件或文件夹。 |
+| [`/model`](developer-commands--cli.md)  | 选择当前模型，并在可用时选择推理强度。 | 如果您的工作空间可以使用 GPT-6.2 Sol，请选择它来完成日常编程任务。 |
+| [`/presets`](developer-commands--cli.md)  | 保存和运行提示词或斜杠命令。 | 调出常用的命令或提示词。 |
+| [`/fast`](developer-commands--cli.md)  | 在模型目录提供快速服务层级时，开启或关闭该层级。 | 开启或关闭当前模型的快速服务层级，并保存选择。 |
+| [`/daybreak`](developer-commands--cli.md)  | 如果账户和模型符合条件，可开启或关闭 Daybreak。 | 在聊天中使用已获批准的网络安全访问计划。 |
+| [`/voice`](developer-commands--cli.md)  | 在语音功能可用时开始或结束语音对话。 | 在支持语音的终端版本中与 Codex 交谈。 |
+| [`/plan`](developer-commands--cli.md)  | 切换到计划模式，可同时发送提示词。 | 让 Codex 在开始实施前提出执行计划。 |
+| [`/goal`](developer-commands--cli.md)  | 设置、编辑、暂停、恢复、查看或清除任务目标。 | 为 Codex 设定一个持续有效的目标，供其在执行较大任务时跟踪。 |
+| [`/ps`](developer-commands--cli.md)  | 显示后台终端及其最近的输出。 | 无需离开主聊天记录即可查看长时间运行的命令。 |
+| [`/stop`](developer-commands--cli.md)  | 停止所有后台终端。 | 取消当前会话启动的后台终端任务。 |
+| [`/fork`](developer-commands--cli.md)  | 从当前聊天派生新聊天。 | 从活跃会话派生新会话以探索其他方案，同时保留当前聊天记录。 |
+| [`/app`](developer-commands--cli.md)  | 在 ChatGPT 桌面应用中继续当前会话。 | 在 macOS 或 Windows 上从 TUI 切换到桌面应用。 |
+| [`/side`, `/btw`](developer-commands--cli.md)  | 打开旁支聊天。 | 就某个具体问题追问，同时保持主聊天记录不受影响。 |
+| [`/raw`](developer-commands--cli.md)  | 切换原始回滚模式。 | 查看较长输出时，减少格式对终端文本选择和复制的影响。 |
+| [`/resume`](developer-commands--cli.md)  | 从会话列表中恢复已保存的聊天。 | 接着之前的 CLI 会话继续工作，无需从头开始。 |
+| [`/new`](developer-commands--cli.md)  | 在同一 CLI 会话中开始新聊天。 | 在同一代码仓库中重新提问时，无需离开 CLI 即可重置聊天上下文。 |
+| [`/quit`](developer-commands--cli.md)  | 退出 CLI。 | 立即离开会话。 |
+| [`/review`](developer-commands--cli.md)  | 让 Codex 审查工作树。 | 在 Codex 完成工作后运行，或让 Codex 再检查一遍本地更改。 |
+| [`/status`](developer-commands--cli.md)  | 显示会话配置和 Token 用量。 | 确认当前模型、审批策略、可写根目录和剩余上下文容量。 |
+| [`/usage`](developer-commands--cli.md)  | 查看账户 Token 用量或使用速率限制重置机会。 | 在 TUI 中查看 ChatGPT 每日、每周或累计的 Token 使用情况。 |
+| [`/debug-config`](developer-commands--cli.md)  | 输出配置层和策略要求的诊断信息。 | 排查优先级和策略要求，包括实验性网络限制。 |
+| [`/statusline`](developer-commands--cli.md)  | 交互式配置 TUI 状态栏字段。 | 选择页脚项目（模型、上下文、限制、Git、Token、会话），调整顺序并保存到 config.toml。 |
+| [`/title`](developer-commands--cli.md)  | 交互式配置终端窗口或标签页的标题字段。 | 选择项目、状态、线程、分支、模型、任务进度等标题项并调整顺序。 |
+| [`/theme`](developer-commands--cli.md)  | 选择语法高亮主题。 | 预览并保存终端语法高亮主题。 |
+| [`/pets`, `/pet`](developer-commands--cli.md)  | 选择或隐藏终端宠物。 | 使用内置或自定义宠物装点 TUI。 |
+| [`/tui`](developer-commands--cli.md)  | 选择下次启动时使用的终端模式。 | 在终端回滚模式和全屏聊天记录模式之间切换。 |
+| [`/export`](developer-commands--cli.md)  | 将对话导出为 Markdown。 | 将完整聊天记录保存到文件或复制到剪贴板。 |
+| [`/recap`](developer-commands--cli.md)  | 生成当前对话的摘要。 | 在保留完整上下文的情况下快速了解聊天内容。 |
+| [`/cd`](developer-commands--cli.md)  | 更改会话的工作目录。 | 在另一个目录中继续当前空闲的主聊天。 |
+| [`/pwd`, `/cwd`](developer-commands--cli.md)  | 显示工作目录。 | 查看活跃会话正在使用的目录。 |
+| [`/worktree`](developer-commands--cli.md)  | 在托管的 Git 工作树中开始或继续聊天。 | 在本地代码仓库的独立检出目录中工作。 |
+| [`/daemon`](developer-commands--cli.md)  | 打开后台服务器控制界面。 | 检查连接并管理由 Codex 负责运行的本地服务器。 |
+| [`/warnings`](developer-commands--cli.md)  | 查看已保留的警告和诊断信息。 | 再次查看会话期间出现过的警告。 |
 
 `/quit` 和 `/exit` 均会退出 CLI。请先保存或提交所有重要工作，再使用这两个命令。
 
 使用 `/permissions` 调整 Codex 无需事先询问即可执行的操作。仅当您需要重试最近被自动审查拒绝的操作时，才使用 `/approve`。
 
-<a name="section-40"></a>
+<a name="使用斜杠命令控制会话"></a>
+
+<a name="section-143"></a>
 
 ## 使用斜杠命令控制会话
 
 通过以下操作，您可以在不重启 Codex 的情况下管理会话。
 
-<a name="section-41"></a>
+<a name="使用-config-更改终端偏好设置"></a>
+
+<a name="section-144"></a>
 
 ### 使用 `/config` 更改终端偏好设置
 
 输入 `/config` 打开终端偏好设置。您可以按组浏览设置，也可以按  /  搜索。Codex 会自动保存更改。
 
-<a name="section-42"></a>
+<a name="使用-tui-选择终端模式"></a>
+
+<a name="section-145"></a>
 
 ### 使用 `/tui` 选择终端模式
 
@@ -752,7 +836,9 @@ Codex 内置以下命令。打开斜杠命令菜单，输入命令名称即可�
 
 预期结果：下次启动时会使用已保存的终端模式。`--no-alt-screen` 等启动时指定的覆盖选项仍会生效。
 
-<a name="section-43"></a>
+<a name="使用-export-导出对话"></a>
+
+<a name="section-146"></a>
 
 ### 使用 `/export` 导出对话
 
@@ -761,7 +847,9 @@ Codex 内置以下命令。打开斜杠命令菜单，输入命令名称即可�
 
 预期结果：Codex 将完整对话导出为 Markdown。要直接保存到文件，请运行 `/export session.md`。请等当前轮次结束后再导出。
 
-<a name="section-44"></a>
+<a name="使用-recap-总结聊天"></a>
+
+<a name="section-147"></a>
 
 ### 使用 `/recap` 总结聊天
 
@@ -769,7 +857,9 @@ Codex 内置以下命令。打开斜杠命令菜单，输入命令名称即可�
 
 预期结果：即使设置了 `tui.auto_recap = false`，Codex 也会生成对话摘要。如果您想释放上下文空间，请使用 `/compact`。
 
-<a name="section-45"></a>
+<a name="使用-cd-切换目录"></a>
+
+<a name="section-148"></a>
 
 ### 使用 `/cd` 切换目录
 
@@ -778,7 +868,9 @@ Codex 内置以下命令。打开斜杠命令菜单，输入命令名称即可�
 
 预期结果：Codex 在所选目录中继续聊天。只有主会话处于空闲状态，且没有排队的输入或后台终端时，才能切换目录。
 
-<a name="section-46"></a>
+<a name="使用-worktree-在工作树中继续聊天"></a>
+
+<a name="section-149"></a>
 
 ### 使用 `/worktree` 在工作树中继续聊天
 
@@ -787,7 +879,9 @@ Codex 内置以下命令。打开斜杠命令菜单，输入命令名称即可�
 
 预期结果：Codex 创建托管的 Git 工作树，并在其中打开所选聊天。选择浏览工作树可查找现有工作树及其所属聊天。此命令要求本地支持工作树，且在任务运行期间不可用。
 
-<a name="section-47"></a>
+<a name="使用-daemon-管理后台服务器"></a>
+
+<a name="section-150"></a>
 
 ### 使用 `/daemon` 管理后台服务器
 
@@ -796,7 +890,9 @@ Codex 内置以下命令。打开斜杠命令菜单，输入命令名称即可�
 
 预期结果：Codex 会让您选择安装最新的公开稳定版，或使用当前 CLI 构建版本来运行本地后台服务器。确认更新会退出 Codex，并可能中断正在进行的工作。要重启托管的本地服务器，请选择重启后台服务器并确认。Codex 会自动重新连接。重启可能会中断其他聊天中正在运行或排队等待的任务。如果使用远程连接，请在服务器所在的主机上进行管理。
 
-<a name="section-48"></a>
+<a name="使用-warnings-检查警告"></a>
+
+<a name="section-151"></a>
 
 ### 使用 `/warnings` 检查警告
 
@@ -804,11 +900,13 @@ Codex 内置以下命令。打开斜杠命令菜单，输入命令名称即可�
 
 预期结果：Codex 显示已保留的警告及其诊断详情。
 
-<a name="section-49"></a>
+<a name="使用-model-设置当前模型"></a>
+
+<a name="section-152"></a>
 
 ### 使用 `/model` 设置当前模型
 
-选择器会显示您的账户和工作空间可用的模型。请参阅[各套餐的模型可用情况](pricing.md#feature-availability)。
+选择器会显示您的账户和工作空间可用的模型。请参阅[各套餐的模型可用情况](pricing.md) 。
 
 1. 启动 Codex 并打开编辑器。 
 1. 输入 `/model` 并按 Enter。 
@@ -818,13 +916,17 @@ Codex 内置以下命令。打开斜杠命令菜单，输入命令名称即可�
 
 要直接更改当前会话的设置，请使用 `/model [model] [--reasoning=<level>] [--speed=<tier>]`。例如，`/model --reasoning=high` 会沿用当前模型，并在模型支持时将推理强度设为高。
 
-<a name="section-50"></a>
+<a name="使用-presets-复用提示词和命令"></a>
+
+<a name="section-153"></a>
 
 ### 使用 `/presets` 复用提示词和命令
 
 输入 `/presets`，然后按  n  将提示词或斜杠命令保存到带编号的位置。按  s  可根据当前的模型、权限、终端标题或状态栏设置创建预设。要运行已保存的预设，请打开 `/presets` 并按下对应的数字键。
 
-<a name="section-51"></a>
+<a name="使用-fast-切换快速模式"></a>
+
+<a name="section-154"></a>
 
 ### 使用 `/fast` 切换快速模式
 
@@ -835,19 +937,25 @@ Codex 内置以下命令。打开斜杠命令菜单，输入命令名称即可�
 
 快速服务层级命令是否可用取决于模型目录。如果目录中未注明当前模型支持快速服务层级，Codex 就不会显示 `/fast`。
 
-<a name="section-52"></a>
+<a name="开启或关闭-daybreak"></a>
+
+<a name="section-155"></a>
 
 ### 开启或关闭 Daybreak
 
-如果您使用 OpenAI 作为提供方，且您的账户和模型均有 [Daybreak 访问权限](cyber-safety.md)，可使用 `/daybreak` 开启或关闭 Daybreak。Codex 会将所选设置应用于当前聊天，并将其保存为后续聊天的默认设置。
+如果您使用 OpenAI 作为提供方，且您的账户和模型均有 [Daybreak 访问权限](cyber-safety.md) ，可使用 `/daybreak` 开启或关闭 Daybreak。Codex 会将所选设置应用于当前聊天，并将其保存为后续聊天的默认设置。
 
-<a name="section-53"></a>
+<a name="使用-voice-与-codex-进行语音对话"></a>
+
+<a name="section-156"></a>
 
 ### 使用 `/voice` 与 Codex 进行语音对话
 
 如果您的 CLI 版本和当前会话均支持语音，可使用 `/voice` 或按 F8 开始或停止语音对话。使用 `/voice mute` 可开启或关闭麦克风，使用 `/voice stop` 可结束对话。使用 `/voice settings` 可为后续对话选择语音。
 
-<a name="section-54"></a>
+<a name="使用-plan-切换到计划模式"></a>
+
+<a name="section-157"></a>
 
 ### 使用 `/plan` 切换到计划模式
 
@@ -861,7 +969,9 @@ Codex 内置以下命令。打开斜杠命令菜单，输入命令名称即可�
 
 Codex 正在工作时，`/plan` 暂不可用。
 
-<a name="section-55"></a>
+<a name="使用-goal-设置或查看任务目标"></a>
+
+<a name="section-158"></a>
 
 ### 使用 `/goal` 设置或查看任务目标
 
@@ -873,7 +983,9 @@ Codex 正在工作时，`/plan` 暂不可用。
 
 目标不能为空，且最多可包含 4,000 个字符。如果指令较长，请将详细内容写入文件，并在目标中指明该文件。
 
-<a name="section-56"></a>
+<a name="使用-experimental-开启或关闭实验性功能"></a>
+
+<a name="section-159"></a>
 
 ### 使用 `/experimental` 开启或关闭实验性功能
 
@@ -882,7 +994,9 @@ Codex 正在工作时，`/plan` 暂不可用。
 
 预期结果：Codex 将您选择的功能保存到配置中，并在重启时应用。
 
-<a name="section-57"></a>
+<a name="使用-approve-批准重试被自动审查拒绝的操作"></a>
+
+<a name="section-160"></a>
 
 ### 使用 `/approve` 批准重试被自动审查拒绝的操作
 
@@ -893,7 +1007,9 @@ Codex 正在工作时，`/plan` 暂不可用。
 
 预期结果：Codex 按当前会话策略重试该操作一次。
 
-<a name="section-58"></a>
+<a name="使用-memories-配置记忆"></a>
+
+<a name="section-161"></a>
 
 ### 使用 `/memories` 配置记忆
 
@@ -902,7 +1018,9 @@ Codex 正在工作时，`/plan` 暂不可用。
 
 预期结果：Codex 更新相应的记忆设置，供后续会话使用。
 
-<a name="section-59"></a>
+<a name="使用-skills-选择技能"></a>
+
+<a name="section-162"></a>
 
 ### 使用 `/skills` 选择技能
 
@@ -911,7 +1029,9 @@ Codex 正在工作时，`/plan` 暂不可用。
 
 预期结果：Codex 插入所选技能的上下文，以便在处理下一个请求时遵循该技能的指令。
 
-<a name="section-60"></a>
+<a name="使用-import-导入-claude-code-或-cursor-的设置"></a>
+
+<a name="section-163"></a>
 
 ### 使用 `/import` 导入 Claude Code 或 Cursor 的设置
 
@@ -921,9 +1041,11 @@ Codex 正在工作时，`/plan` 暂不可用。
 
 Codex 会查找过去 30 天内最多 50 个聊天。连接到本地守护进程或远程服务器时，Codex 会在运行该守护进程或服务器的计算机上读取并导入文件。请等当前任务结束后再开始导入。
 
-有关桌面应用的操作流程和支持的数据类型，请参阅[从其他智能体导入](import.md)。
+有关桌面应用的操作流程和支持的数据类型，请参阅[从其他智能体导入](import.md) 。
 
-<a name="section-61"></a>
+<a name="使用-clear-清空终端并开始新聊天"></a>
+
+<a name="section-164"></a>
 
 ### 使用 `/clear` 清空终端并开始新聊天
 
@@ -937,7 +1059,9 @@ Codex 会查找过去 30 天内最多 50 个聊天。连接到本地守护进程
 
 Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操作。
 
-<a name="section-62"></a>
+<a name="使用-archive-归档当前会话"></a>
+
+<a name="section-165"></a>
 
 ### 使用 `/archive` 归档当前会话
 
@@ -948,7 +1072,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 如果当前轮次仍在运行，确认 `/archive` 会先停止该轮次，再归档会话。
 
-<a name="section-63"></a>
+<a name="使用-delete-删除当前会话"></a>
+
+<a name="section-166"></a>
 
 ### 使用 `/delete` 删除当前会话
 
@@ -959,7 +1085,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 聊天运行期间或在旁支聊天中，`/delete` 不可用。
 
-<a name="section-64"></a>
+<a name="使用-permissions-更新权限"></a>
+
+<a name="section-167"></a>
 
 ### 使用 `/permissions` 更新权限
 
@@ -968,7 +1096,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 要按 ID 为当前会话选择配置方案，请使用 `/permissions <profile-id> [--approval-policy=<policy>] [--reviewer=user|auto_review]`。例如，`/permissions :workspace --approval-policy=on-request --reviewer=user` 会选择工作空间访问权限，并在配置允许时将审批请求发送给您。
 
-<a name="section-65"></a>
+<a name="使用-ide-纳入-ide-上下文"></a>
+
+<a name="section-168"></a>
 
 ### 使用 `/ide` 纳入 IDE 上下文
 
@@ -977,7 +1107,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 预期结果：Codex 将可用的 IDE 上下文加入下一条提示词。
 
-<a name="section-66"></a>
+<a name="使用-vim-切换-vim-模式"></a>
+
+<a name="section-169"></a>
 
 ### 使用 `/vim` 切换 Vim 模式
 
@@ -986,7 +1118,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 预期结果：Codex 切换当前会话中编辑器的 Vim 模式。要将 Vim 模式设为新会话的默认模式，请将 `tui.vim_mode_default = true` 写入 `config.toml`。
 
-<a name="section-67"></a>
+<a name="使用-setup-default-sandbox-设置具有提升权限的-windows-沙盒"></a>
+
+<a name="section-170"></a>
 
 ### 使用 `/setup-default-sandbox` 设置具有提升权限的 Windows 沙盒
 
@@ -997,7 +1131,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 预期结果：Codex 配置具有提升权限的 Windows 沙盒，并选择相应的自动审批预设。
 
-<a name="section-68"></a>
+<a name="使用-copy-复制最新回复"></a>
+
+<a name="section-171"></a>
 
 ### 使用 `/copy` 复制最新回复
 
@@ -1005,7 +1141,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 运行 `/status` 后，可使用 `/copy` 复制完整状态或单个字段。要直接复制最近一条已完成的回复，请按 Ctrl+ O 。
 
-<a name="section-69"></a>
+<a name="使用-raw-切换原始回滚模式"></a>
+
+<a name="section-172"></a>
 
 ### 使用 `/raw` 切换原始回滚模式
 
@@ -1013,7 +1151,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 预期结果：Codex 切换原始回滚模式，方便您直接在终端中选择和复制文本。您也可以使用默认快捷键 Alt+R，或通过 `tui.raw_output_mode = true` 将该模式保存为默认设置。
 
-<a name="section-70"></a>
+<a name="使用-status-检查会话"></a>
+
+<a name="section-173"></a>
 
 ### 使用 `/status` 检查会话
 
@@ -1022,7 +1162,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 预期结果：Codex 输出会话摘要，供您确认其运行位置是否符合预期。
 
-<a name="section-71"></a>
+<a name="使用-usage-查看账户用量"></a>
+
+<a name="section-174"></a>
 
 ### 使用 `/usage` 查看账户用量
 
@@ -1032,7 +1174,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 预期结果：Codex 打开用量操作菜单，或按所选视图显示账户的 Token 使用情况。如果会话尚未通过 Codex 服务的账户身份验证，Codex 会提示您登录。
 
-<a name="section-72"></a>
+<a name="使用-debug-config-检查配置层"></a>
+
+<a name="section-175"></a>
 
 ### 使用 `/debug-config` 检查配置层
 
@@ -1043,7 +1187,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 如果实际生效的设置与 `config.toml` 不同，您可以根据此输出排查原因。
 
-<a name="section-73"></a>
+<a name="使用-statusline-配置页脚项目"></a>
+
+<a name="section-176"></a>
 
 ### 使用 `/statusline` 配置页脚项目
 
@@ -1056,7 +1202,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 如果只想设置当前会话的页脚，请按显示顺序列出各项。例如，`/statusline model project-name` 会先显示模型，再显示项目名称。使用 `/statusline --clear` 可隐藏当前会话的所有页脚项目。
 
-<a name="section-74"></a>
+<a name="使用-title-配置终端标题项"></a>
+
+<a name="section-177"></a>
 
 ### 使用 `/title` 配置终端标题项
 
@@ -1069,7 +1217,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 如果只想设置当前会话的标题，请按显示顺序列出各项。例如，`/title project-name model` 会先显示项目名称，再显示模型。使用 `/title --clear` 可清除当前会话的标题项。
 
-<a name="section-75"></a>
+<a name="使用-theme-选择语法高亮主题"></a>
+
+<a name="section-178"></a>
 
 ### 使用 `/theme` 选择语法高亮主题
 
@@ -1078,7 +1228,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 预期结果：Codex 更新语法高亮效果，并将所选主题作为 `tui.theme` 保存到 `config.toml` 中。
 
-<a name="section-76"></a>
+<a name="使用-pets-选择终端宠物"></a>
+
+<a name="section-179"></a>
 
 ### 使用 `/pets` 选择终端宠物
 
@@ -1087,7 +1239,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 预期结果：Codex 在支持此功能的终端中显示所选宠物，并保存您的选择。您也可以输入 `/pets off` 隐藏宠物。
 
-<a name="section-77"></a>
+<a name="使用-keymap-重新映射-tui-快捷键"></a>
+
+<a name="section-180"></a>
 
 ### 使用 `/keymap` 重新映射 TUI 快捷键
 
@@ -1101,7 +1255,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 按键绑定使用 `ctrl-a`、`shift-enter` 和 `page-down` 等名称。特定场景的绑定优先于 `tui.keymap.global`。绑定列表为空时，该操作的按键绑定会被解除。
 
-<a name="section-78"></a>
+<a name="使用-ps-检查后台终端"></a>
+
+<a name="section-181"></a>
 
 ### 使用 `/ps` 检查后台终端
 
@@ -1112,7 +1268,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 使用 `unified_exec` 时会显示后台终端，否则列表可能为空。
 
-<a name="section-79"></a>
+<a name="使用-stop-停止后台终端"></a>
+
+<a name="section-182"></a>
 
 ### 使用 `/stop` 停止后台终端
 
@@ -1121,7 +1279,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 预期结果：Codex 停止当前会话的所有后台终端。`/clean` 仍可作为 `/stop` 的别名使用。
 
-<a name="section-80"></a>
+<a name="使用-compact-精简聊天记录"></a>
+
+<a name="section-183"></a>
 
 ### 使用 `/compact` 精简聊天记录
 
@@ -1130,7 +1290,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 预期结果：Codex 用简明摘要替换较早的交互轮次，在保留关键信息的同时释放上下文空间。
 
-<a name="section-81"></a>
+<a name="使用-diff-查看更改"></a>
+
+<a name="section-184"></a>
 
 ### 使用 `/diff` 查看更改
 
@@ -1139,7 +1301,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 预期结果：Codex 显示已暂存的更改、尚未暂存的更改，以及 Git 尚未跟踪的文件，供您决定保留哪些内容。
 
-<a name="section-82"></a>
+<a name="使用-mention-指定文件"></a>
+
+<a name="section-185"></a>
 
 ### 使用 `/mention` 指定文件
 
@@ -1148,7 +1312,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 预期结果：Codex 将文件加入聊天，供后续轮次直接引用。
 
-<a name="section-83"></a>
+<a name="使用-new-开始新聊天"></a>
+
+<a name="section-186"></a>
 
 ### 使用 `/new` 开始新聊天
 
@@ -1161,7 +1327,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 与 `/clear` 不同，`/new` 不会先清空当前终端视图。
 
-<a name="section-84"></a>
+<a name="使用-rename-重命名当前聊天"></a>
+
+<a name="section-187"></a>
 
 ### 使用 `/rename` 重命名当前聊天
 
@@ -1170,7 +1338,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 预期结果：Codex 更新已保存的聊天名称，聊天记录保持不变。
 
-<a name="section-85"></a>
+<a name="使用-resume-恢复已保存的聊天"></a>
+
+<a name="section-188"></a>
 
 ### 使用 `/resume` 恢复已保存的聊天
 
@@ -1182,7 +1352,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 在选择器中按 Ctrl+ T  可预览所选聊天。点击预览中的线程链接，可阅读该链接指向的聊天记录。在已打开的聊天中点击线程链接，则会切换到该链接指向的聊天。
 
-<a name="section-86"></a>
+<a name="使用-fork-从当前聊天派生新聊天"></a>
+
+<a name="section-189"></a>
 
 ### 使用 `/fork` 从当前聊天派生新聊天
 
@@ -1193,7 +1365,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 如果要从已保存的其他会话派生新聊天，请在终端中运行 `codex fork` 打开会话选择器。
 
-<a name="section-87"></a>
+<a name="使用-app-在桌面应用中继续聊天"></a>
+
+<a name="section-190"></a>
 
 ### 使用 `/app` 在桌面应用中继续聊天
 
@@ -1201,7 +1375,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 预期结果：桌面应用打开同一个已保存的聊天，您可以在其中继续工作。
 
-<a name="section-88"></a>
+<a name="使用-side-开始旁支聊天"></a>
+
+<a name="section-191"></a>
 
 ### 使用 `/side` 开始旁支聊天
 
@@ -1217,7 +1393,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 在旁支聊天中或处于审查模式时，`/side` 不可用。
 
-<a name="section-89"></a>
+<a name="生成-agentsmd-的命令-init"></a>
+
+<a name="section-192"></a>
 
 ### 生成 `AGENTS.md` 的命令 `/init`
 
@@ -1226,7 +1404,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 预期结果：Codex 创建 `AGENTS.md` 模板，您可以完善并提交该文件，供后续会话使用。
 
-<a name="section-90"></a>
+<a name="使用-review-请求审查工作树"></a>
+
+<a name="section-193"></a>
 
 ### 使用 `/review` 请求审查工作树
 
@@ -1235,7 +1415,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 预期结果：Codex 汇总在工作树中发现的问题，重点关注行为变化和缺失的测试。默认使用当前会话的模型，除非您通过 `review_model` 在 `config.toml` 中指定其他模型。
 
-<a name="section-91"></a>
+<a name="使用-mcp-列出-mcp-工具"></a>
+
+<a name="section-194"></a>
 
 ### 使用 `/mcp` 列出 MCP 工具
 
@@ -1246,7 +1428,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 使用 `/mcp verbose` 可查看详细的服务器诊断信息。使用 `/mcp login <name>` 可从当前会话登录已配置的 MCP 服务器。
 
-<a name="section-92"></a>
+<a name="使用-apps-浏览应用"></a>
+
+<a name="section-195"></a>
 
 ### 使用 `/apps` 浏览应用
 
@@ -1255,7 +1439,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 预期结果：Codex 将应用引用以 `$app-slug` 的形式插入编辑器，您随即就可以让 Codex 使用该应用。
 
-<a name="section-93"></a>
+<a name="使用-plugins-浏览插件"></a>
+
+<a name="section-196"></a>
 
 ### 使用 `/plugins` 浏览插件
 
@@ -1264,7 +1450,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 预期结果：Codex 打开插件浏览器，您可以查看已安装的插件、当前配置允许发现的插件，以及已安装插件的状态。选中已安装的插件后，按 Space 可启用或禁用该插件。
 
-<a name="section-94"></a>
+<a name="使用-hooks-查看和管理生命周期钩子"></a>
+
+<a name="section-197"></a>
 
 ### 使用 `/hooks` 查看和管理生命周期钩子
 
@@ -1274,7 +1462,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 预期结果：Codex 打开钩子浏览器，供您查看已配置的生命周期钩子。托管钩子会标记为托管，无法在用户钩子浏览器中禁用。
 
-<a name="section-95"></a>
+<a name="使用-agents-管理聊天"></a>
+
+<a name="section-198"></a>
 
 ### 使用 `/agents` 管理聊天
 
@@ -1286,7 +1476,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 在 macOS 和 Linux 上，使用 ChatGPT 登录且符合条件的本地会话可以使用实验性的云端连接。启用 `features.tui_multi_backend`，然后在发送第一条提示词之前，使用新聊天编辑器中显示的主机切换快捷键，从本地切换到云端。在云端聊天中，您可以发送图片、为下一轮交互选择模型和推理强度，以及归档或恢复聊天。
 
-<a name="section-96"></a>
+<a name="使用-subagents-切换智能体线程"></a>
+
+<a name="section-199"></a>
 
 ### 使用 `/subagents` 切换智能体线程
 
@@ -1295,7 +1487,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 预期结果：Codex 切换活跃线程，方便您查看或继续该智能体的工作。
 
-<a name="section-97"></a>
+<a name="使用-feedback-发送反馈"></a>
+
+<a name="section-200"></a>
 
 ### 使用 `/feedback` 发送反馈
 
@@ -1305,7 +1499,9 @@ Ctrl+L 会保留当前聊天。任务执行期间，Codex 会禁用这两项操�
 
 Codex 会显示 ZIP 文件的路径。即使您的设置禁止上传，仍可保存该文件。
 
-<a name="section-98"></a>
+<a name="使用-logout-退出账户"></a>
+
+<a name="section-201"></a>
 
 ### 使用 `/logout` 退出账户
 
@@ -1313,7 +1509,9 @@ Codex 会显示 ZIP 文件的路径。即使您的设置禁止上传，仍可保
 
 预期结果：Codex 清除当前用户会话的本地凭据。
 
-<a name="section-99"></a>
+<a name="使用-quit-或-exit-退出-cli"></a>
+
+<a name="section-202"></a>
 
 ### 使用 `/quit` 或 `/exit` 退出 CLI
 
@@ -1325,7 +1523,9 @@ Codex 会显示 ZIP 文件的路径。即使您的设置禁止上传，仍可保
 
 使用以下命令可从 VS Code 命令面板控制 Codex。您也可以为这些命令绑定快捷键。
 
-<a name="section-100"></a>
+<a name="绑定快捷键"></a>
+
+<a name="section-203"></a>
 
 ## 绑定快捷键
 
@@ -1336,7 +1536,9 @@ Codex 会显示 ZIP 文件的路径。即使您的设置禁止上传，仍可保
 1. 搜索 `Codex` 或命令 ID（例如 `chatgpt.newChat`）。 
 1. 选择铅笔图标，然后输入所需的快捷键。 
 
-<a name="section-101"></a>
+<a name="扩展程序命令"></a>
+
+<a name="section-204"></a>
 
 ## 扩展程序命令
 
@@ -1351,7 +1553,9 @@ Codex 会显示 ZIP 文件的路径。即使您的设置禁止上传，仍可保
 
 通过斜杠命令，您可以直接在编辑器中控制 Codex，例如查看状态、在本地模式和云端模式之间切换，或发送反馈。
 
-<a name="section-102"></a>
+<a name="使用斜杠命令"></a>
+
+<a name="section-205"></a>
 
 ## 使用斜杠命令
 
@@ -1359,7 +1563,9 @@ Codex 会显示 ZIP 文件的路径。即使您的设置禁止上传，仍可保
 1. 从列表中选择命令，或继续输入以筛选命令（例如 `/status`）。 
 1. 按 Enter。 
 
-<a name="section-103"></a>
+<a name="可用的斜杠命令"></a>
+
+<a name="section-206"></a>
 
 ## 可用的斜杠命令
 

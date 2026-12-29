@@ -64,10 +64,10 @@
 
 ### 后续步骤
 
-- [创建并发布可复用的环境](environments/cloud-environments.md#create-and-publish-an-environment)
-- [配置互联网访问权限](environments/cloud-environments.md#connect-to-services)
-- [设置环境变量和网络密钥](environments/cloud-environments.md#configure-environment-variables-and-network-secrets)
-- [了解已保存的状态](environments/cloud-environments.md#reuse-and-update-saved-state)
+- [创建并发布可复用的环境](environments/cloud-environments.md)
+- [配置互联网访问权限](environments/cloud-environments.md)
+- [设置环境变量和网络密钥](environments/cloud-environments.md)
+- [了解已保存的状态](environments/cloud-environments.md)
 - [在 Slack 中使用 ChatGPT](third-party/slack.md)
 
 <a name="section-9"></a>
@@ -76,9 +76,9 @@
 
 运行编码任务时，Codex 可以使用项目工具并访问已获授权的服务。任务完成后，您可以审查结果。
 
-- [准备开发工作流](environments/cloud-environments.md#create-and-publish-an-environment): 让 Codex 检查代码仓库，并准备所需的依赖项和工具。发布环境前，请查看各项检查的结果。
-- [复用项目配置](environments/cloud-environments.md#reuse-and-update-saved-state): 在多项任务中复用相同的代码仓库、依赖项和工具。每项任务都有独立的工作空间。项目发生变化时，请相应更新配置。
-- [连接工具和服务](environments/cloud-environments.md#connect-to-services): 让 Codex 访问项目所需的软件包仓库、API 和私有服务。在环境设置中配置网络访问权限并提供凭据。
+- [准备开发工作流](environments/cloud-environments.md): 让 Codex 检查代码仓库，并准备所需的依赖项和工具。发布环境前，请查看各项检查的结果。
+- [复用项目配置](environments/cloud-environments.md): 在多项任务中复用相同的代码仓库、依赖项和工具。每项任务都有独立的工作空间。项目发生变化时，请相应更新配置。
+- [连接工具和服务](environments/cloud-environments.md): 让 Codex 访问项目所需的软件包仓库、API 和私有服务。在环境设置中配置网络访问权限并提供凭据。
 
 <a name="section-10"></a>
 
@@ -86,7 +86,7 @@
 
 - [任务需要远程运行](environments/cloud-environments.md): 为 Codex 提供包含所需代码仓库和工具的云端环境。
 - [多项任务需要相同的配置](environments/cloud-environments.md): 从已发布的环境启动多项任务，各项任务的工作状态彼此独立。
-- [工作流需要服务凭据](environments/cloud-environments.md#connect-to-services): 为获准访问的 HTTPS 服务配置网络密钥，并限制环境可访问的网络地址。
+- [工作流需要服务凭据](environments/cloud-environments.md): 为获准访问的 HTTPS 服务配置网络密钥，并限制环境可访问的网络地址。
 
 ---
 

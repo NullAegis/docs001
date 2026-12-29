@@ -5,11 +5,11 @@
 <details>
 <summary>本章目录</summary>
 
-- [Codex 本地记忆的工作原理](#section-1)
-- [本地记忆存储](#section-2)
-- [按聊天控制本地记忆](#section-3)
-- [检查本地记忆](#section-4)
-- [配置本地记忆](#section-5)
+- [Codex 本地记忆的工作原理](#section-10)
+- [本地记忆存储](#section-11)
+- [按聊天控制本地记忆](#section-12)
+- [检查本地记忆](#section-13)
+- [配置本地记忆](#section-14)
 
 </details>
 
@@ -31,7 +31,7 @@
 
 **cli**
 
-在 Codex CLI 的交互式会话中，您可以使用 `/memories` 决定当前聊天能否使用已有的本地记忆，以及能否用于生成后续记忆。如果该命令不可用，请参阅[配置本地记忆](memories.md#configure-local-memories)。
+在 Codex CLI 的交互式会话中，您可以使用 `/memories` 决定当前聊天能否使用已有的本地记忆，以及能否用于生成后续记忆。如果该命令不可用，请参阅[配置本地记忆](memories.md)。
 
 **ide**
 
@@ -50,7 +50,7 @@ IDE 扩展程序使用所连接的 Codex 主机上的本地记忆存储。如果
 
 **app,cli,ide**
 
-<a name="section-1"></a>
+<a name="section-10"></a>
 
 ## Codex 本地记忆的工作原理
 
@@ -60,11 +60,11 @@ IDE 扩展程序使用所连接的 Codex 主机上的本地记忆存储。如果
 
 如果您的 Codex 速率限制剩余额度占比低于设定的阈值，Codex 也可能跳过这一轮后台记忆生成，以免在您接近限额时消耗配额。
 
-<a name="section-2"></a>
+<a name="section-11"></a>
 
 ## 本地记忆存储
 
-Codex 将记忆存储在您的 Codex 主目录下，默认路径为 `~/.codex`。请参阅[配置和状态的存储位置](../config-file/config-advanced.md#config-and-state-locations)，了解 Codex 如何使用 `CODEX_HOME`。
+Codex 将记忆存储在您的 Codex 主目录下，默认路径为 `~/.codex`。请参阅[配置和状态的存储位置](../config-file/config-advanced.md)，了解 Codex 如何使用 `CODEX_HOME`。
 
 在新建的 Codex 主目录中启用记忆时，CLI 默认使用 `$CODEX_HOME/memories_v2/`。如果 `$CODEX_HOME/memories/` 已存在，CLI 默认继续使用该目录存储记忆。要显式指定版本，请设置 `memories.version`。如果没有显式指定版本，设置 `memories.dual_write = false` 后，即使是新建的配置也会使用 v1。
 
@@ -74,7 +74,7 @@ Codex 将记忆存储在您的 Codex 主目录下，默认路径为 `~/.codex`�
 
 <a id="control-local-memories-per-task"></a>
 
-<a name="section-3"></a>
+<a name="section-12"></a>
 
 ## 按聊天控制本地记忆
 
@@ -82,7 +82,7 @@ Codex 将记忆存储在您的 Codex 主目录下，默认路径为 `~/.codex`�
 
 针对单个聊天的选择不会更改您的全局记忆设置。
 
-<a name="section-4"></a>
+<a name="section-13"></a>
 
 ## 检查本地记忆
 
@@ -91,7 +91,7 @@ Codex 将记忆存储在您的 Codex 主目录下，默认路径为 `~/.codex`�
 <a id="enable-memories"></a>
 <a id="configuration"></a>
 
-<a name="section-5"></a>
+<a name="section-14"></a>
 
 ## 配置本地记忆
 

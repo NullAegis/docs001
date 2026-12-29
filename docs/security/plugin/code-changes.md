@@ -5,18 +5,20 @@
 <details>
 <summary>本章目录</summary>
 
-- [手动运行审查](#section-1)
-- [在设置扫描时确认变更范围](#section-2)
-- [处理发现的问题](#section-3)
-- [在 CI/CD 中自动运行审查](#section-4)
+- [手动运行审查](#section-6)
+- [在设置扫描时确认变更范围](#section-7)
+- [处理发现的问题](#section-8)
+- [在 CI/CD 中自动运行审查](#section-9)
 
 </details>
 
 您可以对一组 Git 变更进行安全审查，检查是否引入了安全回归问题。Codex 会审查每个发生变更的源码类文件，以及直接为其提供支持的代码。审查范围仅限于这组变更，不会扩展为对整个代码仓库的审计。
 
-如果您要扫描整个代码仓库，请参阅[运行安全扫描](scans.md)。
+如果您要扫描整个代码仓库，请参阅[运行安全扫描](scans.md) 。
 
-<a name="section-1"></a>
+<a name="手动运行审查"></a>
+
+<a name="section-6"></a>
 
 ## 手动运行审查
 
@@ -36,7 +38,9 @@ Use $codex-security:security-diff-scan to review the changes from origin/main to
 
 如果本地检出的代码仓库中已有某个 Pull Request 的基准版本和目标版本，您也可以直接指定该 Pull Request。
 
-<a name="section-2"></a>
+<a name="在设置扫描时确认变更范围"></a>
+
+<a name="section-7"></a>
 
 ## 在设置扫描时确认变更范围
 
@@ -53,17 +57,21 @@ Use $codex-security:security-diff-scan to review the changes from origin/main to
 
 Codex 不会检出其他分支，也不会切换所选的工作树。如果本地没有所需版本，请在审查前获取该版本，或指定本地已有的基准版本和目标版本。
 
-<a name="section-3"></a>
+<a name="处理发现的问题"></a>
+
+<a name="section-8"></a>
 
 ## 处理发现的问题
 
-查看扫描结果后，您可以[修复并验证已接受的问题](fix-findings.md)，或[导出并跟踪发现的问题](export-findings.md)。
+查看扫描结果后，您可以[修复并验证已接受的问题](fix-findings.md) ，或[导出并跟踪发现的问题](export-findings.md) 。
 
-<a name="section-4"></a>
+<a name="在-cicd-中自动运行审查"></a>
+
+<a name="section-9"></a>
 
 ## 在 CI/CD 中自动运行审查
 
-如果您使用独立 CLI，请参阅[在 CI 中运行 Codex Security](../cli/ci.md)，了解如何获取结构化 JSON 输出、设置严重程度策略以及上传 SARIF 文件。如果您要通过 `codex exec` 调用已安装的插件技能，请继续阅读本节。
+如果您使用独立 CLI，请参阅[在 CI 中运行 Codex Security](../cli/ci.md) ，了解如何获取结构化 JSON 输出、设置严重程度策略以及上传 SARIF 文件。如果您要通过 `codex exec` 调用已安装的插件技能，请继续阅读本节。
 
 如果运行器能够以非交互方式调用 Codex CLI，您就可以在 CI 中运行 `$codex-security:security-diff-scan`。先安装 CLI，确保安装过程无法访问扫描凭据：
 
@@ -77,7 +85,7 @@ npm install --global @openai/codex
 codex plugin add codex-security@openai-curated
 ````
 
-安装命令使用 Codex CLI 的公开插件市场。各版本的具体要求请参阅[插件更新日志](changelog.md)。
+安装命令使用 Codex CLI 的公开插件市场。各版本的具体要求请参阅[插件更新日志](changelog.md) 。
 
 接下来，将 CI 密钥存储中的 OpenAI API 密钥传入 `CODEX_SECURITY_API_KEY`。仅在扫描时提供该凭据：
 
@@ -100,7 +108,7 @@ CODEX_API_KEY="$CODEX_SECURITY_API_KEY" codex exec \
 | `scan-manifest.json` | 已封存的扫描回执，记录审查目标、版本和产物哈希值。 |
 | `coverage.json` | 记录已审查和暂缓审查的范围、排除项以及扫描覆盖的完整程度。 |
 
-有关字段定义，请参阅[扫描发现的数据模式](https://github.com/openai/plugins/blob/main/plugins/codex-security/schemas/findings.schema.json)。使用 `findingId` 标识问题，使用 `occurrenceId` 标识该问题在本次扫描中的出现记录。
+有关字段定义，请参阅[扫描发现的数据模式](https://github.com/openai/plugins/blob/main/plugins/codex-security/schemas/findings.schema.json) 。使用 `findingId` 标识问题，使用 `occurrenceId` 标识该问题在本次扫描中的出现记录。
 
 例如，以下命令为每个问题输出一行，字段之间用制表符分隔：
 
@@ -115,6 +123,8 @@ jq -r '
 以下示例假设您使用受信任的 Linux 运行器，且已安装 Node.js 和 `npm`、Git、Python 3、`jq` 以及 CI 提供商的命令行工具。`npm` 的全局包安装前缀目录必须可写。
 
 扫描结果可能包含敏感的漏洞详情。请将扫描产物设为私有，并在发布发现的问题之前检查发布位置和内容。请选择与您的 CI 提供商对应的示例：
+
+<a name="codex-security-ci-examples-label"></a>
 
  选择一个选项         
 
@@ -294,7 +304,7 @@ pipeline {
 
 这些示例会跳过来自派生代码仓库的 Pull Request。使用扫描凭据的作业必须由受保护的流水线定义启动，并且只能为您信任其使用该凭据的贡献者运行。请归档 `codex-security-scans`，将结构化问题记录、清单、覆盖情况和 `report.md` 保存在一起，同时保留按需生成的 `findings/` 或 `hardening/` 输出。起初仅将结果用作参考。在将此作业设为必需检查之前，请评估扫描覆盖范围和运行时间。
 
-有关 API 密钥的处理方式和沙盒控制，请参阅[非交互模式](../../non-interactive-mode.md)。如果您的组织允许使用 [Codex GitHub Action](../../github-action.md)，该操作可以在运行时安装 CLI，但您仍须先安装插件，并将该操作的 `codex-home` 输入设为同一个 `CODEX_HOME` 路径。
+有关 API 密钥的处理方式和沙盒控制，请参阅[非交互模式](../../non-interactive-mode.md) 。如果您的组织允许使用 [Codex GitHub Action](../../github-action.md) ，该操作可以在运行时安装 CLI，但您仍须先安装插件，并将该操作的 `codex-home` 输入设为同一个 `CODEX_HOME` 路径。
 
 ---
 

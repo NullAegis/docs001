@@ -114,7 +114,7 @@ paths: |
 
 ### 配置可选的 Daybreak 访问权限
 
-如果您的组织已获准使用[网络安全可信访问计划](../../../cyber-safety.md#trusted-access-for-cyber)，请在扫描步骤的 `with` 块中选择相应的访问计划和兼容的模型：
+如果您的组织已获准使用[网络安全可信访问计划](../../../cyber-safety.md)，请在扫描步骤的 `with` 块中选择相应的访问计划和兼容的模型：
 
 ```yaml
 model: gpt-5.6-sol
@@ -133,7 +133,7 @@ cyber-access-program: daybreak_blue
 
 定期扫描工作流省略了 `max-cost`。要设置停止阈值，请将 `max-cost` 参数设为一个大于零的美元金额。如果直接通过 CLI 扫描，请使用 `--max-cost`。
 
-要设置费用限制，CLI 必须支持所选模型的定价。正在处理的请求可能会使费用超过预估阈值。如果扫描因达到阈值而停止，请查看已发现的问题和 `scan-manifest.json`。有关费用限制的具体行为，请参阅[输出和策略选项](../reference.md#set-output-and-policy-options)。
+要设置费用限制，CLI 必须支持所选模型的定价。正在处理的请求可能会使费用超过预估阈值。如果扫描因达到阈值而停止，请查看已发现的问题和 `scan-manifest.json`。有关费用限制的具体行为，请参阅[输出和策略选项](../reference.md)。
 
 <a name="section-7"></a>
 

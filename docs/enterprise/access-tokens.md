@@ -125,7 +125,7 @@ codex exec "summarize the last release diff"
 
 `codex login --with-access-token` 会将智能体身份凭据保存到 Codex CLI 的身份验证凭据存储中。如果您不希望在机器上持久保存凭据，请改用 `CODEX_ACCESS_TOKEN` 环境变量。
 
-`codex app-server` 可以通过 `CODEX_ACCESS_TOKEN` 获取同一凭据，也可以使用通过 `codex login --with-access-token` 建立的登录状态，以此对发往 OpenAI 的请求进行身份验证。该凭据与客户端连接 App Server 时使用的传输层身份验证凭据相互独立。对于远程 WebSocket 连接，请按照 [App Server](../app-server.md) 文档中的说明，单独配置持有者令牌或能力令牌。请勿将 Codex 访问令牌用作传输层令牌。请参阅[身份验证与网络环境变量](../config-file/environment-variables.md#authentication-and-network)。
+`codex app-server` 可以通过 `CODEX_ACCESS_TOKEN` 获取同一凭据，也可以使用通过 `codex login --with-access-token` 建立的登录状态，以此对发往 OpenAI 的请求进行身份验证。该凭据与客户端连接 App Server 时使用的传输层身份验证凭据相互独立。对于远程 WebSocket 连接，请按照 [App Server](../app-server.md) 文档中的说明，单独配置持有者令牌或能力令牌。请勿将 Codex 访问令牌用作传输层令牌。请参阅[身份验证与网络环境变量](../config-file/environment-variables.md)。
 
 <a name="section-6"></a>
 

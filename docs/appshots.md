@@ -5,11 +5,11 @@
 <details>
 <summary>本章目录</summary>
 
-- [智能快照包含哪些内容](#section-1)
-- [何时使用智能快照](#section-2)
-- [截取智能快照](#section-3)
-- [权限与安全](#section-5)
-- [限制与故障排查](#section-6)
+- [智能快照包含哪些内容](#section-2)
+- [何时使用智能快照](#section-3)
+- [截取智能快照](#section-4)
+- [权限与安全](#section-6)
+- [限制与故障排查](#section-7)
 
 </details>
 
@@ -17,7 +17,7 @@
 
 macOS 和 Windows 版 ChatGPT 桌面应用均支持智能快照。在 macOS 上同时按下左右两个 Command 键，或在 Windows 上同时按下左右两个 Alt 键，即可截取智能快照。您也可以为智能快照设置自定义快捷键。
 
-<a name="section-1"></a>
+<a name="section-2"></a>
 
 ## 智能快照包含哪些内容
 
@@ -28,7 +28,7 @@ macOS 和 Windows 版 ChatGPT 桌面应用均支持智能快照。在 macOS 上�
 
 将智能快照添加到聊天后，您可以像使用其他附件一样使用它。与您手动添加的文件或图像一样，ChatGPT 会将智能快照保存在本地会话文件中。
 
-<a name="section-2"></a>
+<a name="section-3"></a>
 
 ## 何时使用智能快照
 
@@ -41,7 +41,7 @@ macOS 和 Windows 版 ChatGPT 桌面应用均支持智能快照。在 macOS 上�
 - 分享图像编辑器窗口、设计窗口或预览窗口，让 ChatGPT 修改相关素材或代码。
 - 分享错误信息、设置面板或应用的当前状态，方便 ChatGPT 了解难以用文字描述的情况。
 
-<a name="section-3"></a>
+<a name="section-4"></a>
 
 ## 截取智能快照
 
@@ -58,13 +58,13 @@ macOS 和 Windows 版 ChatGPT 桌面应用均支持智能快照。在 macOS 上�
 
 <a id="use-appshots-with-mini"></a>
 
-<a name="section-4"></a>
+<a name="section-5"></a>
 
 ### 通过悬浮控件使用智能快照
 
-在 macOS 上，如果[宠物悬浮控件](pets.md#app-send-appshots-to-your-pet)已打开且 ChatGPT 主窗口位于后台，发送位置设为**自动**时，ChatGPT 会通过悬浮控件新建聊天，并将智能快照添加到其中。如果您选择**迷你界面**作为宠物，此功能同样适用。请先在主应用中完成智能快照的权限设置。在 Windows 上，智能快照会在主应用中打开。
+在 macOS 上，如果[宠物悬浮控件](pets.md)已打开且 ChatGPT 主窗口位于后台，发送位置设为**自动**时，ChatGPT 会通过悬浮控件新建聊天，并将智能快照添加到其中。如果您选择**迷你界面**作为宠物，此功能同样适用。请先在主应用中完成智能快照的权限设置。在 Windows 上，智能快照会在主应用中打开。
 
-<a name="section-5"></a>
+<a name="section-6"></a>
 
 ## 权限与安全
 
@@ -77,7 +77,7 @@ macOS 和 Windows 版 ChatGPT 桌面应用均支持智能快照。在 macOS 上�
 
 请像向 ChatGPT 分享屏幕截图和文档时一样，仔细检查智能快照的内容。
 
-<a name="section-6"></a>
+<a name="section-7"></a>
 
 ## 限制与故障排查
 

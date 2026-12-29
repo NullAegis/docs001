@@ -20,7 +20,7 @@
 
 使用 `npx @openai/codex-security bulk-scan` 可在一次批量扫描任务中审查多个代码仓库。您可以从个人 GitHub 账户或组织中查找代码仓库，也可以提供一份 CSV 清单，为每个代码仓库指定确切的 Git 提交。
 
-`@openai/codex-security` 是公开发布的软件包。使用 OpenAI 推理服务进行扫描需要 Codex Security 访问权限。请按照 [CLI 快速入门](../cli.md)安装 CLI，然后[为您的服务提供商选择凭据](reference.md#select-scan-authentication)。
+`@openai/codex-security` 是公开发布的软件包。使用 OpenAI 推理服务进行扫描需要 Codex Security 访问权限。请按照 [CLI 快速入门](../cli.md)安装 CLI，然后[为您的服务提供商选择凭据](reference.md)。
 
 <a name="section-1"></a>
 
@@ -146,7 +146,7 @@ CLI 会将 CSV 中各代码仓库的 `prompt` 内容追加到共享扫描指令�
 
 ## 选择模型和推理强度
 
-批量扫描默认使用 `gpt-5.6-sol` 模型，推理强度为 `xhigh`。要为 CSV 批量扫描任务选择其他模型和推理强度，请选择您的凭据有权访问的模型。如果您使用 ChatGPT 登录，请先确认 [GPT-6.1 Sol 是否可用](../../models.md#gpt-6.1-sol)，再运行以下示例：
+批量扫描默认使用 `gpt-5.6-sol` 模型，推理强度为 `xhigh`。要为 CSV 批量扫描任务选择其他模型和推理强度，请选择您的凭据有权访问的模型。如果您使用 ChatGPT 登录，请先确认 [GPT-6.1 Sol 是否可用](../../models.md)，再运行以下示例：
 
 ```bash
 npx @openai/codex-security bulk-scan repositories.csv \
@@ -164,7 +164,7 @@ npx @openai/codex-security bulk-scan --model gpt-6.1-sol --effort medium
 
 请使用您的模型、服务提供商和 Codex 版本均支持的 `--effort` 值。
 
-要使用 OpenRouter 或 Fireworks，请分别设置 `OPENROUTER_API_KEY` 或 `FIREWORKS_API_KEY`，并指定 `--provider` 和 `--model`。有关凭据和示例，请参阅 [OpenRouter 或 Fireworks 配置指南](reference.md#use-openrouter-or-fireworks)或 [Amazon Bedrock 配置指南](reference.md#use-amazon-bedrock)。
+要使用 OpenRouter 或 Fireworks，请分别设置 `OPENROUTER_API_KEY` 或 `FIREWORKS_API_KEY`，并指定 `--provider` 和 `--model`。有关凭据和示例，请参阅 [OpenRouter 或 Fireworks 配置指南](reference.md)或 [Amazon Bedrock 配置指南](reference.md)。
 
 <a name="section-7"></a>
 

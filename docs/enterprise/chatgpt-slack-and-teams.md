@@ -22,7 +22,7 @@
 
 有关日常使用方法，请参阅[帮助中心用户指南](https://help.openai.com/articles/20001537)。
 
-ChatGPT 管理员负责连接平台，并配置接入点、[插件](apps-and-connectors.md#step-2-manage-capabilities)和[工作空间连接](shared-connections.md)。Slack 和 Teams 管理员负责各自消息平台的设置。
+ChatGPT 管理员负责连接平台，并配置接入点、[插件](apps-and-connectors.md)和[工作空间连接](shared-connections.md)。Slack 和 Teams 管理员负责各自消息平台的设置。
 
 有关详细设置步骤，请参阅[帮助中心设置指南](https://help.openai.com/articles/20001538)。
 
@@ -32,7 +32,7 @@ ChatGPT 管理员负责连接平台，并配置接入点、[插件](apps-and-con
 
 选择 @ChatGPT 的服务账号可以使用哪些插件和工作空间连接。能够使用该接入点的用户都可以使用这些工具并访问相关数据，访问范围可能与他们的个人权限不同。
 
-@ChatGPT 使用已配置的连接和对话上下文，不会继承用户对文件、应用或私有频道的访问权限。在支持[个人插件访问](../plugins.md#how-permissions-and-data-sharing-work)的情况下，用户需要单独授权。对话参与者都可以看到共享回复。
+@ChatGPT 使用已配置的连接和对话上下文，不会继承用户对文件、应用或私有频道的访问权限。在支持[个人插件访问](../plugins.md)的情况下，用户需要单独授权。对话参与者都可以看到共享回复。
 
 <a name="section-2"></a>
 
@@ -46,7 +46,7 @@ ChatGPT 管理员负责连接平台，并配置接入点、[插件](apps-and-con
 
 - Slack 或 Teams 管理员：批准权限请求并安装应用。Teams 管理员还负责指定哪些用户可以使用应用，并与有权授予许可的 Microsoft 管理员协调，取得所需许可。
 
-- **连接负责人：** 准备已获批准的公司账号，并核实这些账号可以访问哪些资源、执行哪些操作。请按照[工作空间连接指南](shared-connections.md#create-a-workspace-connection)完成授权。
+- **连接负责人：** 准备已获批准的公司账号，并核实这些账号可以访问哪些资源、执行哪些操作。请按照[工作空间连接指南](shared-connections.md)完成授权。
 
 - **试点负责人：** 确定参与测试的用户以及要测试的受支持对话类型。测试人员中应包括不应具有访问权限的用户。
 
@@ -86,7 +86,7 @@ ChatGPT 管理员负责连接平台，并配置接入点、[插件](apps-and-con
 
 添加公司连接之前，请分别在已获批准的 Slack 频道和私信中发送请求进行测试。
 
-如果一分钟后 @ChatGPT 仍未回复，也未显示正在处理请求，请按照下文的[设置故障排查步骤](chatgpt-slack-and-teams.md#h.no5mkx5zlseo)进行检查。
+如果一分钟后 @ChatGPT 仍未回复，也未显示正在处理请求，请按照下文的[设置故障排查步骤](chatgpt-slack-and-teams.md)进行检查。
 
 <a name="section-8"></a>
 
@@ -114,7 +114,7 @@ Microsoft Teams 管理员负责安装应用、管理用户访问权限，并取�
 
 1. 检查接入点连接的是哪个 Slack 工作空间或 Teams 租户。
 
-2. 请连接负责人核实已获批准的公司账号的权限。按照[工作空间连接指南](shared-connections.md#create-a-workspace-connection)完成设置和授权。
+2. 请连接负责人核实已获批准的公司账号的权限。按照[工作空间连接指南](shared-connections.md)完成设置和授权。
 
 3. 添加已获批准的插件，并选择目标工作空间连接。
 
@@ -128,9 +128,9 @@ Microsoft Teams 管理员负责安装应用、管理用户访问权限，并取�
 
 1. 为您的工作空间启用 **Codex 云端**。
 
-2. 如果适用 [Codex 云端基于角色的访问控制](roles-and-workspace-permissions.md#review-codex-cloud-access-and-environment-administration)，请向 Slack 接入点的服务账号和发起请求的用户授予访问权限。
+2. 如果适用 [Codex 云端基于角色的访问控制](roles-and-workspace-permissions.md)，请向 Slack 接入点的服务账号和发起请求的用户授予访问权限。
 
-3. [发布云端环境并在工作空间内共享](../environments/cloud-environments.md#share-within-an-enterprise-workspace)。
+3. [发布云端环境并在工作空间内共享](../environments/cloud-environments.md)。
 
 4. 确认每位发起请求的用户都能访问该环境以及所有需要身份验证的代码仓库。
 
@@ -158,7 +158,7 @@ Microsoft Teams 管理员负责安装应用、管理用户访问权限，并取�
 
 指定一位负责人来维护平台连接、应用分配和已获批准的插件。需要更改安装或许可设置时，请平台管理员参与处理。需要重新授权时，请联系连接负责人。
 
-更改权限或连接后，请再次执行相关的[验证步骤](chatgpt-slack-and-teams.md#h.ts4i3qduozr)，然后再扩大访问范围。请参阅[工作空间连接指南](shared-connections.md)，检查公司账号的访问权限并排查授权问题。
+更改权限或连接后，请再次执行相关的[验证步骤](chatgpt-slack-and-teams.md)，然后再扩大访问范围。请参阅[工作空间连接指南](shared-connections.md)，检查公司账号的访问权限并排查授权问题。
 
 在办理离职或移除访问权限之前，请确定哪些接入点和连接会受到影响，并与相应的管理员协调。
 
@@ -186,7 +186,7 @@ Microsoft Teams 管理员负责安装应用、管理用户访问权限，并取�
 
 **为什么缺少公司信息？**
 
-检查接入点的插件，以及[已连接账号在源系统中的访问权限](shared-connections.md#troubleshoot-access)。
+检查接入点的插件，以及[已连接账号在源系统中的访问权限](shared-connections.md)。
 
 **Slack 和 Teams 支持的功能相同吗？**
 

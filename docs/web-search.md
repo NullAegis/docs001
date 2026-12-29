@@ -5,8 +5,9 @@
 <details>
 <summary>本章目录</summary>
 
-- [使用深度研究探索某个主题](#section-1)
-- [配置本地网页搜索](#section-2)
+- [使用深度研究探索某个主题](#section-3)
+- [使用深度研究探索某个主题](#section-4)
+- [配置本地网页搜索](#section-5)
 
 </details>
 
@@ -18,7 +19,7 @@ ChatGPT 内置第一方网页搜索工具。请将所有网页搜索结果视为
 
 <a id="app-research-a-topic-in-work"></a>
 
-<a name="section-1"></a>
+<a name="section-3"></a>
 
 ## 使用深度研究探索某个主题
 
@@ -36,6 +37,8 @@ ChatGPT 内置第一方网页搜索工具。请将所有网页搜索结果视为
 在 ChatGPT 网页版中，您可以询问最新信息或要求提供来源。ChatGPT 使用网页搜索时，聊天中会显示搜索结果及引用来源。工作空间设置可能会限制网页搜索的使用。
 
 <a id="web-research-a-topic-in-work"></a>
+
+<a name="section-4"></a>
 
 ## 使用深度研究探索某个主题
 
@@ -64,7 +67,7 @@ codex --search "Summarize the latest release notes for this dependency"
 
 **app,cli,ide**
 
-<a name="section-2"></a>
+<a name="section-5"></a>
 
 ## 配置本地网页搜索
 
@@ -74,7 +77,7 @@ codex --search "Summarize the latest release notes for this dependency"
 
 如果您的任务依赖最新信息，请使用实时搜索。将 `web_search = "live"` 写入 `config.toml` 即可启用实时搜索。要关闭网页搜索工具，请设置 `web_search = "disabled"`。在 `"indexed"` 模式下，只有经搜索索引放行的请求才能访问外部网页。当 Codex 以完全访问权限运行时，网页搜索默认返回实时结果。有关配置文件的位置和优先级，请参阅[配置基础](config-file/config-basic.md)。
 
-<a name="section-3"></a>
+<a name="section-6"></a>
 
 ### 使用自定义模型提供商进行搜索
 

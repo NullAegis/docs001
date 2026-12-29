@@ -5,11 +5,11 @@
 <details>
 <summary>本章目录</summary>
 
-- [CLI, IDE, App, and Cloud Behavior](#section-1018)
+- [CLI, IDE, App, and Cloud Behavior](#section-1104)
 
 </details>
 
-<a name="section-1018"></a>
+<a name="section-1104"></a>
 
 ## CLI, IDE, App, and Cloud Behavior
 
@@ -17,13 +17,13 @@
 
 Surface-specific commands, settings, worktree behavior, internet access, and operational details.
 
-<a name="section-1019"></a>
+<a name="section-1105"></a>
 
 ### CLI command reference
 
 Source: [Command line options](developer-commands--cli.md)
 
-<a name="section-1020"></a>
+<a name="section-1106"></a>
 
 #### How to read this reference
 
@@ -35,12 +35,12 @@ precedence for that invocation. See [Config
 basics](https://learn.chatgpt.com/docs/config-file/config-basic#configuration-precedence) for more
 information.
 
-<a name="section-1021"></a>
+<a name="section-1107"></a>
 
 #### Global flags
 
 Choose a model available to your signed-in account or workspace. See
-[model availability by plan](pricing.md#feature-availability) before using it with `--model`.
+[model availability by plan](pricing.md) before using it with `--model`.
 
 | Key                                                  | Type / Values                                                 | Default | Details                                                                                                                                                                                                                                                    |
 | ---------------------------------------------------- | ------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -73,6 +73,8 @@ see the notes above or the relevant command help for exceptions. For propagated
 flags, follow the relevant command help. For example, `codex exec --oss ...`
 applies `--oss` to `exec`.
 
+<a name="section-1108"></a>
+
 #### Command overview
 
 The Maturity column uses feature maturity labels such as Experimental, Beta,
@@ -81,39 +83,39 @@ how to interpret these labels.
 
 | Key                                                                                                                          | Maturity       | Default | Details                                                                                                                                   |
 | ---------------------------------------------------------------------------------------------------------------------------- | -------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| [`codex`](developer-commands--cli.md#cli-codex-interactive)                                                       | `stable`       |         | Launch the terminal UI. Accepts the global flags above plus an optional prompt or image attachments.                                      |
-| [`codex agents`](developer-commands--cli.md#cli-codex-agents)                                                     | `stable`       |         | Open the agent command center on a shared local or remote server.                                                                         |
-| [`codex app`](developer-commands--cli.md#cli-codex-app)                                                           | `stable`       |         | Launch the ChatGPT desktop app on macOS or Windows. On macOS, Codex can open a workspace path; on Windows, Codex prints the path to open. |
-| [`codex app-server`](developer-commands--cli.md#cli-codex-app-server)                                             | `experimental` |         | Launch the Codex app server for local development or debugging over stdio, WebSocket, or a Unix socket.                                   |
-| [`codex archive`](developer-commands--cli.md#cli-codex-archive-and-codex-unarchive)                               | `stable`       |         | Archive a saved interactive session by session ID or session name.                                                                        |
-| [`codex completion`](developer-commands--cli.md#cli-codex-completion)                                             | `stable`       |         | Generate shell completion scripts for Bash, Zsh, Fish, or PowerShell.                                                                     |
-| [`codex debug app-server send-message-v2`](developer-commands--cli.md#cli-codex-debug-app-server-send-message-v2) | `experimental` |         | Debug app-server by sending a single V2 message through the built-in test client.                                                         |
-| [`codex debug models`](developer-commands--cli.md#cli-codex-debug-models)                                         | `experimental` |         | Print the raw model catalog Codex sees, including an option to inspect only the bundled catalog.                                          |
-| [`codex debug prompt-input`](developer-commands--cli.md#cli-codex-debug-prompt-input)                             | `experimental` |         | Render the model-visible prompt input list as JSON, optionally with a prompt and images.                                                  |
-| [`codex delete`](developer-commands--cli.md#cli-codex-delete)                                                     | `stable`       |         | Permanently delete a saved interactive session by session ID or session name.                                                             |
-| [`codex doctor`](developer-commands--cli.md#cli-codex-doctor)                                                     | `stable`       |         | Generate a diagnostic report for local installation, config, auth, runtime, Git, terminal, app-server, and thread inventory issues.       |
-| [`codex exec`](developer-commands--cli.md#cli-codex-exec)                                                         | `stable`       |         | Run Codex non-interactively. Alias: `codex e`. Stream results to stdout or JSONL, resume sessions, or fork them into new sessions.        |
-| [`codex execpolicy`](developer-commands--cli.md#cli-codex-execpolicy)                                             | `experimental` |         | Evaluate execpolicy rule files and see whether a command would be allowed, prompted, or blocked.                                          |
-| [`codex features`](developer-commands--cli.md#cli-codex-features)                                                 | `stable`       |         | List feature flags and persistently enable or disable them in `config.toml`.                                                              |
-| [`codex fork`](developer-commands--cli.md#cli-codex-fork)                                                         | `stable`       |         | Fork a previous interactive session into a new chat, preserving the original transcript.                                                  |
-| [`codex login`](developer-commands--cli.md#cli-codex-login)                                                       | `stable`       |         | Authenticate Codex using ChatGPT OAuth, device auth, an API key, or an access token piped over stdin.                                     |
-| [`codex logout`](developer-commands--cli.md#cli-codex-logout)                                                     | `stable`       |         | Remove stored authentication credentials.                                                                                                 |
-| [`codex mcp`](developer-commands--cli.md#cli-codex-mcp)                                                           | `stable`       |         | Manage Model Context Protocol servers (list, add, remove, authenticate).                                                                  |
-| [`codex plugin`](developer-commands--cli.md#cli-codex-plugin)                                                     | `stable`       |         | Install, list, and remove plugins from configured marketplace sources.                                                                    |
-| [`codex plugin marketplace`](developer-commands--cli.md#cli-codex-plugin-marketplace)                             | `stable`       |         | Add, list, upgrade, or remove plugin marketplaces from Git or local sources.                                                              |
-| [`codex queue`](developer-commands--cli.md#cli-codex-queue)                                                       | `stable`       |         | Queue a text message for an existing session by UUID or exact name.                                                                       |
-| [`codex remote-control`](developer-commands--cli.md#cli-codex-remote-control)                                     | `experimental` |         | Run or manage remote control for the local app-server, or create a short-lived pairing code.                                              |
-| [`codex resume`](developer-commands--cli.md#cli-codex-resume)                                                     | `stable`       |         | Continue a previous interactive session by ID or resume the most recent chat.                                                             |
-| [`codex review`](developer-commands--cli.md#cli-codex-review)                                                     | `stable`       |         | Run a non-interactive review of uncommitted changes, a base branch diff, a commit, or custom review instructions.                         |
-| [`codex sandbox`](developer-commands--cli.md#cli-codex-sandbox)                                                   | `stable`       |         | Run arbitrary commands inside Codex-provided macOS, Linux, or Windows sandboxes.                                                          |
-| [`codex unarchive`](developer-commands--cli.md#cli-codex-archive-and-codex-unarchive)                             | `stable`       |         | Restore an archived interactive session by session ID or session name.                                                                    |
-| [`codex update`](developer-commands--cli.md#cli-codex-update)                                                     | `stable`       |         | Check for and apply a Codex CLI update when the installed release supports self-update.                                                   |
+| [`codex`](developer-commands--cli.md)                                                       | `stable`       |         | Launch the terminal UI. Accepts the global flags above plus an optional prompt or image attachments.                                      |
+| [`codex agents`](developer-commands--cli.md)                                                     | `stable`       |         | Open the agent command center on a shared local or remote server.                                                                         |
+| [`codex app`](developer-commands--cli.md)                                                           | `stable`       |         | Launch the ChatGPT desktop app on macOS or Windows. On macOS, Codex can open a workspace path; on Windows, Codex prints the path to open. |
+| [`codex app-server`](developer-commands--cli.md)                                             | `experimental` |         | Launch the Codex app server for local development or debugging over stdio, WebSocket, or a Unix socket.                                   |
+| [`codex archive`](developer-commands--cli.md)                               | `stable`       |         | Archive a saved interactive session by session ID or session name.                                                                        |
+| [`codex completion`](developer-commands--cli.md)                                             | `stable`       |         | Generate shell completion scripts for Bash, Zsh, Fish, or PowerShell.                                                                     |
+| [`codex debug app-server send-message-v2`](developer-commands--cli.md) | `experimental` |         | Debug app-server by sending a single V2 message through the built-in test client.                                                         |
+| [`codex debug models`](developer-commands--cli.md)                                         | `experimental` |         | Print the raw model catalog Codex sees, including an option to inspect only the bundled catalog.                                          |
+| [`codex debug prompt-input`](developer-commands--cli.md)                             | `experimental` |         | Render the model-visible prompt input list as JSON, optionally with a prompt and images.                                                  |
+| [`codex delete`](developer-commands--cli.md)                                                     | `stable`       |         | Permanently delete a saved interactive session by session ID or session name.                                                             |
+| [`codex doctor`](developer-commands--cli.md)                                                     | `stable`       |         | Generate a diagnostic report for local installation, config, auth, runtime, Git, terminal, app-server, and thread inventory issues.       |
+| [`codex exec`](developer-commands--cli.md)                                                         | `stable`       |         | Run Codex non-interactively. Alias: `codex e`. Stream results to stdout or JSONL, resume sessions, or fork them into new sessions.        |
+| [`codex execpolicy`](developer-commands--cli.md)                                             | `experimental` |         | Evaluate execpolicy rule files and see whether a command would be allowed, prompted, or blocked.                                          |
+| [`codex features`](developer-commands--cli.md)                                                 | `stable`       |         | List feature flags and persistently enable or disable them in `config.toml`.                                                              |
+| [`codex fork`](developer-commands--cli.md)                                                         | `stable`       |         | Fork a previous interactive session into a new chat, preserving the original transcript.                                                  |
+| [`codex login`](developer-commands--cli.md)                                                       | `stable`       |         | Authenticate Codex using ChatGPT OAuth, device auth, an API key, or an access token piped over stdin.                                     |
+| [`codex logout`](developer-commands--cli.md)                                                     | `stable`       |         | Remove stored authentication credentials.                                                                                                 |
+| [`codex mcp`](developer-commands--cli.md)                                                           | `stable`       |         | Manage Model Context Protocol servers (list, add, remove, authenticate).                                                                  |
+| [`codex plugin`](developer-commands--cli.md)                                                     | `stable`       |         | Install, list, and remove plugins from configured marketplace sources.                                                                    |
+| [`codex plugin marketplace`](developer-commands--cli.md)                             | `stable`       |         | Add, list, upgrade, or remove plugin marketplaces from Git or local sources.                                                              |
+| [`codex queue`](developer-commands--cli.md)                                                       | `stable`       |         | Queue a text message for an existing session by UUID or exact name.                                                                       |
+| [`codex remote-control`](developer-commands--cli.md)                                     | `experimental` |         | Run or manage remote control for the local app-server, or create a short-lived pairing code.                                              |
+| [`codex resume`](developer-commands--cli.md)                                                     | `stable`       |         | Continue a previous interactive session by ID or resume the most recent chat.                                                             |
+| [`codex review`](developer-commands--cli.md)                                                     | `stable`       |         | Run a non-interactive review of uncommitted changes, a base branch diff, a commit, or custom review instructions.                         |
+| [`codex sandbox`](developer-commands--cli.md)                                                   | `stable`       |         | Run arbitrary commands inside Codex-provided macOS, Linux, or Windows sandboxes.                                                          |
+| [`codex unarchive`](developer-commands--cli.md)                             | `stable`       |         | Restore an archived interactive session by session ID or session name.                                                                    |
+| [`codex update`](developer-commands--cli.md)                                                     | `stable`       |         | Check for and apply a Codex CLI update when the installed release supports self-update.                                                   |
 
-<a name="section-1022"></a>
+<a name="section-1109"></a>
 
 #### Command details
 
-<a name="section-1023"></a>
+<a name="section-1110"></a>
 
 #### `codex` (interactive)
 
@@ -121,7 +123,7 @@ Running `codex` with no subcommand launches the interactive terminal UI (TUI). T
 
 Use `--remote ws://host:port` or `--remote wss://host:port` to connect the TUI to an app server started with `codex app-server --listen ws://IP:PORT`. For a local Unix socket, use `--remote unix://` for the default socket or `--remote unix://PATH` for an explicit path. Add `--remote-auth-token-env <ENV_VAR>` when the server requires a bearer token for WebSocket authentication.
 
-<a name="section-1024"></a>
+<a name="section-1111"></a>
 
 #### `codex agents`
 
@@ -130,7 +132,7 @@ server. Use `--remote ` to connect to a remote server and `--cd ` to
 set the directory for new remote tasks. `codex agents` doesn't support
 `--no-daemon`.
 
-<a name="section-1025"></a>
+<a name="section-1112"></a>
 
 #### `codex queue`
 
@@ -149,7 +151,7 @@ already loaded. Resuming requires a running local daemon or a server selected
 with `--remote`. Use `--remote-auth-token-env` if the server requires a token.
 If Codex can't resume the session, it prints a warning and still exits successfully.
 
-<a name="section-1026"></a>
+<a name="section-1113"></a>
 
 #### `codex app-server`
 
@@ -175,7 +177,7 @@ Use `--code-mode-host https://code-mode.example.com` to connect all threads in
 the app-server process to a remote Code Mode host over gRPC. `--listen`
 controls how clients connect to the app server.
 
-<a name="section-1027"></a>
+<a name="section-1114"></a>
 
 #### `codex remote-control`
 
@@ -195,7 +197,7 @@ command for machine-readable output. For `pair`, the JSON response includes
 `--no-daemon` applies only to the bare `remote-control` command; don't combine it
 with `start`, `stop`, or `pair`.
 
-<a name="section-1028"></a>
+<a name="section-1115"></a>
 
 #### `codex app`
 
@@ -212,7 +214,7 @@ open.
 the app is missing. On macOS, Codex opens the provided workspace path; on
 Windows, it prints the path to open after installation.
 
-<a name="section-1029"></a>
+<a name="section-1116"></a>
 
 #### `codex debug app-server send-message-v2`
 
@@ -224,7 +226,7 @@ Send one message through app-server's V2 thread/turn flow using the built-in app
 
 This debug flow initializes with `experimentalApi: true`, starts a thread, sends a turn, and streams server notifications. Use it to reproduce and inspect app-server protocol behavior locally.
 
-<a name="section-1030"></a>
+<a name="section-1117"></a>
 
 #### `codex debug models`
 
@@ -236,7 +238,7 @@ Print the raw model catalog Codex sees as JSON.
 
 Use `--bundled` when you want to inspect only the catalog bundled with the current binary, without refreshing from the remote models endpoint.
 
-<a name="section-1031"></a>
+<a name="section-1118"></a>
 
 #### `codex debug prompt-input`
 
@@ -248,7 +250,7 @@ debugging instruction discovery, session context, or prompt construction.
 | `--image, -i` | `path[,path...]` |         | Attach one or more images to the user prompt. Separate multiple paths with commas or repeat the flag. |
 | `PROMPT`      | `string`         |         | Optional user prompt appended after the session context.                                              |
 
-<a name="section-1032"></a>
+<a name="section-1119"></a>
 
 #### `codex review`
 
@@ -268,7 +270,7 @@ custom review instructions as a prompt.
 `--uncommitted`, `--base`, `--commit`, and a custom `PROMPT` conflict with one
 another. Use `--title` only with `--commit`.
 
-<a name="section-1033"></a>
+<a name="section-1120"></a>
 
 #### `codex archive` and `codex unarchive`
 
@@ -290,7 +292,7 @@ codex unarchive <SESSION>
 | `--remote-auth-token-env` | `ENV_VAR`                                                     |         | Read a bearer token from this environment variable when `--remote` requires authentication. |
 | `SESSION`                 | `session ID \| session name`                                  |         | Saved session to archive or restore. Session IDs take precedence over session names.        |
 
-<a name="section-1034"></a>
+<a name="section-1121"></a>
 
 #### `codex delete`
 
@@ -313,7 +315,7 @@ codex delete <SESSION_UUID> --force
 Use `--force` only with a session UUID. Named sessions still require
 confirmation so Codex doesn't delete a repeated or ambiguous name without a prompt.
 
-<a name="section-1035"></a>
+<a name="section-1122"></a>
 
 #### `codex completion`
 
@@ -323,7 +325,7 @@ Generate shell completion scripts and redirect the output to the appropriate loc
 | ------- | ---------------------------------------------- | ------- | ----------------------------------------------------------- |
 | `SHELL` | `bash \| zsh \| fish \| power-shell \| elvish` | `bash`  | Shell to generate completions for. Output prints to stdout. |
 
-<a name="section-1036"></a>
+<a name="section-1123"></a>
 
 #### `codex doctor`
 
@@ -341,7 +343,7 @@ inventory health.
 | `--no-color`     | `boolean`     | `false` | Disable ANSI color in human-readable output.                                                                              |
 | `--summary`      | `boolean`     | `false` | Show grouped check rows and the final count summary only.                                                                 |
 
-<a name="section-1037"></a>
+<a name="section-1124"></a>
 
 #### `codex features`
 
@@ -355,7 +357,7 @@ Manage feature flags stored in `$CODEX_HOME/config.toml`. The `enable` and
 | `Enable subcommand`  | `codex features enable `  |         | Persistently enable a feature flag in `$CODEX_HOME/config.toml`.           |
 | `List subcommand`    | `codex features list`     |         | Show known feature flags, their maturity stage, and their effective state. |
 
-<a name="section-1038"></a>
+<a name="section-1125"></a>
 
 #### `codex exec`
 
@@ -417,7 +419,7 @@ codex exec fork <SESSION_ID> --worktree "try an alternative approach"
 `--worktree` requires local execution. Don't combine it with `resume`, `review`,
 `--ephemeral`, or `--ignore-user-config`.
 
-<a name="section-1039"></a>
+<a name="section-1126"></a>
 
 #### `codex execpolicy`
 
@@ -429,7 +431,7 @@ Check `execpolicy` rule files before you save them. `codex execpolicy check` acc
 | `--rules, -r` | `path (repeatable)` |         | Path to an execpolicy rule file to evaluate. Provide multiple flags to combine rules across files. |
 | `COMMAND...`  | `var-args`          |         | Command to be checked against the specified policies.                                              |
 
-<a name="section-1040"></a>
+<a name="section-1127"></a>
 
 #### `codex login`
 
@@ -444,13 +446,13 @@ Authenticate the CLI with a ChatGPT account, API key, or access token. With no f
 
 `codex login status` exits with `0` when credentials are present, which is helpful in automation scripts.
 
-<a name="section-1041"></a>
+<a name="section-1128"></a>
 
 #### `codex logout`
 
 Remove saved credentials for both API key and ChatGPT authentication. This command has no flags.
 
-<a name="section-1042"></a>
+<a name="section-1129"></a>
 
 #### `codex mcp`
 
@@ -478,7 +480,7 @@ The `add` subcommand supports both stdio and streamable HTTP transports:
 
 OAuth actions (`login`, `logout`) only work with streamable HTTP servers (and only when the server supports OAuth).
 
-<a name="section-1043"></a>
+<a name="section-1130"></a>
 
 #### `codex plugin`
 
@@ -499,7 +501,7 @@ Install, list, and remove plugins from configured marketplaces.
 marketplace source type and value. `codex plugin remove --json` prints
 `pluginId`, `name`, and `marketplaceName`.
 
-<a name="section-1044"></a>
+<a name="section-1131"></a>
 
 #### `codex plugin marketplace`
 
@@ -528,14 +530,14 @@ with `name`, `root`, and optional `marketplaceSource`; upgrade JSON includes
 `selectedMarketplaces`, `upgradedRoots`, and `errors`; remove JSON includes
 `marketplaceName` and `installedRoot`.
 
-<a name="section-1045"></a>
+<a name="section-1132"></a>
 
 #### `codex mcp-server`
 
 The `codex mcp-server` command and standalone `codex-mcp-server` binary have
 been removed. Use the [Codex app server](app-server.md) instead.
 
-<a name="section-1046"></a>
+<a name="section-1133"></a>
 
 #### `codex resume`
 
@@ -554,7 +556,7 @@ override takes precedence over `tui.resume_cwd`.
 | `--last`                    | `boolean`              | `false` | Skip the picker and resume the most recent chat from the current working directory.            |
 | `SESSION_ID`                | `uuid \| session name` |         | Resume the specified session. Omit and use `--last` to continue the most recent session.       |
 
-<a name="section-1047"></a>
+<a name="section-1134"></a>
 
 #### `codex fork`
 
@@ -573,13 +575,13 @@ To fork into a managed Git worktree, run `codex fork <SESSION_ID> --worktree`.
 This requires an explicit session ID and local execution; it doesn't support
 `--last` or the session picker.
 
-<a name="section-1048"></a>
+<a name="section-1135"></a>
 
 #### `codex sandbox`
 
 Use the sandbox helper to run a command under the same policies Codex uses internally.
 
-<a name="section-1049"></a>
+<a name="section-1136"></a>
 
 #### macOS seatbelt
 
@@ -594,7 +596,7 @@ Use the sandbox helper to run a command under the same policies Codex uses inter
 | `--profile, -p`            | `NAME`        |         | Layer `$CODEX_HOME/NAME.config.toml` on top of the base user config.                                             |
 | `COMMAND...`               | `var-args`    |         | Shell command to execute under macOS Seatbelt. Everything after `--` is forwarded.                               |
 
-<a name="section-1050"></a>
+<a name="section-1137"></a>
 
 #### Linux sandbox
 
@@ -606,6 +608,8 @@ Use the sandbox helper to run a command under the same policies Codex uses inter
 | `--permission-profile, -P` | `NAME`        |         | Apply a named permissions profile from the active configuration stack.                                            |
 | `--profile, -p`            | `NAME`        |         | Layer `$CODEX_HOME/NAME.config.toml` on top of the base user config.                                              |
 | `COMMAND...`               | `var-args`    |         | Command to execute with bubblewrap filesystem isolation and seccomp filtering. Provide the executable after `--`. |
+
+<a name="section-1138"></a>
 
 #### Windows
 
@@ -624,13 +628,13 @@ sandbox provisioning service is installed, stop it too. Then run
 The command removes machine-wide sandbox accounts and network rules. It keeps
 your Codex home, including sandbox directories and filesystem permissions.
 
-<a name="section-1051"></a>
+<a name="section-1139"></a>
 
 #### `codex update`
 
 Check for and apply a Codex CLI update when the installed release supports self-update. Debug builds print a message telling you to install a release build instead.
 
-<a name="section-1052"></a>
+<a name="section-1140"></a>
 
 #### Flag combinations and safety tips
 
@@ -638,7 +642,7 @@ Check for and apply a Codex CLI update when the installed release supports self-
 - When you need to grant Codex write access to more directories, prefer `--add-dir` rather than forcing `--sandbox danger-full-access`.
 - Pair `--json` with `--output-last-message` in CI to capture machine-readable progress and a final natural-language summary.
 
-<a name="section-1053"></a>
+<a name="section-1141"></a>
 
 #### Interactive shortcuts
 
@@ -652,7 +656,7 @@ Check for and apply a Codex CLI update when the installed release supports self-
 - Press Escape twice with an empty composer to edit the previous user message and fork the chat from that point.
 - Press Ctrl+C or run `/exit` to close the session.
 
-<a name="section-1054"></a>
+<a name="section-1142"></a>
 
 #### Related resources
 
@@ -661,7 +665,7 @@ Check for and apply a Codex CLI update when the installed release supports self-
 - [Advanced Config](config-file/config-advanced.md): profiles, providers, sandbox tuning, and integrations.
 - [AGENTS.md](agent-configuration/agents-md.md): conceptual overview of Codex agent capabilities and best practices.
 
-<a name="section-1055"></a>
+<a name="section-1143"></a>
 
 ### Browser
 
@@ -676,23 +680,23 @@ on a website, or review a page you're building.
 
 Browser is available in ChatGPT on the web and in the ChatGPT desktop app.
 
-For tasks that need visual judgment, choose [GPT-6.3 Astra](models.md#recommended-models)
+For tasks that need visual judgment, choose [GPT-6.3 Astra](models.md)
 from the model picker.
 For example, ask ChatGPT to check a page against a screenshot and list any
 differences.
 
 For managed desktop environments, administrators can restrict browser origins,
 uploads, downloads, and developer access. See
-[managed browser controls](enterprise/managed-configuration.md#control-browser-and-computer-use).
+[managed browser controls](enterprise/managed-configuration.md).
 
 Treat page content as untrusted context. Review the site and proposed action
 before sharing sensitive information or allowing ChatGPT to act.
 
-<a name="section-1056"></a>
+<a name="section-1144"></a>
 
 #### Inspect a web app in Codex Cloud
 
-<a name="section-1057"></a>
+<a name="section-1145"></a>
 
 #### Use the cloud browser or computer
 
@@ -710,11 +714,11 @@ cloud computer.
 If **Desktop** appears in the task's side panel, open it to watch Codex
 work. Select **Take over** to use the mouse and keyboard yourself, then
 **Return control** when you're done. To open just the app in your own
-browser, use a [private HTTP preview](environments/cloud-environments.md#preview-an-app-or-connect-over-ssh).
+browser, use a [private HTTP preview](environments/cloud-environments.md).
 
-In Enterprise workspaces, Browser Use and Computer Use in Codex Cloud inherit the applicable Global Agent Security requirements. Admins can customize supported execution requirements for Codex Cloud in the policy's `requirements.toml` under **Admin Console** > **Agent Security** > **Codex Cloud** without changing the Global baseline. See [Where Agent Security settings apply](enterprise/agent-security.md#where-settings-apply).
+In Enterprise workspaces, Browser Use and Computer Use in Codex Cloud inherit the applicable Global Agent Security requirements. Admins can customize supported execution requirements for Codex Cloud in the policy's `requirements.toml` under **Admin Console** > **Agent Security** > **Codex Cloud** without changing the Global baseline. See [Where Agent Security settings apply](enterprise/agent-security.md).
 
-<a name="section-1058"></a>
+<a name="section-1146"></a>
 
 #### Run Playwright tests
 
@@ -724,14 +728,14 @@ and don't use Browser Use or Computer Use.
 
 If you choose Playwright, install it in the cloud environment along with its
 browser binaries, system dependencies, and your app's dependencies. If the script needs an external
-service, [check the environment's network settings](environments/cloud-environments.md#connect-to-services)
+service, [check the environment's network settings](environments/cloud-environments.md)
 or use local test data.
 
 Give Codex the command to start the app, the port it listens on, and the test
 command or behavior to verify. For example, ask Codex to run a Playwright test
 that changes a setting, reloads the page, and checks that the change persists.
 
-<a name="section-1059"></a>
+<a name="section-1147"></a>
 
 #### Use the desktop browser
 
@@ -757,7 +761,7 @@ Select **New tab**, then enter a URL to open the built-in browser. You can also
 open a URL from the chat or press Cmd+T
 (Ctrl+T on Windows and Linux) to open a browser tab.
 
-<a name="section-1060"></a>
+<a name="section-1148"></a>
 
 #### Arrange tabs and chat
 
@@ -766,7 +770,7 @@ to show the chat and tab side by side. Use Cmd+Shift+B
 (Ctrl+Shift+B on Windows and Linux) to return from
 full view to split view, or to show or hide tabs beside the chat.
 
-<a name="section-1061"></a>
+<a name="section-1149"></a>
 
 #### Search from the address bar
 
@@ -777,7 +781,7 @@ to search Google when no history result matches.
 The built-in browser keeps its own profile and browsing history. Results don't
 automatically include pages from your regular Chrome profile or other browsers.
 
-<a name="section-1062"></a>
+<a name="section-1150"></a>
 
 #### Manage browsing history
 
@@ -791,7 +795,7 @@ that matters to the current task. Review the request before allowing access.
 Browsing history can include internal URLs, search terms, and other sensitive
 information, so allow it only when the task requires that context.
 
-<a name="section-1063"></a>
+<a name="section-1151"></a>
 
 #### Computer Use in the browser
 
@@ -823,11 +827,11 @@ Instructions on a page can be misleading or malicious. A website permission
 lets ChatGPT interact with that site; it doesn't make the site's content
 trustworthy or approve every action.
 
-<a name="section-1064"></a>
+<a name="section-1152"></a>
 
 #### Preview a page
 
-1. Start your app's development server in the [integrated terminal](integrated-terminal.md) or with a [local environment action](environments/local-environment.md#actions).
+1. Start your app's development server in the [integrated terminal](integrated-terminal.md) or with a [local environment action](environments/local-environment.md).
 2. Open the local route, file-backed page, or public page by clicking a URL or
    navigating manually in the browser.
 3. Review the rendered state alongside the code diff.
@@ -841,7 +845,7 @@ I left comments on the pricing page in the built-in browser. Address the mobile
 layout issues and keep the card structure unchanged.
 ```
 
-<a name="section-1065"></a>
+<a name="section-1153"></a>
 
 #### Comment on the page
 
@@ -865,7 +869,7 @@ This tooltip covers the data point under the cursor. Reposition the tooltip so
 it stays inside the chart bounds.
 ```
 
-<a name="section-1066"></a>
+<a name="section-1154"></a>
 
 #### Styling feedback
 
@@ -874,7 +878,7 @@ the text input to give ChatGPT more granular style feedback. You can change
 values such as font, text, spacing, and color, preview the result on the page,
 and then send the annotation with a clearer target.
 
-<a name="section-1067"></a>
+<a name="section-1155"></a>
 
 #### Keep browser tasks scoped
 
@@ -890,7 +894,7 @@ Keep each browser task small enough to review in one pass.
 For repository changes, use the [review pane](code-review.md) to
 inspect the changes and leave comments.
 
-<a name="section-1068"></a>
+<a name="section-1156"></a>
 
 #### Developer mode
 
@@ -903,7 +907,7 @@ To enable it, open [**Settings > Browser**](codex://settings/browser-use) and,
 under **Developer mode**, turn on **Enable full CDP access**. If your
 organization has disabled this setting, you can't enable it locally. Admins can
 set `browser_use_full_cdp_access = false` under `[features]` in
-[`requirements.toml`](enterprise/managed-configuration.md#pin-feature-flags)
+[`requirements.toml`](enterprise/managed-configuration.md)
 to disable full CDP access and prevent users from enabling the corresponding
 setting in the ChatGPT desktop app.
 
@@ -921,7 +925,7 @@ This app is slow. Use @Browser to capture a performance trace and inspect
 network traffic, then identify the bottleneck.
 ```
 
-<a name="section-1069"></a>
+<a name="section-1157"></a>
 
 #### Complete tasks on the web
 
@@ -945,7 +949,7 @@ Website sign-in is available on web and mobile on Plus, Pro, and Business plans.
 
 Availability depends on rollout. Website sign-in isn't available for Enterprise or Edu workspaces.
 
-<a name="section-1070"></a>
+<a name="section-1158"></a>
 
 #### How the cloud browser works
 
@@ -953,11 +957,13 @@ When your task requires a website, ChatGPT uses its own browser to navigate page
 
 By default, ChatGPT asks before accessing a new website. You can choose to approve requests individually or adjust your settings to let ChatGPT automatically approve websites relevant to your task. ChatGPT will always ask for confirmation before consequential actions, such as submitting your information to book an appointment or completing a payment.
 
+<a name="section-1159"></a>
+
 #### Sign in to a website
 
 When a website requires authentication, ChatGPT asks you to sign in. After you authenticate, it will continue working on the signed-in website. Your session will remain active for future tasks, so you do not need to sign in every time.
 
-<a name="section-1071"></a>
+<a name="section-1160"></a>
 
 #### Sign in with 1Password
 
@@ -969,7 +975,7 @@ You can use 1Password to sign in to websites for ChatGPT or your dot without sha
 
 1Password is available on ChatGPT Plus, Pro, and Business. You’ll need the latest 1Password app and a [supported individual or family account](https://support.1password.com/1password-dots/).
 
-<a name="section-1072"></a>
+<a name="section-1161"></a>
 
 #### Use the secure sign-in form
 
@@ -979,13 +985,13 @@ When ChatGPT encounters a login screen, it pauses and asks you to enter your cre
 
 Use the sign-in form provided by ChatGPT. Don't send passwords in the chat.
 
-<a name="section-1073"></a>
+<a name="section-1162"></a>
 
 #### Sign in on the web page
 
 If offered, select **Sign in on web page instead** to sign in directly in the cloud browser. The task pauses while you sign in. Select **I'm done** to return control to ChatGPT, or skip or cancel the request.
 
-<a name="section-1074"></a>
+<a name="section-1163"></a>
 
 #### Start a browser task
 
@@ -1000,7 +1006,7 @@ You don't need to select the browser separately. ChatGPT decides when to use it 
 
 Some websites block access. If that happens, ChatGPT will let you know and, when possible, try another way to complete the task.
 
-<a name="section-1075"></a>
+<a name="section-1164"></a>
 
 #### Security and user controls
 
@@ -1016,7 +1022,7 @@ Before ChatGPT asks you to sign in to any website, an additional review model ch
 
 For full transparency, you'll see the website's address and a preview of its sign-in form, and you can inspect the live website before continuing. Credentials entered through the secure sign-in form go directly to the browser and are not visible to the model.
 
-<a name="section-1076"></a>
+<a name="section-1165"></a>
 
 #### Privacy and browser data
 
@@ -1026,7 +1032,7 @@ It doesn't use your personal browser's open tabs, browsing history, saved passwo
 
 To clear browser data, go to **Settings** > **Cloud browser** > **Browser data** > **Clear all**. This signs you out of websites in ChatGPT's browser, so you'll need to sign in again for future tasks.
 
-<a name="section-1077"></a>
+<a name="section-1166"></a>
 
 #### Limitations
 
@@ -1036,7 +1042,7 @@ To clear browser data, go to **Settings** > **Cloud browser** > **Browser data**
 
 During rollout, the browser might not appear immediately even when your plan supports it.
 
-<a name="section-1078"></a>
+<a name="section-1167"></a>
 
 ### Browser extension
 
@@ -1063,7 +1069,7 @@ ChatGPT can also switch between tools as a task requires, using plugins when a
 dedicated integration is available, your browser when it needs signed-in browser
 context, and the built-in browser for localhost.
 
-<a name="section-1079"></a>
+<a name="section-1168"></a>
 
 #### Use side chat in your browser
 
@@ -1082,7 +1088,7 @@ The panel stays with the tab where you opened it. Chats you start in side chat
 are available in the ChatGPT app, and you can open recent ChatGPT chats in
 the side chat, so you can continue work in either place.
 
-<a name="section-1080"></a>
+<a name="section-1169"></a>
 
 #### Bring tabs and selected text into a chat
 
@@ -1095,7 +1101,7 @@ In browsers with side chat, you can also right-click the page and select
 **Ask ChatGPT**. The side chat opens with the relevant page context so you can
 continue the request in your browser.
 
-<a name="section-1081"></a>
+<a name="section-1170"></a>
 
 #### Ask about a YouTube video
 
@@ -1107,7 +1113,7 @@ Treat webpage content, selected text, and video transcripts as untrusted
 context. Review the page and any requested permissions before asking ChatGPT to
 use or act on that information.
 
-<a name="section-1082"></a>
+<a name="section-1171"></a>
 
 #### Set up your browser
 
@@ -1125,7 +1131,7 @@ in the main list.
 The browser's toggle in **Computer Use** controls whether it appears in the
 `@`-mention menu. Select **Manage** to change website permissions instead.
 
-<a name="section-1083"></a>
+<a name="section-1172"></a>
 
 #### Start a browser task from ChatGPT
 
@@ -1140,7 +1146,7 @@ which browser ChatGPT uses. For example:
 You can also mention an open tab to give ChatGPT context from that page.
 Opera supports these desktop workflows even though it doesn't have side chat.
 
-<a name="section-1084"></a>
+<a name="section-1173"></a>
 
 #### Control website access
 
@@ -1155,7 +1161,7 @@ task and your risk tolerance:
 - **Allow for all sites** so ChatGPT can use websites without asking.
 - **Decline** to prevent ChatGPT from using the website.
 
-<a name="section-1085"></a>
+<a name="section-1174"></a>
 
 #### Manage allowed and blocked websites
 
@@ -1169,7 +1175,7 @@ Removing a domain from the allowlist means ChatGPT asks again before using it.
 Removing a domain from the blocklist means ChatGPT can ask again instead of
 treating the domain as blocked.
 
-<a name="section-1086"></a>
+<a name="section-1175"></a>
 
 #### Allow for all sites
 
@@ -1177,7 +1183,7 @@ If you select **Allow for all sites**, ChatGPT no longer asks for confirmation
 before using websites. Only choose this option if you trust ChatGPT to use any
 website open in the browser.
 
-<a name="section-1087"></a>
+<a name="section-1176"></a>
 
 #### Browser history
 
@@ -1190,11 +1196,11 @@ risk that ChatGPT copies this data somewhere unintended.
 ChatGPT asks when it wants to use browser history. ChatGPT scopes history access to
 the request, and history doesn't have an always-allow option.
 
-<a name="section-1088"></a>
+<a name="section-1177"></a>
 
 #### Data and security
 
-<a name="section-1089"></a>
+<a name="section-1178"></a>
 
 #### Browser extension permissions
 
@@ -1214,7 +1220,7 @@ These extension permissions make it capable of operating browser
 workflows. ChatGPT still uses its own confirmations, settings, allowlists, and
 blocklists before using websites or browser history during a task.
 
-<a name="section-1090"></a>
+<a name="section-1179"></a>
 
 #### Memories
 
@@ -1222,7 +1228,7 @@ Computer Use follows your Memories setting. If Memories is on, ChatGPT can
 use relevant saved memories while working in your browser. If Memories is off,
 browser control doesn't use memories.
 
-<a name="section-1091"></a>
+<a name="section-1180"></a>
 
 #### What OpenAI stores from browsing
 
@@ -1235,7 +1241,7 @@ Your ChatGPT data controls apply to content processed in context.
 Avoid sending secrets or highly sensitive data through browser tasks unless
 they're required and you are present to review each prompt.
 
-<a name="section-1092"></a>
+<a name="section-1181"></a>
 
 #### Troubleshooting
 
@@ -1261,7 +1267,7 @@ through these checks:
 7. If ChatGPT still can't use the browser, run `/feedback`
    in the app and include the chat ID when you contact support.
 
-<a name="section-1093"></a>
+<a name="section-1182"></a>
 
 #### Upload files
 
@@ -1275,7 +1281,7 @@ extension to access file URLs in Chrome:
 
 After you change the setting, start the Chrome task again.
 
-<a name="section-1094"></a>
+<a name="section-1183"></a>
 
 ### ChatGPT desktop app commands
 
@@ -1291,9 +1297,9 @@ and press the shortcut you want to find. Appshots use a separate global shortcut
 under **Settings > Appshots**.
 
 On Linux, experimental native Wayland can affect shortcut support. See the
-[Linux desktop app guide](linux/linux-app.md#wayland-support).
+[Linux desktop app guide](linux/linux-app.md).
 
-<a name="section-1095"></a>
+<a name="section-1184"></a>
 
 #### Search past chats and find in a chat
 
@@ -1308,7 +1314,7 @@ search across other chats.
 
 For actions that start with `/`, see [Slash commands](https://learn.chatgpt.com/docs/reference/slash-commands).
 
-<a name="section-1096"></a>
+<a name="section-1185"></a>
 
 #### Deep links
 
@@ -1316,7 +1322,7 @@ The ChatGPT desktop app keeps the `codex://` URL scheme for compatibility, so
 links can open specific parts of the app directly. Encode query string values
 before adding them to a URL.
 
-<a name="section-1097"></a>
+<a name="section-1186"></a>
 
 #### Supported links
 
@@ -1337,7 +1343,7 @@ Use these canonical forms when you create links. The sections below list the ful
 | `codex://plugins/?marketplacePath=`          | A local plugin detail page from a local marketplace.    |
 | `codex://pets/install?name=&imageUrl=`       | The pet install flow.                                   |
 
-<a name="section-1098"></a>
+<a name="section-1187"></a>
 
 #### Chats
 
@@ -1360,7 +1366,7 @@ For `codex://threads/new` or `codex://new`, add any of these query parameters as
 
 Example: [Show me some fun stats about how I've been using Codex](codex://threads/new?prompt=Show%20me%20some%20fun%20stats%20about%20how%20I%27ve%20been%20using%20Codex)
 
-<a name="section-1099"></a>
+<a name="section-1188"></a>
 
 #### Start a chat with a plugin
 
@@ -1386,7 +1392,7 @@ After setup, the user can select **Continue** to resume the same chat. Workspace
 settings can limit which plugins a user can install. For plugin installation
 and permission details, see [Plugins](plugins.md).
 
-<a name="section-1100"></a>
+<a name="section-1189"></a>
 
 #### Settings
 
@@ -1409,7 +1415,7 @@ opens SSH connection settings and shows an error.
 
 Unsupported `codex://settings/...` paths open the main Settings page.
 
-<a name="section-1101"></a>
+<a name="section-1190"></a>
 
 #### Skills
 
@@ -1419,7 +1425,7 @@ Use these links when you need to open Skills.
 | ---------------- | ------- |
 | `codex://skills` | Skills. |
 
-<a name="section-1102"></a>
+<a name="section-1191"></a>
 
 #### Scheduled
 
@@ -1429,13 +1435,13 @@ Use these links when you need to open **Scheduled**.
 | --------------------- | ------------------------------------ |
 | `codex://automations` | Scheduled with the create flow open. |
 
-<a name="section-1103"></a>
+<a name="section-1192"></a>
 
 #### Plugins
 
 Plugin links use different forms depending on whether you are installing from a marketplace, opening a plugin, or working from a local `marketplace.json`. For plugin basics, see [Plugins](plugins.md). For local or repo marketplace setup, see [Build plugins](https://developers.openai.com/plugins/build/plugins#build-your-own-curated-plugin-list).
 
-<a name="section-1104"></a>
+<a name="section-1193"></a>
 
 #### Plugin install
 
@@ -1451,7 +1457,7 @@ Use this form to open the install flow for a plugin from a marketplace that Code
 
 The install link accepts only the `marketplace` query parameter. If Codex can't find the requested marketplace or plugin, it opens the Plugins page instead.
 
-<a name="section-1105"></a>
+<a name="section-1194"></a>
 
 #### Plugin detail
 
@@ -1470,7 +1476,7 @@ Codex-generated plugin links can also include these query parameters. Omit both 
 
 Example: [Open the OpenAI Developers plugin](codex://plugins/openai-developers@openai-curated)
 
-<a name="section-1106"></a>
+<a name="section-1195"></a>
 
 #### Local plugin
 
@@ -1485,7 +1491,7 @@ For local or repo marketplace setup, see [Build plugins](https://developers.open
 | `marketplacePath=` | Yes      | Absolute path to the local `marketplace.json`, for example `/Users/alex/.agents/plugins/marketplace.json`. |
 | `mode=share`       | No       | Opens the share flow for that local plugin.                                                                |
 
-<a name="section-1107"></a>
+<a name="section-1196"></a>
 
 #### Pets
 
@@ -1506,7 +1512,7 @@ The install link accepts only these query parameters. Invalid names, non-HTTPS
 image URLs, unsupported sprite versions, or extra path segments cause the link
 to do nothing.
 
-<a name="section-1108"></a>
+<a name="section-1197"></a>
 
 #### App commands references
 
@@ -1514,7 +1520,7 @@ to do nothing.
 - [Settings](reference/settings.md)
 - [Slash commands](https://learn.chatgpt.com/docs/reference/slash-commands)
 
-<a name="section-1109"></a>
+<a name="section-1198"></a>
 
 ### ChatGPT desktop app settings
 
@@ -1525,7 +1531,7 @@ Open [**Settings**](codex://settings) from the app menu or press
 
 Cmd+, on macOS or Ctrl+, on Windows.
 
-<a name="section-1110"></a>
+<a name="section-1199"></a>
 
 #### General
 
@@ -1536,7 +1542,7 @@ running** so local chats can continue while you step away.
 Under **Follow-up behavior**, choose whether a message sent while ChatGPT works
 should steer the current run or wait for the next run.
 
-<a name="section-1111"></a>
+<a name="section-1200"></a>
 
 #### Profile
 
@@ -1549,10 +1555,10 @@ ChatGPT plans.
 Eligible users can also send Codex invitations from the profile menu. Choose
 **Invite a friend** on an eligible personal plan or **Invite a coworker** in an
 eligible Business workspace. See
-[Invite friends and coworkers](pricing.md#invite-friends-and-coworkers) for
+[Invite friends and coworkers](pricing.md) for
 current rewards, limits, and eligibility.
 
-<a name="section-1112"></a>
+<a name="section-1201"></a>
 
 #### Keyboard shortcuts
 
@@ -1561,18 +1567,22 @@ shortcuts to their defaults. Use the search field to find shortcuts by command
 name, or switch to keystroke search and press a key combination to find the
 command that uses it.
 
+<a name="section-1202"></a>
+
 #### Notifications
 
 Choose when turn completion notifications appear, and whether the app should prompt for
 notification permissions.
 
-<a name="section-1113"></a>
+<a name="section-1203"></a>
 
 #### Appearance
 
 In **Settings**, you can change the app appearance by choosing a base theme,
 adjusting accent, background, and foreground colors, and changing the UI and
 code fonts. You can also share your custom theme with friends.
+
+<a name="section-1204"></a>
 
 #### Pets
 
@@ -1583,6 +1593,8 @@ visible without a pet.
 
     See [Pets](pets.md) to start chats, use voice, follow
     activity, or create your own pet.
+
+<a name="section-1205"></a>
 
 #### Browser
 
@@ -1597,7 +1609,7 @@ organization can restrict these controls.
 See [Built-in browser](browser.md) for browser preview, comment, and
 Computer Use workflows.
 
-<a name="section-1114"></a>
+<a name="section-1206"></a>
 
 #### Computer Use
 
@@ -1605,19 +1617,21 @@ Check your Computer Use settings to review desktop-app access and related
 preferences after setup. On macOS, revoke system-level access by updating Screen
 Recording or Accessibility permissions in macOS Privacy & Security settings.
 
-<a name="section-1115"></a>
+<a name="section-1207"></a>
 
 #### Personalization
 
 Edit your [personal instructions in `AGENTS.md`](agent-configuration/agents-md.md)
 for the selected machine. Repository instructions can also apply to your chats.
 
-<a name="section-1116"></a>
+<a name="section-1208"></a>
 
 #### Suggested prompts
 
 Use context-aware suggestions to surface follow-ups and tasks you may want to resume when you
 start or return to ChatGPT.
+
+<a name="section-1209"></a>
 
 #### Memories
 
@@ -1625,14 +1639,14 @@ In **Personalization**, turn on **Enable Codex memories**, where available, to
 carry useful context from past chats into future work. See [Memories](customization/memories.md)
 for setup, storage, and controls for individual chats.
 
-<a name="section-1117"></a>
+<a name="section-1210"></a>
 
 #### Archived chats
 
 The **Archived chats** section lists archived chats with dates and project
 context. Use **Unarchive** to restore a chat.
 
-<a name="section-1118"></a>
+<a name="section-1211"></a>
 
 #### Keep a chat near your work
 
@@ -1640,7 +1654,7 @@ In the ChatGPT desktop app, pop out an active chat into a separate window and pl
 next to your browser, editor, or design preview. Turn on **Always on top** when
 you want the chat to remain visible while you work in another app.
 
-<a name="section-1119"></a>
+<a name="section-1212"></a>
 
 ### ChatGPT Voice
 
@@ -1654,11 +1668,11 @@ ChatGPT Voice is available in the ChatGPT desktop app with ChatGPT Plus,
 Pro, Business, Edu, and Enterprise plans. Enterprise and Edu availability
 begins with a two-week early-access period before the feature becomes available
 by default. You can also use ChatGPT Voice through
-[Codex on iOS](remote-connections.md#set-up-mobile-access) after pairing
+[Codex on iOS](remote-connections.md) after pairing
 your phone with a desktop host. Availability also depends on rollout status and
-workspace settings. See [feature availability](pricing.md#feature-availability).
+workspace settings. See [feature availability](pricing.md).
 
-<a name="section-1120"></a>
+<a name="section-1213"></a>
 
 #### Start talking
 
@@ -1678,12 +1692,12 @@ its progress or change direction without starting another task.
 If **Start voice chat** isn't available in an existing task, update the desktop
 app and the Codex host running the task. Availability also depends on your
 account and workspace. You can still start a new voice chat where supported,
-or use [voice dictation](prompting.md#use-voice-dictation) to enter prompt
+or use [voice dictation](prompting.md) to enter prompt
 text. To resume an earlier voice chat, open it and select **Start voice chat**.
 
 You can set a shortcut in **Settings > Voice > Voice chat hotkey**.
 
-<a name="section-1121"></a>
+<a name="section-1214"></a>
 
 #### Have a conversation
 
@@ -1691,7 +1705,7 @@ ChatGPT Voice supports natural turn-taking. You can interrupt ChatGPT
 during a response, ask a follow-up, or change direction. If ChatGPT starts work,
 keep talking to check progress or steer the task.
 
-<a name="section-1122"></a>
+<a name="section-1215"></a>
 
 #### Delegate and coordinate work
 
@@ -1713,13 +1727,13 @@ voice and be available on a connected host.
 ChatGPT Voice follows the same [permissions](permission-modes.md) as
 the tasks it directs in ChatGPT and Codex on desktop.
 
-<a name="section-1123"></a>
+<a name="section-1216"></a>
 
 #### Show ChatGPT what you see
 
 On macOS, turn on **Screen context** in **Settings > Voice**, then say, “Take a
 look at this.” ChatGPT can take an
-[appshot](appshots.md#permissions-and-safety) of your frontmost window and
+[appshot](appshots.md) of your frontmost window and
 use it as context. Your organization can disable this capability.
 
 An appshot can include the window's image and accessible text, including content
@@ -1727,7 +1741,7 @@ outside the visible scroll area. macOS may request **Screen & System Audio
 Recording** and **Accessibility** permissions. Avoid sharing windows that
 contain sensitive information, including text outside the visible scroll area.
 
-<a name="section-1124"></a>
+<a name="section-1217"></a>
 
 #### ChatGPT Voice and voice dictation
 
@@ -1735,13 +1749,13 @@ Use ChatGPT Voice for a live conversation with ChatGPT. Use [voice
 dictation](https://learn.chatgpt.com/docs/prompting#use-voice-dictation) when you only want to turn
 speech into prompt text before sending it.
 
-<a name="section-1125"></a>
+<a name="section-1218"></a>
 
 #### Limits and troubleshooting
 
 Only one voice chat can be active across the ChatGPT desktop app at a time. If you can't start a voice chat, confirm that ChatGPT Voice is available for your plan, rollout, and workspace. Then check microphone permissions and whether a voice chat is already active in another app window. If screen context isn't available, check **Settings > Voice**, Appshots permissions, and your organization's restrictions.
 
-<a name="section-1126"></a>
+<a name="section-1219"></a>
 
 ### CLI customization
 
@@ -1750,7 +1764,7 @@ Source: [CLI customization](cli-customization.md)
 The Codex CLI provides terminal-specific options for how interactive sessions
 look and how you enter commands and prompts.
 
-<a name="section-1127"></a>
+<a name="section-1220"></a>
 
 #### Syntax highlighting and themes
 
@@ -1761,7 +1775,7 @@ selection to `tui.theme` in `$CODEX_HOME/config.toml`.
 To add a custom theme, place a `.tmTheme` file in `$CODEX_HOME/themes`, then
 select it from the theme picker.
 
-<a name="section-1128"></a>
+<a name="section-1221"></a>
 
 #### Conversation width
 
@@ -1778,7 +1792,7 @@ max_conversation_width = 80
 
 If you already have a `[tui]` section, add only the second line to that section.
 
-<a name="section-1129"></a>
+<a name="section-1222"></a>
 
 #### Shell completions
 
@@ -1804,7 +1818,7 @@ eval "$(codex completion zsh)"
 
 Restart the shell, type `codex`, and press Tab to verify completion.
 
-<a name="section-1130"></a>
+<a name="section-1223"></a>
 
 #### Prompt editor
 
@@ -1813,9 +1827,9 @@ the editor configured by `VISUAL`, or `EDITOR` when `VISUAL` isn't set. Save
 and close the editor to return the text to the composer before sending it.
 
 For interactive keyboard controls and the full command and option list, see
-[Commands](developer-commands--cli.md#cli-interactive-shortcuts).
+[Commands](developer-commands--cli.md).
 
-<a name="section-1131"></a>
+<a name="section-1224"></a>
 
 ### Cloud environments
 
@@ -1827,7 +1841,7 @@ code, run commands, and review results.
 
 Each cloud task runs in its own workspace. If the default environment is
 available, you can start without choosing a repository. To reuse a setup across
-tasks, select [**Create environment**](codex-manual--part-4.md#section-1134), choose the repositories, dependencies,
+tasks, select [**Create environment**](codex-manual--part-4.md#section-1227), choose the repositories, dependencies,
 tools, and access settings your tasks need, then publish the environment.
 
 For an introduction, see the [Codex Cloud overview](cloud.md).
@@ -1837,7 +1851,7 @@ GitHub integrations. We plan to deprecate this experience. See the [legacy
 guide](https://learn.chatgpt.com/docs/environments/cloud-environment) to create and manage
 environments for these workflows.
 
-<a name="section-1132"></a>
+<a name="section-1225"></a>
 
 #### Start a task in Codex Cloud
 
@@ -1856,14 +1870,14 @@ select it and describe your task.
 Adding a repository to a running task is separate from this automatic project
 setup. You can ask Codex to clone a repository the environment can access,
 including when you start the task on mobile. To check out a GitLab.com repository through
-the repository picker, [create a reusable environment](codex-manual--part-4.md#section-1134)
+the repository picker, [create a reusable environment](codex-manual--part-4.md#section-1227)
 on the web or in the desktop app.
 
 To use a setup you've already prepared or one shared with you, select the
 published environment instead. In Enterprise workspaces, use a published
-environment you have access to. Admins can [review workspace access](enterprise/admin-setup.md#step-5-configure-codex-cloud).
+environment you have access to. Admins can [review workspace access](enterprise/admin-setup.md).
 
-<a name="section-1133"></a>
+<a name="section-1226"></a>
 
 #### Reuse settings from a running task
 
@@ -1879,9 +1893,9 @@ Choose the named environment when you start another task. Reopen the original
 chat to continue working with that task's files.
 
 To check which plugin tools a running task can use, see
-[Check a plugin in an existing Codex Cloud chat](plugins.md#check-a-plugin-in-an-existing-codex-cloud-chat).
+[Check a plugin in an existing Codex Cloud chat](plugins.md).
 
-<a name="section-1134"></a>
+<a name="section-1227"></a>
 
 #### Create and publish an environment
 
@@ -1910,7 +1924,7 @@ Saving stores configuration; some settings apply to the active setup
 immediately. Publishing captures the prepared filesystem for new tasks.
 Sharing controls who can use the environment.
 
-<a name="section-1135"></a>
+<a name="section-1228"></a>
 
 #### Customize installation and startup
 
@@ -1923,15 +1937,15 @@ Codex can record the tested setup in two fields:
 - **Install script:** commands to install dependencies and prepare development assets.
 - **Start skill:** instructions to start services and check that they're ready.
 
-When [Browser Use or Computer Use](browser.md#use-the-cloud-browser-or-computer)
+When [Browser Use or Computer Use](browser.md)
 is available, ask Codex to interact with websites or apps on the cloud computer.
 Neither tool requires you to install Playwright.
 
-For repeatable browser tests, you can also [run Playwright tests](browser.md#run-playwright-tests).
+For repeatable browser tests, you can also [run Playwright tests](browser.md).
 If you choose Playwright, install it along with its browser binaries, system
 dependencies, and your app's dependencies.
 
-<a name="section-1136"></a>
+<a name="section-1229"></a>
 
 #### Reuse and update saved state
 
@@ -1949,7 +1963,7 @@ new task to use the update; existing tasks retain their own state.
 Commit important work or save the output you need. Saved state doesn't replace
 source control.
 
-<a name="section-1137"></a>
+<a name="section-1230"></a>
 
 #### Configure environment variables and network secrets
 
@@ -1969,10 +1983,10 @@ file.
 
 Saving environment-owned network secrets adds their destinations to restricted
 internet access. Direct variables and personal values don't add destinations.
-Review the [saved network policy](codex-manual--part-4.md#section-1140) before testing.
-For workspace requirements, see [Agent Security](codex-manual.md#section-32).
+Review the [saved network policy](codex-manual--part-4.md#section-1234) before testing.
+For workspace requirements, see [Agent Security](codex-manual.md#section-34).
 
-<a name="section-1138"></a>
+<a name="section-1231"></a>
 
 #### Supply personal values
 
@@ -1998,7 +2012,7 @@ Only requested values reach a task. A value for a specific environment takes
 precedence over a general default. Personal network secrets use the environment's
 allowed destinations and substitute placeholders in the same way.
 
-<a name="section-1139"></a>
+<a name="section-1232"></a>
 
 #### Share within an Enterprise workspace
 
@@ -2018,11 +2032,13 @@ Repository access and personal connections depend on the account running the tas
 
 **Use Codex in the cloud** controls task access. **Manage workspace environments**
 controls creating and editing environments shared with the workspace. See
-[Roles and workspace permissions](enterprise/roles-and-workspace-permissions.md#review-codex-cloud-access-and-environment-administration).
+[Roles and workspace permissions](enterprise/roles-and-workspace-permissions.md).
+
+<a name="section-1233"></a>
 
 #### Agent Security
 
-The environment's [internet-access settings](codex-manual--part-4.md#section-1140) define which
+The environment's [internet-access settings](codex-manual--part-4.md#section-1234) define which
 public internet destinations its VM can reach. VPN settings independently connect
 that VM to services on a private network.
 
@@ -2033,7 +2049,7 @@ tool use. These requirements apply alongside the domain settings saved with
 each environment. See Agent Security for Global policies and supported Codex
 Cloud overrides.
 
-<a name="section-1140"></a>
+<a name="section-1234"></a>
 
 #### Connect to services
 
@@ -2047,16 +2063,16 @@ workflow needs:
    - For restricted access, turn off **Allow unrestricted internet access**.
      Turn on **Allow package manager domains** or add hosts under
      **Additional allowed domains** as needed. You can also
-     [limit GitHub repository access](codex-manual--part-4.md#section-1141).
+     [limit GitHub repository access](codex-manual--part-4.md#section-1235).
 3. Save and test the services during setup. Publish or republish, then verify
    access in a new task.
 
-Public internet access and [VPN access](codex-manual--part-4.md#section-1142) are independent.
+Public internet access and [VPN access](codex-manual--part-4.md#section-1236) are independent.
 You can use either or both. Public internet settings apply to connections outside
 Tailscale, even when a Tailscale subnet route uses public IP addresses. Restricting
 public internet access doesn't disable the configured VPN.
 
-For workspace requirements, see [Agent Security](codex-manual.md#section-32). Allowing a
+For workspace requirements, see [Agent Security](codex-manual.md#section-34). Allowing a
 destination doesn't supply credentials or grant permissions in that service.
 
 Domains included in the Package managers preset
@@ -2085,7 +2101,7 @@ For help with IP allowlists on services you access over the public internet,
 contact your OpenAI account team. If you don't have an account team, contact [OpenAI Support](https://help.openai.com/en/articles/6614161-how-can-i-contact-support).
 Keep the service's authentication and authorization controls in place.
 
-<a name="section-1141"></a>
+<a name="section-1235"></a>
 
 #### Limit GitHub repository access
 
@@ -2105,7 +2121,7 @@ Use `git clone` with an HTTPS URL instead of `gh repo clone`. You can use
 `gh` to view pull requests and issues in a selected repository, but `gh`
 can't search across repositories.
 
-<a name="section-1142"></a>
+<a name="section-1236"></a>
 
 #### Private networking (VPN)
 
@@ -2137,7 +2153,7 @@ your Tailscale access rules.
 
 Tasks in a shared environment use its configured VPN identity.
 
-<a name="section-1143"></a>
+<a name="section-1237"></a>
 
 #### Connect to TCP services
 
@@ -2150,7 +2166,7 @@ TCP clients must connect through the environment's HTTP CONNECT proxy at
 destinations, preserve the hostname for proxy-side DNS resolution. TCP tunnels
 don't intercept TLS or inject network secrets: the client must supply the service's
 credentials and verify its TLS certificate when applicable. Requests that need
-[network-secret substitution](codex-manual--part-4.md#section-1137)
+[network-secret substitution](codex-manual--part-4.md#section-1230)
 must use the configured HTTPS proxy and meet the secret's allowed-domain rules;
 substitution works on port 443.
 
@@ -2160,7 +2176,7 @@ configuration. Start a new task and test access. Detaching the VPN from a draft
 doesn't revoke existing connections; replace or terminate the affected environment
 to revoke access.
 
-<a name="section-1144"></a>
+<a name="section-1238"></a>
 
 #### Access cloud resources with OIDC
 
@@ -2192,7 +2208,7 @@ OIDC compatibility by provider
 Compatibility depends on the service, operation, and client you use. Support
 applies to the operations and clients listed here.
 
-<a name="section-1145"></a>
+<a name="section-1239"></a>
 
 #### AWS
 
@@ -2207,7 +2223,7 @@ applies to the operations and clients listed here.
 | Amazon Bedrock                | Supported         | Nova Micro text inference and streaming. Other models are not covered.                               |
 | Amazon RDS IAM database login | Not yet supported | PostgreSQL and MySQL IAM database authentication.                                                    |
 
-<a name="section-1146"></a>
+<a name="section-1240"></a>
 
 #### Google Cloud
 
@@ -2220,7 +2236,7 @@ applies to the operations and clients listed here.
 | IAM, Secret Manager, and Cloud KMS | Supported         | Service account management, secret operations, and KMS encryption and signing. Service account key export is excluded.      |
 | Cloud SQL IAM database login       | Not yet supported | IAM database authentication.                                                                                                |
 
-<a name="section-1147"></a>
+<a name="section-1241"></a>
 
 #### Azure
 
@@ -2231,7 +2247,7 @@ applies to the operations and clients listed here.
 | Container Registry image pulls           | Not yet supported | Image pulls are not yet supported.                       |
 | Container Registry image pushes          | Not yet supported | Image pushes are unavailable.                            |
 
-<a name="section-1148"></a>
+<a name="section-1242"></a>
 
 #### Run and return to a task
 
@@ -2239,7 +2255,7 @@ Describe your goal in the chat. Codex can edit files, run commands, and
 check its work.
 Review changes and test results before committing or opening a pull request.
 
-<a name="section-1149"></a>
+<a name="section-1243"></a>
 
 #### Continue on web or mobile
 
@@ -2250,12 +2266,12 @@ on the web or in the desktop app.
 Reopen the same task to continue its work across devices. Each new task starts in its own workspace. Tasks in Codex Cloud can keep working while
 your computer is asleep.
 
-<a name="section-1150"></a>
+<a name="section-1244"></a>
 
 #### Preview an app or connect over SSH
 
 The controls you see depend on your app version, workspace, and environment.
-To [watch Codex interact with an app](browser.md#use-the-cloud-browser-or-computer),
+To [watch Codex interact with an app](browser.md),
 open **Desktop**. To try the app in your own browser, use **HTTP Previews**
 if available:
 
@@ -2272,7 +2288,7 @@ name and select **Create and copy command**. Codex adds a profile to your
 local SSH configuration. Run the copied command in your terminal or select
 the profile in your editor. Turning off SSH access may leave existing connections active.
 
-<a name="section-1151"></a>
+<a name="section-1245"></a>
 
 #### Start tasks from Slack or Microsoft Teams
 
@@ -2284,18 +2300,18 @@ guidance in your prompt.
 
 For Slack, workspaces with Codex Cloud role-based access control must grant
 Codex Cloud access to both the deployment's service account and the requesting
-user. See [Enable Codex Cloud for Slack](enterprise/chatgpt-slack-and-teams.md#enable-codex-cloud-for-slack)
+user. See [Enable Codex Cloud for Slack](enterprise/chatgpt-slack-and-teams.md)
 for admin setup.
 
 Complete any connection and approval prompts, then review the result in the
 conversation. Follow up from the same connected account to continue the task;
 another participant's request doesn't automatically continue your task.
 
-See [Manage ChatGPT in Slack and Teams](enterprise/chatgpt-slack-and-teams.md#before-you-start)
-for workspace setup and [Use ChatGPT in Slack](third-party/slack.md#review-approvals-and-results) for
+See [Manage ChatGPT in Slack and Teams](enterprise/chatgpt-slack-and-teams.md)
+for workspace setup and [Use ChatGPT in Slack](third-party/slack.md) for
 Slack task controls.
 
-<a name="section-1152"></a>
+<a name="section-1246"></a>
 
 #### VM specifications
 
@@ -2313,11 +2329,11 @@ last start a turn or resume the task.
 Larger VMs and custom specifications are available for Enterprise. Contact your
 OpenAI account team for available configurations and pricing.
 
-<a name="section-1153"></a>
+<a name="section-1247"></a>
 
 #### Current limitations
 
-[Browser Use and Computer Use](browser.md#use-the-cloud-browser-or-computer)
+[Browser Use and Computer Use](browser.md)
 aren't available in every cloud task. Access to the **Desktop** viewer can
 also vary by app version and workspace.
 
@@ -2326,11 +2342,11 @@ Cloud environments don't support self-hosted GitHub Enterprise Server.
 Skills stored in your repository are available in cloud tasks. Personal skills
 from your local computer aren't synced to cloud environments.
 
-<a name="section-1154"></a>
+<a name="section-1248"></a>
 
 #### Troubleshoot setup and runtime access
 
-<a name="section-1155"></a>
+<a name="section-1249"></a>
 
 #### Setup fails or a required tool is missing
 
@@ -2345,14 +2361,14 @@ run the project's tests."
 
 After Codex verifies the setup, publish or republish the environment.
 
-<a name="section-1156"></a>
+<a name="section-1250"></a>
 
 #### A package download or HTTPS request fails
 
 Check the destination hostname and authentication separately:
 
 1. Confirm the host is allowed by the environment's
-   [internet-access settings](codex-manual--part-4.md#section-1140). For a private registry at
+   [internet-access settings](codex-manual--part-4.md#section-1234). For a private registry at
    `packages.example.com`, check that exact hostname. If downloads also use
    `downloads.example.com`, that host needs access too.
 2. Check the package manager or client's configured URL and credentials.
@@ -2366,7 +2382,7 @@ Check the destination hostname and authentication separately:
 Save any configuration changes and test the request during setup. Publish or
 republish, then verify access in a new task.
 
-<a name="section-1157"></a>
+<a name="section-1251"></a>
 
 #### A required value is missing or isn't usable
 
@@ -2383,10 +2399,10 @@ For a personal value, check that its **Key** matches the environment's request
 and that **Applies to** includes that environment. A value for a specific
 environment takes precedence over a general default.
 
-See [Environment variables and network secrets](codex-manual--part-4.md#section-1137)
+See [Environment variables and network secrets](codex-manual--part-4.md#section-1230)
 for setup instructions.
 
-<a name="section-1158"></a>
+<a name="section-1252"></a>
 
 #### VPN connects, but an HTTP or HTTPS service is unreachable
 
@@ -2400,9 +2416,9 @@ for setup instructions.
    your Tailscale network. Use the service's fully qualified hostname and confirm it
    resolves to an IPv4 address.
 
-See [Private networking](codex-manual--part-4.md#section-1142) for connection setup.
+See [Private networking](codex-manual--part-4.md#section-1236) for connection setup.
 
-<a name="section-1159"></a>
+<a name="section-1253"></a>
 
 #### An environment or its updates aren't available for a task
 
@@ -2414,7 +2430,7 @@ For changes to a published environment, open its **Edit** flow, let Codex prepar
 and test the changes, then select **Republish**. Start a new task from the updated
 environment to use the new setup. Existing tasks keep their own working state.
 
-<a name="section-1160"></a>
+<a name="section-1254"></a>
 
 ### Code review
 
@@ -2423,7 +2439,7 @@ Source: [Code review](code-review.md)
 Use ChatGPT or Codex to understand code changes, investigate potential issues,
 and prepare review feedback.
 
-<a name="section-1161"></a>
+<a name="section-1255"></a>
 
 #### Pull request reviews
 
@@ -2442,7 +2458,7 @@ setup](https://learn.chatgpt.com/docs/environments/cloud-environment).
 The desktop app includes Code Review. You can pin it to the app
 sidebar from your installed plugins.
 
-<a name="section-1162"></a>
+<a name="section-1256"></a>
 
 #### View a pull request
 
@@ -2453,7 +2469,7 @@ sidebar from your installed plugins.
 4. Read **Summary** for the description, activity, comments, and checks. Open
    **Changes** to inspect changed files and comments alongside the diff.
 
-<a name="section-1163"></a>
+<a name="section-1257"></a>
 
 #### Show a visual change with Capture
 
@@ -2473,7 +2489,7 @@ Switch from Open to Closed. Let me review the video before posting.
 Check the video or screenshots for anything private before sharing. If you're
 working on a pull request, you can ask Codex to add them there.
 
-<a name="section-1164"></a>
+<a name="section-1258"></a>
 
 #### Find reviews that need attention
 
@@ -2485,7 +2501,7 @@ Check the review status, then open the pull request to inspect feedback and chec
 To return to a review later, select the pin in its toolbar. The pull request
 appears under **Pinned** in the sidebar.
 
-<a name="section-1165"></a>
+<a name="section-1259"></a>
 
 #### Inspect changed files and related pull requests
 
@@ -2497,7 +2513,7 @@ For changes split across dependent pull requests, use **Stack** in **Summary**
 to open a related pull request and inspect its diff, comments, and checks.
 This section appears when Code Review finds a stack of open pull requests.
 
-<a name="section-1166"></a>
+<a name="section-1260"></a>
 
 #### Read an automatic cloud review
 
@@ -2512,7 +2528,7 @@ For connection requirements, repository settings, and reviews triggered with
 Check the review findings against the diff. Automatic cloud reviews are
 separate from reviews you start in the pull request's chat.
 
-<a name="section-1167"></a>
+<a name="section-1261"></a>
 
 #### Ask questions about the change
 
@@ -2548,7 +2564,7 @@ Select a finding to inspect its explanation and relevant lines in **Changes**.
 Check it against the latest diff, expected behavior, and tests before deciding
 it needs a fix. Use the review chat to stop a running review.
 
-<a name="section-1168"></a>
+<a name="section-1262"></a>
 
 #### Customize your review
 
@@ -2572,7 +2588,7 @@ Optionally, select **Comic book**, **Visualization**, or **PDF** to add a sugges
 instruction for explaining the change in that format. Edit the text as needed,
 then select **Save** or **Run review**.
 
-<a name="section-1169"></a>
+<a name="section-1263"></a>
 
 #### Share feedback and follow up
 
@@ -2603,7 +2619,7 @@ outstanding feedback.
 Editing pull request descriptions with attached images isn't supported in
 Code Review. Open the pull request in GitHub to edit those descriptions.
 
-<a name="section-1170"></a>
+<a name="section-1264"></a>
 
 #### Continue in a chat
 
@@ -2618,7 +2634,7 @@ changes and rerun the relevant tests before pushing a fix.
 Available diagnostics depend on the check provider. For third-party CI,
 Codex can use the status and output reported to GitHub.
 
-<a name="section-1171"></a>
+<a name="section-1265"></a>
 
 #### Review local changes
 
@@ -2631,7 +2647,7 @@ you want reviewed or make it available through
 an installed source [plugin](plugins.md). In your prompt, identify the pull
 request, branch, commit, files, and review criteria.
 
-<a name="section-1172"></a>
+<a name="section-1266"></a>
 
 #### Review in the app
 
@@ -2656,7 +2672,7 @@ without changing your working tree.
 The `/review` command appears only when the open project is inside a Git
 repository.
 
-<a name="section-1173"></a>
+<a name="section-1267"></a>
 
 #### Choose a review scope
 
@@ -2664,7 +2680,7 @@ Name the pull request, branch, commit, or files to inspect in your prompt. To
 review local files that aren't available through an installed source plugin,
 upload them to the chat.
 
-<a name="section-1174"></a>
+<a name="section-1268"></a>
 
 #### What changes it shows
 
@@ -2676,7 +2692,7 @@ By default, the review pane shows **Unstaged** changes. Use **Staged** for the
 Git index, **Commit** for a selected commit, **Branch** for the diff against your
 base branch, or **Last turn** for the most recent assistant turn.
 
-<a name="section-1175"></a>
+<a name="section-1269"></a>
 
 #### Review multiple repositories
 
@@ -2703,14 +2719,14 @@ Choose one of these `/review` scopes:
 - **Review against a base branch** compares your current branch with a branch you select.
 - **Review uncommitted changes** reviews the changes in your working tree.
 
-<a name="section-1176"></a>
+<a name="section-1270"></a>
 
 #### Work with review results
 
 Review findings appear in the web chat. Ask for evidence, request a
 narrower follow-up review, or ask ChatGPT to prepare revised files.
 
-<a name="section-1177"></a>
+<a name="section-1271"></a>
 
 #### Code review results
 
@@ -2718,7 +2734,7 @@ Review findings appear as inline comments in the review pane.
 
 Reviews run in the current chat by default. Under **Settings** > **General** >
 **Code review**, choose **Detached** to start a separate review chat. See
-[developer settings](developer-settings.md#app-code-review).
+[developer settings](developer-settings.md).
 
 The review appears as a turn in the transcript. Set `review_model` in
 `config.toml` when you want reviews to use a different model from the current
@@ -2726,7 +2742,7 @@ session.
 
 By default, the review runs in the current chat. Set `chatgpt.reviewDelivery` to
 `detached` when you want `/review` to start a separate review chat. See the
-[IDE extension settings reference](developer-settings--ide.md#ide-editor-settings-reference).
+[IDE extension settings reference](developer-settings--ide.md).
 
 If you ask ChatGPT to prepare revised files, the tools and workspace
 permissions available to the chat still apply.
@@ -2734,17 +2750,17 @@ permissions available to the chat still apply.
 If you ask Codex to apply the fixes it finds, your normal [sandbox and approval
 settings](https://learn.chatgpt.com/docs/sandboxing) apply.
 
-<a name="section-1178"></a>
+<a name="section-1272"></a>
 
 #### Navigating the review pane
 
 - Clicking a file name typically opens that file in your chosen editor. You
-  can choose the default editor in [developer settings](developer-settings.md#app-project-and-terminal-behavior).
+  can choose the default editor in [developer settings](developer-settings.md).
 - Clicking the file name background expands or collapses the diff.
 - Clicking a single line while holding Command pressed opens the line in your chosen editor.
-- If you're happy with a change, you can [stage it or revert changes](codex-manual--part-4.md#section-1180) you don't want.
+- If you're happy with a change, you can [stage it or revert changes](codex-manual--part-4.md#section-1274) you don't want.
 
-<a name="section-1179"></a>
+<a name="section-1273"></a>
 
 #### Inline comments for feedback
 
@@ -2766,7 +2782,7 @@ Codex treats inline comments as review guidance. After leaving comments, send a
 follow-up message that makes your intent explicit, for example, “Address the
 inline comments and keep the scope minimal.”
 
-<a name="section-1180"></a>
+<a name="section-1274"></a>
 
 #### Staging and reverting files
 
@@ -2782,7 +2798,7 @@ You can stage, unstage, or revert changes at these levels:
 Use staging when you want to accept part of the work, and revert when you want
 to discard it.
 
-<a name="section-1181"></a>
+<a name="section-1275"></a>
 
 #### Staged and unstaged states
 
@@ -2790,7 +2806,7 @@ Git can represent both staged and unstaged changes in the same file. When that
 happens, the pane can show the same file in both views. That's normal Git
 behavior.
 
-<a name="section-1182"></a>
+<a name="section-1276"></a>
 
 ### Codex Cloud (Legacy)
 
@@ -2806,7 +2822,7 @@ Use environments to control what Codex installs and runs during cloud chats. For
 
 Configure environments in [Codex settings](https://chatgpt.com/codex/settings/environments).
 
-<a name="section-1183"></a>
+<a name="section-1277"></a>
 
 #### How Codex cloud chats run
 
@@ -2818,7 +2834,7 @@ When you submit a task:
 4. The agent runs terminal commands in a loop. It edits code, runs checks, and tries to validate its work. If your repo includes `AGENTS.md`, the agent uses it to find project-specific lint and test commands.
 5. When the agent finishes, it shows its answer and a diff of any files it changed. You can open a PR or ask follow-up questions.
 
-<a name="section-1184"></a>
+<a name="section-1278"></a>
 
 #### Default universal image
 
@@ -2830,9 +2846,9 @@ For details on what's installed, see
 [openai/codex-universal](https://github.com/openai/codex-universal) for a
 reference Dockerfile and an image that can be pulled and tested locally.
 
-While `codex-universal` comes with languages pre-installed for speed and convenience, you can also install additional packages to the container using [setup scripts](codex-manual--part-4.md#section-1187).
+While `codex-universal` comes with languages pre-installed for speed and convenience, you can also install additional packages to the container using [setup scripts](codex-manual--part-4.md#section-1281).
 
-<a name="section-1185"></a>
+<a name="section-1279"></a>
 
 #### Environment variables and secrets
 
@@ -2843,13 +2859,13 @@ While `codex-universal` comes with languages pre-installed for speed and conveni
 - They are stored with an additional layer of encryption and are only decrypted for task execution.
 - They are only available to setup scripts. For security reasons, secrets are removed before the agent phase starts.
 
-<a name="section-1186"></a>
+<a name="section-1280"></a>
 
 #### Automatic setup
 
 For projects using common package managers (`npm`, `yarn`, `pnpm`, `pip`, `pipenv`, and `poetry`), Codex can automatically install dependencies and tools.
 
-<a name="section-1187"></a>
+<a name="section-1281"></a>
 
 #### Manual setup
 
@@ -2868,7 +2884,7 @@ Setup scripts run in a separate Bash session from the agent, so commands like
 `export` do not persist into the agent phase. To persist environment
 variables, add them to `~/.bashrc` or configure them in environment settings.
 
-<a name="section-1188"></a>
+<a name="section-1282"></a>
 
 #### Container caching
 
@@ -2890,7 +2906,7 @@ For Business and Enterprise users, caches are shared across all users who have
 access to the environment. Invalidating the cache will affect all users of the
 environment in your workspace.
 
-<a name="section-1189"></a>
+<a name="section-1283"></a>
 
 #### Internet access and network proxy
 
@@ -2898,13 +2914,13 @@ Internet access is available during the setup script phase to install dependenci
 
 Environments run behind an HTTP/HTTPS network proxy for security and abuse prevention purposes. All outbound internet traffic passes through this proxy.
 
-<a name="section-1190"></a>
+<a name="section-1284"></a>
 
 #### Agent Security command-network requirements
 
-If your workspace manages command networking through Agent Security, check the environment's internet settings as well as the managed policy. See [Network isolation](agent-approvals-security.md#network-isolation) for how the controls apply to commands.
+If your workspace manages command networking through Agent Security, check the environment's internet settings as well as the managed policy. See [Network isolation](agent-approvals-security.md) for how the controls apply to commands.
 
-<a name="section-1191"></a>
+<a name="section-1285"></a>
 
 ### Codex Cloud (Legacy): internet access
 
@@ -2917,7 +2933,7 @@ services](https://learn.chatgpt.com/docs/environments/cloud-environments#connect
 
 By default, Codex blocks internet access during the agent phase. Setup scripts still run with internet access so you can install dependencies. You can enable agent internet access per environment when you need it.
 
-<a name="section-1192"></a>
+<a name="section-1286"></a>
 
 #### Risks of agent internet access
 
@@ -2952,7 +2968,7 @@ If the agent follows those instructions, it could leak the last commit message t
 
 This example shows how prompt injection can expose sensitive data or lead to unsafe changes. Point Codex only to trusted resources and keep internet access as limited as possible.
 
-<a name="section-1193"></a>
+<a name="section-1287"></a>
 
 #### Configuring agent internet access
 
@@ -2961,31 +2977,31 @@ Agent internet access is configured on a per-environment basis.
 - **Off**: Completely blocks internet access.
 - **On**: Allows internet access, which you can restrict with a domain allowlist and allowed HTTP methods.
 
-<a name="section-1194"></a>
+<a name="section-1288"></a>
 
 #### Domain allowlist
 
 You can choose from a preset allowlist:
 
 - **None**: Use an empty allowlist and specify domains from scratch.
-- **Common dependencies**: Use a preset allowlist of domains commonly used for downloading and building dependencies. See the list in [Common dependencies](codex-manual--part-4.md#section-1197).
+- **Common dependencies**: Use a preset allowlist of domains commonly used for downloading and building dependencies. See the list in [Common dependencies](codex-manual--part-4.md#section-1291).
 - **All (unrestricted)**: Allow all domains.
 
 When you select **None** or **Common dependencies**, you can add additional domains to the allowlist.
 
-<a name="section-1195"></a>
+<a name="section-1289"></a>
 
 #### Allowed HTTP methods
 
 For extra protection, restrict network requests to `GET`, `HEAD`, and `OPTIONS`. Requests using other methods (`POST`, `PUT`, `PATCH`, `DELETE`, and others) are blocked.
 
-<a name="section-1196"></a>
+<a name="section-1290"></a>
 
 #### Preset domain lists
 
 Finding the right domains can require iterative testing. Presets help you start with a known-good list, then narrow it down as needed.
 
-<a name="section-1197"></a>
+<a name="section-1291"></a>
 
 #### Common dependencies
 
@@ -3065,11 +3081,13 @@ visualstudio.com
 yarnpkg.com
 ```
 
+<a name="section-1292"></a>
+
 #### Agent Security command-network requirements
 
-When Agent Security also manages command networking, check its policy if the environment allows a destination but a command cannot reach it. For proxy coverage and the effect of an approved full sandbox escalation, see [Network isolation](agent-approvals-security.md#network-isolation).
+When Agent Security also manages command networking, check its policy if the environment allows a destination but a command cannot reach it. For proxy coverage and the effect of an approved full sandbox escalation, see [Network isolation](agent-approvals-security.md).
 
-<a name="section-1198"></a>
+<a name="section-1293"></a>
 
 ### Codex environments
 
@@ -3105,7 +3123,7 @@ In the desktop app, the default environment can automatically use a project's
 repositories when they are hosted on GitHub.com and you have connected your
 GitHub account. This automatic project setup doesn't include GitLab repositories.
 Adding a repository to a running task, including on mobile, is separate from
-this automatic project setup. See [Cloud environments](environments/cloud-environments.md#start-a-task-in-codex-cloud).
+this automatic project setup. See [Cloud environments](environments/cloud-environments.md).
 
 Each Cloud task has its own working files. In the desktop app, when you add a repository
 to a task running in the default environment, that change applies to the current
@@ -3120,7 +3138,7 @@ aren't automatically transferred to it.
 
 For more terms, see [Codex concepts](prompting.md).
 
-<a name="section-1199"></a>
+<a name="section-1294"></a>
 
 ### Codex IDE extension commands
 
@@ -3128,7 +3146,7 @@ Source: [Codex IDE extension commands](developer-commands--ide.md)
 
 Use these commands to control Codex from the VS Code Command Palette. You can also bind them to keyboard shortcuts.
 
-<a name="section-1200"></a>
+<a name="section-1295"></a>
 
 #### Assign a key binding
 
@@ -3139,7 +3157,7 @@ To assign or change a key binding for a Codex command:
 3. Search for `Codex` or the command ID (for example, `chatgpt.newChat`).
 4. Select the pencil icon, then enter the shortcut you want.
 
-<a name="section-1201"></a>
+<a name="section-1296"></a>
 
 #### Extension commands
 
@@ -3153,7 +3171,7 @@ To assign or change a key binding for a Codex command:
 | `chatgpt.openCommandMenu` | -                   | Open the Codex command menu                             |
 | `chatgpt.openSidebar`     | -                   | Open the Codex sidebar panel                            |
 
-<a name="section-1202"></a>
+<a name="section-1297"></a>
 
 ### Codex IDE extension settings
 
@@ -3168,7 +3186,7 @@ The Codex IDE extension has two settings layers:
   compatible editors. These settings use `chatgpt.*` keys in the editor's
   settings system.
 
-<a name="section-1203"></a>
+<a name="section-1298"></a>
 
 #### Open Codex settings
 
@@ -3180,7 +3198,7 @@ For the configuration layer order and common keys, see [Config
 basics](https://learn.chatgpt.com/docs/config-file/config-basic). For every supported `config.toml` key, see the
 [Configuration reference](config-file/config-reference.md).
 
-<a name="section-1204"></a>
+<a name="section-1299"></a>
 
 #### Change an editor setting
 
@@ -3192,7 +3210,7 @@ To change a setting, follow these steps:
 
 The extension also honors VS Code's built-in chat font settings for Codex chat surfaces.
 
-<a name="section-1205"></a>
+<a name="section-1300"></a>
 
 #### Editor settings reference
 
@@ -3214,7 +3232,7 @@ The `chatgpt.*` keys above belong to the IDE extension and don't go in
 basics](https://learn.chatgpt.com/docs/config-file/config-basic), [Advanced configuration](config-file/config-advanced.md),
 and the [Configuration reference](config-file/config-reference.md).
 
-<a name="section-1206"></a>
+<a name="section-1301"></a>
 
 ### Codex IDE extension slash commands
 
@@ -3222,7 +3240,7 @@ Source: [Codex IDE extension slash commands](developer-commands--ide.md)
 
 Slash commands let you control Codex without leaving the composer. Use them to check status, switch between local and cloud mode, or send feedback.
 
-<a name="section-1207"></a>
+<a name="section-1302"></a>
 
 #### Use a slash command
 
@@ -3230,7 +3248,7 @@ Slash commands let you control Codex without leaving the composer. Use them to c
 2. Select a command from the list, or keep typing to filter (for example, `/status`).
 3. Press **Enter**.
 
-<a name="section-1208"></a>
+<a name="section-1303"></a>
 
 #### Available slash commands
 
@@ -3258,7 +3276,7 @@ Slash commands let you control Codex without leaving the composer. Use them to c
 | `/status`            | Show the chat ID, context usage, and rate limits.                                       |
 | `/worktree`          | Run the chat in a new Git worktree.                                                     |
 
-<a name="section-1209"></a>
+<a name="section-1304"></a>
 
 ### Codex Micro
 
@@ -3269,13 +3287,13 @@ works with the ChatGPT desktop app, giving you a quick way to check on chats,
 jump between them, use voice input, and trigger common actions or skills without
 leaving the keyboard.
 
-<a name="section-1210"></a>
+<a name="section-1305"></a>
 
 #### Set up Codex Micro
 
 1. Open the ChatGPT desktop app.
 2. Press the rear button once to turn on Codex Micro.
-3. Connect it with a USB-C cable or [pair it with Bluetooth](codex-manual--part-4.md#section-1211),
+3. Connect it with a USB-C cable or [pair it with Bluetooth](codex-manual--part-4.md#section-1306),
    then follow the setup that appears when ChatGPT detects it.
 4. On macOS, allow **Input Monitoring** when prompted so ChatGPT can respond to
    key presses.
@@ -3291,7 +3309,7 @@ The device settings remain available after ChatGPT detects a supported Micro for
 the first time. Work Louder Input isn't required for the ChatGPT integration.
 Use it to customize controls for other apps or configure more layers.
 
-<a name="section-1211"></a>
+<a name="section-1306"></a>
 
 #### Pair with Bluetooth
 
@@ -3319,7 +3337,7 @@ wired connection.
 For hardware diagrams, see the [Work Louder Codex Micro setup
 guide](https://worklouder.cc/openai-micro-setup).
 
-<a name="section-1212"></a>
+<a name="section-1307"></a>
 
 #### Read and switch chats with Agent Keys
 
@@ -3356,7 +3374,7 @@ different arrangement:
 The status colors stay the same for keys that follow chats. With **Custom
 assignments**, an Agent Key can trigger an action instead.
 
-<a name="section-1213"></a>
+<a name="section-1308"></a>
 
 #### Use and customize Command Keys
 
@@ -3396,7 +3414,7 @@ After you remap a key, swap the physical keycap to match its new action.
 Select **Reset layout** to restore the default Command Key and analog stick
 assignments without changing the Agent Key mode or custom chat assignments.
 
-<a name="section-1214"></a>
+<a name="section-1309"></a>
 
 #### Use the analog stick and dial
 
@@ -3431,7 +3449,7 @@ Choose one of four dial modes in the device settings:
 Pressing and holding the dial opens the device settings in every mode except
 **Custom assignments**, where it runs the action assigned to the long press.
 
-<a name="section-1215"></a>
+<a name="section-1310"></a>
 
 #### Adjust lighting
 
@@ -3443,7 +3461,7 @@ the lights turn off after three minutes.
 When the Micro reports its battery status, you can see it in the device settings
 and beside the Micro icon in the sidebar.
 
-<a name="section-1216"></a>
+<a name="section-1311"></a>
 
 #### Add more layers
 
@@ -3451,11 +3469,11 @@ ChatGPT uses layer 1. Use [Work Louder
 Input](https://worklouder.cc/micro-setup) to configure up to five more layers
 with shortcuts and actions for other apps.
 
-<a name="section-1217"></a>
+<a name="section-1312"></a>
 
 #### Troubleshoot Codex Micro
 
-<a name="section-1218"></a>
+<a name="section-1313"></a>
 
 #### Fix Input Monitoring on macOS
 
@@ -3471,7 +3489,7 @@ System Settings**, then follow these steps:
 For more about this macOS permission, see [Apple's Input Monitoring
 guide](https://support.apple.com/guide/mac-help/mchl4cedafb6/mac).
 
-<a name="section-1219"></a>
+<a name="section-1314"></a>
 
 #### Fix connection interference
 
@@ -3485,7 +3503,7 @@ test for interference, quit the keyboard utility or temporarily turn off its
 Input Monitoring access, then reconnect the Micro. If your organization manages
 your computer, ask your IT administrator to check the device rules.
 
-<a name="section-1220"></a>
+<a name="section-1315"></a>
 
 #### Get more Work Louder help
 
@@ -3494,7 +3512,7 @@ Louder Codex Micro setup guide](https://worklouder.cc/openai-micro-setup). For
 direct support, email
 [hello@worklouder.cc](mailto:hello@worklouder.cc).
 
-<a name="section-1221"></a>
+<a name="section-1316"></a>
 
 #### Get a compatible Micro
 
@@ -3503,7 +3521,7 @@ Co](https://openai.com/supply/co-lab/work-louder/). The ChatGPT desktop app also
 supports [Creator Micro 2](https://worklouder.cc/creator-micro-2), available
 directly from Work Louder.
 
-<a name="section-1222"></a>
+<a name="section-1317"></a>
 
 ### Composer Predictions
 
@@ -3513,7 +3531,7 @@ The Composer predictions feature suggests a next message based on the conversati
 
 Before you start, update the Codex desktop app and sign in to an eligible account. Check [Composer predictions in Codex](https://help.openai.com/en/articles/20001601-composer-predictions-in-codex) for current plan, model, and thread requirements.
 
-<a name="section-1223"></a>
+<a name="section-1318"></a>
 
 #### Tab to accept
 
@@ -3526,7 +3544,7 @@ To write something else, start typing your own message. You can keep typing with
 
 A prediction won't appear after every response. You can continue the conversation by typing your own message.
 
-<a name="section-1224"></a>
+<a name="section-1319"></a>
 
 #### Example: Refine a project update
 
@@ -3538,17 +3556,19 @@ For example, you could edit the accepted suggestion before sending:
 
 Review the resulting update against your notes before sharing it. Accepting a useful suggestion doesn't verify the facts in the response.
 
-<a name="section-1225"></a>
+<a name="section-1320"></a>
 
 #### How predictions use context
 
 Predictions use the conversation in your current thread. If context from past work or connected apps is already in that thread, it can inform a prediction. Predictions don’t look up memories or retrieve information from connected apps on their own. If you have memory enabled, memory context already in your thread can personalize predictions. You can use predictions with memory off.
 
-<a name="section-1226"></a>
+<a name="section-1321"></a>
 
 #### Availability and controls
 
 For current availability, how to turn predictions on or off, usage limits, billing, and troubleshooting, see [Composer predictions in Codex](https://help.openai.com/en/articles/20001601-composer-predictions-in-codex) in the Help Center.
+
+<a name="section-1322"></a>
 
 ### Computer Use
 
@@ -3568,7 +3588,7 @@ Because Computer Use can affect app and system state outside your project
 workspace, use it for scoped tasks and review permission prompts before
 continuing.
 
-<a name="section-1227"></a>
+<a name="section-1323"></a>
 
 #### Set up Computer Use
 
@@ -3578,7 +3598,7 @@ continuing.
    row shows **Install**, select it and follow the prompts. If the switch is off,
    turn it on. If your app shows a **Computer Use** plugin page instead, follow
    the setup prompts on that page.
-3. [Start a Computer Use task](codex-manual--part-4.md#section-1230). ChatGPT asks for
+3. [Start a Computer Use task](codex-manual--part-4.md#section-1326). ChatGPT asks for
    permission before it uses an app. Apps you approve for future tasks appear
    under **Always-allowed apps** in the same settings.
 
@@ -3596,12 +3616,12 @@ On macOS, grant:
 - **Screen Recording** permission so ChatGPT can see the target app.
 - **Accessibility** permission so ChatGPT can click, type, and navigate.
 
-<a name="section-1228"></a>
+<a name="section-1324"></a>
 
 #### When to use Computer Use
 
 For difficult tasks that depend on screenshots or visual judgment, choose
-[GPT-6.3 Astra](models.md#recommended-models) from the model picker. For example, ask ChatGPT to reproduce a bug in the app
+[GPT-6.3 Astra](models.md) from the model picker. For example, ask ChatGPT to reproduce a bug in the app
 and identify the first screen where the result differs from what you expected.
 The same operating-system permissions and app access controls apply.
 
@@ -3624,7 +3644,7 @@ Good fits include:
 For web apps you are building locally, use the
 [built-in browser](browser.md) first.
 
-<a name="section-1229"></a>
+<a name="section-1325"></a>
 
 #### Windows foreground use
 
@@ -3638,7 +3658,7 @@ device unlocked and connected to the internet. Use
 or send follow-up instructions, or run the ChatGPT desktop app inside a Windows virtual
 machine so Computer Use takes over the VM instead of your main desktop.
 
-<a name="section-1230"></a>
+<a name="section-1326"></a>
 
 #### Start a Computer Use task
 
@@ -3659,11 +3679,13 @@ If the target app exposes a dedicated plugin or MCP server, prefer that
 structured integration for data access and repeatable operations. Choose
 Computer Use when ChatGPT needs to inspect or operate the app visually.
 
+<a name="section-1327"></a>
+
 #### Permissions and approvals
 
 Workspace administrators can restrict which apps Computer Use can access and
 whether approvals can be saved. See
-[managed browser and Computer Use controls](enterprise/managed-configuration.md#control-browser-and-computer-use).
+[managed browser and Computer Use controls](enterprise/managed-configuration.md).
 
 System permissions for Computer Use are separate from app approvals in ChatGPT.
 On macOS, Screen Recording and Accessibility permissions let ChatGPT see and
@@ -3684,7 +3706,7 @@ Security** and check **Screen Recording** and **Accessibility** for **Codex
 Computer Use** on macOS. On Windows, make sure the target app is visible in the
 active desktop session.
 
-<a name="section-1231"></a>
+<a name="section-1328"></a>
 
 #### Configure Windows app policy
 
@@ -3708,7 +3730,7 @@ Use with `[features].computer_use = false`. Older
 `$CODEX_HOME/computer-use/config.toml` allow-list entries are migrated into the
 current setting; its `denied` list isn't part of the current policy schema.
 
-<a name="section-1232"></a>
+<a name="section-1329"></a>
 
 #### Locked use
 
@@ -3748,7 +3770,7 @@ Locked use includes safeguards:
 - If ChatGPT detects local keyboard or pointer input, it relocks the Mac and
   pauses automatic unlock until you unlock it manually.
 
-<a name="section-1233"></a>
+<a name="section-1330"></a>
 
 #### Safety guidance
 
@@ -3790,7 +3812,7 @@ pane until they're saved to disk and tracked by the project. Your ChatGPT data
 controls apply to content processed through ChatGPT, including screenshots taken
 by Computer Use.
 
-<a name="section-1234"></a>
+<a name="section-1331"></a>
 
 ### Developer settings
 
@@ -3804,12 +3826,14 @@ The general [Settings](reference/settings.md) page covers app preferences,
 including profile, keyboard shortcuts, notifications, appearance,
 personalization, memories, and archived chats.
 
-<a name="section-1235"></a>
+<a name="section-1332"></a>
 
 #### Project and terminal behavior
 
 Choose where files open, how much command output appears in chats, and where
 terminal tabs open by default.
+
+<a name="section-1333"></a>
 
 #### Code review
 
@@ -3817,7 +3841,7 @@ Under **Settings > Git**, use **Review delivery** to choose **Inline** to run
 `/review` in the current chat when possible or **Detached** to start a separate
 review chat.
 
-<a name="section-1236"></a>
+<a name="section-1334"></a>
 
 #### IDE extension sync
 
@@ -3830,6 +3854,8 @@ You can open an app chat from the IDE extension and continue an IDE chat in the
 app. Both surfaces use the same project to determine which chats and context to
 share.
 
+<a name="section-1335"></a>
+
 #### Agent configuration
 
 Codex agents in the app inherit the same configuration as the IDE extension and
@@ -3837,7 +3863,7 @@ CLI. Use the in-app controls for common settings, or edit `config.toml` for
 advanced options. See [Agent approvals and security](agent-approvals-security.md)
 and [Config basics](config-file/config-basic.md) for details.
 
-<a name="section-1237"></a>
+<a name="section-1336"></a>
 
 #### Git
 
@@ -3845,7 +3871,7 @@ Use Git settings to standardize branch naming and choose whether Codex uses
 force pushes. You can also set prompts that Codex uses to generate commit
 messages and pull request descriptions.
 
-<a name="section-1238"></a>
+<a name="section-1337"></a>
 
 #### Integrations and MCP
 
@@ -3855,14 +3881,14 @@ authentication flow. These settings also apply to the Codex CLI and IDE
 extension because MCP configuration lives in `config.toml`. See
 [Model Context Protocol](extend/mcp.md) for details.
 
-<a name="section-1239"></a>
+<a name="section-1338"></a>
 
 #### Browser developer mode
 
 Under **Developer mode**, turn on **Enable full CDP access** to let ChatGPT use
 the Chrome DevTools Protocol for performance profiling and deeper browser
 debugging. If your organization has disabled full CDP access, you can't enable
-it locally. See [Developer mode](browser.md#app-developer-mode) for setup,
+it locally. See [Developer mode](browser.md) for setup,
 risk, approval, and administrator requirements.
 
 Codex CLI reads your personal defaults from `~/.codex/config.toml`. Add a
@@ -3870,7 +3896,7 @@ Codex CLI reads your personal defaults from `~/.codex/config.toml`. Add a
 project-specific overrides. The CLI and IDE extension share these configuration
 layers.
 
-<a name="section-1240"></a>
+<a name="section-1339"></a>
 
 #### Inspect your settings
 
@@ -3887,7 +3913,7 @@ session:
 See [Developer commands](developer-commands--cli.md) for the full
 interactive command reference.
 
-<a name="section-1241"></a>
+<a name="section-1340"></a>
 
 #### Change settings for one run
 
@@ -3897,7 +3923,7 @@ Use a dedicated flag when one exists. Common examples include `--model`,
 
 The model override below requires GPT-6.2 Sol access. If it isn't available to
 your account or workspace, omit `--model` or choose a model listed by `/model`.
-See [model availability by plan](pricing.md#feature-availability).
+See [model availability by plan](pricing.md).
 
 ```shell
 codex --model gpt-6.2-sol
@@ -3908,7 +3934,7 @@ codex --config model_reasoning_effort='"medium"'
 Command-line flags and `--config` values have the highest precedence. For the
 complete flag list, see [Developer commands](developer-commands--cli.md).
 
-<a name="section-1242"></a>
+<a name="section-1341"></a>
 
 #### Configuration layers
 
@@ -3918,7 +3944,7 @@ defaults in configuration files and one-off changes on the command line.
 
 For the complete order and common options, see [Config basics](config-file/config-basic.md).
 
-<a name="section-1243"></a>
+<a name="section-1342"></a>
 
 #### Change settings in the TUI
 
@@ -3944,7 +3970,7 @@ save the choice. Set the related configuration key when you want a default for
 future sessions. For the terminal theme, editor, completions, and shortcut
 workflows, see [CLI customization](cli-customization.md).
 
-<a name="section-1244"></a>
+<a name="section-1343"></a>
 
 #### Settings references
 
@@ -3962,7 +3988,7 @@ The Codex IDE extension has two settings layers:
   compatible editors. These settings use `chatgpt.*` keys in the editor's
   settings system.
 
-<a name="section-1245"></a>
+<a name="section-1344"></a>
 
 ### Integrated terminal
 
@@ -3971,7 +3997,7 @@ Source: [Integrated terminal](integrated-terminal.md)
 Each chat in the ChatGPT desktop app includes a terminal scoped to its current project or
 worktree. Select **New tab**, then **Terminal**, or press Ctrl+`.
 
-<a name="section-1246"></a>
+<a name="section-1345"></a>
 
 #### Run and validate your project
 
@@ -3987,18 +4013,18 @@ Common commands include:
 - `pnpm test` or `npm test`
 - `pnpm run lint` or another project-specific check
 
-<a name="section-1247"></a>
+<a name="section-1346"></a>
 
 #### Create reusable actions
 
-If you run a command regularly, define an action in your [local environment](environments/local-environment.md#actions).
+If you run a command regularly, define an action in your [local environment](environments/local-environment.md).
 Actions appear as shortcuts in the ChatGPT desktop app and run in the integrated
 terminal.
 
 Cmd+K opens the app command palette; it doesn't clear the
 terminal. To clear the terminal, press Ctrl+L.
 
-<a name="section-1248"></a>
+<a name="section-1347"></a>
 
 ### Local environments
 
@@ -4015,7 +4041,7 @@ Codex stores this configuration inside the `.codex` folder at the root of your
 project. If your repository contains more than one project, open the project
 directory that contains the shared `.codex` folder.
 
-<a name="section-1249"></a>
+<a name="section-1348"></a>
 
 #### Setup scripts
 
@@ -4032,7 +4058,7 @@ npm run build
 
 If your setup is platform-specific, define setup scripts for macOS, Windows, or Linux to override the default.
 
-<a name="section-1250"></a>
+<a name="section-1349"></a>
 
 #### Actions
 
@@ -4050,7 +4076,7 @@ If the commands for your action are platform-specific, define platform-specific 
 
 To identify your actions, choose an icon associated with each action.
 
-<a name="section-1251"></a>
+<a name="section-1350"></a>
 
 #### Use built-in Git tools
 
@@ -4064,7 +4090,7 @@ Use the [integrated terminal](integrated-terminal.md) for Git
 operations that aren't exposed in the app. To isolate concurrent changes from
 your local checkout, start the task in a [worktree](environments/git-worktrees.md).
 
-<a name="section-1252"></a>
+<a name="section-1351"></a>
 
 ### Remote connections
 
@@ -4086,16 +4112,16 @@ host.
 Remote access uses the connected host's projects, chats, files, credentials,
 permissions, plugins, Computer Use, browser setup, and local tools.
 
-<a name="section-1253"></a>
+<a name="section-1352"></a>
 
 #### Local computer access with Work Cloud and Remote connections
 
 To continue a Work conversation on desktop, mobile, or web, follow
-[Continue a chat across devices](use-chatgpt-for-work.md#continue-work-across-devices). Work Cloud can use approved local
+[Continue a chat across devices](use-chatgpt-for-work.md). Work Cloud can use approved local
 resources through a connected computer. The instructions below cover connecting
 to a desktop host from Codex or opening a project on an SSH host.
 
-<a name="section-1254"></a>
+<a name="section-1353"></a>
 
 #### What you can do remotely
 
@@ -4108,9 +4134,9 @@ to a desktop host from Codex or opening a project on an SSH host.
 
 The next sections cover using the ChatGPT mobile app to access a desktop host.
 To connect Codex to a project on an SSH host, see
-[connect to an SSH host](codex-manual--part-4.md#section-1263).
+[connect to an SSH host](codex-manual--part-4.md#section-1362).
 
-<a name="section-1255"></a>
+<a name="section-1354"></a>
 
 #### Before you set up mobile access
 
@@ -4134,7 +4160,7 @@ Make sure you have:
 If you use Codex through a ChatGPT workspace, your admin may need to enable
 Remote Control access before you can connect from your phone.
 
-<a name="section-1256"></a>
+<a name="section-1355"></a>
 
 #### Set up mobile access
 
@@ -4172,14 +4198,14 @@ devices again.
    devices. You can also choose whether to keep the computer awake, enable
    Computer Use, or install the Chrome extension.
 
-<a name="section-1257"></a>
+<a name="section-1356"></a>
 
 #### Choose what to connect
 
 Start with the laptop or desktop where you already use ChatGPT. Add an always-on
 computer or SSH host when you need continuous access or a different environment.
 
-<a name="section-1258"></a>
+<a name="section-1357"></a>
 
 #### Your laptop or desktop
 
@@ -4201,7 +4227,7 @@ On a Windows host, keep the session unlocked and available for tasks that use
 foreground, so remote control is best for starting or checking work while you
 dedicate the host desktop to the task.
 
-<a name="section-1259"></a>
+<a name="section-1358"></a>
 
 #### A dedicated always-on computer
 
@@ -4211,7 +4237,7 @@ reachable for longer-running work.
 Install the projects, credentials, MCP servers, skills, and tools ChatGPT or
 Codex should use on that machine.
 
-<a name="section-1260"></a>
+<a name="section-1359"></a>
 
 #### A remote development environment
 
@@ -4221,12 +4247,12 @@ environment first; your phone still connects to the same host, and ChatGPT works
 in the remote environment with its dependencies, security policies, and compute
 resources.
 
-For SSH setup details, see [connect to an SSH host](codex-manual--part-4.md#section-1263).
+For SSH setup details, see [connect to an SSH host](codex-manual--part-4.md#section-1362).
 
 For browser or desktop tasks on an always-on computer or remote host, enable
 Computer Use and install the Chrome extension on that host.
 
-<a name="section-1261"></a>
+<a name="section-1360"></a>
 
 #### What comes from the connected host
 
@@ -4247,7 +4273,7 @@ That means:
 A secure relay layer keeps trusted machines reachable across your authorized
 ChatGPT devices without exposing them directly to the public internet.
 
-<a name="section-1262"></a>
+<a name="section-1361"></a>
 
 #### Pick up work from another device
 
@@ -4260,7 +4286,7 @@ On a Mac or Windows device where the feature is available, use **Settings >
 Connections > Control other devices** to add the other host. A device can allow
 remote access and control another device at the same time.
 
-<a name="section-1263"></a>
+<a name="section-1362"></a>
 
 #### Connect to an SSH host
 
@@ -4302,7 +4328,7 @@ unauthenticated public listeners.
 4. In the app, open **Settings > Connections**, add or enable the SSH host, then
    choose a remote project folder.
 
-<a name="section-1264"></a>
+<a name="section-1363"></a>
 
 #### Hand off a chat between hosts
 
@@ -4331,7 +4357,7 @@ You can also ask Codex in another chat to hand off a named chat to a
 connected host. Codex can't hand off the chat making the request, and handoff
 to a Codex cloud environment isn't supported.
 
-<a name="section-1265"></a>
+<a name="section-1364"></a>
 
 #### Authentication and network exposure
 
@@ -4342,9 +4368,11 @@ If you need to reach a remote machine outside your current network, use a VPN
 or mesh networking tool instead of exposing the app server directly to the
 internet.
 
+<a name="section-1365"></a>
+
 #### Troubleshooting
 
-<a name="section-1266"></a>
+<a name="section-1366"></a>
 
 #### You don't see the host on your phone
 
@@ -4353,7 +4381,7 @@ other devices to connect**, and both devices use the same ChatGPT account and
 workspace. If you haven't used the connection since June 8, 2026, update both
 apps and pair the devices again.
 
-<a name="section-1267"></a>
+<a name="section-1367"></a>
 
 #### Remote Control is off after you sign back in
 
@@ -4364,7 +4392,7 @@ restore the previous connection state.
 If you see an error after you turn on **Remote Control** and select **Add**,
 restart the ChatGPT desktop app on the host, then try again.
 
-<a name="section-1268"></a>
+<a name="section-1368"></a>
 
 #### The approval request doesn't appear
 
@@ -4374,14 +4402,14 @@ ChatGPT account and workspace, then scan the QR code again or restart setup from
 the host. If you use a ChatGPT workspace, ask your admin to confirm that they've
 enabled Remote Control access.
 
-<a name="section-1269"></a>
+<a name="section-1369"></a>
 
 #### The remote session disconnects
 
 Check whether the host went to sleep, lost network access, or closed the app.
 Keep the host awake and connected while ChatGPT works.
 
-<a name="section-1270"></a>
+<a name="section-1370"></a>
 
 #### Authentication blocks setup
 
@@ -4390,7 +4418,7 @@ your organization requires SSO, multi-factor authentication, or a passkey,
 finish that flow before trying again. If setup still fails, ask your workspace
 admin to confirm that they've enabled Remote Control access.
 
-<a name="section-1271"></a>
+<a name="section-1371"></a>
 
 #### See also
 
@@ -4402,7 +4430,7 @@ admin to confirm that they've enabled Remote Control access.
 - [Command line options](developer-commands--cli.md)
 - [Authentication](auth.md)
 
-<a name="section-1272"></a>
+<a name="section-1372"></a>
 
 ### Skydive
 
@@ -4417,6 +4445,8 @@ In voice mode, Skydive sees live video of your screen and hears audio from your
 microphone in real time. It can start clicking, typing, or scrolling while you’re
 still talking.
 
+<a name="section-1373"></a>
+
 #### Access
 
 The ChatGPT desktop app supports Skydive on macOS 26 or later and on
@@ -4428,6 +4458,8 @@ Windows 10 version 2004 (build 19041) or later, including Windows 11.
   Area (EEA), the United Kingdom, and Switzerland.
 - **ChatGPT Business:** Default is available to members with a Business
   Premium seat in all supported ChatGPT regions.
+
+<a name="section-1374"></a>
 
 #### Get started
 
@@ -4457,7 +4489,7 @@ setup (by default, Ctrl+Shift+Space).
 Time spent listening in the background counts toward your usage, even when
 you’re silent.
 
-<a name="section-1273"></a>
+<a name="section-1375"></a>
 
 #### Interrupt and steer
 
@@ -4474,6 +4506,8 @@ to take over. Skydive can resume when you pause. **Stop** cancels the current
 action. You can also stop Skydive by pressing Esc twice within one
 second. On Windows, do this outside the Skydive text box.
 
+<a name="section-1376"></a>
+
 #### Configuration
 
 After setup, open **Settings → Integrations → Skydive** in the ChatGPT
@@ -4484,7 +4518,7 @@ taskbar and select **Settings**.
 - **Custom instructions.** Select **Edit** to add specific rules and preferences you want Skydive to respect.
 - **Mouse speed.** Choose a slower speed if you’d like more time to follow along and steer.
 
-<a name="section-1274"></a>
+<a name="section-1377"></a>
 
 #### Try it yourself
 
@@ -4492,7 +4526,7 @@ Pick an everyday task in an app with a complex interface. Format a spreadsheet, 
 
 ChatGPT can already do things **for you**. With Skydive, it can now do things **with you**.
 
-<a name="section-1275"></a>
+<a name="section-1378"></a>
 
 ### Slash commands in Codex CLI
 
@@ -4509,7 +4543,7 @@ This guide shows you how to:
 - Steer an active session with commands like `/model`, `/fast`,
   `/permissions`, `/approve`, `/raw`, `/agents`, `/subagents`, and `/status`
 
-<a name="section-1276"></a>
+<a name="section-1379"></a>
 
 #### Built-in slash commands
 
@@ -4523,67 +4557,67 @@ completion still works before you queue the command.
 
 | Command                                                                                     | Purpose                                                         | When to use it                                                                                      |
 | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| [`/permissions`](codex-manual--part-4.md#section-1301)                                      | Set what Codex can do without asking first.                     | Relax or tighten approval requirements mid-session, such as switching between Auto and Read Only.   |
-| [`/ide`](codex-manual--part-4.md#section-1302)                                                     | Include open files, current selection, and other IDE context.   | Pull editor context into the next prompt without re-explaining what's open in your IDE.             |
-| [`/config`](codex-manual--part-4.md#section-1278)                                       | Search and change terminal preferences.                         | Adjust the theme, notifications, keyboard shortcuts, or text selection.                             |
-| [`/keymap`](codex-manual--part-4.md#section-1314)                                               | Remap TUI keyboard shortcuts.                                   | Inspect and persist custom shortcut bindings in `config.toml`.                                      |
-| [`/vim`](codex-manual--part-4.md#section-1303)                                                         | Toggle Vim mode for the composer.                               | Switch between Vim normal/insert behavior and the default composer editing mode.                    |
-| [`/setup-default-sandbox`](codex-manual--part-4.md#section-1304) | Set up the elevated agent sandbox (Windows only).               | Replace the degraded Windows sandbox after Codex offers the elevated setup.                         |
-| [`/agents`](codex-manual--part-4.md#section-1332)                                                      | Open the agent command center.                                  | Browse chats and switch between agents on the connected server.                                     |
-| [`/subagents`](codex-manual--part-4.md#section-1333)                                        | Switch the active subagent thread.                              | Inspect or continue work in a subagent from the current session.                                    |
-| [`/apps`](codex-manual--part-4.md#section-1329)                                                           | Browse apps (connectors) and insert them into your prompt.      | Attach an app as `$app-slug` before asking Codex to use it.                                         |
-| [`/plugins`](codex-manual--part-4.md#section-1330)                                                  | Browse installed and discoverable plugins.                      | Inspect plugin tools, install suggested plugins, or manage plugin availability.                     |
-| [`/hooks`](codex-manual--part-4.md#section-1331)                                     | View and manage lifecycle hooks.                                | Inspect configured hooks, trust new or changed hooks, or disable non-managed hooks before they run. |
-| [`/clear`](codex-manual--part-4.md#section-1298)                             | Clear the terminal and start a fresh chat.                      | Reset the visible UI and chat context together when you want a fresh start.                         |
-| [`/rename`](codex-manual--part-4.md#section-1321)                                           | Rename the current chat.                                        | Give a saved session a recognizable name without leaving the TUI.                                   |
-| [`/archive`](codex-manual--part-4.md#section-1299)                                     | Archive the current session.                                    | Remove the current session from active session lists without deleting its transcript.               |
-| [`/delete`](codex-manual--part-4.md#section-1300)                                        | Permanently delete the current session.                         | Remove the transcript and descendant sessions when archiving isn't enough.                          |
-| [`/compact`](codex-manual--part-4.md#section-1317)                                           | Summarize the visible chat to free tokens.                      | Use after long runs so Codex retains key points without blowing the context window.                 |
-| [`/copy`](codex-manual--part-4.md#section-1305)                                              | Copy a response, code block, or quote.                          | Use Ctrl+&nbsp;O&nbsp; to copy the latest completed response without using the menu.                |
-| [`/diff`](codex-manual--part-4.md#section-1318)                                                        | Show the Git diff, including files Git isn't tracking yet.      | Review Codex's edits before you commit or run tests.                                                |
-| [`/exit`](codex-manual--part-4.md#section-1336)                                                  | Exit the CLI (same as `/quit`).                                 | Alternative spelling; both commands exit the session.                                               |
-| [`/experimental`](codex-manual--part-4.md#section-1293)                          | Toggle experimental features.                                   | Enable options such as Network proxy or Prevent sleep while running.                                |
-| [`/approve`](codex-manual--part-4.md#section-1294)                                   | Approve one retry of a recent auto review denial.               | Retry a command or action that the auto reviewer denied.                                            |
-| [`/memories`](codex-manual--part-4.md#section-1295)                                            | Configure memory use and generation.                            | Turn memory injection or memory generation on or off without leaving the TUI.                       |
-| [`/skills`](codex-manual--part-4.md#section-1296)                                                        | Browse and use skills.                                          | Improve task-specific behavior by selecting a relevant local skill.                                 |
-| [`/import`](codex-manual--part-4.md#section-1297)                                | Import Claude Code or Cursor setup, projects, and chats.        | Migrate supported external-agent artifacts into Codex configuration and local files.                |
-| [`/feedback`](codex-manual--part-4.md#section-1334)                                                 | Send feedback or save a diagnostic ZIP.                         | Report issues or share diagnostics with support.                                                    |
-| [`/init`](codex-manual--part-4.md#section-1326)                                                     | Generate an `AGENTS.md` scaffold in the current directory.      | Capture persistent instructions for the repository or subdirectory you're working in.               |
-| [`/logout`](codex-manual--part-4.md#section-1335)                                                          | Sign out of Codex.                                              | Clear local credentials when using a shared machine.                                                |
-| [`/mcp`](codex-manual--part-4.md#section-1328)                                                          | List configured Model Context Protocol (MCP) tools.             | Check which external tools Codex can call during the session; add `verbose` for server details.     |
-| [`/mention`](codex-manual--part-4.md#section-1319)                                                 | Attach a file to the chat.                                      | Point Codex at specific files or folders you want it to inspect next.                               |
-| [`/model`](codex-manual--part-4.md#section-1286)                                                | Choose the active model (and reasoning effort, when available). | Select GPT-6.2 Sol for everyday coding if your workspace has access.                                |
-| [`/presets`](codex-manual--part-4.md#section-1287)                                      | Save and run prompts or slash commands.                         | Recall a command or prompt you use frequently.                                                      |
-| [`/fast`](codex-manual--part-4.md#section-1288)                                                      | Toggle a Fast service tier when the model catalog exposes one.  | Turn the current model's Fast tier on or off and persist the selection.                             |
-| [`/daybreak`](codex-manual--part-4.md#section-1289)                                                             | Toggle Daybreak when your account and model are eligible.       | Use an approved cyber access program for a chat.                                                    |
-| [`/voice`](codex-manual--part-4.md#section-1290)                                                       | Start or stop a voice conversation when available.              | Speak to Codex in a terminal build that supports voice.                                             |
-| [`/plan`](codex-manual--part-4.md#section-1291)                                                   | Switch to plan mode and optionally send a prompt.               | Ask Codex to propose an execution plan before implementation work starts.                           |
-| [`/goal`](codex-manual--part-4.md#section-1292)                                               | Set, edit, pause, resume, view, or clear a task goal.           | Give Codex a persistent target to track while a larger task runs.                                   |
-| [`/ps`](codex-manual--part-4.md#section-1315)                                                | Show background terminals and their recent output.              | Check long-running commands without leaving the main transcript.                                    |
-| [`/stop`](codex-manual--part-4.md#section-1316)                                             | Stop all background terminals.                                  | Cancel background terminal work started by the current session.                                     |
-| [`/fork`](codex-manual--part-4.md#section-1323)                                                 | Fork the current chat into a new chat.                          | Branch the active session to explore a new approach without losing the current transcript.          |
-| [`/app`](codex-manual--part-4.md#section-1324)                                             | Continue the current session in the ChatGPT desktop app.        | Move from the TUI to the desktop app on macOS or Windows.                                           |
-| [`/side`, `/btw`](codex-manual--part-4.md#section-1325)                                             | Open a side chat.                                               | Ask a focused follow-up without disrupting the main chat's transcript.                              |
-| [`/raw`](codex-manual--part-4.md#section-1306)                                                   | Toggle raw scrollback mode.                                     | Make terminal selection and copying less formatted while reviewing long output.                     |
-| [`/resume`](codex-manual--part-4.md#section-1322)                                               | Resume a saved chat from your session list.                     | Continue work from a previous CLI session without starting over.                                    |
-| [`/new`](codex-manual--part-4.md#section-1320)                                                        | Start a new chat inside the same CLI session.                   | Reset the chat context without leaving the CLI when you want a fresh prompt in the same repo.       |
-| [`/quit`](codex-manual--part-4.md#section-1336)                                                  | Exit the CLI.                                                   | Leave the session immediately.                                                                      |
-| [`/review`](codex-manual--part-4.md#section-1327)                                     | Ask Codex to review your working tree.                          | Run after Codex completes work or when you want a second set of eyes on local changes.              |
-| [`/status`](codex-manual--part-4.md#section-1307)                                               | Display session configuration and token usage.                  | Confirm the active model, approval policy, writable roots, and remaining context capacity.          |
-| [`/usage`](codex-manual--part-4.md#section-1308)                                                  | View account token usage or use a rate-limit reset.             | Inspect daily, weekly, or cumulative ChatGPT token activity from inside the TUI.                    |
-| [`/debug-config`](codex-manual--part-4.md#section-1309)                                 | Print config layer and requirements diagnostics.                | Debug precedence and policy requirements, including experimental network constraints.               |
-| [`/statusline`](codex-manual--part-4.md#section-1310)                                    | Configure TUI status-line fields interactively.                 | Pick and reorder footer items (model/context/limits/git/tokens/session) and persist in config.toml. |
-| [`/title`](codex-manual--part-4.md#section-1311)                                      | Configure terminal window or tab title fields interactively.    | Pick and reorder title items such as project, status, thread, branch, model, and task progress.     |
-| [`/theme`](codex-manual--part-4.md#section-1312)                                               | Choose a syntax-highlighting theme.                             | Preview and persist a terminal syntax-highlighting theme.                                           |
-| [`/pets`, `/pet`](codex-manual--part-4.md#section-1313)                                         | Choose or hide a terminal pet.                                  | Personalize the TUI with a built-in or custom ambient pet.                                          |
-| [`/tui`](codex-manual--part-4.md#section-1279)                                                | Choose the terminal mode for the next launch.                   | Switch between terminal scrollback and a fullscreen transcript.                                     |
-| [`/export`](codex-manual--part-4.md#section-1280)                                             | Export the conversation as Markdown.                            | Save a complete transcript to a file or copy it to the clipboard.                                   |
-| [`/recap`](codex-manual--part-4.md#section-1281)                                                  | Generate a summary of the current conversation.                 | Catch up on the chat without compacting its context.                                                |
-| [`/cd`](codex-manual--part-4.md#section-1282)                                                        | Change the session's working directory.                         | Continue an idle primary chat in another directory.                                                 |
-| [`/pwd`, `/cwd`](codex-manual--part-4.md#section-1282)                                               | Show the working directory.                                     | Check the directory the active session uses.                                                        |
-| [`/worktree`](codex-manual--part-4.md#section-1283)                                        | Start or continue a chat in a managed Git worktree.             | Work in a separate checkout of a local repository.                                                  |
-| [`/daemon`](codex-manual--part-4.md#section-1284)                                      | Open background server controls.                                | Inspect the connection and manage a local server owned by Codex.                                    |
-| [`/warnings`](codex-manual--part-4.md#section-1285)                                              | View retained warnings and diagnostics.                         | Revisit warnings that appeared during the session.                                                  |
+| [`/permissions`](codex-manual--part-4.md#section-1404)                                      | Set what Codex can do without asking first.                     | Relax or tighten approval requirements mid-session, such as switching between Auto and Read Only.   |
+| [`/ide`](codex-manual--part-4.md#section-1405)                                                     | Include open files, current selection, and other IDE context.   | Pull editor context into the next prompt without re-explaining what's open in your IDE.             |
+| [`/config`](codex-manual--part-4.md#section-1381)                                       | Search and change terminal preferences.                         | Adjust the theme, notifications, keyboard shortcuts, or text selection.                             |
+| [`/keymap`](codex-manual--part-4.md#section-1417)                                               | Remap TUI keyboard shortcuts.                                   | Inspect and persist custom shortcut bindings in `config.toml`.                                      |
+| [`/vim`](codex-manual--part-4.md#section-1406)                                                         | Toggle Vim mode for the composer.                               | Switch between Vim normal/insert behavior and the default composer editing mode.                    |
+| [`/setup-default-sandbox`](codex-manual--part-4.md#section-1407) | Set up the elevated agent sandbox (Windows only).               | Replace the degraded Windows sandbox after Codex offers the elevated setup.                         |
+| [`/agents`](codex-manual--part-4.md#section-1435)                                                      | Open the agent command center.                                  | Browse chats and switch between agents on the connected server.                                     |
+| [`/subagents`](codex-manual--part-4.md#section-1436)                                        | Switch the active subagent thread.                              | Inspect or continue work in a subagent from the current session.                                    |
+| [`/apps`](codex-manual--part-4.md#section-1432)                                                           | Browse apps (connectors) and insert them into your prompt.      | Attach an app as `$app-slug` before asking Codex to use it.                                         |
+| [`/plugins`](codex-manual--part-4.md#section-1433)                                                  | Browse installed and discoverable plugins.                      | Inspect plugin tools, install suggested plugins, or manage plugin availability.                     |
+| [`/hooks`](codex-manual--part-4.md#section-1434)                                     | View and manage lifecycle hooks.                                | Inspect configured hooks, trust new or changed hooks, or disable non-managed hooks before they run. |
+| [`/clear`](codex-manual--part-4.md#section-1401)                             | Clear the terminal and start a fresh chat.                      | Reset the visible UI and chat context together when you want a fresh start.                         |
+| [`/rename`](codex-manual--part-4.md#section-1424)                                           | Rename the current chat.                                        | Give a saved session a recognizable name without leaving the TUI.                                   |
+| [`/archive`](codex-manual--part-4.md#section-1402)                                     | Archive the current session.                                    | Remove the current session from active session lists without deleting its transcript.               |
+| [`/delete`](codex-manual--part-4.md#section-1403)                                        | Permanently delete the current session.                         | Remove the transcript and descendant sessions when archiving isn't enough.                          |
+| [`/compact`](codex-manual--part-4.md#section-1420)                                           | Summarize the visible chat to free tokens.                      | Use after long runs so Codex retains key points without blowing the context window.                 |
+| [`/copy`](codex-manual--part-4.md#section-1408)                                              | Copy a response, code block, or quote.                          | Use Ctrl+&nbsp;O&nbsp; to copy the latest completed response without using the menu.                |
+| [`/diff`](codex-manual--part-4.md#section-1421)                                                        | Show the Git diff, including files Git isn't tracking yet.      | Review Codex's edits before you commit or run tests.                                                |
+| [`/exit`](codex-manual--part-4.md#section-1439)                                                  | Exit the CLI (same as `/quit`).                                 | Alternative spelling; both commands exit the session.                                               |
+| [`/experimental`](codex-manual--part-4.md#section-1396)                          | Toggle experimental features.                                   | Enable options such as Network proxy or Prevent sleep while running.                                |
+| [`/approve`](codex-manual--part-4.md#section-1397)                                   | Approve one retry of a recent auto review denial.               | Retry a command or action that the auto reviewer denied.                                            |
+| [`/memories`](codex-manual--part-4.md#section-1398)                                            | Configure memory use and generation.                            | Turn memory injection or memory generation on or off without leaving the TUI.                       |
+| [`/skills`](codex-manual--part-4.md#section-1399)                                                        | Browse and use skills.                                          | Improve task-specific behavior by selecting a relevant local skill.                                 |
+| [`/import`](codex-manual--part-4.md#section-1400)                                | Import Claude Code or Cursor setup, projects, and chats.        | Migrate supported external-agent artifacts into Codex configuration and local files.                |
+| [`/feedback`](codex-manual--part-4.md#section-1437)                                                 | Send feedback or save a diagnostic ZIP.                         | Report issues or share diagnostics with support.                                                    |
+| [`/init`](codex-manual--part-4.md#section-1429)                                                     | Generate an `AGENTS.md` scaffold in the current directory.      | Capture persistent instructions for the repository or subdirectory you're working in.               |
+| [`/logout`](codex-manual--part-4.md#section-1438)                                                          | Sign out of Codex.                                              | Clear local credentials when using a shared machine.                                                |
+| [`/mcp`](codex-manual--part-4.md#section-1431)                                                          | List configured Model Context Protocol (MCP) tools.             | Check which external tools Codex can call during the session; add `verbose` for server details.     |
+| [`/mention`](codex-manual--part-4.md#section-1422)                                                 | Attach a file to the chat.                                      | Point Codex at specific files or folders you want it to inspect next.                               |
+| [`/model`](codex-manual--part-4.md#section-1389)                                                | Choose the active model (and reasoning effort, when available). | Select GPT-6.2 Sol for everyday coding if your workspace has access.                                |
+| [`/presets`](codex-manual--part-4.md#section-1390)                                      | Save and run prompts or slash commands.                         | Recall a command or prompt you use frequently.                                                      |
+| [`/fast`](codex-manual--part-4.md#section-1391)                                                      | Toggle a Fast service tier when the model catalog exposes one.  | Turn the current model's Fast tier on or off and persist the selection.                             |
+| [`/daybreak`](codex-manual--part-4.md#section-1392)                                                             | Toggle Daybreak when your account and model are eligible.       | Use an approved cyber access program for a chat.                                                    |
+| [`/voice`](codex-manual--part-4.md#section-1393)                                                       | Start or stop a voice conversation when available.              | Speak to Codex in a terminal build that supports voice.                                             |
+| [`/plan`](codex-manual--part-4.md#section-1394)                                                   | Switch to plan mode and optionally send a prompt.               | Ask Codex to propose an execution plan before implementation work starts.                           |
+| [`/goal`](codex-manual--part-4.md#section-1395)                                               | Set, edit, pause, resume, view, or clear a task goal.           | Give Codex a persistent target to track while a larger task runs.                                   |
+| [`/ps`](codex-manual--part-4.md#section-1418)                                                | Show background terminals and their recent output.              | Check long-running commands without leaving the main transcript.                                    |
+| [`/stop`](codex-manual--part-4.md#section-1419)                                             | Stop all background terminals.                                  | Cancel background terminal work started by the current session.                                     |
+| [`/fork`](codex-manual--part-4.md#section-1426)                                                 | Fork the current chat into a new chat.                          | Branch the active session to explore a new approach without losing the current transcript.          |
+| [`/app`](codex-manual--part-4.md#section-1427)                                             | Continue the current session in the ChatGPT desktop app.        | Move from the TUI to the desktop app on macOS or Windows.                                           |
+| [`/side`, `/btw`](codex-manual--part-4.md#section-1428)                                             | Open a side chat.                                               | Ask a focused follow-up without disrupting the main chat's transcript.                              |
+| [`/raw`](codex-manual--part-4.md#section-1409)                                                   | Toggle raw scrollback mode.                                     | Make terminal selection and copying less formatted while reviewing long output.                     |
+| [`/resume`](codex-manual--part-4.md#section-1425)                                               | Resume a saved chat from your session list.                     | Continue work from a previous CLI session without starting over.                                    |
+| [`/new`](codex-manual--part-4.md#section-1423)                                                        | Start a new chat inside the same CLI session.                   | Reset the chat context without leaving the CLI when you want a fresh prompt in the same repo.       |
+| [`/quit`](codex-manual--part-4.md#section-1439)                                                  | Exit the CLI.                                                   | Leave the session immediately.                                                                      |
+| [`/review`](codex-manual--part-4.md#section-1430)                                     | Ask Codex to review your working tree.                          | Run after Codex completes work or when you want a second set of eyes on local changes.              |
+| [`/status`](codex-manual--part-4.md#section-1410)                                               | Display session configuration and token usage.                  | Confirm the active model, approval policy, writable roots, and remaining context capacity.          |
+| [`/usage`](codex-manual--part-4.md#section-1411)                                                  | View account token usage or use a rate-limit reset.             | Inspect daily, weekly, or cumulative ChatGPT token activity from inside the TUI.                    |
+| [`/debug-config`](codex-manual--part-4.md#section-1412)                                 | Print config layer and requirements diagnostics.                | Debug precedence and policy requirements, including experimental network constraints.               |
+| [`/statusline`](codex-manual--part-4.md#section-1413)                                    | Configure TUI status-line fields interactively.                 | Pick and reorder footer items (model/context/limits/git/tokens/session) and persist in config.toml. |
+| [`/title`](codex-manual--part-4.md#section-1414)                                      | Configure terminal window or tab title fields interactively.    | Pick and reorder title items such as project, status, thread, branch, model, and task progress.     |
+| [`/theme`](codex-manual--part-4.md#section-1415)                                               | Choose a syntax-highlighting theme.                             | Preview and persist a terminal syntax-highlighting theme.                                           |
+| [`/pets`, `/pet`](codex-manual--part-4.md#section-1416)                                         | Choose or hide a terminal pet.                                  | Personalize the TUI with a built-in or custom ambient pet.                                          |
+| [`/tui`](codex-manual--part-4.md#section-1382)                                                | Choose the terminal mode for the next launch.                   | Switch between terminal scrollback and a fullscreen transcript.                                     |
+| [`/export`](codex-manual--part-4.md#section-1383)                                             | Export the conversation as Markdown.                            | Save a complete transcript to a file or copy it to the clipboard.                                   |
+| [`/recap`](codex-manual--part-4.md#section-1384)                                                  | Generate a summary of the current conversation.                 | Catch up on the chat without compacting its context.                                                |
+| [`/cd`](codex-manual--part-4.md#section-1385)                                                        | Change the session's working directory.                         | Continue an idle primary chat in another directory.                                                 |
+| [`/pwd`, `/cwd`](codex-manual--part-4.md#section-1385)                                               | Show the working directory.                                     | Check the directory the active session uses.                                                        |
+| [`/worktree`](codex-manual--part-4.md#section-1386)                                        | Start or continue a chat in a managed Git worktree.             | Work in a separate checkout of a local repository.                                                  |
+| [`/daemon`](codex-manual--part-4.md#section-1387)                                      | Open background server controls.                                | Inspect the connection and manage a local server owned by Codex.                                    |
+| [`/warnings`](codex-manual--part-4.md#section-1388)                                              | View retained warnings and diagnostics.                         | Revisit warnings that appeared during the session.                                                  |
 
 `/quit` and `/exit` both exit the CLI. Use them only after you have saved or
 committed any important work.
@@ -4592,19 +4626,19 @@ Use `/permissions` to adjust what Codex can do without asking first. Use
 `/approve` only when you need to retry a recent action that automatic review
 denied.
 
-<a name="section-1277"></a>
+<a name="section-1380"></a>
 
 #### Control your session with slash commands
 
 The following workflows keep your session on track without restarting Codex.
 
-<a name="section-1278"></a>
+<a name="section-1381"></a>
 
 #### Change terminal preferences with `/config`
 
 Type `/config` to open terminal preferences. Browse settings by group or press &nbsp;/&nbsp; to search. Codex saves your changes automatically.
 
-<a name="section-1279"></a>
+<a name="section-1382"></a>
 
 #### Choose the terminal mode with `/tui`
 
@@ -4615,7 +4649,7 @@ Type `/config` to open terminal preferences. Browse settings by group or press &
 Expected: The next launch uses the saved terminal mode. Launch overrides such
 as `--no-alt-screen` still apply.
 
-<a name="section-1280"></a>
+<a name="section-1383"></a>
 
 #### Export a conversation with `/export`
 
@@ -4626,7 +4660,7 @@ Expected: Codex exports the complete conversation as Markdown. To save directly
 to a file, run `/export session.md`. Wait for the current turn to finish before
 exporting.
 
-<a name="section-1281"></a>
+<a name="section-1384"></a>
 
 #### Summarize the chat with `/recap`
 
@@ -4635,7 +4669,7 @@ exporting.
 Expected: Codex generates a summary of the conversation, even if
 `tui.auto_recap = false`. Use `/compact` when you want to free context space.
 
-<a name="section-1282"></a>
+<a name="section-1385"></a>
 
 #### Change directories with `/cd`
 
@@ -4646,7 +4680,7 @@ Expected: Codex continues the chat in the selected directory. Changing
 directories requires an idle primary session with no queued input or background
 terminals.
 
-<a name="section-1283"></a>
+<a name="section-1386"></a>
 
 #### Continue in a worktree with `/worktree`
 
@@ -4659,7 +4693,7 @@ there. Choose **Browse worktrees** to find existing worktrees and their owner
 chats. This command requires local worktree support and is unavailable while a
 task is running.
 
-<a name="section-1284"></a>
+<a name="section-1387"></a>
 
 #### Manage the background server with `/daemon`
 
@@ -4673,7 +4707,7 @@ Codex and may interrupt active work. To restart a managed local server, choose
 interrupt active or queued work in other chats. For a remote connection, manage
 the server on its host.
 
-<a name="section-1285"></a>
+<a name="section-1388"></a>
 
 #### Inspect warnings with `/warnings`
 
@@ -4681,12 +4715,12 @@ the server on its host.
 
 Expected: Codex shows retained warnings and their diagnostic details.
 
-<a name="section-1286"></a>
+<a name="section-1389"></a>
 
 #### Set the active model with `/model`
 
 The picker shows the models available to your account and workspace. See
-[model availability by plan](pricing.md#feature-availability).
+[model availability by plan](pricing.md).
 
 1. Start Codex and open the composer.
 2. Type `/model` and press Enter.
@@ -4699,7 +4733,7 @@ To change settings for the current session directly, use
 `/model --reasoning=high` keeps the current model and sets its reasoning effort
 to high if the model supports it.
 
-<a name="section-1287"></a>
+<a name="section-1390"></a>
 
 #### Reuse prompts and commands with `/presets`
 
@@ -4708,7 +4742,7 @@ numbered slot. Press &nbsp;s&nbsp; to create a preset from your current model,
 permissions, terminal title, or status line. To run a saved preset, open
 `/presets` and press its number.
 
-<a name="section-1288"></a>
+<a name="section-1391"></a>
 
 #### Toggle Fast mode with `/fast`
 
@@ -4721,14 +4755,14 @@ you can also show a Fast mode status-line item with `/statusline`.
 Fast tier commands are catalog-driven. If the current model doesn't advertise a
 Fast tier, Codex won't show `/fast`.
 
-<a name="section-1289"></a>
+<a name="section-1392"></a>
 
 #### Toggle Daybreak
 
 If you use the OpenAI provider and your account and model have [Daybreak access](cyber-safety.md), use `/daybreak` to turn Daybreak on or off. Codex applies the selection to the current
 chat and saves it as the default for future chats.
 
-<a name="section-1290"></a>
+<a name="section-1393"></a>
 
 #### Talk to Codex with `/voice`
 
@@ -4737,7 +4771,7 @@ start or stop a voice conversation. Use `/voice mute` to turn your microphone on
 and `/voice stop` to end the conversation. Use `/voice settings` to choose a
 voice for future conversations.
 
-<a name="section-1291"></a>
+<a name="section-1394"></a>
 
 #### Switch to plan mode with `/plan`
 
@@ -4754,7 +4788,7 @@ complete plan. If Codex can't transfer the plan, it keeps the current chat open.
 
 While Codex is already working, `/plan` is temporarily unavailable.
 
-<a name="section-1292"></a>
+<a name="section-1395"></a>
 
 #### Set or view a task goal with `/goal`
 
@@ -4767,7 +4801,7 @@ Expected: Codex keeps the goal attached to the active chat while work continues.
 Goal objectives must be non-empty and at most 4,000 characters. For longer
 instructions, put the details in a file and point the goal at that file.
 
-<a name="section-1293"></a>
+<a name="section-1396"></a>
 
 #### Toggle experimental features with `/experimental`
 
@@ -4776,7 +4810,7 @@ instructions, put the details in a file and point the goal at that file.
 
 Expected: Codex saves your feature choices to config and applies them on restart.
 
-<a name="section-1294"></a>
+<a name="section-1397"></a>
 
 #### Approve an auto review denial with `/approve`
 
@@ -4789,7 +4823,7 @@ Codex to retry it once.
 Expected: Codex retries that denied action once under the current session
 policy.
 
-<a name="section-1295"></a>
+<a name="section-1398"></a>
 
 #### Configure memories with `/memories`
 
@@ -4799,7 +4833,7 @@ policy.
 
 Expected: Codex updates the relevant memory settings for future sessions.
 
-<a name="section-1296"></a>
+<a name="section-1399"></a>
 
 #### Use skills with `/skills`
 
@@ -4809,7 +4843,7 @@ Expected: Codex updates the relevant memory settings for future sessions.
 Expected: Codex inserts the selected skill context so the next request follows
 that skill's instructions.
 
-<a name="section-1297"></a>
+<a name="section-1400"></a>
 
 #### Import Claude Code or Cursor setup with `/import`
 
@@ -4824,7 +4858,7 @@ the daemon or server. Wait until the current task finishes before starting an im
 For the desktop app workflow and supported artifact types, see [Import from
 another agent](https://learn.chatgpt.com/docs/import).
 
-<a name="section-1298"></a>
+<a name="section-1401"></a>
 
 #### Clear the terminal and start a new chat with `/clear`
 
@@ -4840,7 +4874,7 @@ Unlike Ctrl+L, `/clear` starts a new chat.
 Ctrl+L only clears the terminal view and keeps the current
 chat. Codex disables both actions while a task is in progress.
 
-<a name="section-1299"></a>
+<a name="section-1402"></a>
 
 #### Archive the current session with `/archive`
 
@@ -4854,7 +4888,7 @@ server, Codex exits. Codex keeps the transcript; restore it later with
 
 If a turn is running, confirming `/archive` stops that turn before archiving.
 
-<a name="section-1300"></a>
+<a name="section-1403"></a>
 
 #### Delete the current session with `/delete`
 
@@ -4867,7 +4901,7 @@ returns to the command center. Without a shared server, Codex exits.
 
 `/delete` is unavailable while a chat is running or in a side chat.
 
-<a name="section-1301"></a>
+<a name="section-1404"></a>
 
 #### Update permissions with `/permissions`
 
@@ -4883,7 +4917,7 @@ For example, `/permissions :workspace --approval-policy=on-request --reviewer=us
 selects workspace access and sends approval requests to you when permitted by
 your configuration.
 
-<a name="section-1302"></a>
+<a name="section-1405"></a>
 
 #### Include IDE context with `/ide`
 
@@ -4893,7 +4927,7 @@ your configuration.
 
 Expected: Codex includes available IDE context in the next prompt.
 
-<a name="section-1303"></a>
+<a name="section-1406"></a>
 
 #### Toggle Vim mode with `/vim`
 
@@ -4904,7 +4938,7 @@ Expected: Codex toggles composer Vim mode for the current session. To make Vim
 mode the default for new sessions, set `tui.vim_mode_default = true` in
 `config.toml`.
 
-<a name="section-1304"></a>
+<a name="section-1407"></a>
 
 #### Set up the elevated Windows sandbox with `/setup-default-sandbox`
 
@@ -4917,7 +4951,7 @@ restricted-token sandbox.
 Expected: Codex configures the elevated Windows sandbox and selects the
 corresponding automatic approval preset.
 
-<a name="section-1305"></a>
+<a name="section-1408"></a>
 
 #### Copy the latest response with `/copy`
 
@@ -4928,7 +4962,7 @@ block in the transcript. Press Enter to copy your selection.
 After `/status`, use `/copy` to copy the full status or an individual field.
 To copy the latest completed response directly, press Ctrl+&nbsp;O&nbsp;.
 
-<a name="section-1306"></a>
+<a name="section-1409"></a>
 
 #### Toggle raw scrollback with `/raw`
 
@@ -4938,7 +4972,7 @@ Expected: Codex toggles raw scrollback mode, which makes terminal selection and
 copying more direct. You can also use the default Alt+R
 binding or persist the default with `tui.raw_output_mode = true`.
 
-<a name="section-1307"></a>
+<a name="section-1410"></a>
 
 #### Inspect the session with `/status`
 
@@ -4950,7 +4984,7 @@ binding or persist the default with `tui.raw_output_mode = true`.
 Expected: Codex prints a summary confirming that it's operating where you
 expect.
 
-<a name="section-1308"></a>
+<a name="section-1411"></a>
 
 #### View account usage with `/usage`
 
@@ -4962,7 +4996,7 @@ Expected: Codex opens usage actions or shows account token activity for the
 selected view. If the session doesn't have Codex service account auth, Codex
 shows a sign-in requirement.
 
-<a name="section-1309"></a>
+<a name="section-1412"></a>
 
 #### Inspect config layers with `/debug-config`
 
@@ -4976,7 +5010,7 @@ and `network_proxy` when configured.
 
 Use this output to debug why an effective setting differs from `config.toml`.
 
-<a name="section-1310"></a>
+<a name="section-1413"></a>
 
 #### Configure footer items with `/statusline`
 
@@ -4994,7 +5028,7 @@ To set the footer for this session only, list the items in display order. For
 example, `/statusline model project-name` shows the model before the project name. Use `/statusline --clear` to hide
 all items for the session.
 
-<a name="section-1311"></a>
+<a name="section-1414"></a>
 
 #### Configure terminal title items with `/title`
 
@@ -5011,7 +5045,7 @@ To set the title for this session only, list the items in display order. For
 example, `/title project-name model` shows the project name before the model. Use `/title --clear` to clear the title items for
 the session.
 
-<a name="section-1312"></a>
+<a name="section-1415"></a>
 
 #### Choose a syntax theme with `/theme`
 
@@ -5021,7 +5055,7 @@ the session.
 Expected: Codex updates syntax highlighting and persists the choice to
 `tui.theme` in `config.toml`.
 
-<a name="section-1313"></a>
+<a name="section-1416"></a>
 
 #### Choose a terminal pet with `/pets`
 
@@ -5031,7 +5065,7 @@ Expected: Codex updates syntax highlighting and persists the choice to
 Expected: Codex displays the selected ambient pet in supported terminals and
 persists the selection. You can also type `/pets off` to hide it.
 
-<a name="section-1314"></a>
+<a name="section-1417"></a>
 
 #### Remap TUI shortcuts with `/keymap`
 
@@ -5045,7 +5079,7 @@ Expected: Codex updates the active keymap and writes the custom binding to `tui.
 
 Key bindings use names such as `ctrl-a`, `shift-enter`, and `page-down`. Context-specific bindings override `tui.keymap.global`; an empty binding list unbinds the action.
 
-<a name="section-1315"></a>
+<a name="section-1418"></a>
 
 #### Check background terminals with `/ps`
 
@@ -5057,7 +5091,7 @@ recent, non-empty output lines so you can gauge progress at a glance.
 
 Background terminals appear when `unified_exec` is in use; otherwise, the list may be empty.
 
-<a name="section-1316"></a>
+<a name="section-1419"></a>
 
 #### Stop background terminals with `/stop`
 
@@ -5067,7 +5101,7 @@ Background terminals appear when `unified_exec` is in use; otherwise, the list m
 Expected: Codex stops all background terminals for the current session. `/clean`
 is still available as an alias for `/stop`.
 
-<a name="section-1317"></a>
+<a name="section-1420"></a>
 
 #### Keep transcripts lean with `/compact`
 
@@ -5077,7 +5111,7 @@ is still available as an alias for `/stop`.
 Expected: Codex replaces earlier turns with a concise summary, freeing context
 while keeping critical details.
 
-<a name="section-1318"></a>
+<a name="section-1421"></a>
 
 #### Review changes with `/diff`
 
@@ -5087,7 +5121,7 @@ while keeping critical details.
 Expected: Codex shows changes you've staged, changes you haven't staged yet,
 and files Git hasn't started tracking, so you can decide what to keep.
 
-<a name="section-1319"></a>
+<a name="section-1422"></a>
 
 #### Highlight files with `/mention`
 
@@ -5096,7 +5130,7 @@ and files Git hasn't started tracking, so you can decide what to keep.
 
 Expected: Codex adds the file to the chat, ensuring follow-up turns reference it directly.
 
-<a name="section-1320"></a>
+<a name="section-1423"></a>
 
 #### Start a new chat with `/new`
 
@@ -5110,7 +5144,7 @@ To name the new chat as you create it, run `/new bug bash`.
 
 Unlike `/clear`, `/new` doesn't clear the current terminal view first.
 
-<a name="section-1321"></a>
+<a name="section-1424"></a>
 
 #### Rename the current chat with `/rename`
 
@@ -5119,7 +5153,7 @@ Unlike `/clear`, `/new` doesn't clear the current terminal view first.
 
 Expected: Codex updates the saved chat name without changing its transcript.
 
-<a name="section-1322"></a>
+<a name="section-1425"></a>
 
 #### Resume a saved chat with `/resume`
 
@@ -5132,7 +5166,7 @@ Expected: Codex updates the saved chat name without changing its transcript.
 Expected: Codex reloads the selected chat's transcript so you can pick
 up where you left off, keeping the original history intact.
 
-<a name="section-1323"></a>
+<a name="section-1426"></a>
 
 #### Fork the current chat with `/fork`
 
@@ -5146,7 +5180,7 @@ approach in parallel.
 If you need to fork a saved session instead of the current one, run
 `codex fork` in your terminal to open the session picker.
 
-<a name="section-1324"></a>
+<a name="section-1427"></a>
 
 #### Continue in the desktop app with `/app`
 
@@ -5156,7 +5190,7 @@ you to install or launch it.
 
 Expected: The desktop app opens the same saved chat so you can continue there.
 
-<a name="section-1325"></a>
+<a name="section-1428"></a>
 
 #### Start a side chat with `/side`
 
@@ -5177,7 +5211,7 @@ saved side chats from the sidebar after restarting Codex.
 
 `/side` is unavailable inside another side chat and during review mode.
 
-<a name="section-1326"></a>
+<a name="section-1429"></a>
 
 #### Generate `AGENTS.md` with `/init`
 
@@ -5187,7 +5221,7 @@ saved side chats from the sidebar after restarting Codex.
 Expected: Codex creates an `AGENTS.md` scaffold you can refine and commit for
 future sessions.
 
-<a name="section-1327"></a>
+<a name="section-1430"></a>
 
 #### Ask for a working tree review with `/review`
 
@@ -5198,7 +5232,7 @@ Expected: Codex summarizes issues it finds in your working tree, focusing on
 behavior changes and missing tests. It uses the current session model unless
 you set `review_model` in `config.toml`.
 
-<a name="section-1328"></a>
+<a name="section-1431"></a>
 
 #### List MCP tools with `/mcp`
 
@@ -5210,7 +5244,7 @@ Expected: You see the configured Model Context Protocol (MCP) tools Codex can ca
 Use `/mcp verbose` to include detailed server diagnostics. Use
 `/mcp login ` to sign in to a configured MCP server from the active session.
 
-<a name="section-1329"></a>
+<a name="section-1432"></a>
 
 #### Browse apps with `/apps`
 
@@ -5220,7 +5254,7 @@ Use `/mcp verbose` to include detailed server diagnostics. Use
 Expected: Codex inserts the app mention into the composer as `$app-slug`, so
 you can immediately ask Codex to use it.
 
-<a name="section-1330"></a>
+<a name="section-1433"></a>
 
 #### Browse plugins with `/plugins`
 
@@ -5231,7 +5265,7 @@ Expected: Codex opens the plugin browser so you can review installed plugins,
 discoverable plugins that your configuration allows, and installed plugin state.
 Press Space on an installed plugin to toggle its enabled state.
 
-<a name="section-1331"></a>
+<a name="section-1434"></a>
 
 #### View and manage lifecycle hooks with `/hooks`
 
@@ -5243,7 +5277,7 @@ Expected: Codex opens the hook browser so you can review configured lifecycle
 hooks. Managed hooks appear as managed and can't be disabled from the user hook
 browser.
 
-<a name="section-1332"></a>
+<a name="section-1435"></a>
 
 #### Manage chats with `/agents`
 
@@ -5257,7 +5291,7 @@ host shortcut shown in a new chat’s composer to switch from Local to Cloud bef
 sending your first prompt. In Cloud chats, you can send images, select a model
 and reasoning effort for the next turn, and archive or restore chats.
 
-<a name="section-1333"></a>
+<a name="section-1436"></a>
 
 #### Switch agent threads with `/subagents`
 
@@ -5267,7 +5301,7 @@ and reasoning effort for the next turn, and archive or restore chats.
 Expected: Codex switches the active thread so you can inspect or continue that
 agent's work.
 
-<a name="section-1334"></a>
+<a name="section-1437"></a>
 
 #### Send feedback with `/feedback`
 
@@ -5277,7 +5311,7 @@ agent's work.
 
 Codex shows the path to the ZIP. You can save it even if your settings block uploads.
 
-<a name="section-1335"></a>
+<a name="section-1438"></a>
 
 #### Sign out with `/logout`
 
@@ -5285,7 +5319,7 @@ Codex shows the path to the ZIP. You can save it even if your settings block upl
 
 Expected: Codex clears local credentials for the current user session.
 
-<a name="section-1336"></a>
+<a name="section-1439"></a>
 
 #### Exit the CLI with `/quit` or `/exit`
 
@@ -5293,13 +5327,17 @@ Expected: Codex clears local credentials for the current user session.
 
 Expected: Codex exits immediately. Save or commit any important work first.
 
+<a name="section-1440"></a>
+
 ### Troubleshooting
 
 Source: [Troubleshooting](reference/troubleshooting.md)
 
+<a name="section-1441"></a>
+
 #### Frequently Asked Questions
 
-<a name="section-1337"></a>
+<a name="section-1442"></a>
 
 #### Files appear in the side panel that Codex didn't edit
 
@@ -5315,7 +5353,7 @@ pane to the **Last turn** view.
 
 [Learn more about how to use the review pane](code-review.md).
 
-<a name="section-1338"></a>
+<a name="section-1443"></a>
 
 #### Remove a project from the sidebar
 
@@ -5325,26 +5363,26 @@ project using the **Add new project** button next to **Chats** or using
 
 Cmd+O.
 
-<a name="section-1339"></a>
+<a name="section-1444"></a>
 
 #### Find archived chats
 
 Archived chats can be found in [Settings](codex://settings). When you unarchive
 a chat, it reappears in its original sidebar location.
 
-<a name="section-1340"></a>
+<a name="section-1445"></a>
 
 #### A Work conversation does not appear on another device
 
 - Sign in with ChatGPT to the same account and workspace on each device, and look
   in your ChatGPT history. Codex has a separate history.
 - Ask your workspace owner to verify Work Cloud and **Allow local computer
-  access** in [workspace permissions](enterprise/cloud-local-access.md#how-to-set-up-local-computer-access). A cloud policy with
+  access** in [workspace permissions](enterprise/cloud-local-access.md). A cloud policy with
   `enforce_residency` blocks local computer access.
-- If the task predates local computer access, [start a new cloud task](use-chatgpt-for-work.md#continue-work-across-devices)
+- If the task predates local computer access, [start a new cloud task](use-chatgpt-for-work.md)
   in the desktop app. Existing tasks keep their original settings.
 
-<a name="section-1341"></a>
+<a name="section-1446"></a>
 
 #### A synced task cannot use the computer's files or tools
 
@@ -5353,20 +5391,20 @@ the same workspace, and keep it online and connected. If you started a turn
 while the computer was offline, it may be running in a cloud container without
 access to those files.
 
-<a name="section-1342"></a>
+<a name="section-1447"></a>
 
 #### A turn stopped after Local computer access with Work Cloud was turned off
 
 If you still have Work access, send a new message in the existing cloud
 conversation. The new turn can use Work Cloud, but it cannot use local files.
 
-<a name="section-1343"></a>
+<a name="section-1448"></a>
 
 #### Automated policy updates are missing
 
 Use the policy API to manage Global settings. To manage Local or Codex Cloud settings, use the Agent Security UI. Existing Global API workflows remain available after migration. Test your scripts and Terraform integrations, and confirm that policy assignments and ordering are unchanged.
 
-<a name="section-1344"></a>
+<a name="section-1449"></a>
 
 #### Only some chats appear in the sidebar
 
@@ -5375,7 +5413,7 @@ missing chats, select the filter icon next to **Chats**, then select
 **Chronological**. If you still don't see the chat, open
 [Settings](codex://settings) and check **Archived chats**.
 
-<a name="section-1345"></a>
+<a name="section-1450"></a>
 
 #### Code doesn't run on a worktree
 
@@ -5383,11 +5421,11 @@ Worktrees are created in a different directory and inherit files checked into
 Git by default. Depending on how you manage dependencies and tooling for your
 project, you might have to run setup scripts on your worktree using a
 [local environment](environments/local-environment.md) or copy ignored setup files
-with [`.worktreeinclude`](environments/git-worktrees.md#copy-ignored-local-files-into-managed-worktrees).
+with [`.worktreeinclude`](environments/git-worktrees.md).
 You can also check out the changes in your regular local project. See
 the [worktrees documentation](environments/git-worktrees.md) to learn more.
 
-<a name="section-1346"></a>
+<a name="section-1451"></a>
 
 #### App doesn't pick up a teammate's shared local environment
 
@@ -5396,7 +5434,7 @@ root of your project. If you are working in a monorepo with more than one
 project, make sure you open the project in the directory that contains the
 `.codex` folder.
 
-<a name="section-1347"></a>
+<a name="section-1452"></a>
 
 #### Codex asks to access Apple Music
 
@@ -5405,7 +5443,7 @@ directories on macOS, including Music, Downloads, or Desktop, require
 additional approval from the user. If Codex needs to read your home directory,
 macOS prompts you to approve access to those folders.
 
-<a name="section-1348"></a>
+<a name="section-1453"></a>
 
 #### Scheduled tasks create many worktrees
 
@@ -5413,13 +5451,13 @@ Frequent scheduled tasks can create many worktrees over time. Archive scheduled
 runs you no longer need and avoid pinning runs unless you intend to keep their
 worktrees.
 
-<a name="section-1349"></a>
+<a name="section-1454"></a>
 
 #### Recover a prompt after selecting the wrong target
 
 If you started a chat with the wrong target (**Local**, **Worktree**, or **Cloud**) by accident, you can cancel the current run and recover your previous prompt by pressing the up arrow key in the composer.
 
-<a name="section-1350"></a>
+<a name="section-1455"></a>
 
 #### Approve for me is missing or disabled
 
@@ -5441,9 +5479,9 @@ below the composer. If the mode is missing or disabled:
 
 If the mode is still unexpectedly unavailable, include your app version,
 operating system, execution environment, and whether the option is missing or
-disabled in your [feedback](codex-manual--part-4.md#section-1352).
+disabled in your [feedback](codex-manual--part-4.md#section-1457).
 
-<a name="section-1351"></a>
+<a name="section-1456"></a>
 
 #### Feature is working in the Codex CLI but not in the ChatGPT desktop app
 
@@ -5463,7 +5501,7 @@ retained `Codex.app` compatibility bundle path:
 /Applications/Codex.app/Contents/Resources/codex --version
 ```
 
-<a name="section-1352"></a>
+<a name="section-1457"></a>
 
 #### Feedback and logs
 
@@ -5486,7 +5524,7 @@ More logs are available in the following locations:
 If you share logs, review them first to confirm they don't contain sensitive
 information.
 
-<a name="section-1353"></a>
+<a name="section-1458"></a>
 
 #### Stuck states and recovery patterns
 
@@ -5499,7 +5537,7 @@ If a chat appears stuck:
 If you cancel worktree creation by mistake and lose your prompt, press the up
 arrow key in the composer to recover it.
 
-<a name="section-1354"></a>
+<a name="section-1459"></a>
 
 #### Terminal issues
 
@@ -5518,7 +5556,7 @@ If it continues to be stuck, wait until your active chats are complete and resta
 
 Codex uses the same font for the review pane, integrated terminal and any other code displayed inside the app. You can configure the font inside the [Settings](codex://settings) pane as **Code font**.
 
-<a name="section-1355"></a>
+<a name="section-1460"></a>
 
 #### An environment allows network access but the action is blocked
 
@@ -5528,7 +5566,7 @@ Some network requirements have field-specific merge rules and runtime limits. Ma
 
 Compare the effective policies and test the intended allowed and blocked actions. See [Managed configuration](enterprise/managed-configuration.md) for the detailed cases. Do not broaden the global baseline to work around a failed test.
 
-<a name="section-1356"></a>
+<a name="section-1461"></a>
 
 ### Windows app
 
@@ -5540,9 +5578,9 @@ The Windows app supports core workflows such as worktrees, scheduled tasks, Git
 functionality, the built-in browser, file previews, plugins, and skills.
 It runs natively on Windows using PowerShell and the
 [Windows sandbox](windows/windows-sandbox.md#windows-sandbox), or you can configure it to
-run in [Windows Subsystem for Linux 2 (WSL2)](codex-manual--part-4.md#section-1361).
+run in [Windows Subsystem for Linux 2 (WSL2)](codex-manual--part-4.md#section-1467).
 
-<a name="section-1357"></a>
+<a name="section-1462"></a>
 
 #### Download the ChatGPT desktop app
 
@@ -5559,11 +5597,11 @@ If you prefer a command-line install path, run:
 winget install --id 9PLM9XGG6VKS -s msstore
 ```
 
-<a name="section-1358"></a>
+<a name="section-1463"></a>
 
 #### Native sandbox
 
-The ChatGPT desktop app on Windows supports a native [Windows sandbox](windows/windows-sandbox.md#windows-sandbox) when the agent runs in PowerShell, and uses Linux sandboxing when you run the agent in [Windows Subsystem for Linux 2 (WSL2)](codex-manual--part-4.md#section-1361). Both [permission modes](permission-modes.md), **Ask for approval** and **Approve for me**, keep sandbox protections in place in either environment.
+The ChatGPT desktop app on Windows supports a native [Windows sandbox](windows/windows-sandbox.md#windows-sandbox) when the agent runs in PowerShell, and uses Linux sandboxing when you run the agent in [Windows Subsystem for Linux 2 (WSL2)](codex-manual--part-4.md#section-1467). Both [permission modes](permission-modes.md), **Ask for approval** and **Approve for me**, keep sandbox protections in place in either environment.
 
 Running Codex in full access mode means Codex is not limited to your project
 directory and might perform unintentional destructive actions that can lead to
@@ -5574,11 +5612,11 @@ never](https://learn.chatgpt.com/docs/agent-approvals-security#run-without-appro
 Codex attempt to solve problems without asking for escalated permissions,
 based on your [approval and security setup](agent-approvals-security.md).
 
-<a name="section-1359"></a>
+<a name="section-1464"></a>
 
 #### Customize for your dev setup
 
-<a name="section-1360"></a>
+<a name="section-1465"></a>
 
 #### Preferred editor
 
@@ -5586,6 +5624,8 @@ Choose a default app for **Open**, such as Visual Studio, VS Code, or another
 editor. You can override that choice per project. If you already picked a
 different app from the **Open** menu for a project, that project-specific
 choice takes precedence.
+
+<a name="section-1466"></a>
 
 #### Integrated terminal
 
@@ -5601,7 +5641,7 @@ This change applies only to new terminal sessions. If you already have an
 integrated terminal open, restart the app or start a new chat before
 expecting the new default terminal to appear.
 
-<a name="section-1361"></a>
+<a name="section-1467"></a>
 
 #### Windows Subsystem for Linux (WSL)
 
@@ -5628,11 +5668,11 @@ WSL1 was supported through Codex `0.114`. Starting in Codex `0.115`, the Linux
 sandbox moved to `bubblewrap`, so WSL1 is no longer supported.
 
 You configure the integrated terminal independently from the agent. See
-[Customize for your dev setup](codex-manual--part-4.md#section-1359) for the
+[Customize for your dev setup](codex-manual--part-4.md#section-1464) for the
 terminal options. You can keep the agent in WSL and still use PowerShell in the
 terminal, or use WSL for both, depending on your workflow.
 
-<a name="section-1362"></a>
+<a name="section-1468"></a>
 
 #### Useful developer tools
 
@@ -5665,11 +5705,11 @@ the app.
 If you need a different Python or .NET version, change the package IDs to the
 version you want.
 
-<a name="section-1363"></a>
+<a name="section-1469"></a>
 
 #### Troubleshooting and FAQ
 
-<a name="section-1364"></a>
+<a name="section-1470"></a>
 
 #### Run commands with elevated permissions
 
@@ -5678,7 +5718,7 @@ desktop app itself as an administrator. After installation, open the Start menu,
 find the app, and choose **Run as administrator**. The Codex agent inherits that
 permission level.
 
-<a name="section-1365"></a>
+<a name="section-1471"></a>
 
 #### PowerShell execution policy blocks commands
 
@@ -5705,7 +5745,7 @@ For details and other options, check Microsoft's
 [execution policy guide](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies)
 before changing the policy.
 
-<a name="section-1366"></a>
+<a name="section-1472"></a>
 
 #### Local environment scripts on Windows
 
@@ -5717,12 +5757,12 @@ If you need Windows-specific behavior, create Windows-specific setup scripts or
 Windows-specific actions.
 
 Actions run in the environment used by your integrated terminal. See
-[Customize for your dev setup](codex-manual--part-4.md#section-1359).
+[Customize for your dev setup](codex-manual--part-4.md#section-1464).
 
 Local setup scripts run in the agent environment: WSL if the agent uses WSL,
 and PowerShell otherwise.
 
-<a name="section-1367"></a>
+<a name="section-1473"></a>
 
 #### Share config, auth, and sessions with WSL
 
@@ -5745,14 +5785,14 @@ export CODEX_HOME=/mnt/c/Users/<windows-user>/.codex
 If you want that setting in every shell, add it to your WSL shell profile, such
 as `~/.bashrc` or `~/.zshrc`.
 
-<a name="section-1368"></a>
+<a name="section-1474"></a>
 
 #### Git features are unavailable
 
 If you don't have Git installed natively on Windows, the app can't use some
 features. Install it with `winget install Git.Git` from PowerShell or `cmd.exe`.
 
-<a name="section-1369"></a>
+<a name="section-1475"></a>
 
 #### Git isn't detected for projects opened from `\\wsl$`
 
@@ -5760,7 +5800,7 @@ For now, if you want to use the Windows-native agent with a project also
 accessible from WSL, the most reliable workaround is to store the project
 on the native Windows drive and access it in WSL through `/mnt//...`.
 
-<a name="section-1370"></a>
+<a name="section-1476"></a>
 
 #### `Cmder` isn't listed in the open dialog
 
@@ -5768,7 +5808,7 @@ If `Cmder` is installed but doesn't show in Codex's open dialog, add it to the
 Windows Start Menu: right-click `Cmder` and choose **Add to Start**, then
 restart Codex or reboot.
 
-<a name="section-1371"></a>
+<a name="section-1477"></a>
 
 ### Worktrees
 
@@ -5783,13 +5823,13 @@ Codex on your connected computer, where the repository and worktree remain, or
 in the remote development environment that computer uses. The desktop-specific
 instructions below apply on the connected computer.
 
-<a name="section-1372"></a>
+<a name="section-1478"></a>
 
 #### What's a worktree
 
 Worktrees only work in projects that are part of a Git repository since they use [Git worktrees](https://git-scm.com/docs/git-worktree) under the hood. A worktree allows you to create a second copy ("checkout") of your repository. Each worktree has its own copy of every file in your repo but they all share the same metadata (`.git` folder) about commits, branches, etc. This allows you to check out and work on multiple branches in parallel.
 
-<a name="section-1373"></a>
+<a name="section-1479"></a>
 
 #### Terminology
 
@@ -5797,7 +5837,7 @@ Worktrees only work in projects that are part of a Git repository since they use
 - **Worktree**: A [Git worktree](https://git-scm.com/docs/git-worktree) that was created from your local checkout in the ChatGPT desktop app.
 - **Handoff**: The flow that moves a chat between Local and Worktree. Codex handles the Git operations required to move your work safely between them.
 
-<a name="section-1374"></a>
+<a name="section-1480"></a>
 
 #### Why use a worktree
 
@@ -5805,7 +5845,7 @@ Worktrees only work in projects that are part of a Git repository since they use
 2. Queue up background work while you stay focused on the foreground.
 3. Move a chat into Local later when you're ready to inspect, test, or collaborate more directly.
 
-<a name="section-1375"></a>
+<a name="section-1481"></a>
 
 #### Worktree setup
 
@@ -5828,7 +5868,7 @@ Worktrees require a Git repository. Make sure the project you selected lives in 
 
     When you're ready, you can either keep working directly on the worktree or hand the chat off to your local checkout. Handing off to or from Local moves your chat _and_ code so you can continue in the other checkout.
 
-<a name="section-1376"></a>
+<a name="section-1482"></a>
 
 #### Working between Local and Worktree
 
@@ -5838,10 +5878,10 @@ Under the hood, Handoff handles the Git operations required to move work between
 
 In practice, there are two common paths:
 
-1. [Work exclusively on the worktree](codex-manual--part-4.md#section-1377). This path works best when you can verify changes directly on the worktree, for example because you have dependencies and tools installed using a [local environment setup script](environments/local-environment.md).
-2. [Hand the chat off to Local](codex-manual--part-4.md#section-1378). Use this when you want to bring the chat into the foreground, for example because you want to inspect changes in your usual IDE or can run only one instance of your app.
+1. [Work exclusively on the worktree](codex-manual--part-4.md#section-1483). This path works best when you can verify changes directly on the worktree, for example because you have dependencies and tools installed using a [local environment setup script](environments/local-environment.md).
+2. [Hand the chat off to Local](codex-manual--part-4.md#section-1484). Use this when you want to bring the chat into the foreground, for example because you want to inspect changes in your usual IDE or can run only one instance of your app.
 
-<a name="section-1377"></a>
+<a name="section-1483"></a>
 
 #### Option 1: Working on the worktree
 
@@ -5853,7 +5893,7 @@ You can open your IDE to the worktree using the "Open" button in the header, use
 
 Remember, if you create a branch on a worktree, you can't check it out in any other worktree, including your local checkout.
 
-<a name="section-1378"></a>
+<a name="section-1484"></a>
 
 #### Option 2: Handing a chat off to Local
 
@@ -5869,23 +5909,23 @@ You can also go the other direction. If you're already working in Local and want
 
 Since Handoff uses Git operations, any files that are part of your `.gitignore` file won't move with the chat unless Codex copies them into a local managed worktree with `.worktreeinclude`.
 
-<a name="section-1379"></a>
+<a name="section-1485"></a>
 
 #### Advanced details
 
-<a name="section-1380"></a>
+<a name="section-1486"></a>
 
 #### Codex-managed worktrees
 
 By default, chats use a Codex-managed worktree. These are meant to feel lightweight and disposable. A Codex-managed worktree is typically dedicated to one chat, and Codex returns that chat to the same worktree if you hand it back there later.
 
-<a name="section-1381"></a>
+<a name="section-1487"></a>
 
 #### How Codex manages worktrees for you
 
 Codex creates worktrees in `$CODEX_HOME/worktrees`. The starting commit is the `HEAD` commit of the branch selected when you start your chat. If you chose a branch with local changes, Codex applies the uncommitted changes to the worktree as well. The worktree isn't checked out as a branch. It's in a [detached HEAD](https://git-scm.com/docs/git-checkout#_detached_head) state. This lets Codex create several worktrees without polluting your branches.
 
-<a name="section-1382"></a>
+<a name="section-1488"></a>
 
 #### Copy ignored local files into managed worktrees
 
@@ -5904,7 +5944,7 @@ config/secrets.json
 
 Codex skips source symlinks and won't overwrite files that already exist in the new checkout. This behavior applies to local ChatGPT desktop app managed worktrees, not remote worktrees or Git worktrees you create yourself from the command line.
 
-<a name="section-1383"></a>
+<a name="section-1489"></a>
 
 #### Branch limitations
 
@@ -5918,7 +5958,7 @@ To resolve this, you would need to check out another branch instead of `feature/
 
 If you plan on checking out the branch locally, use Handoff to move the chat into Local instead of trying to keep the same branch checked out in both places at once.
 
-<a name="section-1384"></a>
+<a name="section-1490"></a>
 
 #### Why this limitation exists
 
@@ -5928,7 +5968,7 @@ When a branch is checked out, Git treats its HEAD as owned by that worktree and 
 
 By enforcing a one-branch-per-worktree rule, Git guarantees that each branch has a single authoritative working copy, while still allowing other worktrees to safely reference the same commits in a detached HEAD state or on separate branches.
 
-<a name="section-1385"></a>
+<a name="section-1491"></a>
 
 #### Worktree cleanup
 
@@ -5950,7 +5990,7 @@ Codex-managed worktrees are deleted automatically when:
 
 Before deleting a Codex-managed worktree, Codex saves a snapshot of the work on it. If you open a chat after its worktree was deleted, you'll see the option to restore it.
 
-<a name="section-1386"></a>
+<a name="section-1492"></a>
 
 #### Can I control where worktrees are created?
 
@@ -5958,7 +5998,7 @@ Yes. Codex creates managed worktrees under `$CODEX_HOME/worktrees` by
 default. To choose another location, open **Settings > Worktrees** and change
 **Worktree root**.
 
-<a name="section-1387"></a>
+<a name="section-1493"></a>
 
 #### Can I move a chat between Local and Worktree?
 
@@ -5967,7 +6007,7 @@ checkout and a worktree. Codex handles the Git operations needed to move the
 chat safely between environments. If you hand a chat back to a worktree later,
 Codex returns it to the same associated worktree.
 
-<a name="section-1388"></a>
+<a name="section-1494"></a>
 
 #### What happens to chats if a worktree is deleted?
 
@@ -5975,7 +6015,7 @@ Chats can remain in your history even if the underlying worktree directory is
 deleted. For Codex-managed worktrees, Codex saves a snapshot before deleting
 the worktree and offers to restore it if you reopen the associated chat.
 
-<a name="section-1389"></a>
+<a name="section-1495"></a>
 
 ### Appshots
 
@@ -5989,7 +6029,7 @@ Appshots are available in the ChatGPT desktop app on macOS and Windows. Press
 both Command keys on macOS or both Alt keys on Windows to take one. You can
 also configure a custom Appshots hotkey.
 
-<a name="section-1390"></a>
+<a name="section-1496"></a>
 
 #### What appshots capture
 
@@ -6003,7 +6043,7 @@ After you add an appshot to a chat, it behaves like an attachment. ChatGPT
 stores appshots locally in the session file, like files or images you attach
 manually.
 
-<a name="section-1391"></a>
+<a name="section-1497"></a>
 
 #### When to use appshots
 
@@ -6018,7 +6058,7 @@ Examples:
 - Share an error, settings panel, or app state that's easier to show than
   describe.
 
-<a name="section-1392"></a>
+<a name="section-1498"></a>
 
 #### Take an appshot
 
@@ -6036,17 +6076,17 @@ You can change the hotkey and **Appshot destination** in the app settings.
 Choose **Current chat** or **New chat** to set a destination, or keep
 **Automatic** for the behavior described here.
 
-<a name="section-1393"></a>
+<a name="section-1499"></a>
 
 #### Use appshots from the floating controls
 
-On macOS, when the [floating pet controls](pets.md#app-send-appshots-to-your-pet)
+On macOS, when the [floating pet controls](pets.md)
 are open and the main ChatGPT window is in the background, **Automatic** starts
 a new chat from those controls with the appshot. This also works when you select
 **Mini** as your pet. Complete Appshots permission setup in the main app
 first. On Windows, Appshots open in the main app.
 
-<a name="section-1394"></a>
+<a name="section-1500"></a>
 
 #### Permissions and safety
 
@@ -6062,6 +6102,8 @@ content.
 
 Review appshots the same way you would review sharing screenshots and documents
 with ChatGPT.
+
+<a name="section-1501"></a>
 
 #### Limits and troubleshooting
 
@@ -6084,6 +6126,8 @@ permissions:
    Computer Use.
 3. Restart the app and try again.
 
+<a name="section-1502"></a>
+
 ### ChatGPT Space
 
 Source: [ChatGPT Space](space.md)
@@ -6093,7 +6137,7 @@ Write and edit alongside ChatGPT, then invite other people to work with you.
 
 [Open Space in ChatGPT](https://chatgpt.com/space).
 
-<a name="section-1395"></a>
+<a name="section-1503"></a>
 
 #### Workspaces and spaces
 
@@ -6105,7 +6149,7 @@ Within Space, a **space** groups pages around a topic or team, such as a design
 studio or a research project. Share the space to give collaborators access to
 its pages. You can also create a page on its own.
 
-<a name="section-1396"></a>
+<a name="section-1504"></a>
 
 #### Pages and other content
 
@@ -6116,21 +6160,21 @@ collaborators.
 
 Space also brings together:
 
-- **[ChatGPT Slides](space/getting-started.md#create-and-refine-slides):**
+- **[ChatGPT Slides](space/getting-started.md):**
   Build a presentation from a conversation, files, or a template. Edit the same
   deck with your team and ChatGPT, then present or export it.
 - **Spreadsheets:** Create and edit tables and calculations with ChatGPT.
 - **[Sites](sites.md):** Websites and tools you build with ChatGPT.
 - **Images and files:** Uploaded files and saved work you can open and reuse.
 
-<a name="section-1397"></a>
+<a name="section-1505"></a>
 
 #### Connect your sources
 
 Connected apps, such as Google Drive, let ChatGPT use files you already have
 access to. Add source links or files to a page, then ask ChatGPT to turn that
 context into a summary, comparison, or update. Available sources depend on your
-[connected apps](plugins.md#overview) and workspace settings.
+[connected apps](plugins.md) and workspace settings.
 
 Linked files keep their original permissions. Content you copy or summarize
 onto a page is visible to people who can access that page. Sharing a page
@@ -6140,7 +6184,7 @@ To create your first page or slide deck, see
 [Getting started](space/getting-started.md).
 For workspace controls, see [Manage ChatGPT Space](enterprise/chatgpt-space.md).
 
-<a name="section-1398"></a>
+<a name="section-1506"></a>
 
 ### Codex on mobile
 
@@ -6148,7 +6192,7 @@ Source: [Codex on mobile](mobile.md)
 
 Start, guide, approve, and review Codex tasks on a connected computer from your phone.
 
-<a name="section-1399"></a>
+<a name="section-1507"></a>
 
 ### Collaborate in Space
 
@@ -6166,7 +6210,7 @@ Check the [Help Center's Space guide](https://help.openai.com/en/articles/200015
 for current eligibility, and its [sharing, data, and controls guide](https://help.openai.com/en/articles/20001544-chatgpt-space-sharing-data-and-controls)
 for details about permissions and shared content.
 
-<a name="section-1400"></a>
+<a name="section-1508"></a>
 
 #### Choose an access level
 
@@ -6184,9 +6228,9 @@ You need permission to manage sharing before you can change someone else's
 access. Available recipients and sharing options depend on your account and
 workspace.
 
-For workspace sharing controls, see [Manage Space sharing](codex-manual.md#for-workspace-admins).
+For workspace sharing controls, see [Manage Space sharing](codex-manual.md).
 
-<a name="section-1401"></a>
+<a name="section-1509"></a>
 
 #### Share a page or Space
 
@@ -6199,7 +6243,7 @@ For workspace sharing controls, see [Manage Space sharing](codex-manual.md#for-w
 Before sharing, check who can access the page and whether it contains information
 from private sources.
 
-<a name="section-1402"></a>
+<a name="section-1510"></a>
 
 #### Understand inherited access
 
@@ -6213,7 +6257,7 @@ you need to change that access.
 
 **For workspace admins:** See [Manage ChatGPT Space](enterprise/chatgpt-space.md) for workspace sharing controls, setup, and security and governance guidance.
 
-<a name="section-1403"></a>
+<a name="section-1511"></a>
 
 #### Review together
 
@@ -6224,13 +6268,13 @@ decisions your team has already made.
 
 Before posting feedback, check whether it will also request an agent edit.
 Some accounts offer **Send to ChatGPT** when commenting on content you can edit.
-See [Choose how to ask for help](space/agents.md#choose-how-to-ask-for-help)
+See [Choose how to ask for help](space/agents.md)
 for this experimental option and other ways to ask an agent for changes.
 
 Check access to linked source material separately. A collaborator who can read
 your page may still lack permission to open a source linked from it.
 
-<a name="section-1404"></a>
+<a name="section-1512"></a>
 
 #### Collaborate on slides
 
@@ -6245,9 +6289,9 @@ ChatGPT or your dot to request an update. For a change to a specific element,
 select it and choose **Request edits**.
 
 To start a deck, refine its content, or export the result, see
-[Create and refine slides](space/getting-started.md#create-and-refine-slides).
+[Create and refine slides](space/getting-started.md).
 
-<a name="section-1405"></a>
+<a name="section-1513"></a>
 
 #### Resolve an access problem
 
@@ -6259,7 +6303,7 @@ change.
 For guidance on developing the content together, see
 [Pages](space/pages.md) and [Work with the agent](space/agents.md).
 
-<a name="section-1406"></a>
+<a name="section-1514"></a>
 
 ### Create a site
 
@@ -6267,7 +6311,7 @@ Source: [Create a site](sites/creating-a-site.md)
 
 Start by describing what you want to build in ChatGPT or Codex. Then review the first version and refine it as you go.
 
-<a name="section-1407"></a>
+<a name="section-1515"></a>
 
 #### Get started with sites
 
@@ -6288,7 +6332,7 @@ The dashboard is one example. You can adapt the following flow to the site you w
 
 1. Describe the site
 
-   Tell ChatGPT who the site is for and what you'd like people to do. Share the documents or data it needs. For a request dashboard, you might include sample requests, owners, and status labels. Mention a plugin with `@` and describe what it should contribute: for example, Google Drive for intake guidelines or Slack for recent request discussions. If you aren't sure what is available, ask ChatGPT which plugins you can use. See [Data and connections](sites/data-and-connections.md#bring-user-data-to-your-site-with-plugins) to use connected data in the site itself.
+   Tell ChatGPT who the site is for and what you'd like people to do. Share the documents or data it needs. For a request dashboard, you might include sample requests, owners, and status labels. Mention a plugin with `@` and describe what it should contribute: for example, Google Drive for intake guidelines or Slack for recent request discussions. If you aren't sure what is available, ask ChatGPT which plugins you can use. See [Data and connections](sites/data-and-connections.md) to use connected data in the site itself.
 
 2. Review the site
 
@@ -6300,9 +6344,9 @@ The dashboard is one example. You can adapt the following flow to the site you w
 
 4. Manage and share the site
 
-   Return to **sites** to reopen or edit the site. Before publishing, follow the [review and sharing checks](sites/publishing-and-sharing.md#review-before-you-share). Choose who can visit and check the published link as an intended visitor.
+   Return to **sites** to reopen or edit the site. Before publishing, follow the [review and sharing checks](sites/publishing-and-sharing.md). Choose who can visit and check the published link as an intended visitor.
 
-<a name="section-1408"></a>
+<a name="section-1516"></a>
 
 #### Find sites and edit in the preview
 
@@ -6323,13 +6367,13 @@ Every sites deployment URL is a production deployment. If you want to review a
 build before it becomes live, ask ChatGPT to save a version without deploying
 it.
 
-<a name="section-1409"></a>
+<a name="section-1517"></a>
 
 #### Start from an existing site with Remix
 
 As an alternative to starting with a prompt, use **Remix** when a coworker's site already does much of what you need. For example, you could adapt a project hub for a new team while keeping its useful layout and navigation.
 
-Choose a site for the task it helps people complete. Before remixing, decide what to keep, what to replace, and what your audience should be able to do. If you want to maintain the same site together, [collaborate on it](sites/publishing-and-sharing.md#collaborate-on-a-site) instead.
+Choose a site for the task it helps people complete. Before remixing, decide what to keep, what to replace, and what your audience should be able to do. If you want to maintain the same site together, [collaborate on it](sites/publishing-and-sharing.md) instead.
 
 1. Open the source site and select Remix
 
@@ -6347,11 +6391,11 @@ Continue in ChatGPT. If a composer opens in the toolbar, select **Open ChatGPT**
 
 4. Share when it's ready
 
-   Follow the [review and sharing checks](sites/publishing-and-sharing.md#review-before-you-share) before publishing. Ask a teammate to try the task the site supports.
+   Follow the [review and sharing checks](sites/publishing-and-sharing.md) before publishing. Ask a teammate to try the task the site supports.
 
 For current Sites availability, access requirements, and management instructions, see [Creating and using ChatGPT Sites](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites) in the Help Center.
 
-<a name="section-1410"></a>
+<a name="section-1518"></a>
 
 #### Save records and progress
 
@@ -6361,9 +6405,9 @@ For shared or personal records, ask for access rules enforced on the server. Che
 
 For supplied files, specify whether the site should use a copy or refresh from the source. Check when the information was last updated.
 
-For storage and sign-in options, see [Data and connections](sites/data-and-connections.md#choose-storage-and-sign-in-features).
+For storage and sign-in options, see [Data and connections](sites/data-and-connections.md).
 
-<a name="section-1411"></a>
+<a name="section-1519"></a>
 
 #### Tips for building your site
 
@@ -6376,7 +6420,7 @@ For storage and sign-in options, see [Data and connections](sites/data-and-conne
 
 The [Sites showcase](https://developers.openai.com/showcase) shares example web apps you could build with Sites.
 
-<a name="section-1412"></a>
+<a name="section-1520"></a>
 
 #### Example prompts
 
@@ -6434,7 +6478,7 @@ When a site needs to remember records or uploaded files, include that in your re
 Add player scores and avatar uploads to this game. Keep the scores and uploaded avatars between visits.
 ```
 
-<a name="section-1413"></a>
+<a name="section-1521"></a>
 
 #### Guided projects
 
@@ -6445,7 +6489,7 @@ Try a walkthrough for a site you can build with your team.
 - [See which campaigns bring in leads](https://developers.openai.com/use-cases/compare-campaign-performance)
 - [Build a hackathon site](https://developers.openai.com/use-cases/build-workshop-practice-site)
 
-<a name="section-1414"></a>
+<a name="section-1522"></a>
 
 ### Data and connections
 
@@ -6453,7 +6497,7 @@ Source: [Data and connections](sites/data-and-connections.md)
 
 Your site might need to save requests, remember progress, or show information from connected apps. Tell ChatGPT what to save, where the information comes from, and who should have access.
 
-<a name="section-1415"></a>
+<a name="section-1523"></a>
 
 #### Choose storage and sign-in features
 
@@ -6476,7 +6520,7 @@ Don't request durable storage for temporary presentation state, such as a
 theme choice or a dismissed banner. Do request it for product data that people
 expect the hosted site to remember.
 
-<a name="section-1416"></a>
+<a name="section-1524"></a>
 
 #### Add Sign in with ChatGPT
 
@@ -6493,7 +6537,7 @@ Ask sites to add the sign-in experience:
 Add Sign in with ChatGPT to this public site. Keep the site available to signed-out visitors. Show a Sign in with ChatGPT action when someone is signed out. After they sign in, greet them with their full name when available, or their email address otherwise. Add a Sign out action, and keep authorization decisions in server-side code.
 ```
 
-<a name="section-1417"></a>
+<a name="section-1525"></a>
 
 #### How it works
 
@@ -6515,7 +6559,7 @@ these request headers:
 Keep authorization decisions in server-side code, and don't depend on
 name-split headers.
 
-<a name="section-1418"></a>
+<a name="section-1526"></a>
 
 #### Call a private site with a SIWC bypass token
 
@@ -6557,7 +6601,7 @@ code, URLs, and source control. If it is exposed, generate a replacement and
 update your callers. The new token works immediately, but the previous token
 may remain valid until cached configuration expires, for up to five minutes.
 
-<a name="section-1419"></a>
+<a name="section-1527"></a>
 
 #### Bring user data to your site with plugins
 
@@ -6573,7 +6617,7 @@ existing app permissions. Admins can review individual plugin permissions and
 tenant restrictions in [Enable plugin use in
 sites](https://learn.chatgpt.com/docs/enterprise/sites#enable-plugin-use-in-sites).
 
-<a name="section-1420"></a>
+<a name="section-1528"></a>
 
 #### Build a site with connected data
 
@@ -6594,7 +6638,7 @@ Build a site using my connected issue tracker that shows issues assigned to me, 
 You can also build a document finder that links to original documents or a
 project overview that combines tickets and messages.
 
-<a name="section-1421"></a>
+<a name="section-1529"></a>
 
 #### Data loading
 
@@ -6602,7 +6646,7 @@ On page load, sites reads connected data using the visitor's connection and perm
 
 By default, sites uses a **Load more** action to fetch another page when the connector returns a cursor.
 
-<a name="section-1422"></a>
+<a name="section-1530"></a>
 
 #### Technical reference: Plugin discovery
 
@@ -6610,7 +6654,7 @@ Sites uses `getContext()` to find a plugin's actions. It returns cached tool nam
 
 For supported connected-app actions and availability, see [Creating and using ChatGPT Sites](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites) in the Help Center.
 
-<a name="section-1423"></a>
+<a name="section-1531"></a>
 
 #### Let visitors choose their connections
 
@@ -6623,7 +6667,7 @@ Visitors can continue without granting app access, but features that need it
 won't work. If an app is unavailable, check that it's connected in the right
 workspace and allowed by workspace settings.
 
-<a name="section-1424"></a>
+<a name="section-1532"></a>
 
 ### Dev box
 
@@ -6642,7 +6686,7 @@ to run the model.
 For OpenAI-hosted execution, see
 [Codex Cloud environments](environments/cloud-environments.md).
 
-<a name="section-1425"></a>
+<a name="section-1533"></a>
 
 #### Example: Amazon EC2
 
@@ -6650,6 +6694,8 @@ This example sets up a private Amazon EC2 instance with outbound internet access
 through a NAT gateway and SSH over AWS Systems Manager Session Manager. You
 manage the instance and its operating costs. The provisioning and network
 settings in this example are specific to AWS.
+
+<a name="section-1534"></a>
 
 #### Before you start
 
@@ -6677,7 +6723,7 @@ AWS resources your workload needs. This instance role is separate from Codex
 authentication. If you choose Amazon Bedrock for inference, follow its
 [setup guide](amazon-bedrock.md) for the AWS permissions it needs.
 
-<a name="section-1426"></a>
+<a name="section-1535"></a>
 
 #### Architecture
 
@@ -6692,7 +6738,7 @@ over outbound connections, so the dev box doesn't need an inbound SSH rule.
 public service endpoints through NAT. Data handling and inference location
 follow the selected model service and account configuration.
 
-<a name="section-1427"></a>
+<a name="section-1536"></a>
 
 #### Launch the instance
 
@@ -6720,7 +6766,7 @@ may also get instance-role credentials through metadata, even with IMDSv2. Use a
 restricted execution account and narrower permissions when your workload
 requires stronger isolation, and verify the connection with that account.
 
-<a name="section-1428"></a>
+<a name="section-1537"></a>
 
 #### Verify the saved configuration
 
@@ -6745,7 +6791,7 @@ without its owner's authorization.
 
 For connection requirements, see [Session Manager prerequisites](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-prerequisites.html).
 
-<a name="section-1429"></a>
+<a name="section-1538"></a>
 
 #### Configure SSH over Session Manager
 
@@ -6794,7 +6840,7 @@ After connecting, run `whoami`. Expect `ec2-user` for this configuration. A
 browser Session Manager shell may use `ssm-user`, which is a separate account.
 Follow the [AWS SSH over Session Manager guide](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-getting-started-enable-ssh-connections.html) for transport and IAM details.
 
-<a name="section-1430"></a>
+<a name="section-1539"></a>
 
 #### Install and configure Codex on EC2
 
@@ -6848,7 +6894,7 @@ method, model provider, and model. Send a short test prompt. A successful reply
 alone doesn't establish which account or provider handled it; check the client
 status as well.
 
-<a name="section-1431"></a>
+<a name="section-1540"></a>
 
 #### Connect the desktop app and verify execution
 
@@ -6875,7 +6921,9 @@ your real repository using its approved authentication method, complete a scoped
 change, run the relevant tests, and review the diff.
 
 For general remote-project behavior, see
-[Connect to an SSH host](remote-connections.md#connect-to-an-ssh-host).
+[Connect to an SSH host](remote-connections.md).
+
+<a name="section-1541"></a>
 
 #### Troubleshooting
 
@@ -6887,7 +6935,7 @@ For general remote-project behavior, see
 | Codex authentication or model requests fail.           | Check the selected authentication method, account access, model provider, model, credential availability on the remote host, and outbound connectivity. Follow the authentication guide for your sign-in method. |
 | Builds or dependency downloads fail.                   | Check installed tools, storage, DNS, registry access, and approved egress controls before broadening permissions.                                                                                                |
 
-<a name="section-1432"></a>
+<a name="section-1542"></a>
 
 #### Stop or remove the dev box
 
@@ -6901,7 +6949,7 @@ and review which volumes termination will delete. Remove dedicated networking
 only after confirming that no other workload uses it. Coordinate cleanup of
 shared resources with their owner.
 
-<a name="section-1433"></a>
+<a name="section-1543"></a>
 
 #### Optional follow-up: Computer Use and the EC2 setup skill
 
@@ -6917,7 +6965,7 @@ and extract it under `~/.agents/skills/`. Keep the `references` folder beside
 
 You can use SSH and a Codex desktop project without Computer Use or the skill.
 
-<a name="section-1434"></a>
+<a name="section-1544"></a>
 
 ### Get started with ChatGPT Space
 
@@ -6927,7 +6975,7 @@ Create a page or slide deck from notes, files, or a conversation. You need an
 account with Space enabled. Check the [Help Center's Space guide](https://help.openai.com/en/articles/20001549-getting-started-with-space-in-chatgpt)
 for availability, setup, and supported platforms.
 
-<a name="section-1435"></a>
+<a name="section-1545"></a>
 
 #### Open Space
 
@@ -6940,7 +6988,7 @@ your task. Replace the example material with your own notes,
 files, and instructions. Use file previews to recognize saved work, then open
 the item to review its contents.
 
-<a name="section-1436"></a>
+<a name="section-1546"></a>
 
 #### Draft your first page
 
@@ -6987,7 +7035,7 @@ open **Space** and search for that title, or look in **Your items**. Use
 Page editing may not be enabled on mobile even when you can open a page. If
 editing controls aren't shown, use the web or desktop app to edit it.
 
-<a name="section-1437"></a>
+<a name="section-1547"></a>
 
 #### Create and refine slides
 
@@ -7022,7 +7070,7 @@ Create an 8-slide quarterly business review in Space using these notes and metri
    Share the deck and give collaborators edit access to work on the same slides
    at the same time. Use shared comments to discuss changes or mention ChatGPT
    or your dot to request a revision. See
-   [Collaborate on slides](space/collaboration.md#collaborate-on-slides) for
+   [Collaborate on slides](space/collaboration.md) for
    permissions and feedback.
 
 4. Present or export
@@ -7037,7 +7085,7 @@ If the Windows desktop app creates a PowerPoint file instead of a collaborative
 deck, switch to cloud mode or use ChatGPT on the web to create and edit slides
 in Space.
 
-<a name="section-1438"></a>
+<a name="section-1548"></a>
 
 #### Group related pages in a space
 
@@ -7047,9 +7095,9 @@ For a topic or team with related pages, create a space. From **All**, open
 
 People invited to a space receive access to its pages. To share only one page,
 use that page's sharing controls instead. See
-[inherited access](space/collaboration.md#understand-inherited-access).
+[inherited access](space/collaboration.md).
 
-<a name="section-1439"></a>
+<a name="section-1549"></a>
 
 #### Review and share
 
@@ -7063,7 +7111,7 @@ Before sending a link, check the recipient's access to Space. Copying a link
 doesn't make the page public. See
 [Collaboration](space/collaboration.md) for sharing choices and access checks.
 
-<a name="section-1440"></a>
+<a name="section-1550"></a>
 
 ### Image generation
 
@@ -7076,7 +7124,7 @@ to create alongside code or in a ChatGPT chat.
 Ask for an image from the app composer. Add a reference image when you want
 ChatGPT to transform an existing asset or use it as visual guidance.
 
-<a name="section-1441"></a>
+<a name="section-1551"></a>
 
 #### Review and edit generated images
 
@@ -7100,7 +7148,7 @@ Ask for an image from the extension chat. Drag a reference image into
 the composer while holding Shift when Codex should edit or build on
 an existing asset.
 
-<a name="section-1442"></a>
+<a name="section-1552"></a>
 
 #### Generate or edit an image
 
@@ -7120,7 +7168,7 @@ Image availability and usage limits in ChatGPT web depend on your plan and
 workspace settings. For programmatic image generation, use the [Image
 generation API](https://developers.openai.com/api/docs/guides/image-generation).
 
-<a name="section-1443"></a>
+<a name="section-1553"></a>
 
 #### Write effective image prompts
 
@@ -7143,7 +7191,7 @@ requirement that must stay fixed.
 Create a clean editorial illustration for an employee onboarding guide. Show a person organizing a project at a desk with a laptop, notebook, and simple progress checklist. Use soft daylight from a window on the left, restrained colors, and a modern, approachable style. Keep the background minimal. Do not include logos, text, or futuristic imagery.
 ```
 
-<a name="section-1444"></a>
+<a name="section-1554"></a>
 
 #### Refine the result
 
@@ -7165,7 +7213,7 @@ For broader revisions, keep the feedback direct and actionable: make the image
 brighter, reduce the color saturation, simplify the background, or keep the
 composition while changing the style.
 
-<a name="section-1445"></a>
+<a name="section-1555"></a>
 
 #### Use multiple reference images
 
@@ -7180,7 +7228,7 @@ foreground, background, left, and right when combining elements.
 Image 1 is the product photo to edit. Image 2 is the style reference. Keep the product, camera angle, layout, and objects from image 1, but apply the clean line work, muted palette, and soft shadows from image 2. Keep the product centered and leave the upper-right corner clear for later copy.
 ```
 
-<a name="section-1446"></a>
+<a name="section-1556"></a>
 
 #### Add text to an image
 
@@ -7195,7 +7243,7 @@ when accuracy matters. State whether any other text is allowed.
 Add only the title “SPRING WORKSHOP” in large, bold, white sans-serif letters, centered in the top third of the image. Keep the title on one line. Do not add any other text or change the underlying image.
 ```
 
-<a name="section-1447"></a>
+<a name="section-1557"></a>
 
 #### Create infographics and dense layouts
 
@@ -7205,7 +7253,7 @@ hierarchy and layout, keep labels concise, and request sharp text rendering.
 For dense copy or production-critical typography, review every word and finish
 the asset in a design tool when needed.
 
-<a name="section-1448"></a>
+<a name="section-1558"></a>
 
 #### Additional considerations
 
@@ -7220,9 +7268,11 @@ the asset in a design tool when needed.
   organization's guidelines and [OpenAI's usage
   policies](https://openai.com/policies/usage-policies/).
 
+<a name="section-1559"></a>
+
 #### Related docs
 
-- [Codex pricing](pricing.md#image-generation-usage-limits)
+- [Codex pricing](pricing.md)
 - [Image inputs](image-inputs.md)
 - [Image generation API guide](https://developers.openai.com/api/docs/guides/image-generation)
 - [Work with files](artifacts-viewer.md)
@@ -7245,7 +7295,7 @@ the asset in a design tool when needed.
 
 ](https://developers.openai.com/api/docs/guides/image-generation?gallery=open)
 
-- [Codex pricing](pricing.md#image-generation-usage-limits)
+- [Codex pricing](pricing.md)
 - [Image inputs](image-inputs.md)
 - [Image generation API guide](https://developers.openai.com/api/docs/guides/image-generation)
 - [Work with files](artifacts-viewer.md)
@@ -7256,7 +7306,7 @@ the asset in a design tool when needed.
 
 ](https://developers.openai.com/api/docs/guides/image-generation?gallery=open)
 
-<a name="section-1449"></a>
+<a name="section-1560"></a>
 
 ### Image inputs
 
@@ -7288,7 +7338,7 @@ accepts common image formats, including PNG and JPEG.
 Drag an image into the prompt composer while holding Shift so the
 extension accepts the drop instead of passing it to the editor.
 
-<a name="section-1450"></a>
+<a name="section-1561"></a>
 
 #### Write the prompt around the image
 
@@ -7303,7 +7353,7 @@ Compare this checkout screen with the design. Fix spacing and typography only;
 do not change behavior. Verify the result with a new screenshot.
 ```
 
-<a name="section-1451"></a>
+<a name="section-1562"></a>
 
 #### Use the right image feature
 
@@ -7311,7 +7361,7 @@ Use an image input when you want ChatGPT to inspect a visual reference. Use
 [image generation](image-generation.md) when you want ChatGPT to
 create or edit an image.
 
-<a name="section-1452"></a>
+<a name="section-1563"></a>
 
 ### Manage a site
 
@@ -7319,7 +7369,7 @@ Source: [Manage a site](sites/managing-a-site.md)
 
 Return to your site in ChatGPT to review its traffic, change its settings, or manage its saved versions.
 
-<a name="section-1453"></a>
+<a name="section-1564"></a>
 
 #### Review site analytics
 
@@ -7336,14 +7386,14 @@ ownership](https://help.openai.com/en/articles/20001338-managing-chatgpt-sites-f
 to another active workspace member in site settings. Workspace owners and
 admins can also transfer ownership. Only the new owner can open **Analytics**.
 
-<a name="section-1454"></a>
+<a name="section-1565"></a>
 
 #### Change a site URL
 
 Site owners can manage the site's name and URL in its settings. For the current
 controls and instructions, see [Creating and using ChatGPT Sites](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites) in the Help Center.
 
-<a name="section-1455"></a>
+<a name="section-1566"></a>
 
 #### Connect a custom domain
 
@@ -7366,7 +7416,7 @@ You can also ask ChatGPT to help point the domain at your site. If browsing or
 computer use is enabled, ChatGPT can help you navigate your domain provider
 after you sign in.
 
-<a name="section-1456"></a>
+<a name="section-1567"></a>
 
 #### Configure runtime environment values
 
@@ -7386,7 +7436,7 @@ don't commit secret values.
 Follow the configuration instructions shown in the site's settings. For current
 owner controls, see [Creating and using ChatGPT Sites](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites) in the Help Center.
 
-<a name="section-1457"></a>
+<a name="section-1568"></a>
 
 #### Take down or delete a site
 
@@ -7402,7 +7452,7 @@ To permanently delete a site:
 
 Deleting a site permanently removes it. You can't restore a deleted site.
 
-<a name="section-1458"></a>
+<a name="section-1569"></a>
 
 #### Understand projects, versions, and deployments
 
@@ -7442,6 +7492,8 @@ Sites publishing has two separate stages:
 Ask ChatGPT to list or inspect saved versions when you need to identify a
 previous deployment candidate.
 
+<a name="section-1570"></a>
+
 ### Notifications
 
 Source: [Notifications](notifications.md)
@@ -7449,7 +7501,7 @@ Source: [Notifications](notifications.md)
 Notifications let you know when work needs attention. Their controls and
 delivery channels vary by surface.
 
-<a name="section-1459"></a>
+<a name="section-1571"></a>
 
 #### Configure desktop notifications
 
@@ -7459,7 +7511,7 @@ controls let you turn permission and question notifications on or off. Your
 operating system may ask you to grant notification permission to the ChatGPT
 desktop app.
 
-<a name="section-1460"></a>
+<a name="section-1572"></a>
 
 #### Follow chats in Activity view
 
@@ -7472,7 +7524,7 @@ Use the view's options to choose which chats appear. Depending on your current
 surface, the options can include **Work**, **Chat**, **Pinned**, and
 **Scheduled**. You can also select **Mark all as read** to clear unread items.
 
-<a name="section-1461"></a>
+<a name="section-1573"></a>
 
 #### Follow chat activity with a pet
 
@@ -7483,7 +7535,7 @@ activity while you work in other apps. It can show when a chat is **Running**,
 See [Pets](pets.md) to choose a pet, understand its status, or
 create your own.
 
-<a name="section-1462"></a>
+<a name="section-1574"></a>
 
 #### Configure web notifications
 
@@ -7492,30 +7544,34 @@ channels available to your account. Depending on the category and account,
 channels can include push, email, or SMS. Use **Manage tasks** from the task
 notification settings to open **Scheduled**.
 
-<a name="section-1463"></a>
+<a name="section-1575"></a>
 
 #### Configure CLI notifications
 
 For terminal and external notifications, see
-[Notifications](config-file/config-advanced.md#notifications) in the
+[Notifications](config-file/config-advanced.md) in the
 advanced configuration guide. You can choose when the TUI emits a notification
 and whether Codex runs an external program when a turn completes.
 
-<a name="section-1464"></a>
+<a name="section-1576"></a>
 
 #### Follow chat activity in the IDE
 
 The IDE extension doesn't provide separate notification controls. Keep the
 chat open to follow its activity. To run an external program when a turn
 completes, configure `notify` on the connected Codex host. See
-[Notifications](config-file/config-advanced.md#notifications) in the
+[Notifications](config-file/config-advanced.md) in the
 advanced configuration guide.
+
+<a name="section-1577"></a>
 
 #### Related docs
 
 - [Long-running work](long-running-work.md)
 - [Scheduled tasks](automations.md)
 - [Pets](pets.md)
+
+<a name="section-1578"></a>
 
 ### Pets
 
@@ -7525,7 +7581,7 @@ Pets are optional animated companions for following work. Where a pet appears
 and what it shows depend on the interface you use. Choosing a pet changes its
 appearance, not how ChatGPT completes tasks.
 
-<a name="section-1465"></a>
+<a name="section-1579"></a>
 
 #### Use a floating pet
 
@@ -7533,9 +7589,9 @@ In the ChatGPT desktop app on macOS and Windows, a pet can float above other
 app windows. Use the controls below it to start a chat by typing or speaking,
 and follow activity while you work in other apps.
 
-Your organization can [disable desktop pets or just custom pet creation](enterprise/managed-configuration.md#disable-codex-feature-surfaces).
+Your organization can [disable desktop pets or just custom pet creation](enterprise/managed-configuration.md).
 
-<a name="section-1466"></a>
+<a name="section-1580"></a>
 
 #### Choose and wake a pet
 
@@ -7552,7 +7608,7 @@ To change your pet's size, select **Customize** in **Settings > Pets** and adjus
 
 When you select a custom pet, it also appears in your **Profile** view.
 
-<a name="section-1467"></a>
+<a name="section-1581"></a>
 
 #### Show or hide the floating controls
 
@@ -7573,7 +7629,7 @@ selection and position persist when you reopen the app.
 If the controls aren't available, update the app and check whether your
 workspace allows pets.
 
-<a name="section-1468"></a>
+<a name="section-1582"></a>
 
 #### Start a chat
 
@@ -7590,7 +7646,7 @@ context, start the chat from that project in the main app.
 To speak instead, select the voice icon. See
 [ChatGPT Voice](features/voice.md) for voice availability and controls.
 
-<a name="section-1469"></a>
+<a name="section-1583"></a>
 
 #### Understand pet status
 
@@ -7609,7 +7665,7 @@ chevron to collapse your threads.
 The activity tray is separate from [system
 notifications](https://learn.chatgpt.com/docs/notifications?surface=app#app-configure-desktop-notifications).
 
-<a name="section-1470"></a>
+<a name="section-1584"></a>
 
 #### Send Appshots to your pet
 
@@ -7623,7 +7679,7 @@ permissions in the main app before using this shortcut.
 
 On Windows, Appshots open in the main ChatGPT app.
 
-<a name="section-1471"></a>
+<a name="section-1585"></a>
 
 #### Follow Computer Use
 
@@ -7631,7 +7687,7 @@ On macOS, the [Computer Use](computer-use.md) picture-in-picture window can
 attach to your pet. Move the pet, and the window follows. If your pet is hidden,
 sending the picture-in-picture window to it shows the pet automatically.
 
-<a name="section-1472"></a>
+<a name="section-1586"></a>
 
 #### Create a custom pet
 
@@ -7645,14 +7701,14 @@ sending the picture-in-picture window to it shows the pet automatically.
 Custom pets created in the desktop app are stored locally on your computer.
 They don't automatically sync to ChatGPT web.
 
-<a name="section-1473"></a>
+<a name="section-1587"></a>
 
 #### Reduce animation
 
 Pets respect your operating system's reduced motion setting. When reduced
 motion is enabled, the pet uses a still frame instead of sprite animation.
 
-<a name="section-1474"></a>
+<a name="section-1588"></a>
 
 #### Choose a pet on the web
 
@@ -7663,7 +7719,7 @@ Personalization > Pet > Select pet**. Choose a built-in pet, or choose
 A web pet appears in supported ChatGPT conversations. It doesn't provide the
 desktop app's floating overlay, activity tray, or `/pet` command.
 
-<a name="section-1475"></a>
+<a name="section-1589"></a>
 
 #### Upload a custom pet
 
@@ -7671,7 +7727,7 @@ Select **Upload pet** to add a custom sprite sheet. The file must be a
 transparent PNG or WebP, exactly 1536 × 1872 pixels, and no larger than 20 MiB.
 You can edit, download, refresh, or delete uploaded pets from the same setting.
 
-<a name="section-1476"></a>
+<a name="section-1590"></a>
 
 #### Choose a terminal pet
 
@@ -7689,20 +7745,22 @@ provide the desktop app's multiple-chat activity tray.
 Terminal pets require iTerm2 3.6 or later, or a terminal with Kitty graphics or
 Sixel support. They are unavailable inside tmux and Zellij.
 
-<a name="section-1477"></a>
+<a name="section-1591"></a>
 
 #### Pets in the IDE extension
 
 The Codex IDE extension doesn't provide a pet picker or floating pet overlay.
 Use the ChatGPT desktop app or Codex CLI when you want to use your own pet.
 
+<a name="section-1592"></a>
+
 #### Related docs
 
 - [Notifications](notifications.md)
 - [Long-running work](long-running-work.md)
-- [ChatGPT desktop app settings](reference/settings.md#section-6)
+- [ChatGPT desktop app settings](reference/settings.md#pets)
 
-<a name="section-1478"></a>
+<a name="section-1593"></a>
 
 ### Publish and share
 
@@ -7710,7 +7768,7 @@ Source: [Publish and share](sites/publishing-and-sharing.md)
 
 Review your site before publishing it, then choose who can visit and who can help edit it.
 
-<a name="section-1479"></a>
+<a name="section-1594"></a>
 
 #### Review before you share
 
@@ -7750,7 +7808,7 @@ controls.
 
 For sharing controls and site management instructions, see [Creating and managing ChatGPT sites](https://help.openai.com/articles/20001339) in the Help Center.
 
-<a name="section-1480"></a>
+<a name="section-1595"></a>
 
 #### Publish an update
 
@@ -7759,7 +7817,7 @@ Open your site in ChatGPT and describe the changes you want. Review the result, 
 Review the site code and any data the site saves or displays. Test the published
 site with an account from its intended audience.
 
-<a name="section-1481"></a>
+<a name="section-1596"></a>
 
 #### Choose who can visit
 
@@ -7784,7 +7842,7 @@ For example, you could ask:
 Change this site's access to everyone in my workspace after showing me the current site and confirming its URL.
 ```
 
-<a name="section-1482"></a>
+<a name="section-1597"></a>
 
 #### Invite people outside your workspace
 
@@ -7813,7 +7871,7 @@ To remove a viewer, open the site's sharing controls and remove their access.
 Also check the remaining audience settings: removing one invitation doesn't
 remove access the person has through public, workspace, or group sharing.
 
-<a name="section-1483"></a>
+<a name="section-1598"></a>
 
 #### Collaborate on a site
 
@@ -7843,15 +7901,17 @@ Editor access is separate from visitor access. The steps above first add the
 person as a visitor, then grant editing access. Promoting a visitor to editor
 doesn't change the site's audience setting.
 
-<a name="section-1484"></a>
+<a name="section-1599"></a>
 
 #### Adapt a site for another team
 
 Co-editing helps you maintain one site together. If another team needs its own version for a different project or purpose, **Remix** offers an alternative.
 
-For example, a project team can co-edit one hub to keep its milestones current. Another team can remix that hub to use its layout with their own milestones and resources. Follow the [Remix walkthrough](sites/creating-a-site.md#start-from-an-existing-site-with-remix) to adapt a site, then review the result for its new audience before sharing it.
+For example, a project team can co-edit one hub to keep its milestones current. Another team can remix that hub to use its layout with their own milestones and resources. Follow the [Remix walkthrough](sites/creating-a-site.md) to adapt a site, then review the result for its new audience before sharing it.
 
 For current sharing and editor permissions, see [Creating and using ChatGPT Sites](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites) in the Help Center.
+
+<a name="section-1600"></a>
 
 ### Sites
 
@@ -7859,19 +7919,21 @@ Source: [Sites](sites.md)
 
 Describe a website, web app, or game in ChatGPT or Codex, then use Sites to publish it. You can start with an idea, remix a coworker's site, or bring a compatible project you've already built.
 
+<a name="section-1601"></a>
+
 #### Get started
 
-- [Create a site](sites/creating-a-site.md) from a prompt or [remix an existing site](sites/creating-a-site.md#start-from-an-existing-site-with-remix).
+- [Create a site](sites/creating-a-site.md) from a prompt or [remix an existing site](sites/creating-a-site.md).
 - [Add data and connections](sites/data-and-connections.md) to save records, connect apps, or let visitors sign in.
 - [Publish and share](sites/publishing-and-sharing.md) your site with your audience or invite someone to edit.
 - [Manage a site](sites/managing-a-site.md) to review analytics, change its domain, or inspect saved versions.
 - Check [Usage and cost](sites/usage-and-cost.md) for your hosting allowance, rates, and a monthly cost estimate.
 
-<a name="section-1485"></a>
+<a name="section-1602"></a>
 
 #### Explore ways to use sites
 
-<a name="section-1486"></a>
+<a name="section-1603"></a>
 
 #### Understand limits and unsupported uses
 
@@ -7894,7 +7956,7 @@ If your site or its content targets or is primarily designed for children under 
 
 For availability and usage limits, see [Creating and managing ChatGPT sites](https://help.openai.com/en/articles/20001339) in the Help Center.
 
-<a name="section-1487"></a>
+<a name="section-1604"></a>
 
 ### Usage and cost
 
@@ -7904,7 +7966,7 @@ We plan to show your Sites hosting usage in the app starting **January 1, 2027**
 
 You can create as many sites as you want. Building and editing them count toward your plan’s [Codex usage](pricing.md). Hosting covers the traffic your sites receive and the storage they use.
 
-<a name="section-1488"></a>
+<a name="section-1605"></a>
 
 #### Monthly hosting allowances
 
@@ -7919,7 +7981,7 @@ On Plus, Pro, and Business, all your sites share one monthly hosting allowance.
 
 If your Enterprise agreement uses a dollar commitment, Codex tokens and Sites hosting have separate rates. Both draw from the same commitment. For example, $10 of Codex usage and $2 of hosting use $12 of the commitment. Ask your account team for your hosting rates.
 
-<a name="section-1489"></a>
+<a name="section-1606"></a>
 
 #### Hosting usage rates
 
@@ -7939,7 +8001,7 @@ A request loads a page, image, or other resource. One page visit typically gener
 
 A site with an empty database uses about 25 credits per month before traffic. If it stores 1 GiB of records for the full month, the base fee and database storage together use about 175 credits. One GiB is about 1.07 GB.
 
-<a name="section-1490"></a>
+<a name="section-1607"></a>
 
 #### Private connections on Enterprise
 
@@ -7949,15 +8011,15 @@ A Site–tunnel connection costs approximately 125 credits for 30 days, prorated
 - One Site attached to two tunnels counts as two connections, including when it switches from one tunnel to the other.
 - Disconnecting and reconnecting the same Site to the same tunnel on the same UTC day counts as one connection.
 
-<a name="section-1491"></a>
+<a name="section-1608"></a>
 
 #### Estimate your monthly cost
 
 Choose an example site or enter your monthly requests, database storage, and file storage. Select your plan to see how much of your hosting allowance the site would use.
 
-Estimates assume a full month of storage. Select **This Site has a database** to include its base fee even when saved records are zero. For custom domains and Enterprise Site–tunnel connections, add the charges listed under [Hosting usage rates](codex-manual--part-4.md#section-1489).
+Estimates assume a full month of storage. Select **This Site has a database** to include its base fee even when saved records are zero. For custom domains and Enterprise Site–tunnel connections, add the charges listed under [Hosting usage rates](codex-manual--part-4.md#section-1606).
 
-<a name="section-1492"></a>
+<a name="section-1609"></a>
 
 ### Visualizations
 
@@ -7993,7 +8055,7 @@ ChatGPT on the web or the ChatGPT desktop app, then tag `@Visualize` there.
 The Codex IDE extension doesn't render Visualizations. Use ChatGPT on the web
 or the ChatGPT desktop app for this workflow.
 
-<a name="section-1493"></a>
+<a name="section-1610"></a>
 
 #### Check availability
 
@@ -8008,7 +8070,7 @@ The **Visualize** suggestion is the reliable sign that the preview is enabled
 for your account. During the rollout, availability can differ across accounts,
 workspaces, and app versions, even on the same plan.
 
-<a name="section-1494"></a>
+<a name="section-1611"></a>
 
 #### Choose when a visualization helps
 
@@ -8025,7 +8087,7 @@ Ask for the smallest format that fits the job:
 - Use a [Site](sites.md) when you need a durable hosted application with a
   shareable URL, permissions, or persistent data.
 
-<a name="section-1495"></a>
+<a name="section-1612"></a>
 
 #### Prompt with an outcome and controls
 
@@ -8036,7 +8098,7 @@ Tell ChatGPT which information to use, such as content already in the
 chat, pasted data, an attached file, or an available connected source.
 For complex requests, choose a higher reasoning setting when one is available.
 
-<a name="section-1496"></a>
+<a name="section-1613"></a>
 
 #### Explore interactive examples
 
@@ -8044,7 +8106,7 @@ These examples reproduce three visualizations from the GPT-5.6 launch page.
 Use their controls to see how a focused prompt can become an interactive
 explanation, lab, or teaching tool.
 
-<a name="section-1497"></a>
+<a name="section-1614"></a>
 
 #### Refine and continue
 
@@ -8062,11 +8124,11 @@ follow-ups include:
 A follow-up can create a replacement visualization instead of editing the
 original result in place. Review the new version before relying on it.
 
-<a name="section-1498"></a>
+<a name="section-1615"></a>
 
 #### Share or reuse a result
 
-<a name="section-1499"></a>
+<a name="section-1616"></a>
 
 #### Add a visualization to a page in Space
 
@@ -8074,10 +8136,10 @@ You can also create a visualization inside a page in ChatGPT Space. While
 editing the page, type `/visualize` followed by your request and choose the
 matching menu option. Use this to place an interactive explanation alongside
 your notes, research, or project plan. See
-[Add interactive visualizations to a page](space/pages.md#add-interactive-visualizations)
+[Add interactive visualizations to a page](space/pages.md)
 for an example.
 
-<a name="section-1500"></a>
+<a name="section-1617"></a>
 
 #### Share from a chat
 
@@ -8091,7 +8153,7 @@ Generated download controls and export formats can vary by result. If an export
 doesn't work, ask ChatGPT for the underlying data in a simpler format or ask it
 to turn the visualization into a Site.
 
-<a name="section-1501"></a>
+<a name="section-1618"></a>
 
 #### Improve accessibility
 
@@ -8100,7 +8162,7 @@ contrast, and reduced motion, but the result can vary. Check the visualization
 before sharing it. Ask ChatGPT to add a text summary and data table, label axes
 and units, avoid relying on color alone, and make controls work from a keyboard.
 
-<a name="section-1502"></a>
+<a name="section-1619"></a>
 
 #### Recover from a failed result
 
@@ -8118,6 +8180,8 @@ Use the same data-handling judgment you use for any ChatGPT chat. Only
 include sensitive information when your organization permits it, and review
 the full chat before you share it.
 
+<a name="section-1620"></a>
+
 #### Related docs
 
 - [Sites](sites.md)
@@ -8125,7 +8189,7 @@ the full chat before you share it.
 - [Work with files](artifacts-viewer.md)
 - [Image generation](image-generation.md)
 
-<a name="section-1503"></a>
+<a name="section-1621"></a>
 
 ### Web search
 
@@ -8137,7 +8201,7 @@ untrusted input.
 In the ChatGPT desktop app, ask for current information in a chat. ChatGPT records
 search activity with the other tool calls in the transcript.
 
-<a name="section-1504"></a>
+<a name="section-1622"></a>
 
 #### Research a topic with deep research
 
@@ -8156,6 +8220,8 @@ Plugin availability depends on your account and workspace settings.
 In ChatGPT web, ask for current information or sources. Search results and
 citations appear in the chat when ChatGPT uses web search. Workspace
 settings can limit whether search is available.
+
+<a name="section-1623"></a>
 
 #### Research a topic with deep research
 
@@ -8185,7 +8251,7 @@ In the IDE extension, ask Codex to search while you work in the editor. The
 extension uses the connected Codex host's search mode. Search activity appears
 in the chat transcript.
 
-<a name="section-1505"></a>
+<a name="section-1624"></a>
 
 #### Configure local web search
 
@@ -8207,7 +8273,7 @@ search index gates the request. When Codex runs with full access, web search
 defaults to live results. See [Config basics](config-file/config-basic.md)
 for config file locations and precedence.
 
-<a name="section-1506"></a>
+<a name="section-1625"></a>
 
 #### Search with a custom model provider
 
@@ -8234,7 +8300,7 @@ managed search restrictions still apply.
 For network boundaries that apply to Codex cloud environments, see [Internet
 access](https://learn.chatgpt.com/docs/cloud/internet-access).
 
-<a name="section-1507"></a>
+<a name="section-1626"></a>
 
 ### Work with agents in Space
 
@@ -8243,7 +8309,7 @@ Source: [Work with agents in Space](space/agents.md)
 Work with ChatGPT or a dot in Space to draft, research, or revise a page.
 Available agents and connected tools depend on your access.
 
-<a name="section-1508"></a>
+<a name="section-1627"></a>
 
 #### Choose how to ask for help
 
@@ -8267,17 +8333,17 @@ mention an agent. Review ChatGPT's reply and any changes before continuing.
 Mentioning ChatGPT or a dot also asks that agent to act on your request. Before
 sending a comment, check the recipient and any **Send to ChatGPT** option.
 
-<a name="section-1509"></a>
+<a name="section-1628"></a>
 
 #### Use slash commands
 
 Type `/` in a page to open the slash menu. Choose **Generate** to generate text
 inline, **Visualize** to create an interactive visualization, or **Image** to add
 an image block. In the image block, choose **Generate** and describe the image
-you want. See [Add content to a page](space/pages.md#add-content-with-the-insert-menu)
-and [Generate images](space/pages.md#generate-images) for more examples.
+you want. See [Add content to a page](space/pages.md)
+and [Generate images](space/pages.md) for more examples.
 
-<a name="section-1510"></a>
+<a name="section-1629"></a>
 
 #### Use dots in Space
 
@@ -8288,7 +8354,7 @@ Type `@dot` followed by your prompt inline or in a page comment. For example:
 
 Review your dot's reply and any changes to the page before continuing.
 
-<a name="section-1511"></a>
+<a name="section-1630"></a>
 
 #### Revise a launch brief
 
@@ -8300,7 +8366,7 @@ check the source, then select the sentence and use **Ask for change**, when offe
 
 Review the proposed wording before accepting it.
 
-<a name="section-1512"></a>
+<a name="section-1631"></a>
 
 #### Keep a page or deck current
 
@@ -8324,7 +8390,7 @@ For schedule management and execution requirements, see
 [Scheduled tasks](automations.md). Check the [Help Center's Space guide](https://help.openai.com/en/articles/20001549-getting-started-with-space-in-chatgpt)
 for current availability and limits.
 
-<a name="section-1513"></a>
+<a name="section-1632"></a>
 
 #### Work with others
 
@@ -8333,7 +8399,7 @@ tools, or instructions. Agree on who is changing what and review the result.
 
 See [Collaboration](space/collaboration.md) for access and review guidance.
 
-<a name="section-1514"></a>
+<a name="section-1633"></a>
 
 ### Work with files
 
@@ -8372,7 +8438,7 @@ The IDE extension can create and edit files in the workspace. Review text and
 code files in the editor, and open documents, presentations, spreadsheets, or
 PDF files in a compatible viewer.
 
-<a name="section-1515"></a>
+<a name="section-1634"></a>
 
 #### Create files for review
 
@@ -8380,7 +8446,7 @@ For spreadsheets and presentations, describe the sheets, columns, charts,
 slide sections, and checks you expect. Ask ChatGPT to explain where it saved the
 output and how it checked the result.
 
-<a name="section-1516"></a>
+<a name="section-1635"></a>
 
 #### Refine files with annotations
 
@@ -8400,7 +8466,7 @@ the file without starting over or changing the parts you already like.
 Annotations are particularly useful after the first draft, when the work needs
 review and iteration.
 
-<a name="section-1517"></a>
+<a name="section-1636"></a>
 
 #### Review and refine files on the web
 
@@ -8410,7 +8476,7 @@ needs attention and describe what should stay unchanged. Ask ChatGPT to report
 the new file name and the checks it performed before you download the next
 version.
 
-<a name="section-1518"></a>
+<a name="section-1637"></a>
 
 #### Review and refine files
 
@@ -8422,11 +8488,13 @@ Ask ChatGPT to explain where it saved each file and how it verified the
 result. Use the preview to inspect the output, then give focused feedback about
 the structure, data, layout, or validation that needs another pass.
 
+<a name="section-1638"></a>
+
 #### Related docs
 
 - [Image generation](image-generation.md)
 
-<a name="section-1519"></a>
+<a name="section-1639"></a>
 
 ### Work with pages
 
@@ -8435,7 +8503,7 @@ Source: [Work with pages](space/pages.md)
 A page is a document you can edit directly or with ChatGPT. Use it for notes,
 plans, research, or a shared reference you want to return to.
 
-<a name="section-1520"></a>
+<a name="section-1640"></a>
 
 #### Create a page
 
@@ -8446,7 +8514,7 @@ access.
 Give the page a title, then type or paste your content. Add headings, lists,
 images, files, and tables as needed.
 
-<a name="section-1521"></a>
+<a name="section-1641"></a>
 
 #### Add content with the insert menu
 
@@ -8462,7 +8530,7 @@ the menu offers ways to combine supporting material and interactive content:
 - [**Visualize**](visualizations.md): Create interactive calculators, diagrams, or screen designs.
 - **Prompt, Task, and Agent Instructions:** Add reusable prompts, actions for Codex, or guidance for agents.
 
-<a name="section-1522"></a>
+<a name="section-1642"></a>
 
 #### Work with selected text
 
@@ -8474,7 +8542,7 @@ You can also apply bold, italic, underline, or strikethrough formatting, mark
 inline code, and add a link. Open **Text** to change the block style, such as a
 heading, list, checklist, or quote.
 
-<a name="section-1523"></a>
+<a name="section-1643"></a>
 
 #### Rearrange blocks
 
@@ -8485,7 +8553,7 @@ Use the handle beside a block to drag it to a new position in the page. Select
 the handle to open the block's options. The handle can also move a list or a
 heading's section, so check which content you're moving before dropping it.
 
-<a name="section-1524"></a>
+<a name="section-1644"></a>
 
 #### Draft content with Generate
 
@@ -8497,7 +8565,7 @@ Review the generated text in place. You can accept it, ask for a change, or undo
 it. Use Generate when you want new page content; use a Prompt block when you want
 to leave a reusable request for readers.
 
-<a name="section-1525"></a>
+<a name="section-1645"></a>
 
 #### Generate images
 
@@ -8508,7 +8576,7 @@ page. For example: “Create a mountain lake at dusk for a team retreat plan.”
 To use an existing image, choose **Attach** instead. See [Image generation](image-generation.md)
 for more ways to create and refine images.
 
-<a name="section-1526"></a>
+<a name="section-1646"></a>
 
 #### Keep related images together
 
@@ -8517,7 +8585,7 @@ Use a gallery to keep related images together, such as reference photos or
 design options. After moving the gallery, check that it sits near the text
 it supports.
 
-<a name="section-1527"></a>
+<a name="section-1647"></a>
 
 #### Add interactive visualizations
 
@@ -8537,7 +8605,7 @@ in ChatGPT alongside the page.
 See [Visualizations](visualizations.md) for more examples, prompting tips,
 and guidance on refining and sharing a result.
 
-<a name="section-1528"></a>
+<a name="section-1648"></a>
 
 #### Add prompts readers can run
 
@@ -8551,7 +8619,7 @@ Use prompts to give readers a starting point for exploring the work, asking
 questions, or planning a follow-up. Choose **Chat about this** to run the prompt
 while editing, or select the prompt when reading the page.
 
-<a name="section-1529"></a>
+<a name="section-1649"></a>
 
 #### Mention people, agents, files, and chats
 
@@ -8567,7 +8635,7 @@ Use a file mention to connect a plan to its supporting material, or a chat menti
 to point readers to a discussion behind a decision. These references keep the
 source close to the work without copying its contents into the page.
 
-<a name="section-1530"></a>
+<a name="section-1650"></a>
 
 #### Organize related work
 
@@ -8575,7 +8643,7 @@ Create child pages to group details under a parent page, or keep related pages
 in a space for a topic or team. Link to another page when you want to reference
 it without moving it.
 
-<a name="section-1531"></a>
+<a name="section-1651"></a>
 
 #### Create subpages
 
@@ -8590,9 +8658,9 @@ to a page that already exists, choose **Link to page** instead.
 
 Review access as you organize the work. A page can inherit access from its
 shared Space or a parent page. See
-[Understand inherited access](space/collaboration.md#understand-inherited-access).
+[Understand inherited access](space/collaboration.md).
 
-<a name="section-1532"></a>
+<a name="section-1652"></a>
 
 #### Revise the content
 
@@ -8607,7 +8675,7 @@ shared Space or a parent page. See
 Rewrite the introduction for a reader who is new to this project. Preserve the scope, dates, decisions, and source links. Leave the rest of the page unchanged.
 ```
 
-<a name="section-1533"></a>
+<a name="section-1653"></a>
 
 #### Give wide content more room
 
@@ -8619,7 +8687,7 @@ offered, try **For readability** to give the content room or **Distribute
 columns evenly** for equally sized columns. Review the result on the screen
 where you'll use the page.
 
-<a name="section-1534"></a>
+<a name="section-1654"></a>
 
 #### Comment and collaborate
 
@@ -8630,11 +8698,15 @@ comment to ask for help with that part of the page.
 When available, select **Show attribution** to see who contributed. See
 [Collaboration](space/collaboration.md) for sharing and access controls.
 
+<a name="section-1655"></a>
+
 ### ChatGPT desktop app
 
 Source: [ChatGPT desktop app](app.md)
 
 Use the ChatGPT desktop app for projects, files, and long-running work.
+
+<a name="section-1656"></a>
 
 ### Codex CLI
 
@@ -8642,13 +8714,15 @@ Source: [Codex CLI](codex/cli.md)
 
 Use Codex from your terminal and scripts.
 
+<a name="section-1657"></a>
+
 ### Codex Cloud
 
 Source: [Codex Cloud](cloud.md)
 
 A published environment lets you reuse the same setup across tasks.
 
-<a name="section-1535"></a>
+<a name="section-1658"></a>
 
 ### Codex IDE extension
 

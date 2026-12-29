@@ -91,7 +91,7 @@
 
 如果使用 AWS Continuum，请先[收集代码问题或单条发现](cli/reference.md#section-21)，再使用 CLI 预览已保存的报告。Codex Security 可以根据来自被测目标的验证证据，评估攻击者能否触及受影响的代码。
 
-如果使用 CrowdStrike Falcon Cloud Security 扫描基础设施即代码，请[将已保存的 JSON 报告导入本地工作台](cli/reference.md#preview-and-save-a-local-report)。
+如果使用 CrowdStrike Falcon Cloud Security 扫描基础设施即代码，请[将已保存的 JSON 报告导入本地工作台](cli/reference.md)。
 
 如果使用 SonarQube Cloud，请先通过 Sonar CLI 登录，再运行 `codex-security import sonar`，使用 `--sonar-branch` 指定分支或使用 `--sonar-pull-request` 指定 pull request。请按照 [SonarQube Cloud 导入指南](https://github.com/openai/codex-security/blob/main/docs/scanner-imports/sonar.md)预览并保存该分支或 pull request 中的安全问题。
 

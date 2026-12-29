@@ -5,11 +5,11 @@
 <details>
 <summary>本章目录</summary>
 
-- [创建供审阅的文件](#section-1)
-- [使用批注完善文件](#section-2)
-- [在网页版中审阅和完善文件](#section-3)
-- [审阅和完善文件](#section-4)
-- [相关文档](#section-5)
+- [创建供审阅的文件](#section-3)
+- [使用批注完善文件](#section-4)
+- [在网页版中审阅和完善文件](#section-5)
+- [审阅和完善文件](#section-6)
+- [相关文档](#section-7)
 
 </details>
 
@@ -43,7 +43,7 @@ IDE 扩展程序可以在工作空间中创建和编辑文件。您可以在编�
 
 > Illustration: ChatGPT 桌面应用正在预览生成的演示文稿
 
-<a name="section-1"></a>
+<a name="section-3"></a>
 
 ## 创建供审阅的文件
 
@@ -55,7 +55,7 @@ IDE 扩展程序可以在工作空间中创建和编辑文件。您可以在编�
 
 **app**
 
-<a name="section-2"></a>
+<a name="section-4"></a>
 
 ## 使用批注完善文件
 
@@ -71,7 +71,7 @@ ChatGPT 会将您选中的区域作为修改请求的上下文，让您可以完
 
 **web**
 
-<a name="section-3"></a>
+<a name="section-5"></a>
 
 ## 在网页版中审阅和完善文件
 
@@ -79,7 +79,7 @@ ChatGPT 会将您选中的区域作为修改请求的上下文，让您可以完
 
 **app**
 
-<a name="section-4"></a>
+<a name="section-6"></a>
 
 ## 审阅和完善文件
 
@@ -87,7 +87,7 @@ ChatGPT 会将您选中的区域作为修改请求的上下文，让您可以完
 
 请 ChatGPT 说明每个文件的保存位置，以及它如何验证结果。在预览中检查生成的文件，然后针对结构、数据、布局或验证工作提出具体意见，说明哪些地方还需要调整或复查。
 
-<a name="section-5"></a>
+<a name="section-7"></a>
 
 ## 相关文档
 

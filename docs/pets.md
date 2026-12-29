@@ -23,7 +23,7 @@
 
 在 macOS 和 Windows 版 ChatGPT 桌面应用中，智能伙伴可以悬浮在其他应用窗口上方。您可以使用伙伴下方的控件，通过打字或语音发起聊天，也可以在使用其他应用时查看任务进展。
 
-您所在的组织可以[禁用桌面智能伙伴，或仅禁用创建自定义智能伙伴的功能](enterprise/managed-configuration.md#disable-codex-feature-surfaces)。
+您所在的组织可以[禁用桌面智能伙伴，或仅禁用创建自定义智能伙伴的功能](enterprise/managed-configuration.md)。
 
 <a name="section-2"></a>
 
@@ -80,7 +80,7 @@
 
 如果多个聊天都有动态，伙伴会优先显示需要输入的聊天，接下来依次是受阻、就绪和运行中的聊天。选择铃铛图标可查看会话列表，再选择一个会话即可打开相应对话。选择箭头图标可收起会话列表。
 
-动态面板与[系统通知](notifications.md#app-configure-desktop-notifications)相互独立。
+动态面板与[系统通知](notifications.md)相互独立。
 
 <a name="section-6"></a>
 
@@ -161,7 +161,7 @@ Codex IDE 扩展程序不提供伙伴选择器或悬浮伙伴界面。如果您�
 
 - [通知](notifications.md)
 - [长时间运行的任务](long-running-work.md)
-- [ChatGPT 桌面应用设置](reference/settings.md#section-6)
+- [ChatGPT 桌面应用设置](reference/settings.md#pets)
 
 ---
 

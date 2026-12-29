@@ -50,7 +50,7 @@ ChatGPT 可帮助员工完成需要多个步骤的任务，例如研究某个主
 
 ### 了解 Token 和额度
 
-**Token** 用于衡量模型读取和写入的信息量，包括输入、缓存输入和输出。在额度制协议下，符合条件的用量从工作空间的共享**额度**中扣除。有关额度计价方式，请参阅 [Token 费率](../pricing.md#token-rates)。
+**Token** 用于衡量模型读取和写入的信息量，包括输入、缓存输入和输出。在额度制协议下，符合条件的用量从工作空间的共享**额度**中扣除。有关额度计价方式，请参阅 [Token 费率](../pricing.md)。
 
 如果您的 Enterprise 协议约定按用量以美元计费，请以 [Enterprise 美元费率表](https://help.openai.com/en/articles/20001415-chatgpt-rate-card-enterprise-token-based-pricing)和您的协议为准。请勿对以美元计费的工作空间使用额度计算方式，也不要将已消耗的额度视为发票上的额外费用。
 

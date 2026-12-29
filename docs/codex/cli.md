@@ -165,7 +165,7 @@ Tell me about this project
 
 了解如何使用 CLI 功能恢复会话、用图像和网页补充上下文、拆分复杂任务，以及将 Codex 连接到您的开发工具。
 
-- [**继续已保存的聊天**](../developer-commands--cli.md#section-29) — `codex resume`: 您可以重新打开当前代码仓库中最近的聊天。如果需要继续更早的工作，可以搜索所有本地聊天。
+- [**继续已保存的聊天**](../developer-commands--cli.md#codex-resume) — `codex resume`: 您可以重新打开当前代码仓库中最近的聊天。如果需要继续更早的工作，可以搜索所有本地聊天。
 - [**用图像为提示词补充上下文**](../image-inputs.md) — `codex --image`: 您可以在发送第一条提示词时附上报错截图、架构图或设计参考图，也可以将图像粘贴到交互式编辑器中。
 - [**拆分较大的调查任务**](../agent-configuration/subagents.md) — `subagents`: 让 Codex 将各项子任务分配给擅长相应工作的智能体，再把调查结果汇总到主终端会话中。
 - [**搜索最新背景信息**](../web-search.md) — `codex --search`: 如果任务依赖最新版本、文档或外部系统的当前行为，您可以在本次运行中切换到实时网页搜索。搜索过程会保留在会话记录中，方便随时查看。

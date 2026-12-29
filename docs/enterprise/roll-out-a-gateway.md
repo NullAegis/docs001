@@ -5,30 +5,30 @@
 <details>
 <summary>本章目录</summary>
 
-- [前提条件](#section-1)
-- [网关要求](#section-2)
-- [在组织内推广网关](#section-3)
-- [选择模型名称和路由](#section-4)
-- [选择身份验证方式](#section-9)
-- [通过网关测试 Codex](#section-12)
-- [分发配置](#section-13)
-- [在开发者机器上验证](#section-18)
-- [复用现有网关部署](#section-20)
-- [模型目录参考](#section-21)
-- [相关文档](#section-29)
+- [前提条件](#section-17)
+- [网关要求](#section-18)
+- [在组织内推广网关](#section-19)
+- [选择模型名称和路由](#section-20)
+- [选择身份验证方式](#section-25)
+- [通过网关测试 Codex](#section-28)
+- [分发配置](#section-29)
+- [在开发者机器上验证](#section-34)
+- [复用现有网关部署](#section-36)
+- [模型目录参考](#section-37)
+- [相关文档](#section-45)
 
 </details>
 
-作为网关管理员，请先配置模型路由，并为一位试点用户授权。在向开发者分发设置之前，请在每种受支持的客户端上测试连接。网关身份验证可使用网关原生 OAuth、API 密钥或凭据助手。如果使用 OpenAI 直接提供的推理服务，请参阅[通过网关使用 ChatGPT 登录](connect-to-a-gateway.md#sign-in-with-chatgpt-through-a-gateway)。
+作为网关管理员，请先配置模型路由，并为一位试点用户授权。在向开发者分发设置之前，请在每种受支持的客户端上测试连接。网关身份验证可使用网关原生 OAuth、API 密钥或凭据助手。如果使用 OpenAI 直接提供的推理服务，请参阅[通过网关使用 ChatGPT 登录](connect-to-a-gateway.md)。
 
 <a id="connect-to-an-existing-gateway"></a>
 
-如果您已收到配置值，要在自己的机器上配置 Codex，请参阅[配置提供商](connect-to-a-gateway.md#configure-the-provider)。在选择或推广网关之前，请先查看[网关兼容性要求](gateway-compatibility.md)。
+如果您已收到配置值，要在自己的机器上配置 Codex，请参阅[配置提供商](connect-to-a-gateway.md)。在选择或推广网关之前，请先查看[网关兼容性要求](gateway-compatibility.md)。
 
 <a id="prepare-a-gateway"></a>
 <a id="before-you-deploy"></a>
 
-<a name="section-1"></a>
+<a name="section-17"></a>
 
 ## 前提条件
 
@@ -42,7 +42,7 @@
 - 如果使用 API 密钥或凭据助手，已有安全分发凭据的机制或经过测试的凭据助手。
 - 有办法分发配置、所需的凭据助手和模型目录文件。
 
-<a name="section-2"></a>
+<a name="section-18"></a>
 
 ## 网关要求
 
@@ -64,22 +64,22 @@
 
 <a id="deployment-checkpoints"></a>
 
-<a name="section-3"></a>
+<a name="section-19"></a>
 
 ## 在组织内推广网关
 
 网关部署完成后，请依次完成以下五个步骤，验证开发者可以通过网关使用 Codex：
 
-1. [选择模型名称并验证路由](roll-out-a-gateway.md#choose-model-names-and-routes)。
-2. [选择身份验证方式](roll-out-a-gateway.md#choose-authentication)。
+1. [选择模型名称并验证路由](roll-out-a-gateway.md)。
+2. [选择身份验证方式](roll-out-a-gateway.md)。
 3. [通过网关测试 Codex](roll-out-a-gateway.md#test-the-client-and-gateway)。
-4. [分发配置](roll-out-a-gateway.md#distribute-the-configuration)。
+4. [分发配置](roll-out-a-gateway.md)。
 5. [在开发者机器上验证](roll-out-a-gateway.md#verify-and-operate-the-rollout)。
 
 <a id="choose-the-bedrock-route"></a>
 <a id="configure-a-runtime-model-route"></a>
 
-<a name="section-4"></a>
+<a name="section-20"></a>
 
 ## 选择模型名称和路由
 
@@ -87,25 +87,25 @@
 
 | 网关模型名称 | Codex 配置 |
 | --- | --- |
-| 您使用的 Codex 版本包含的[内置模型名称](gateway-compatibility.md#recognized-model-names) | 将 `model` 在 `config.toml` 中的值设为与该名称完全一致的字符串。 |
+| 您使用的 Codex 版本包含的[内置模型名称](gateway-compatibility.md) | 将 `model` 在 `config.toml` 中的值设为与该名称完全一致的字符串。 |
 | 自定义别名，例如 `company-coding-model` | 提供远程或本地模型目录，其中包含该别名及对应模型的元数据。 |
 
 <a id="prepare-the-client-catalog"></a>
 <a id="supply-metadata-for-a-custom-alias"></a>
 
-<a name="section-5"></a>
+<a name="section-21"></a>
 
 ### 为自定义名称提供模型目录
 
-如果使用本地目录，可以从 [models.json 示例](roll-out-a-gateway.md#section-22)入手。
+如果使用本地目录，可以从 [models.json 示例](roll-out-a-gateway.md#section-38)入手。
 
 如果 Codex 无法识别网关使用的模型名称，请提供模型目录。目录指定 Codex 使用该名称时应采用的指令、推理选项、上下文限制和工具能力。如果没有匹配的条目，即使请求到达预期的上游模型，Codex 也可能使用通用设置。
 
 您可以托管远程目录并通过 `model_providers.<id>.model_catalog_url` 指定其地址，以便集中更新模型元数据，也可以分发本地目录文件并通过 `model_catalog_json` 指定其路径。有关这两项设置，请参阅[配置参考](../config-file/config-reference.md)。
 
-请向云服务提供商或网关提供商获取与您的 Codex 版本兼容的目录端点或文件，确认其中包含每个获批的别名及对应模型的元数据。有关目录的实现方式，请参阅[为网关和云服务实现模型目录](roll-out-a-gateway.md#section-21)。
+请向云服务提供商或网关提供商获取与您的 Codex 版本兼容的目录端点或文件，确认其中包含每个获批的别名及对应模型的元数据。有关目录的实现方式，请参阅[为网关和云服务实现模型目录](roll-out-a-gateway.md#section-37)。
 
-<a name="section-6"></a>
+<a name="section-22"></a>
 
 #### 提供远程目录
 
@@ -132,7 +132,7 @@ env_key = "CODEX_GATEWAY_API_KEY"
 
 移除所有已生效的 `model_catalog_json` 设置，包括通过 `requirements.toml` 强制设置的值。该设置的优先级高于远程 URL，会导致 Codex 不再获取远程目录。
 
-<a name="section-7"></a>
+<a name="section-23"></a>
 
 #### 分发本地目录
 
@@ -147,7 +147,7 @@ model_catalog_json = "/absolute/path/to/gateway-models.json"
 
 Codex 在启动时加载目录，因此更改目录后，请重启 CLI 或桌面应用。
 
-<a name="section-8"></a>
+<a name="section-24"></a>
 
 ### 验证模型路由
 
@@ -158,48 +158,48 @@ Codex 在启动时加载目录，因此更改目录后，请重启 CLI 或桌面
 <a id="issue-a-test-credential"></a>
 <a id="issue-developer-credentials"></a>
 
-<a name="section-9"></a>
+<a name="section-25"></a>
 
 ## 选择身份验证方式
 
-<a name="section-10"></a>
+<a name="section-26"></a>
 
 ### 网关原生 OAuth
 
 1. 注册支持 PKCE 授权码流程的公共 OAuth 客户端，并授权指定用户或用户组登录。
 2. 配置网关，使其验证通过 `Authorization` 请求头、Cookie 或自定义请求头传入的已签发访问令牌。根据每个用户的身份，为其设置可用的获批模型，并应用相应的速率限制和预算。
-3. 按照[网关原生 OAuth](connect-to-a-gateway.md#use-native-gateway-oauth) 的说明，收集授权端点和令牌端点的 URL、公共客户端 ID、授权范围、可选的资源参数、令牌传递设置，以及固定的重定向端口（如有）。在身份提供商处注册与之匹配的环回重定向 URI。如果身份提供商支持设备授权，还请向远程 CLI 用户分发 `device_authorization_url`。
+3. 按照[网关原生 OAuth](connect-to-a-gateway.md) 的说明，收集授权端点和令牌端点的 URL、公共客户端 ID、授权范围、可选的资源参数、令牌传递设置，以及固定的重定向端口（如有）。在身份提供商处注册与之匹配的环回重定向 URI。如果身份提供商支持设备授权，还请向远程 CLI 用户分发 `device_authorization_url`。
 4. 在计划部署的 CLI 或桌面应用中，使用测试用户验证浏览器登录、令牌刷新和访问权限撤销。对于远程 CLI 用户，请测试设备代码登录，或确认浏览器可以访问环回回调地址。
 
 每个用户分别登录。仅分发 OAuth 配置，不要分发客户端密钥、网关 API 密钥或凭据助手可执行文件。上游提供商的凭据应保留在网关上。
 
-<a name="section-11"></a>
+<a name="section-27"></a>
 
 ### API 密钥或凭据助手
 
 1. 为每位开发者签发一份限定权限范围的网关凭据，以便按人统计用量，并可单独撤销访问权限。
 2. 为每份凭据设置获批的模型、速率限制、预算、到期时间和续期周期。
 3. 通过密钥管理器或已安装的凭据助手分发凭据。不要在开发者机器上存放上游提供商凭据或网关管理员凭据。
-4. 如果凭据助手提供用于向提供商验证身份的主要凭据，请遵循[基于命令的身份验证规范](../config-file/config-advanced.md#custom-model-providers)。如果用户使用 ChatGPT 登录，同时由凭据助手提供网关凭据，请配置[网关凭据导出命令](connect-to-a-gateway.md#use-an-organization-credential-helper)。分发前，请测试令牌获取和刷新。
+4. 如果凭据助手提供用于向提供商验证身份的主要凭据，请遵循[基于命令的身份验证规范](../config-file/config-advanced.md)。如果用户使用 ChatGPT 登录，同时由凭据助手提供网关凭据，请配置[网关凭据导出命令](connect-to-a-gateway.md)。分发前，请测试令牌获取和刷新。
 5. 告知开发者如何为凭据续期，以及需要帮助时应联系谁。
 
 <a id="verify-responses-support"></a>
 <a id="test-the-client-and-gateway"></a>
 
-<a name="section-12"></a>
+<a name="section-28"></a>
 
 ## 通过网关测试 Codex
 
-在分发任何内容之前，请按照[配置提供商](connect-to-a-gateway.md#configure-the-provider)的说明，为一个隔离的测试用户配置您计划分发的提供商配置块和身份验证方式。
+在分发任何内容之前，请按照[配置提供商](connect-to-a-gateway.md)的说明，为一个隔离的测试用户配置您计划分发的提供商配置块和身份验证方式。
 
-如果网关提供模型目录，请确认其返回与 Codex 兼容的 `models` 数组。如果开发者使用 ChatGPT 登录，请验证网关是否将模型请求发送到 `https://chatgpt.com/backend-api/codex` 并[转发所需的请求头](connect-to-a-gateway.md#handle-credentials-at-the-gateway)。
+如果网关提供模型目录，请确认其返回与 Codex 兼容的 `models` 数组。如果开发者使用 ChatGPT 登录，请验证网关是否将模型请求发送到 `https://chatgpt.com/backend-api/codex` 并[转发所需的请求头](connect-to-a-gateway.md)。
 
 记录试点使用的客户端版本、操作系统、提供商 ID、模型别名和身份验证方式。在计划支持的每种 CLI 或桌面客户端上执行以下检查。如果同时提供使用提供商凭据的部署和使用 ChatGPT 登录的部署，请分别测试这两种部署方式。
 
 | 检查项 | 操作 | 通过标准 |
 | --- | --- | --- |
 | 实际生效的配置 | 检查各个配置层，确认使用了预期的提供商、模型和强制设置。 | 试点用户使用的是分发的设置，用户或配置档案中的默认值未将请求切换到其他路由。 |
-| 连接 | 按照[验证连接](connect-to-a-gateway.md#verify-the-connection)的说明操作。 | 预期的提供商和模型别名已生效，Codex 成功响应测试提示词，网关日志能识别测试用户。 |
+| 连接 | 按照[验证连接](connect-to-a-gateway.md)的说明操作。 | 预期的提供商和模型别名已生效，Codex 成功响应测试提示词，网关日志能识别测试用户。 |
 | 流式传输 | 请 Codex 分几段简短作答。 | 文本逐步到达，当前使用的传输方式发出 `response.completed` 事件。单独测试 HTTP，验证网关转发 SSE 事件时不做缓冲。 |
 | 本地工具调用流程 | 在权限设为只读的临时文件夹中，请 Codex 列出顶层文件并概述其内容。 | Codex 调用本地工具，返回调用结果并给出最终答复，期间未修改任何文件。 |
 | 追问 | 在同一对话线程中继续提问。 | 回答使用了上一轮对话的内容，网关接受重放的输入。如果启用了 WebSocket 或增量传输，网关还会保留 `previous_response_id`。 |
@@ -209,19 +209,19 @@ Codex 在启动时加载目录，因此更改目录后，请重启 CLI 或桌面
 
 如果此次推广会更改现有用户的提供商，请在每种受支持的客户端上分别测试新对话和更改前创建的对话。记录用户能否查看或继续已有对话，以及能否从中创建分支。对于受阻的工作流程，请向用户提供恢复步骤。不要假定更改默认提供商会迁移对话历史记录。
 
-这些检查通过后，请准备[交付给开发者的配置说明](roll-out-a-gateway.md#section-17)。
+这些检查通过后，请准备[交付给开发者的配置说明](roll-out-a-gateway.md#section-33)。
 
-<a name="section-13"></a>
+<a name="section-29"></a>
 
 ## 分发配置
 
 为确保每台机器都通过同一路径连接，请分发网关基础 URL、提供商 ID、获批的模型别名和身份验证设置。
 
-<a name="section-14"></a>
+<a name="section-30"></a>
 
 ### 需要分发的内容
 
-对于网关原生 OAuth，请分发提供商表和 `[model_providers.<id>.gateway_oauth]` 表。请按[连接指南](connect-to-a-gateway.md#use-native-gateway-oauth)中的示例填写这两个表，使用上面收集的注册信息。如果 OAuth 是网关唯一的凭据来源，请保留 `requires_openai_auth = false`，并省略 `env_key`、`experimental_bearer_token` 和基于命令的 `auth` 表。
+对于网关原生 OAuth，请分发提供商表和 `[model_providers.<id>.gateway_oauth]` 表。请按[连接指南](connect-to-a-gateway.md)中的示例填写这两个表，使用上面收集的注册信息。如果 OAuth 是网关唯一的凭据来源，请保留 `requires_openai_auth = false`，并省略 `env_key`、`experimental_bearer_token` 和基于命令的 `auth` 表。
 
 如果凭据助手提供用于向提供商验证身份的主要凭据，请通过您选择的配置层分发以下 `config.toml` 配置块。请使用您的 Codex 版本可识别的模型，或按上述说明提供匹配的目录。将令牌获取程序安装到配置中指定的命令路径：
 
@@ -246,13 +246,13 @@ refresh_interval_ms = 300000
 
 如果使用短期有效的静态测试密钥，请移除 auth 配置块，将 `env_key = "CODEX_GATEWAY_API_KEY"` 写入 `[model_providers.enterprise-gateway]` 表，并在 TOML 之外设置该环境变量。不要同时使用 `env_key` 和基于命令的身份验证。
 
-<a name="section-15"></a>
+<a name="section-31"></a>
 
 ### 分发默认设置和强制设置
 
 如果用户不使用 ChatGPT 登录 Codex，您可以[从自己的服务器分发团队设置](configuration-server.md)。无论模型请求采用哪种路由方式，Codex 都会独立获取这些设置。
 
-请参阅[配置优先级](../config-file/config-basic.md#configuration-precedence)，选择在哪一层分发默认设置。有关强制设置和 macOS MDM 配置载荷，请参阅[托管配置](managed-configuration.md#admin-enforced-requirements-requirementstoml)。
+请参阅[配置优先级](../config-file/config-basic.md)，选择在哪一层分发默认设置。有关强制设置和 macOS MDM 配置载荷，请参阅[托管配置](managed-configuration.md)。
 
 在 macOS 或 Linux 上，请使用 `/etc/codex/config.toml` 设置整台主机的默认值。在 Windows 上，请将 `config.toml` 放在 `%ProgramData%\OpenAI\Codex\` 中。用户配置和配置档案均可覆盖这些默认值。上述参考文档列出了支持的强制设置及其文件位置。
 
@@ -274,7 +274,7 @@ args = ["print-token"]
 
 在 WSL 内运行的 CLI 读取 Linux 路径和 Linux 环境中的 `CODEX_HOME`，不会自动继承原生 Windows 配置。
 
-<a name="section-16"></a>
+<a name="section-32"></a>
 
 ### 分发路由请求头
 
@@ -286,9 +286,9 @@ x-portkey-config = "<gateway-routing-config-id>"
 x-portkey-metadata = '{"tool_id":"codex"}'
 ```
 
-如果请求头的值由客户端环境提供，请使用 `env_http_headers`。发送测试请求，并在网关日志中确认实际选用的路由。有关请求头选项，请参阅[自定义模型提供商](../config-file/config-advanced.md#custom-model-providers)。
+如果请求头的值由客户端环境提供，请使用 `env_http_headers`。发送测试请求，并在网关日志中确认实际选用的路由。有关请求头选项，请参阅[自定义模型提供商](../config-file/config-advanced.md)。
 
-<a name="section-17"></a>
+<a name="section-33"></a>
 
 ### 向开发者提供配置值
 
@@ -301,9 +301,9 @@ x-portkey-metadata = '{"tool_id":"codex"}'
 | 预期的连接信息 | 提供商 ID、模型别名和包含 API 路径的网关 URL。说明用户可以更改哪些值。 |
 | 登录步骤 | 说明用户需要登录 ChatGPT 工作空间、向网关验证身份，还是两项都要完成。注明所需的工作空间和网关身份验证方式。 |
 | 凭据和目录 | 根据身份验证方式，提供 OAuth 注册信息、存放凭据的环境变量或已安装的凭据助手配置。如使用目录，还需提供目录 URL 或已展开的本地路径。通过组织批准的保密信息分发机制交付密钥等敏感值。 |
-| 验证和支持 | 提供[连接测试](connect-to-a-gateway.md#verify-the-connection)、预期结果、网关负责人，以及报告故障时应附上的信息。 |
+| 验证和支持 | 提供[连接测试](connect-to-a-gateway.md)、预期结果、网关负责人，以及报告故障时应附上的信息。 |
 
-对于托管机器，请让开发者参阅[检查现有配置](connect-to-a-gateway.md#check-for-an-existing-configuration)。如果需要手动配置，请让他们参阅[配置提供商](connect-to-a-gateway.md#configure-the-provider)。
+对于托管机器，请让开发者参阅[检查现有配置](connect-to-a-gateway.md)。如果需要手动配置，请让他们参阅[配置提供商](connect-to-a-gateway.md)。
 
 如果此次推广会更改提供商，请附上经过测试的已有对话处理步骤。保留之前可用的配置，供推广负责人在试点发现问题时使用。
 
@@ -312,22 +312,22 @@ x-portkey-metadata = '{"tool_id":"codex"}'
 <a id="verify-the-user-connection"></a>
 <a id="verify-and-operate-the-rollout"></a>
 
-<a name="section-18"></a>
+<a name="section-34"></a>
 
 ## 在开发者机器上验证
 
 要确认开发者机器已收到分发的设置，请执行以下步骤：
 
 1. 确认已安装获批的客户端以及所需的凭据助手或目录文件。重启 Codex，并按交付说明完成登录。
-2. 确认当前使用的是预期的提供商和模型。在 CLI 中，可使用 `/status` 查看。如果实际生效的设置与交付说明不符，请使用 [`/debug-config`](../developer-commands--cli.md#cli-inspect-config-layers-with-debug-config) 检查各个配置层。
-3. 运行[连接到网关](connect-to-a-gateway.md#verify-the-connection)中的简短测试。
+2. 确认当前使用的是预期的提供商和模型。在 CLI 中，可使用 `/status` 查看。如果实际生效的设置与交付说明不符，请使用 [`/debug-config`](../developer-commands--cli.md) 检查各个配置层。
+3. 运行[连接到网关](connect-to-a-gateway.md)中的简短测试。
 4. 追问一次，确认对话能够延续，然后在网关日志中查找该开发者的请求。
 
 在所有受支持的客户端和身份验证组合上完成试点并通过验证后，再向更多用户开放访问。将经过测试的配置和测试结果与推广说明一同保存，以便在客户端、网关或策略更新后重新执行检查。
 
 <a id="troubleshoot-the-connection"></a>
 
-<a name="section-19"></a>
+<a name="section-35"></a>
 
 ### 排查推广过程中的故障
 
@@ -339,10 +339,10 @@ x-portkey-metadata = '{"tool_id":"codex"}'
 | 所有用户都无法通过身份验证。 | 检查网关身份验证和上游提供商凭据，确定是哪个服务拒绝了请求。 |
 | 只有一位用户无法通过身份验证。 | 检查该用户在身份提供商处的访问权限、网关凭据或令牌获取程序。 |
 | 流式传输停滞。 | 检查网关是否缓冲了事件，以及是否转发了结束事件 `response.completed`。 |
-| 找不到某个模型，或模型使用了通用能力设置。 | 对于自定义别名，请确认网关别名、Codex 的 `model` 和目录中的 `slug` 完全一致。检查[目录](roll-out-a-gateway.md#section-5)路径是否正确，并确认目录与已安装的 Codex 版本兼容，然后重启 Codex。 |
+| 找不到某个模型，或模型使用了通用能力设置。 | 对于自定义别名，请确认网关别名、Codex 的 `model` 和目录中的 `slug` 完全一致。检查[目录](roll-out-a-gateway.md#section-21)路径是否正确，并确认目录与已安装的 Codex 版本兼容，然后重启 Codex。 |
 | Windows 路径无法使用。 | 使用已展开的绝对路径。在 TOML 中，使用单引号字符串填写 Windows 路径，路径分隔符使用单个反斜杠。 |
 
-<a name="section-20"></a>
+<a name="section-36"></a>
 
 ## 复用现有网关部署
 
@@ -354,27 +354,27 @@ x-portkey-metadata = '{"tool_id":"codex"}'
 | Bedrock 账户、提供商凭据、IAM 权限边界、推理配置档案和凭据轮换机制 | 仅在这些配置允许访问新 Codex 别名对应的上游模型时才予以保留。提供商凭据仍保留在网关上。 |
 | Claude 的 `/v1/messages` 路由、Bedrock InvokeModel 请求格式、Anthropic 请求头，以及 Claude 特有的重试或错误处理机制 | 这些机制不能作为网关兼容 Codex 的依据。Codex 要求网关支持 `POST /v1/responses`、Responses 流式传输、对话延续和工具调用，并返回有助于排查问题的错误信息。 |
 | `ANTHROPIC_AUTH_TOKEN`、`ANTHROPIC_API_KEY` 或 `apiKeyHelper` | Codex 不支持 `apiKeyHelper`。请从以下三种方式中选择一种：使用网关原生 OAuth，通过 `env_key` 指定存放限定权限范围密钥的环境变量，或配置 Codex 基于命令的令牌获取程序。 |
-| Claude 模型名称、`ANTHROPIC_MODEL`、`ANTHROPIC_DEFAULT_*_MODEL`、`modelOverrides` 和 Bedrock 配置档案映射 | 请网关团队[选择模型名称并配置所需的自定义别名](roll-out-a-gateway.md#choose-model-names-and-routes)。使用团队提供的模型名称，以及他们提供的[模型目录 JSON](../config-file/config-reference.md)（如有）。 |
+| Claude 模型名称、`ANTHROPIC_MODEL`、`ANTHROPIC_DEFAULT_*_MODEL`、`modelOverrides` 和 Bedrock 配置档案映射 | 请网关团队[选择模型名称并配置所需的自定义别名](roll-out-a-gateway.md)。使用团队提供的模型名称，以及他们提供的[模型目录 JSON](../config-file/config-reference.md)（如有）。 |
 | Claude 的 `settings.json`、`managed-settings.json`、JSON `env` 配置块、`plist` 或注册表配置载荷 | 继续使用原有的 MDM 或配置管理渠道，改为分发 Codex 的 `config.toml` 和 `requirements.toml` 支持的配置值。 |
 
 为安全迁移，请依次完成以下步骤：
 
 1. 盘点 Claude 当前的连接配置，包括网关 URL、凭据来源、必需的请求头、模型别名、Bedrock 配置档案映射和托管分发渠道。
 2. 在保留现有路由的同时，为 Codex 添加 Responses 路由和模型别名。
-3. 选择[网关原生 OAuth、API 密钥或凭据助手](roll-out-a-gateway.md#choose-authentication)，并为一位测试用户授权。如果使用静态凭据，请通过 `env_key` 让 Codex 读取凭据。如果使用凭据助手，请按照 Codex 基于命令的令牌获取规范实现并测试该程序。
-4. 使用第 3 步选择的身份验证方式，为该开发者[配置提供商](connect-to-a-gateway.md#configure-the-provider)。如果采用托管分发，请按照[在组织内推广网关](roll-out-a-gateway.md#distribute-the-configuration)中说明的 Codex 配置路径和优先级，调整要分发的配置载荷。
+3. 选择[网关原生 OAuth、API 密钥或凭据助手](roll-out-a-gateway.md)，并为一位测试用户授权。如果使用静态凭据，请通过 `env_key` 让 Codex 读取凭据。如果使用凭据助手，请按照 Codex 基于命令的令牌获取规范实现并测试该程序。
+4. 使用第 3 步选择的身份验证方式，为该开发者[配置提供商](connect-to-a-gateway.md)。如果采用托管分发，请按照[在组织内推广网关](roll-out-a-gateway.md)中说明的 Codex 配置路径和优先级，调整要分发的配置载荷。
 5. 在开发者实际使用的 CLI 或桌面应用中运行简短的连接检查，然后按照[通过网关测试 Codex](roll-out-a-gateway.md#test-the-client-and-gateway)的说明，全面检查流式传输、对话延续、工具调用、错误处理、日志记录和别名路由。
-6. 试点验证通过后，向其余开发者[分发配置](roll-out-a-gateway.md#distribute-the-configuration)。
+6. 试点验证通过后，向其余开发者[分发配置](roll-out-a-gateway.md)。
 
-<a name="section-21"></a>
+<a name="section-37"></a>
 
 ## 模型目录参考
 
-<a name="section-22"></a>
+<a name="section-38"></a>
 
 ### 从本地 models.json 文件开始
 
-首先，在运行 Codex 的机器上[配置并选择网关提供商](connect-to-a-gateway.md#configure-the-provider)。
+首先，在运行 Codex 的机器上[配置并选择网关提供商](connect-to-a-gateway.md)。
 
 在运行 Codex 的机器上，将以下目录保存为 `models.json`。将 `gateway-model` 替换为网关接受的模型 ID，确保完全一致。显示名称是用户在模型选择器中看到的标签。
 
@@ -404,19 +404,19 @@ x-portkey-metadata = '{"tool_id":"codex"}'
 
 如果要为 Codex 自带的模型设置别名，请从您使用的 Codex 版本中复制该模型的完整目录条目，并修改其 `slug` 和 `display_name`。如果别名没有迁移目标，请将 `upgrade` 设为 `null`。这样可以保留该模型的上下文窗口、推理选项和工具设置。
 
-<a name="section-23"></a>
+<a name="section-39"></a>
 
 ### 向客户端提供目录
 
 本节面向实现 Codex Models 格式的开发者。该格式定义模型目录，模型选择器根据目录展示模型。如果您正在开发网关或云服务等推理服务，请遵循此规范，以便 Codex 桌面应用和 CLI 能够发现您的模型，并使用相应的指令和能力设置。
 
-如果您是企业管理员，需要管理模型目录，请参阅 [`model_catalog_url` 配置指南](roll-out-a-gateway.md#serve-a-remote-catalog)。
+如果您是企业管理员，需要管理模型目录，请参阅 [`model_catalog_url` 配置指南](roll-out-a-gateway.md)。
 
 要支持此格式，请实现一个需要身份验证的目录端点。根据发出请求的 Codex 版本，从上游提供商获取当前默认设置，应用您的覆盖设置，然后返回生成的目录。
 
 > Illustration: 云服务提供商根据发出请求的 Codex 版本获取 OpenAI 模型的默认设置。网关从云服务提供商或上游提供商读取目录，按调用方权限筛选模型，再应用别名和支持的设置。Codex 读取网关目录，显示可用模型并使用兼容的设置。每一步读取操作都要验证身份，目录响应则逐级返回 Codex。网关还可以接收可选的企业模型或自定义模型定义，这些定义可以来自 OpenAI 以外的来源。
 
-<a name="section-24"></a>
+<a name="section-40"></a>
 
 ### 实现目录端点
 
@@ -437,7 +437,7 @@ Codex 会发送所选提供商的身份验证信息和已配置的请求头，�
 
 对于使用该端点的客户端，请移除所有已生效的 `model_catalog_json` 设置。本地文件的优先级更高，会导致 Codex 不再获取远程目录。
 
-<a name="section-25"></a>
+<a name="section-41"></a>
 
 ### 匹配客户端的模式
 
@@ -450,7 +450,7 @@ Codex 会发送所选提供商的身份验证信息和已配置的请求头，�
 
 随版本提供的文件是发布时的快照。生成自己的目录之前，请先获取当前的默认设置。
 
-<a name="section-26"></a>
+<a name="section-42"></a>
 
 ### 获取上游当前的默认设置
 
@@ -470,7 +470,7 @@ curl --fail --silent --show-error \
 
 即使 Codex 版本未变，也应刷新这些默认设置。目录内容可能取决于调用方的访问权限，因此请仅以预期的上游身份发出请求，并遵循响应中的缓存控制指令。单独保存您的覆盖设置，以便在获取最新默认设置后重新应用。
 
-<a name="section-27"></a>
+<a name="section-43"></a>
 
 ### 应用提供商的覆盖设置
 
@@ -480,9 +480,9 @@ curl --fail --silent --show-error \
 - 根据模型和路由支持的范围设置推理选项、上下文限制、输入模态和服务层级。默认值也必须在支持的选项范围内。如果路由不提供服务层级，请清空 `service_tiers` 和 `additional_speed_tiers`，并将 `default_service_tier` 设为 `null`。
 - 除非已测试替代方案，否则请保留上游指令和工具设置。元数据不能为模型增添能力，也不能授予推理访问权限。
 
-如果使用网关模型别名，请参阅[提供模型元数据](roll-out-a-gateway.md#use-a-model-catalog-for-custom-names)。使用每个受支持的 Codex 版本测试生成的目录。
+如果使用网关模型别名，请参阅[提供模型元数据](roll-out-a-gateway.md)。使用每个受支持的 Codex 版本测试生成的目录。
 
-<a name="section-28"></a>
+<a name="section-44"></a>
 
 ### 使用公开的 Rust 类型
 
@@ -491,11 +491,11 @@ curl --fail --silent --show-error \
 - 使用 [`codex-protocol`](https://github.com/openai/codex/tree/rust-v0.162.1/codex-rs/protocol) 中的 `codex_protocol::openai_models::{ModelsResponse, ModelInfo}`。使用 `serde_json::from_slice::<ModelsResponse>()` 解析响应，修改 `catalog.models`，然后使用 `serde_json::to_vec()` 序列化整个封装对象。该对象负责处理模型指令的兼容性字段。
 - 使用 [`codex-models-manager::bundled_models_response()`](https://github.com/openai/codex/blob/rust-v0.162.1/codex-rs/models-manager/src/lib.rs) 将该版本自带的静态目录加载为 `ModelsResponse`。此函数不会获取上游当前的默认设置。
 
-<a name="section-29"></a>
+<a name="section-45"></a>
 
 ## 相关文档
 
-- [配置提供商](connect-to-a-gateway.md#configure-the-provider)
+- [配置提供商](connect-to-a-gateway.md)
 - [MCP](../extend/mcp.md)
 - [插件](../plugins.md)
 - [托管配置](managed-configuration.md)

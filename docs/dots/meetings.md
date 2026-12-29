@@ -22,7 +22,7 @@ dot 通过您的 Mac 收听会议内容。它不会加入通话、出现在参�
 
 您需要在符合条件的 ChatGPT Business 或 ChatGPT Enterprise 工作空间中拥有个人 dot，并安装 macOS 版 ChatGPT 应用（26.1218.0 或更高版本）。使用会议记录功能无需额外付费。
 
-**您使用的是 ChatGPT Enterprise 吗？** 只有为您的工作空间或角色启用会议记录功能后，您才能使用此功能。请参阅[访问权限管理指南（面向管理员）](../enterprise/dots-admin-guide.md#manage-access-to-dots-in-meetings)。
+**您使用的是 ChatGPT Enterprise 吗？** 只有为您的工作空间或角色启用会议记录功能后，您才能使用此功能。请参阅[访问权限管理指南（面向管理员）](../enterprise/dots-admin-guide.md)。
 
 <a name="section-2"></a>
 

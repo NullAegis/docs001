@@ -5,14 +5,14 @@
 <details>
 <summary>本章目录</summary>
 
-- [选择推荐角色](#section-1)
-- [应用权限矩阵](#section-2)
-- [各角色的权限](#section-3)
-- [分配发布和管理职责](#section-15)
-- [各角色的模型访问权限](#section-16)
-- [单独设置用量上限](#section-18)
-- [使用管理插件准备和检查更改](#section-19)
-- [配置和验证](#section-23)
+- [选择推荐角色](#section-32)
+- [应用权限矩阵](#section-33)
+- [各角色的权限](#section-34)
+- [分配发布和管理职责](#section-46)
+- [各角色的模型访问权限](#section-47)
+- [单独设置用量上限](#section-49)
+- [使用管理插件准备和检查更改](#section-50)
+- [配置和验证](#section-54)
 
 </details>
 
@@ -20,7 +20,9 @@
 
 权限名称和各部分的顺序以 2026 年 10 月 19 日和 21 日查看的 Edu 管理控制台为准。矩阵中的值是推荐设置，并非照搬该工作空间的配置。功能是否可用取决于工作空间和功能推出进度。
 
-<a name="section-1"></a>
+<a name="选择推荐角色"></a>
+
+<a name="section-32"></a>
 
 ## 选择推荐角色
 
@@ -43,13 +45,15 @@
 | 分析查看者 | 需要查看报表但无需常规管理权限的项目负责人。 |
 | 成员 | 使用该服务的学生、教师、职员、研究人员和开发者。 |
 
-请由工作空间所有者创建和分配自定义角色。自定义角色不会授予所有者或管理员权限。请参阅[工作空间角色](https://help.openai.com/en/articles/8266401-managing-members-workspace-roles-and-seats-in-chatgpt-enterprise-and-edu)。
+请由工作空间所有者创建和分配自定义角色。自定义角色不会授予所有者或管理员权限。请参阅[工作空间角色](https://help.openai.com/en/articles/8266401-managing-members-workspace-roles-and-seats-in-chatgpt-enterprise-and-edu) 。
 
-<a name="section-2"></a>
+<a name="应用权限矩阵"></a>
+
+<a name="section-33"></a>
 
 ## 应用权限矩阵
 
-打开[管理控制台](https://admin.openai.com)，选择目标 Edu 工作空间，然后前往策略与安全 → 权限。在工作空间默认设置中配置全校的基础权限，在角色中设置例外。
+打开[管理控制台](https://admin.openai.com) ，选择目标 Edu 工作空间，然后前往策略与安全 → 权限。在工作空间默认设置中配置全校的基础权限，在角色中设置例外。
 
 | 矩阵值 | 控制台中的操作 |
 | --- | --- |
@@ -59,19 +63,35 @@
 
 按 Core 列配置工作空间默认设置，待评估的项目在作出决定前保持关闭。配置自定义角色时，仅当工作空间的设置符合该角色的预期时才选择默认，否则请明确设为开启或关闭。部分设置仅提供开启和关闭两个选项。
 
-普通角色的权限会合并生效：一个角色中关闭的权限不会抵消另一个角色中开启的同一权限。请同时检查直接分配的角色和通过群组分配的角色。锁定模式仍可能施加独立限制。关闭父级权限后，下级设置可能会隐藏。请先启用已获批的父级权限，再配置下级权限。请参阅[基于角色的访问控制（RBAC）的工作原理](https://help.openai.com/en/articles/11750701-rbac)。
+普通角色的权限会合并生效：一个角色中关闭的权限不会抵消另一个角色中开启的同一权限。请同时检查直接分配的角色和通过群组分配的角色。锁定模式仍可能施加独立限制。关闭父级权限后，下级设置可能会隐藏。请先启用已获批的父级权限，再配置下级权限。请参阅[基于角色的访问控制（RBAC）的工作原理](https://help.openai.com/en/articles/11750701-rbac) 。
 
-<a name="section-3"></a>
+<a name="各角色的权限"></a>
+
+<a name="section-34"></a>
 
 ## 各角色的权限
 
 选择一个角色，即可在各权限表和模型表中查看该角色的推荐设置。选择所有角色可对比完整矩阵。各部分按权限 → 工作空间默认设置中的顺序排列。两项允许访问本地计算机分别属于不同的上级部分。
 
-<a name="section-4"></a>
+<a name="聊天"></a>
+
+<a name="section-35"></a>
 
 ### 聊天
 
- 推荐角色   所有角色CorePlusAdvancedPowerTEST推荐角色所有角色      
+<a name="edu-role-matrix-1-label"></a>
+
+ 推荐角色   所有角色CorePlusAdvancedPowerTEST
+
+<a name="select-trigger-_r143R_0_"></a>
+
+<a name="_r143R_5H1_"></a>
+
+推荐角色
+
+<a name="_r143R_5_"></a>
+
+所有角色      
 
 | 权限 | Core | Plus | Advanced | Power | TEST |
 | --- | --- | --- | --- | --- | --- |
@@ -261,11 +281,13 @@
 
 确保各角色都能使用日常学习、研究和协作所需的功能。录制、屏幕共享、文件存储和代码联网均应遵循学校的规定。对于待评估的项目，请先明确哪些课程、团队、工作流和共享对象已获批准，再启用相应权限。
 
-请向负责维护已获批工作流的人员授予构建智能体的权限。仅允许指定的发布人员在整个工作空间内发布智能体。对于智能体自有的连接，需单独审查共享账号、源数据、允许执行的操作和接收方。如果支持使用用户自己的连接，请优先采用这种方式。详情请参阅[工作空间智能体管理](https://help.openai.com/en/articles/20001143-chatgpt-workspace-agents-for-enterprise-and-business)。
+请向负责维护已获批工作流的人员授予构建智能体的权限。仅允许指定的发布人员在整个工作空间内发布智能体。对于智能体自有的连接，需单独审查共享账号、源数据、允许执行的操作和接收方。如果支持使用用户自己的连接，请优先采用这种方式。详情请参阅[工作空间智能体管理](https://help.openai.com/en/articles/20001143-chatgpt-workspace-agents-for-enterprise-and-business) 。
 
-使用插件创建可重复使用的新工作流。保持 GPT 创建权限关闭，仅在仍支持迁移的情况下授予临时迁移权限。自定义 GPT 计划于 2026 年 12 月 11 日停用，请以所属工作空间的通知为准。迁移不会转移自定义操作或共享设置。详情请参阅[GPT 迁移指南](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq)。
+使用插件创建可重复使用的新工作流。保持 GPT 创建权限关闭，仅在仍支持迁移的情况下授予临时迁移权限。自定义 GPT 计划于 2026 年 12 月 11 日停用，请以所属工作空间的通知为准。迁移不会转移自定义操作或共享设置。详情请参阅[GPT 迁移指南](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq) 。
 
-<a name="section-5"></a>
+<a name="工作"></a>
+
+<a name="section-36"></a>
 
 ### 工作
 
@@ -319,9 +341,11 @@
 
 按照推荐配置，各角色中符合条件的成员均可使用工作模式。是否允许在本地运行、在云端运行，以及是否允许云任务访问已连接的计算机，需要分别决定。仅针对获批的文件、应用和设备启用允许访问本地计算机，并采用适用的 Agent 安全配置。
 
-对于由事件触发的任务，请审批触发条件、连接的应用、允许执行的操作、负责人和监控方式。成员还需要工作模式和相应应用的访问权限。计划任务的共享权限在聊天中单独设置。[工作模式和 Codex 的可用范围](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex) · [计划任务设置](https://help.openai.com/en/articles/8411955-managing-workspace-settings-in-chatgpt-enterprise)。
+对于由事件触发的任务，请审批触发条件、连接的应用、允许执行的操作、负责人和监控方式。成员还需要工作模式和相应应用的访问权限。计划任务的共享权限在聊天中单独设置。[工作模式和 Codex 的可用范围](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex)  · [计划任务设置](https://help.openai.com/en/articles/8411955-managing-workspace-settings-in-chatgpt-enterprise) 。
 
-<a name="section-6"></a>
+<a name="codex"></a>
+
+<a name="section-37"></a>
 
 ### Codex
 
@@ -405,9 +429,11 @@
 
 向所有符合条件的角色开放编程功能，包括修读编程课程的学生所使用的角色。请分别审查代码仓库访问权限、本地运行时策略和云端环境。设备代码登录设置会影响该设置中列出的全部四款产品。
 
-授予计算机历史记录访问权限前，请审查该功能采集哪些信息，以及用户如何主动启用它。请通过下文列出的专门职责角色授予管理工作空间环境、管理 Codex 和管理 Codex Security 权限。分配 Power 或 TEST 角色时，不应自动授予服务管理权限。详情请参阅[Codex 权限范围](roles-and-workspace-permissions.md)。
+授予计算机历史记录访问权限前，请审查该功能采集哪些信息，以及用户如何主动启用它。请通过下文列出的专门职责角色授予管理工作空间环境、管理 Codex 和管理 Codex Security 权限。分配 Power 或 TEST 角色时，不应自动授予服务管理权限。详情请参阅[Codex 权限范围](roles-and-workspace-permissions.md) 。
 
-<a name="section-7"></a>
+<a name="工作空间功能允许智能体使用云端计算机"></a>
+
+<a name="section-38"></a>
 
 ### 工作空间功能：允许智能体使用云端计算机
 
@@ -449,7 +475,9 @@
 
 启用任何一项设置前，请评估它对云端运行的工作模式、dot 和团队自动化的影响。浏览器访问、网络访问和计算机使用是三个独立的设置项。请逐个工作流审批需要访问的网络地址和应用。
 
-<a name="section-8"></a>
+<a name="工作空间功能dot"></a>
+
+<a name="section-39"></a>
 
 ### 工作空间功能：dot
 
@@ -495,9 +523,11 @@
 | 允许访问本地计算机 | 待评估 |
 | 为 dot 使用自定义规则 | 待评估 |
 
-在此次查看的控制台中，dot 标记为测试版。启用前，请审批它将持续承担的职责、消息发送目标和适用规则。此处的允许访问本地计算机属于 dot 权限，与工作模式中的同名设置相互独立。请参阅[dot 使用指南](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)。
+在此次查看的控制台中，dot 标记为测试版。启用前，请审批它将持续承担的职责、消息发送目标和适用规则。此处的允许访问本地计算机属于 dot 权限，与工作模式中的同名设置相互独立。请参阅[dot 使用指南](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) 。
 
-<a name="section-9"></a>
+<a name="工作空间功能插件和技能"></a>
+
+<a name="section-40"></a>
 
 ### 工作空间功能：插件和技能
 
@@ -587,9 +617,11 @@
 
 在插件 → 插件和插件 → 技能中逐项审批，并指定哪些人可以使用。对于使用 MCP 的插件，必须指定集成负责人，审查身份验证方式，并批准可访问的数据和可执行的操作。请通过下文的附加角色，分别指定谁可以将插件或技能发布到工作空间，以及谁可以为他人安装这些项目。
 
-获得插件访问权限并不代表获得其中所含应用的授权，也不会扩大用户在所连接服务中的权限。请分别审查所需应用和账号授权。详情请参阅[插件和应用管理设置](https://help.openai.com/en/articles/11509118-admin-controls-security-and-compliance-for-plugins-and-apps)。
+获得插件访问权限并不代表获得其中所含应用的授权，也不会扩大用户在所连接服务中的权限。请分别审查所需应用和账号授权。详情请参阅[插件和应用管理设置](https://help.openai.com/en/articles/11509118-admin-controls-security-and-compliance-for-plugins-and-apps) 。
 
-<a name="section-10"></a>
+<a name="工作空间功能站点"></a>
+
+<a name="section-41"></a>
 
 ### 工作空间功能：站点
 
@@ -643,9 +675,11 @@
 
 启用这些权限前，请核查站点归属、允许发布的内容及界面显示的站点条款。通过学校的发布流程授予将站点发布到公共互联网的权限。对于获批的技术集成，两项专用隧道权限应分别授权。在通用校园角色中，两项权限都应保持关闭。演示工作空间中显示了这些设置，并不代表所有 Edu 工作空间都支持它们。
 
-启用站点前，请确认您的工作空间和所在地区支持哪些站点功能。在配置了美国或欧盟数据驻留的工作空间中，新建站点会在相应地区使用受支持的存储和托管服务，现有站点不会自动迁移。站点托管与推理驻留相互独立。请参阅[站点管理](https://help.openai.com/en/articles/20001338-managing-chatgpt-sites-for-your-workspace)。
+启用站点前，请确认您的工作空间和所在地区支持哪些站点功能。在配置了美国或欧盟数据驻留的工作空间中，新建站点会在相应地区使用受支持的存储和托管服务，现有站点不会自动迁移。站点托管与推理驻留相互独立。请参阅[站点管理](https://help.openai.com/en/articles/20001338-managing-chatgpt-sites-for-your-workspace) 。
 
-<a name="section-11"></a>
+<a name="工作空间功能团队记忆和凭据"></a>
+
+<a name="section-42"></a>
 
 ### 工作空间功能：团队、记忆和凭据
 
@@ -713,7 +747,9 @@
 
 请与 IT 部门一起评估密码管理器的使用。仅允许获批的集成使用个人访问令牌。每项集成都必须有负责人，令牌的权限应限于必要的最小范围，并设定有效期或制定撤销流程。令牌权限不会授予工作空间管理员密钥。
 
-<a name="section-12"></a>
+<a name="数据导出"></a>
+
+<a name="section-43"></a>
 
 ### 数据导出
 
@@ -741,9 +777,11 @@
 | --- | --- |
 | 允许成员导出自己的数据 | 待评估 |
 
-确定学生、教师和职员离校时可以如何带走获准保留的工作成果。此权限仅涵盖成员自己的数据。配置了数据驻留的 Edu 工作空间不支持成员导出数据。详情请参阅[Edu 数据导出要求](https://help.openai.com/en/articles/20001279-exporting-data-from-a-chatgpt-edu-workspace)。
+确定学生、教师和职员离校时可以如何带走获准保留的工作成果。此权限仅涵盖成员自己的数据。配置了数据驻留的 Edu 工作空间不支持成员导出数据。详情请参阅[Edu 数据导出要求](https://help.openai.com/en/articles/20001279-exporting-data-from-a-chatgpt-edu-workspace) 。
 
-<a name="section-13"></a>
+<a name="青少年体验"></a>
+
+<a name="section-44"></a>
 
 ### 青少年体验
 
@@ -773,7 +811,9 @@
 
 请根据实际使用人群选择设置，并考虑未满 18 岁的学生。角色名称、分配的额度或过滤设置均不能决定一个人是否有资格使用 ChatGPT。
 
-<a name="section-14"></a>
+<a name="chatgpt-资料空间共享"></a>
+
+<a name="section-45"></a>
 
 ### ChatGPT 资料空间共享
 
@@ -809,7 +849,9 @@
 
 允许成员与获批的接收方协作。对于课程材料、研究资料和部门文件，请评估工作空间链接的共享范围是否适合目标受众。共享权限决定成员能否发起共享和更改访问权限。关闭该权限后，成员仍可访问之前已与其共享的内容。
 
-<a name="section-15"></a>
+<a name="分配发布和管理职责"></a>
+
+<a name="section-46"></a>
 
 ## 分配发布和管理职责
 
@@ -827,13 +869,27 @@
 
 例如，可以为教师同时分配 Plus 和工作空间发布人员角色，为修读编程课程的学生分配具有 Codex 访问权限的 Core 角色。提高研究人员的额度无需同时授予发布或管理权限。
 
-<a name="section-16"></a>
+<a name="各角色的模型访问权限"></a>
+
+<a name="section-47"></a>
 
 ## 各角色的模型访问权限
 
 打开策略与安全 → 模型。先配置工作空间默认设置，再通过角色设置各角色的选项。下表使用此次查看的控制台中显示的模型名称和偏好设置标签。请仅启用您的工作空间可用的模型。
 
- 推荐角色   所有角色CorePlusAdvancedPowerTEST推荐角色所有角色      
+<a name="edu-role-matrix-12-label"></a>
+
+ 推荐角色   所有角色CorePlusAdvancedPowerTEST
+
+<a name="select-trigger-_r142R_0_"></a>
+
+<a name="_r142R_5H1_"></a>
+
+推荐角色
+
+<a name="_r142R_5_"></a>
+
+所有角色      
 
 | 权限 | Core | Plus | Advanced | Power | TEST |
 | --- | --- | --- | --- | --- | --- |
@@ -927,9 +983,11 @@
 
 模型建议： 为日常聊天保留 5.6 Sol，为工作模式和 Codex 中的常规任务保留 6 Luna。需要备用模型时保留 5.6 Luna。对于工作模式和 Codex，可考虑为 Power 用户启用 GPT-6.2 Sol，并评估是否向 Advanced 用户开放该模型。如果 GPT-6.3 Astra 可用，可考虑将其用于复杂项目。请根据预期任务和预算审批速度更快的模式。通用校园角色不应启用 Daybreak Blue。仅在符合使用条件时考虑为其单独设置安全角色。
 
-演示工作空间列出或启用了某个模型，并不代表所有 Edu 工作空间或所有产品都能访问该模型。使用模型 → 测试检查目标成员的模型访问权限。请参阅[当前可用模型](https://help.openai.com/en/articles/11165333-chatgpt-enterprise-and-edu-models-and-limits)。
+演示工作空间列出或启用了某个模型，并不代表所有 Edu 工作空间或所有产品都能访问该模型。使用模型 → 测试检查目标成员的模型访问权限。请参阅[当前可用模型](https://help.openai.com/en/articles/11165333-chatgpt-enterprise-and-edu-models-and-limits) 。
 
-<a name="section-17"></a>
+<a name="各产品的默认设置"></a>
+
+<a name="section-48"></a>
 
 ### 各产品的默认设置
 
@@ -945,7 +1003,9 @@
 
 指定初始默认模型不会授予该模型的访问权限。允许中、高、极高推理强度和允许使用 Pro 模型适用于聊天。允许使用快速模式和允许使用超快速模式适用于工作模式和 Codex。成员可以选择其他获准使用的选项。请按产品分别检查各角色的覆盖设置。
 
-<a name="section-18"></a>
+<a name="单独设置用量上限"></a>
+
+<a name="section-49"></a>
 
 ## 单独设置用量上限
 
@@ -961,37 +1021,47 @@
 
 设置群组用量上限不会创建权限角色，也不会授予功能访问权限。如果成员范围一致，可以使用相应的群组。如果访问需求与预算需求不同，请分别建组。对于未分配到群组的用户，将其默认上限设为学校预期的基础值。
 
-对于按额度计费的协议，除非额外支出已获批准，否则请将工作空间的超额用量上限保持为 0。用户覆盖设置优先于群组上限。如果没有用户覆盖设置，则以适用的群组上限中的最高值为准，优先于工作空间默认值。用量提醒只会通知接收人，不会阻止继续使用。正在运行的任务可能在达到上限后才结算。请参阅[用量上限和超额用量](https://help.openai.com/en/articles/20001001-manage-usage-limits-and-overages-in-chatgpt-enterprise-and-edu)。
+对于按额度计费的协议，除非额外支出已获批准，否则请将工作空间的超额用量上限保持为 0。用户覆盖设置优先于群组上限。如果没有用户覆盖设置，则以适用的群组上限中的最高值为准，优先于工作空间默认值。用量提醒只会通知接收人，不会阻止继续使用。正在运行的任务可能在达到上限后才结算。请参阅[用量上限和超额用量](https://help.openai.com/en/articles/20001001-manage-usage-limits-and-overages-in-chatgpt-enterprise-and-edu) 。
 
-请查阅[现行费率表](https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing)，了解已包含的额度和另行计费的用量。
+请查阅[现行费率表](https://help.openai.com/en/articles/11481834-chatgpt-rate-card-business-enterpriseedu-credit-based-pricing) ，了解已包含的额度和另行计费的用量。
 
-<a name="section-19"></a>
+<a name="使用管理插件准备和检查更改"></a>
+
+<a name="section-50"></a>
 
 ## 使用管理插件准备和检查更改
 
-管理插件可以检查角色和权限，并在获得确认后将现有角色分配给现有群组。它无法创建角色或编辑角色权限。请先在管理控制台中配置角色和权限。请参阅[管理插件的功能范围](admin-plugin.md)。
+管理插件可以检查角色和权限，并在获得确认后将现有角色分配给现有群组。它无法创建角色或编辑角色权限。请先在管理控制台中配置角色和权限。请参阅[管理插件的功能范围](admin-plugin.md) 。
 
 请附上学校已批准的矩阵，明确每个待评估项目应开启还是关闭，并替换下方的占位符。
 
-<a name="section-20"></a>
+<a name="对照矩阵检查工作空间"></a>
+
+<a name="section-51"></a>
 
 ### 对照矩阵检查工作空间
 
 使用管理插件，将工作空间 {workspace_id} 与所附的 Core、Plus、Advanced、Power 和 TEST 角色矩阵进行对比。列出角色 ID，并用表格对比当前权限和推荐权限。标出缺少的角色、尚未确定的设置，以及您无法检查的项目。列出需要在管理控制台中手动更改的事项。不要进行任何更改。        
 
-<a name="section-21"></a>
+<a name="将已配置的角色分配给群组"></a>
+
+<a name="section-52"></a>
 
 ### 将已配置的角色分配给群组
 
 在工作空间 {workspace_id} 中，准备将现有角色 {role_id} 分配给现有群组 {group_id}。列出当前的角色分配情况、此次分配将新增的访问权限，以及记录中的审批人。等待我明确批准。获得批准后，仅执行这项分配，然后重新读取群组信息以验证结果。        
 
-<a name="section-22"></a>
+<a name="验证角色分配和重叠权限"></a>
+
+<a name="section-53"></a>
 
 ### 验证角色分配和重叠权限
 
 对照所附的已批准矩阵，检查用户 {user_id} 在工作空间 {workspace_id} 中的权限。列出直接分配和通过群组分配的角色、重叠授予的权限，以及预期之外的访问权限。将不支持的检查项标为未知。不要声称角色访问权限可以证明某个具体的已连接应用可用。不要进行任何更改。        
 
-<a name="section-23"></a>
+<a name="配置和验证"></a>
+
+<a name="section-54"></a>
 
 ## 配置和验证
 

@@ -182,7 +182,7 @@ git --version
 
 预期输出依次为所选的远程目录、`ec2-user`、已安装的 Codex 和 Git 的版本号。确认远程会话使用的模型提供商和模型。然后使用实际代码仓库获准的身份验证方式选择或克隆该仓库，在限定范围内完成一项更改，运行相关测试并检查差异。
 
-有关远程项目的一般使用方式，请参阅[连接到 SSH 主机](../remote-connections.md#connect-to-an-ssh-host)。
+有关远程项目的一般使用方式，请参阅[连接到 SSH 主机](../remote-connections.md)。
 
 <a name="section-9"></a>
 

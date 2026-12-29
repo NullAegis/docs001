@@ -12,7 +12,7 @@
 
 </details>
 
-[返回最新动态](../whats-new.md#december-11-2026)
+[返回最新动态](../whats-new.md)
 
 2026 年 12 月 11 日
 
@@ -24,7 +24,7 @@ GPT-6.3 Astra 是我们迄今为止在编程、视觉设计和分析方面能力
 
 Astra 可以从初步设计入手，将您的想法变成可运行的软件。它会遵循项目的既有规范，并测试自己所做的更改。现在，Astra 可以直接理解音频和视频，因此还能查看自己制作的内容、聆听其中的声音，并据此改进作品。
 
-在 ChatGPT 桌面应用中，在消息输入框下方[选择 GPT-6.3 Astra](../models.md#app-gpt-63-astra)。如果看到 Power 滑块，请打开 **Advanced**。在 Codex 中，可使用应用内的模型选择器，或在 CLI 中使用 [`/model`](../developer-commands--cli.md#set-the-active-model-with-model)。在 Responses API 中，将模型设置为 [`gpt-6.3-astra`](https://developers.openai.com/zh-Hans/api/docs/models/gpt-6.3-astra)。
+在 ChatGPT 桌面应用中，在消息输入框下方[选择 GPT-6.3 Astra](../models.md)。如果看到 Power 滑块，请打开 **Advanced**。在 Codex 中，可使用应用内的模型选择器，或在 CLI 中使用 [`/model`](../developer-commands--cli.md)。在 Responses API 中，将模型设置为 [`gpt-6.3-astra`](https://developers.openai.com/zh-Hans/api/docs/models/gpt-6.3-astra)。
 
 <a name="section-2"></a>
 
@@ -40,7 +40,7 @@ GPT-6.3 Astra 可以直接分析录音中的语音、音乐和背景声音。它
 
 GPT-6.3 Astra 可以连续数小时处理同一个请求，期间会自行检查进度、尝试不同的方法，无需等待您再次输入提示词。例如，如果您正在开发游戏，Astra 可以逐一试玩各个关卡，调整难度骤增的地方，让难度过渡更平缓。如果您正在制作动画，它可以多次渲染同一个场景，每次都进一步优化光照效果。当您有明确的目标时，就可以用这种方式把反复试错的工作交给 Astra。
 
-要[在 Codex 中开启 Persistent 模式](../long-running-work.md#app-use-persistent-mode)，请在 ChatGPT 桌面应用中选择 **GPT-6.3 Astra**，然后选择推理滑块旁的无穷大按钮（∞）。开启 Persistent 模式后，Token 用量可能会大幅增加。
+要[在 Codex 中开启 Persistent 模式](../long-running-work.md)，请在 ChatGPT 桌面应用中选择 **GPT-6.3 Astra**，然后选择推理滑块旁的无穷大按钮（∞）。开启 Persistent 模式后，Token 用量可能会大幅增加。
 
 Responses API 中的[持续推理](https://developers.openai.com/zh-Hans/api/docs/guides/persistent-reasoning)功能现已开放 Beta 测试，Astra 最多可用 24 小时处理一个请求。
 

@@ -5,22 +5,22 @@
 <details>
 <summary>本章目录</summary>
 
-- [OpenAI 身份验证](#section-1)
-- [保护您的 Codex 云端账号](#section-10)
-- [登录缓存](#section-11)
-- [凭据存储](#section-12)
-- [强制使用指定的登录方式或工作空间](#section-13)
-- [登录诊断](#section-14)
-- [自定义 CA 证书包](#section-15)
-- [在无头设备上登录](#section-16)
-- [其他模型提供商](#section-20)
+- [OpenAI 身份验证](#section-6)
+- [保护您的 Codex 云端账号](#section-18)
+- [登录缓存](#section-19)
+- [凭据存储](#section-20)
+- [强制使用指定的登录方式或工作空间](#section-21)
+- [登录诊断](#section-22)
+- [自定义 CA 证书包](#section-23)
+- [在无头设备上登录](#section-24)
+- [其他模型提供商](#section-28)
 
 </details>
 
 无论您是否使用 ChatGPT 登录，都可以将本地客户端连接到组织的网关。具体步骤请参阅[连接到网关](enterprise/connect-to-a-gateway.md)。
-直接访问 Bedrock 时，请使用 [Amazon Bedrock 身份验证选项](amazon-bedrock.md#authentication-options)。
+直接访问 Bedrock 时，请使用 [Amazon Bedrock 身份验证选项](amazon-bedrock.md)。
 
-<a name="section-1"></a>
+<a name="section-6"></a>
 
 ## OpenAI 身份验证
 
@@ -42,7 +42,7 @@
 
 在受管理的工作空间中，身份验证只是访问控制的一环。工作空间成员资格和账号预配决定谁可以登录，席位和工作空间角色决定成员可以使用哪些产品界面和功能。在 ChatGPT 桌面应用、Codex CLI 或 IDE 扩展程序中进行本地工作时，权限配置文件会限制智能体在设备上可以执行的操作。规划这些控制措施时，请参阅[群组和账号预配](enterprise/groups-and-provisioning.md)以及[角色和工作空间权限](enterprise/roles-and-workspace-permissions.md)。
 
-<a name="section-2"></a>
+<a name="section-7"></a>
 
 ### 使用 ChatGPT 登录
 
@@ -58,7 +58,7 @@ API 密钥和 Codex 访问令牌无法启用工作云端的本地计算机访问
 
 **web**
 
-<a name="section-3"></a>
+<a name="section-8"></a>
 
 ### ChatGPT 网页版
 
@@ -66,7 +66,7 @@ API 密钥和 Codex 访问令牌无法启用工作云端的本地计算机访问
 
 **app**
 
-<a name="section-4"></a>
+<a name="section-9"></a>
 
 #### ChatGPT 桌面应用
 
@@ -74,7 +74,7 @@ API 密钥和 Codex 访问令牌无法启用工作云端的本地计算机访问
 
 **cli**
 
-<a name="section-5"></a>
+<a name="section-10"></a>
 
 #### Codex CLI
 
@@ -82,7 +82,7 @@ API 密钥和 Codex 访问令牌无法启用工作云端的本地计算机访问
 
 **ide**
 
-<a name="section-6"></a>
+<a name="section-11"></a>
 
 #### IDE 扩展程序
 
@@ -92,7 +92,7 @@ API 密钥和 Codex 访问令牌无法启用工作云端的本地计算机访问
 
 **app,cli,ide**
 
-<a name="section-7"></a>
+<a name="section-12"></a>
 
 ### 使用 API 密钥登录
 
@@ -100,11 +100,15 @@ API 密钥和 Codex 访问令牌无法启用工作云端的本地计算机访问
 
 **app**
 
+<a name="section-13"></a>
+
 #### ChatGPT 桌面应用
 
 在未登录界面选择**使用其他方式登录**，输入密钥，然后选择**继续**。
 
 **cli**
+
+<a name="section-14"></a>
 
 #### Codex CLI
 
@@ -116,6 +120,8 @@ printenv OPENAI_API_KEY | codex login --with-api-key
 
 **ide**
 
+<a name="section-15"></a>
+
 #### IDE 扩展程序
 
 在未登录界面选择**使用 API 密钥**，输入密钥，然后选择**确定**。
@@ -124,7 +130,7 @@ printenv OPENAI_API_KEY | codex login --with-api-key
 
 OpenAI 会按标准 API 费率，将使用 API 密钥产生的费用计入您的 OpenAI Platform 账号。请参阅 [API 定价页面](https://openai.com/api/pricing/)。
 
-API 密钥身份验证支持本地 Codex 工作流，但某些依赖 ChatGPT 工作空间访问权限或云服务的功能会受到限制或无法使用。要比较各方案支持的功能，请参阅[功能可用性](pricing.md#feature-availability)。
+API 密钥身份验证支持本地 Codex 工作流，但某些依赖 ChatGPT 工作空间访问权限或云服务的功能会受到限制或无法使用。要比较各方案支持的功能，请参阅[功能可用性](pricing.md)。
 
 在 Codex CLI 或 ChatGPT 桌面应用中使用 Codex 时，您可以使用 API 密钥登录并访问支持这种登录方式的 OpenAI 精选插件。部分插件的连接流程需要使用此登录方式不支持的 OAuth 功能，因此无法使用。请参阅[使用插件](plugins.md#api-key-availability)。
 
@@ -132,7 +138,7 @@ API 密钥身份验证支持本地 Codex 工作流，但某些依赖 ChatGPT 工
 
 对于以程序方式运行的 Codex CLI 工作流（例如 CI/CD 作业），请使用 API 密钥进行身份验证。请勿在不受信任的环境或公共环境中开放 Codex 执行权限。
 
-<a name="section-8"></a>
+<a name="section-16"></a>
 
 ### 检查身份验证状态或退出登录
 
@@ -154,7 +160,7 @@ API 密钥身份验证支持本地 Codex 工作流，但某些依赖 ChatGPT 工
 
 **app,cli,ide**
 
-<a name="section-9"></a>
+<a name="section-17"></a>
 
 ### 使用 Codex 访问令牌实现企业自动化
 
@@ -174,7 +180,7 @@ printenv CODEX_ACCESS_TOKEN | codex login --with-access-token
 
 **app,cli,ide**
 
-<a name="section-10"></a>
+<a name="section-18"></a>
 
 ## 保护您的 Codex 云端账号
 
@@ -198,7 +204,7 @@ Codex 云端会直接与您的代码库交互，因此比许多其他 ChatGPT �
 
 **app,cli,ide**
 
-<a name="section-11"></a>
+<a name="section-19"></a>
 
 ## 登录缓存
 
@@ -213,7 +219,7 @@ Codex 会将登录信息缓存在本地明文文件 `~/.codex/auth.json` 中，�
 
 **app,cli,ide**
 
-<a name="section-12"></a>
+<a name="section-20"></a>
 
 ## 凭据存储
 
@@ -231,11 +237,11 @@ cli_auth_credentials_store = "keyring"
 
 请参阅[配置参考](config-file/config-reference.md)，了解完整的 `config.toml` 模式。
 
-管理员可以对 `cli_auth_credentials_store` 和 `chatgpt_base_url` 设置[本地身份验证要求](enterprise/managed-configuration.md#manage-authentication-locally)并强制执行。用户无法通过 `config.toml` 或 CLI 覆盖选项更改这些要求。
+管理员可以对 `cli_auth_credentials_store` 和 `chatgpt_base_url` 设置[本地身份验证要求](enterprise/managed-configuration.md)并强制执行。用户无法通过 `config.toml` 或 CLI 覆盖选项更改这些要求。
 
 如果您使用文件存储凭据，请像保护密码一样保护 `~/.codex/auth.json`，因为其中包含访问令牌。请勿将该文件提交到代码仓库、将其内容粘贴到工单中，或在聊天中分享。
 
-<a name="section-13"></a>
+<a name="section-21"></a>
 
 ## 强制使用指定的登录方式或工作空间
 
@@ -251,17 +257,17 @@ forced_chatgpt_workspace_id = "00000000-0000-0000-0000-000000000000"
 
 如果当前凭据不符合配置的限制，Codex 会注销用户会话并退出。
 
-您也可以通过旧版托管配置提供这些设置。有关管理员强制执行的登录限制，请参阅[在本地管理身份验证](enterprise/managed-configuration.md#manage-authentication-locally)。
+您也可以通过旧版托管配置提供这些设置。有关管理员强制执行的登录限制，请参阅[在本地管理身份验证](enterprise/managed-configuration.md)。
 
 **cli**
 
-<a name="section-14"></a>
+<a name="section-22"></a>
 
 ## 登录诊断
 
 直接运行 `codex login` 时，Codex 会在您配置的日志目录中写入专用日志文件 `codex-login.log`。排查浏览器登录或设备代码登录失败的问题时，或在支持团队要求提供登录日志时，请使用该文件。
 
-<a name="section-15"></a>
+<a name="section-23"></a>
 
 ## 自定义 CA 证书包
 
@@ -272,7 +278,7 @@ export CODEX_CA_CERTIFICATE=/path/to/corporate-root-ca.pem
 codex login
 ```
 
-<a name="section-16"></a>
+<a name="section-24"></a>
 
 ## 在无头设备上登录
 
@@ -283,7 +289,7 @@ codex login
 
 遇到这些情况时，请优先使用设备代码身份验证（测试版）。在交互式登录界面中选择**使用设备代码登录**，或直接运行 `codex login --device-auth`。如果设备代码身份验证在您的环境中无法正常工作，请使用下文介绍的备选方式之一。
 
-<a name="section-17"></a>
+<a name="section-25"></a>
 
 ### 首选方式：设备代码身份验证（测试版）
 
@@ -295,7 +301,7 @@ codex login
 
 如果您的环境不支持设备代码登录，请使用以下备选方式之一。
 
-<a name="section-18"></a>
+<a name="section-26"></a>
 
 ### 备选方式：在本地完成身份验证并复制登录缓存
 
@@ -333,7 +339,7 @@ docker cp ~/.codex/auth.json MY_CONTAINER:"$CONTAINER_HOME/.codex/auth.json"
 
 要在受信任的 CI/CD 运行器上使用这一方法，请参阅[在 CI/CD 中维持 Codex 账号的登录状态（进阶）](https://learn.chatgpt.com/zh-Hans/docs/auth/ci-cd-auth)。该指南介绍了如何让 Codex 在正常运行期间刷新 `auth.json`，并保存更新后的文件供下一个作业使用。对于自动化流程，仍建议默认使用 API 密钥。
 
-<a name="section-19"></a>
+<a name="section-27"></a>
 
 ### 备选方式：通过 SSH 转发 localhost 回调
 
@@ -349,16 +355,16 @@ ssh -L 1455:localhost:1455 user@remote
 
 **app,cli,ide**
 
-<a name="section-20"></a>
+<a name="section-28"></a>
 
 ## 其他模型提供商
 
-在配置文件中定义[自定义模型提供商](config-file/config-advanced.md#custom-model-providers)时，您可以选择以下身份验证方式之一：
+在配置文件中定义[自定义模型提供商](config-file/config-advanced.md)时，您可以选择以下身份验证方式之一：
 
 - **OpenAI 身份验证**：设置 `requires_openai_auth = true` 以使用 OpenAI 身份验证。随后，您可以使用 ChatGPT 或 API 密钥登录。此方式适用于通过 LLM 代理服务器访问 OpenAI 模型的情况。通过 `env_key` 或 `experimental_bearer_token` 提供的凭据优先于 ChatGPT 登录凭据。
 - **环境变量身份验证**：设置 `env_key = "<ENV_VARIABLE_NAME>"`，即可从名为 `<ENV_VARIABLE_NAME>` 的本地环境变量中读取该提供商的 API 密钥。
-- **原生网关 OAuth**：配置 `[model_providers.<id>.gateway_oauth]`，即可在浏览器中通过您组织的身份提供商登录。无论您是否使用 ChatGPT 登录，都可以使用此方式。有关网关要求和配置方法，请参阅[原生网关 OAuth](enterprise/connect-to-a-gateway.md#use-native-gateway-oauth)。
-- **通过命令进行身份验证**：配置 `[model_providers.<id>.auth]`，以从已安装的[凭据助手](config-file/config-advanced.md#custom-model-providers)获取令牌。
+- **原生网关 OAuth**：配置 `[model_providers.<id>.gateway_oauth]`，即可在浏览器中通过您组织的身份提供商登录。无论您是否使用 ChatGPT 登录，都可以使用此方式。有关网关要求和配置方法，请参阅[原生网关 OAuth](enterprise/connect-to-a-gateway.md)。
+- **通过命令进行身份验证**：配置 `[model_providers.<id>.auth]`，以从已安装的[凭据助手](config-file/config-advanced.md)获取令牌。
 - **无需身份验证**：对于不需要凭据的本地模型，请省略 `requires_openai_auth` 或将其设为 `false`，并省略凭据设置，包括 `env_key`、`experimental_bearer_token`、`auth` 和 `gateway_oauth`。
 
 ---

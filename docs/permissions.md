@@ -5,14 +5,14 @@
 <details>
 <summary>本章目录</summary>
 
-- [定义并选择权限配置](#section-1)
-- [扩展权限配置](#section-2)
-- [配置规范](#section-3)
-- [文件系统权限](#section-4)
-- [网络权限](#section-6)
-- [从旧版沙盒设置迁移](#section-9)
-- [适用范围与执行机制](#section-10)
-- [常用权限配置](#section-16)
+- [定义并选择权限配置](#section-2)
+- [扩展权限配置](#section-3)
+- [配置规范](#section-4)
+- [文件系统权限](#section-5)
+- [网络权限](#section-7)
+- [从旧版沙盒设置迁移](#section-10)
+- [适用范围与执行机制](#section-11)
+- [常用权限配置](#section-17)
 
 </details>
 
@@ -28,11 +28,11 @@
 
 使用权限配置可以为 Codex 提供当前聊天所需的访问权限，无需授予它对您计算机或网络的广泛访问权限。例如，只读配置允许 Codex 检查项目，但无法修改项目。允许写入的配置则可以将修改范围限定在选定的工作空间根目录内。
 
-macOS、Linux、WSL 和原生 Windows 均支持本地权限配置。有关各平台的具体说明和限制，请参阅[适用范围与执行机制](permissions.md#section-10)。
+macOS、Linux、WSL 和原生 Windows 均支持本地权限配置。有关各平台的具体说明和限制，请参阅[适用范围与执行机制](permissions.md#section-11)。
 
-有关当前 Codex 云端的网络设置，请参阅[连接到服务](environments/cloud-environments.md#connect-to-services)。如果您使用的是 Codex 云端（旧版），请参阅[互联网访问](cloud/internet-access.md)。
+有关当前 Codex 云端的网络设置，请参阅[连接到服务](environments/cloud-environments.md)。如果您使用的是 Codex 云端（旧版），请参阅[互联网访问](cloud/internet-access.md)。
 
-<a name="section-1"></a>
+<a name="section-2"></a>
 
 ## 定义并选择权限配置
 
@@ -44,7 +44,7 @@ Codex 内置了三种权限配置：
 
 在 `[permissions.<name>]` 下创建一个有名称的权限配置，然后将顶层键 `default_permissions` 设为该名称或上述内置配置之一。在此示例中，`project-edit` 是用户定义的配置名称，并非内置值。
 
-企业管理员可以通过受管的 `requirements.toml` 定义权限配置，并限制用户可以选择哪些配置。一旦设置了 `allowed_permission_profiles`，所有未列出的配置都将被禁用，包括未列出的内置配置，以及未来 Codex 版本新增的配置。有关推荐的受管配置方式，请参阅[控制可用的权限配置](enterprise/managed-configuration.md#control-available-permission-profiles)。
+企业管理员可以通过受管的 `requirements.toml` 定义权限配置，并限制用户可以选择哪些配置。一旦设置了 `allowed_permission_profiles`，所有未列出的配置都将被禁用，包括未列出的内置配置，以及未来 Codex 版本新增的配置。有关推荐的受管配置方式，请参阅[控制可用的权限配置](enterprise/managed-configuration.md)。
 
 自定义权限配置涉及两项相关设置：
 
@@ -107,7 +107,7 @@ enabled = true
 
 在生效的权限配置中，即使较大范围的路径可读或可写，针对更小范围的拒绝规则仍然有效。例如，配置可以允许写入工作空间根目录，同时将匹配的 `.env` 路径设为 `deny`。
 
-<a name="section-2"></a>
+<a name="section-3"></a>
 
 ## 扩展权限配置
 
@@ -135,7 +135,7 @@ enabled = true
 
 此配置以 `:workspace` 为基础，禁止访问匹配的 `.env` 文件，并允许向 `api.openai.com` 发送请求。权限配置可以扩展 `:read-only`、`:workspace` 或其他命名配置。它不能扩展 `:danger-full-access`。Codex 也会拒绝父配置未知或存在循环继承的配置。
 
-<a name="section-3"></a>
+<a name="section-4"></a>
 
 ## 配置规范
 
@@ -166,7 +166,7 @@ enabled = true
 | `permissions.<name>.network.dangerously_allow_non_loopback_proxy` | 布尔值 | `false` | 允许代理监听器绑定到非回环地址。常规本地开发中请勿设置此项。 |
 | `permissions.<name>.network.dangerously_allow_all_unix_sockets` | 布尔值 | `false` | 在支持 Unix 套接字代理的环境中绕过 Unix 套接字允许列表。此设置会大幅放宽本地访问限制。 |
 
-<a name="section-4"></a>
+<a name="section-5"></a>
 
 ## 文件系统权限
 
@@ -234,7 +234,7 @@ enabled = true
 
 嵌套子路径必须位于各自的工作空间根目录内。Codex 会拒绝 `../other-repo` 等经由上级目录跳出的路径。
 
-<a name="section-5"></a>
+<a name="section-6"></a>
 
 ### 使用精确路径或 glob 模式禁止读取
 
@@ -251,7 +251,7 @@ enabled = true
 
 在 Linux、WSL 以及使用 MXC 或 `elevated` 的原生 Windows 上，每个沙盒进程启动时都会枚举与禁止读取的 glob 模式匹配的文件。之后创建的匹配文件不会加入该进程的拒绝列表。如果该进程的其他权限允许访问，新文件仍然可读。例如，长时间运行的 shell、脚本、监视程序或开发服务器可以读取在其启动后创建的匹配 `.env` 文件。
 
-此快照仅在相应沙盒进程的生命周期内有效。通过 Codex 启动新的沙盒进程时，即使仍在同一会话中，系统也会重新枚举匹配项。继续使用已经运行的进程不会刷新其拒绝列表。对于运行中的进程，请勿依赖 glob 模式来阻止它访问新创建的文件。有关 Windows 特有的限制，请参阅 [Windows MXC 兼容性](windows/windows-sandbox.md#mxc-compatibility)。
+此快照仅在相应沙盒进程的生命周期内有效。通过 Codex 启动新的沙盒进程时，即使仍在同一会话中，系统也会重新枚举匹配项。继续使用已经运行的进程不会刷新其拒绝列表。对于运行中的进程，请勿依赖 glob 模式来阻止它访问新创建的文件。有关 Windows 特有的限制，请参阅 [Windows MXC 兼容性](windows/windows-sandbox.md)。
 
 `deny` glob 模式可用于禁止读取。在 Linux、WSL 和原生 Windows 沙盒中，`read` 或 `write` glob 模式的可移植性较差，因此应尽量使用精确路径或 `"docs/**" = "read"` 这样的子树规则。
 
@@ -279,7 +279,7 @@ glob_scan_max_depth = 3
 
 原生 Windows 支持将 `D:\work` 等带盘符的路径和 `\\server\share` 等 UNC 路径用作绝对路径。
 
-<a name="section-6"></a>
+<a name="section-7"></a>
 
 ## 网络权限
 
@@ -305,7 +305,7 @@ enabled = true
 - 网络开启、代理关闭：命令可以直接访问网络，不受限制。权限配置中的域名规则不会生效。
 - 网络和代理均开启：命令通过代理访问网络，由代理执行权限配置中的域名规则。如果正在运行的代理没有任何允许访问的域名，就会阻止对外部目标的访问。
 
-添加 `[permissions.<name>.network.domains]` 或设置 `permissions.<name>.network.enabled = true` 都不会启用 `features.network_proxy`。管理员也可以通过 `[experimental_network]` 启用代理，该设置位于 `requirements.toml` 中。请参阅[受管配置](enterprise/managed-configuration.md#configure-network-access-requirements)。
+添加 `[permissions.<name>.network.domains]` 或设置 `permissions.<name>.network.enabled = true` 都不会启用 `features.network_proxy`。管理员也可以通过 `[experimental_network]` 启用代理，该设置位于 `requirements.toml` 中。请参阅[受管配置](enterprise/managed-configuration.md)。
 
 网络沙盒代理运行时，默认绑定到本地监听地址：
 
@@ -320,7 +320,7 @@ enable_socks5_udp = true
 
 除非需要与特定运行时集成，否则请保留这些监听设置的默认值。`dangerously_*` 网络配置键用于在特殊环境中放宽限制，不应在常规本地开发中使用。
 
-<a name="section-7"></a>
+<a name="section-8"></a>
 
 ### 本地网络和专用网络
 
@@ -343,7 +343,7 @@ allow_local_binding = true
 "localhost" = "allow"
 ```
 
-<a name="section-8"></a>
+<a name="section-9"></a>
 
 ### Unix 套接字
 
@@ -359,7 +359,7 @@ Unix 套接字代理允许 Docker 等工具突破本地访问限制。请谨慎�
 
 启用 Unix 套接字时，请确保代理监听器始终绑定到回环地址。
 
-<a name="section-9"></a>
+<a name="section-10"></a>
 
 ## 从旧版沙盒设置迁移
 
@@ -373,13 +373,13 @@ Unix 套接字代理允许 Docker 等工具突破本地访问限制。请谨慎�
 
 权限配置定义会话在本地的默认访问权限。组织管理的要求仍可施加额外限制，用户配置不应放宽这些限制。有关管理员强制执行的文件系统和网络限制，请参阅[受管配置](enterprise/managed-configuration.md)。
 
-<a name="section-10"></a>
+<a name="section-11"></a>
 
 ## 适用范围与执行机制
 
 <a id="synced-work-and-environment-policy"></a>
 
-<a name="section-11"></a>
+<a name="section-12"></a>
 
 ### 通过工作云端访问本地计算机时的环境策略
 
@@ -394,7 +394,7 @@ Unix 套接字代理允许 Docker 等工具突破本地访问限制。请谨慎�
 
 权限配置规定了本地命令在沙盒内执行时的权限边界。请将权限配置与审批策略配合使用，并分别配置网页搜索、连接器、MCP 服务器、内置浏览器、计算机使用和 Codex 云端的访问控制。
 
-<a name="section-12"></a>
+<a name="section-13"></a>
 
 ### 权限配置控制哪些行为
 
@@ -403,7 +403,7 @@ Unix 套接字代理允许 Docker 等工具突破本地访问限制。请谨慎�
 - **出站目标：** 只有在网络代理运行时，域名规则才能限制沙盒内命令的网络流量可发往哪些目标。这些规则无法判断允许访问的目标是否可信，而且使用通配符的允许规则覆盖范围仍然很广。
 - **本地服务：** 运行中的网络代理默认阻止对本地网络和专用网络目标的访问。将 `localhost`、专用 IP 地址或 Unix 套接字加入允许列表，或设置 `allow_local_binding = true`，都会显式开放对本地服务的访问。
 
-<a name="section-13"></a>
+<a name="section-14"></a>
 
 ### 网络代理不控制哪些行为
 
@@ -414,29 +414,29 @@ Unix 套接字代理允许 Docker 等工具突破本地访问限制。请谨慎�
 - **MCP 服务器：** 本地和远程 MCP 服务器使用各自的进程或传输机制。请通过 `mcp_servers` 配置和受管服务器允许列表进行控制。
 - **浏览器和计算机使用：** 浏览器导航和计算机使用操作有各自的功能控制和审批机制。
 - **Codex 服务流量：** 模型、身份验证及其他客户端服务请求使用客户端单独配置的 HTTP 和系统代理设置。
-- **Codex 云端：** 这些任务使用所属环境的[网络设置](environments/cloud-environments.md#connect-to-services)。Codex 云端（旧版）另有独立的[互联网访问设置](cloud/internet-access.md)。
+- **Codex 云端：** 这些任务使用所属环境的[网络设置](environments/cloud-environments.md)。Codex 云端（旧版）另有独立的[互联网访问设置](cloud/internet-access.md)。
 
 要限制这些功能，请分别进行配置。命令的网络允许列表仅适用于命令，无法作为控制 Codex 所有操作的全局网络策略。
 
-<a name="section-14"></a>
+<a name="section-15"></a>
 
 ### 各平台如何执行权限规则
 
 - 在 macOS 上，Codex 使用 Seatbelt 沙盒配置。如果平台沙盒无法执行所选策略，Codex 会拒绝运行命令，以免在未提示的情况下绕过沙盒。
 - 在 Linux 和 WSL 上，Codex 使用 [bubblewrap](https://github.com/containers/bubblewrap) 和 [seccomp](https://www.kernel.org/doc/html/latest/userspace-api/seccomp_filter.html) 执行文件系统限制。旧版 Landlock 选项无法隔离 app-server 的 Unix 套接字，因此限制文件系统访问的策略不允许使用该选项。升级时请禁用 `features.use_legacy_landlock`。如果主机阻止所需的 bubblewrap 操作，就无法执行这些策略。
-- 在 Windows 上，MXC 通过进程隔离来执行文件系统和网络权限规则。启用前，请参阅 [MXC 兼容性](windows/windows-sandbox.md#mxc-compatibility)。旧版回退方案 `elevated` 使用专用的低权限沙盒用户、文件系统权限边界和防火墙规则。`unelevated` 也是旧版回退方案，其网络隔离较弱，且无法执行所有分别限定读写权限的例外规则，因此会拒绝不支持的策略。如果您需要 Linux 沙盒机制，请使用 WSL。
+- 在 Windows 上，MXC 通过进程隔离来执行文件系统和网络权限规则。启用前，请参阅 [MXC 兼容性](windows/windows-sandbox.md)。旧版回退方案 `elevated` 使用专用的低权限沙盒用户、文件系统权限边界和防火墙规则。`unelevated` 也是旧版回退方案，其网络隔离较弱，且无法执行所有分别限定读写权限的例外规则，因此会拒绝不支持的策略。如果您需要 Linux 沙盒机制，请使用 WSL。
 
-<a name="section-15"></a>
+<a name="section-16"></a>
 
 ### 使用建议
 
 请在能够完成任务的前提下，选择权限范围最小的配置，尤其是在授予写入权限或出站网络访问权限时。请确保审批策略、密钥处理方式和允许规则与所授予的访问权限相匹配。
 
-<a name="section-16"></a>
+<a name="section-17"></a>
 
 ## 常用权限配置
 
-<a name="section-17"></a>
+<a name="section-18"></a>
 
 ### 只读访问并启用网络允许列表
 
@@ -459,7 +459,7 @@ enabled = true
 "api.openai.com" = "allow"
 ```
 
-<a name="section-18"></a>
+<a name="section-19"></a>
 
 ### 将文件访问限制在工作空间内
 
@@ -489,7 +489,7 @@ extends = ":workspace"
 ":slash_tmp" = "deny"
 ```
 
-<a name="section-19"></a>
+<a name="section-20"></a>
 
 ### 允许写入工作空间，禁止访问网络
 
@@ -506,7 +506,7 @@ default_permissions = "project-edit"
 enabled = false
 ```
 
-<a name="section-20"></a>
+<a name="section-21"></a>
 
 ### 允许写入工作空间并访问公网
 

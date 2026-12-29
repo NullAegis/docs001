@@ -5,18 +5,20 @@
 <details>
 <summary>本章目录</summary>
 
-- [Sharing](#section-1)
-- [Connected apps and actions](#section-2)
-- [Domains](#section-3)
-- [Managing GPTs](#section-4)
+- [Sharing](#section-5)
+- [Connected apps and actions](#section-6)
+- [Domains](#section-7)
+- [Managing GPTs](#section-8)
 
 </details>
 
 Moving from custom GPTs to plugins?
 
-See [Migrate custom GPTs to plugins](https://learn.chatgpt.com/codex/migrate-custom-gpts) to prepare your workspace, migrate GPTs, and review sharing and access for their replacements.
+See [Migrate custom GPTs to plugins](https://learn.chatgpt.com/codex/migrate-custom-gpts)  to prepare your workspace, migrate GPTs, and review sharing and access for their replacements.
 
-<a name="section-1"></a>
+<a name="sharing"></a>
+
+<a name="section-5"></a>
 
 ## Sharing
 
@@ -24,13 +26,17 @@ Control who can create GPTs and whether they can be shared with specific people,
 
 GPT builders can use either connected apps or custom actions, but not both in the same GPT.
 
-<a name="section-2"></a>
+<a name="connected-apps-and-actions"></a>
+
+<a name="section-6"></a>
 
 ## Connected apps and actions
 
 Allow GPT builders to use approved workspace apps or configure actions that interact with permitted third-party APIs. Access remains subject to workspace policies, user permissions, and approved domains.
 
-<a name="section-3"></a>
+<a name="domains"></a>
+
+<a name="section-7"></a>
 
 ## Domains
 
@@ -38,7 +44,9 @@ Restrict GPT actions to approved external domains to control which third-party A
 
 Domain approval does not replace API authentication or user authorization.
 
-<a name="section-4"></a>
+<a name="managing-gpts"></a>
+
+<a name="section-8"></a>
 
 ## Managing GPTs
 

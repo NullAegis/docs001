@@ -5,13 +5,13 @@
 <details>
 <summary>本章目录</summary>
 
-- [什么是工作树](#section-1)
-- [术语](#section-2)
-- [为什么使用工作树](#section-3)
-- [开始使用](#section-4)
-- [在本地与工作树之间切换](#section-5)
-- [进阶说明](#section-8)
-- [常见问题](#section-14)
+- [什么是工作树](#section-7)
+- [术语](#section-8)
+- [为什么使用工作树](#section-9)
+- [开始使用](#section-10)
+- [在本地与工作树之间切换](#section-11)
+- [进阶说明](#section-14)
+- [常见问题](#section-20)
 
 </details>
 
@@ -21,13 +21,13 @@
 
 工作树不会在您的手机上运行。ChatGPT 移动应用控制的是在已连接的计算机或该计算机使用的远程开发环境中运行的 Codex。代码仓库和工作树也保存在那里。下文针对桌面应用的操作步骤适用于已连接的计算机。
 
-<a name="section-1"></a>
+<a name="section-7"></a>
 
 ## 什么是工作树
 
 工作树的底层机制是 [Git 工作树](https://git-scm.com/docs/git-worktree)，因此只有属于 Git 代码仓库的项目才能使用工作树。工作树让您可以为代码仓库再创建一个副本（即“检出副本”）。每棵工作树都有自己的一套代码仓库文件，但所有工作树共享提交、分支等元数据（`.git` 文件夹）。这样，您就可以同时检出多个分支，并在这些分支上并行工作。
 
-<a name="section-2"></a>
+<a name="section-8"></a>
 
 ## 术语
 
@@ -35,7 +35,7 @@
 - **工作树**：在 ChatGPT 桌面应用中基于本地检出副本创建的 [Git 工作树](https://git-scm.com/docs/git-worktree)。
 - **移交**：在本地与工作树之间移动聊天的流程。Codex 会执行所需的 Git 操作，将您的工作安全地移到另一处。
 
-<a name="section-3"></a>
+<a name="section-9"></a>
 
 ## 为什么使用工作树
 
@@ -43,7 +43,7 @@
 2. 将后台工作加入队列，继续专注于前台的工作。
 3. 等到您准备仔细检查、测试或与他人直接协作时，再将聊天移到本地。
 
-<a name="section-4"></a>
+<a name="section-10"></a>
 
 ## 开始使用
 
@@ -66,7 +66,7 @@
 
     准备好后，您可以继续直接在工作树中工作，也可以将聊天移交到本地检出副本。无论是移交到本地还是从本地移交，Codex 都会移动聊天*和*代码，以便您在另一个检出副本中继续工作。
 
-<a name="section-5"></a>
+<a name="section-11"></a>
 
 ## 在本地与工作树之间切换
 
@@ -76,10 +76,10 @@
 
 通常有两种做法：
 
-1. [只在工作树中工作](git-worktrees.md#option-1-working-on-the-worktree)。如果您可以直接在工作树中验证更改，例如已通过[本地环境设置脚本](local-environment.md)安装所需的依赖项和工具，这种做法最合适。
+1. [只在工作树中工作](git-worktrees.md)。如果您可以直接在工作树中验证更改，例如已通过[本地环境设置脚本](local-environment.md)安装所需的依赖项和工具，这种做法最合适。
 2. [将聊天移交到本地](git-worktrees.md#option-2-handing-a-chat-off-to-local)。如果您想将聊天移到前台，例如想在常用的 IDE 中检查更改，或一次只能运行一个应用实例，请使用这种方式。
 
-<a name="section-6"></a>
+<a name="section-12"></a>
 
 ### 方式一：在工作树中工作
 
@@ -97,7 +97,7 @@
 <a id="option-2-handing-a-chat-off-to-local"></a>
 <a id="option-2-handing-a-task-off-to-local"></a>
 
-<a name="section-7"></a>
+<a name="section-13"></a>
 
 ### 方式二：将聊天移交到本地
 
@@ -115,25 +115,25 @@ Codex 会执行所需的 Git 操作，在工作树与本地检出副本之间安
 
 由于移交功能使用 Git 操作，`.gitignore` 文件中指定忽略的文件不会随聊天一起移动，除非 Codex 根据 `.worktreeinclude` 将这些文件复制到本地托管工作树中。
 
-<a name="section-8"></a>
+<a name="section-14"></a>
 
 ## 进阶说明
 
 <a id="codex-managed-and-permanent-worktrees"></a>
 
-<a name="section-9"></a>
+<a name="section-15"></a>
 
 ### Codex 托管的工作树
 
 默认情况下，聊天使用由 Codex 托管的工作树。这类工作树用起来很轻便，用完即可清理。Codex 托管的工作树通常专供一个聊天使用。如果您之后将聊天交回工作树，Codex 会将它移回同一棵工作树。
 
-<a name="section-10"></a>
+<a name="section-16"></a>
 
 ### Codex 如何管理工作树
 
 Codex 在 `$CODEX_HOME/worktrees` 中创建工作树。工作树的起始提交是您启动聊天时所选分支的 `HEAD` 提交。如果您选择的分支有本地更改，Codex 也会将尚未提交的更改应用到工作树。工作树不会检出任何分支，而是处于 [HEAD 分离](https://git-scm.com/docs/git-checkout#_detached_head)状态。这样，Codex 就可以创建多棵工作树，而无需添加多余的分支。
 
-<a name="section-11"></a>
+<a name="section-17"></a>
 
 ### 将 Git 忽略的本地文件复制到托管工作树
 
@@ -152,7 +152,7 @@ config/secrets.json
 
 复制时，Codex 会跳过源目录中的符号链接，也不会覆盖新检出副本中已有的文件。此行为仅适用于 ChatGPT 桌面应用在本地托管的工作树，不适用于远程工作树或您通过命令行自行创建的 Git 工作树。
 
-<a name="section-12"></a>
+<a name="section-18"></a>
 
 ### 分支限制
 
@@ -173,7 +173,7 @@ Git 不允许多棵工作树同时检出同一个分支，因为每个分支都�
 
 通过限制每个分支同时只能在一棵工作树中检出，Git 确保每个分支只有一个权威工作副本。其他工作树仍可在 HEAD 分离状态下或在各自的分支上安全地引用相同的提交。
 
-<a name="section-13"></a>
+<a name="section-19"></a>
 
 ### 清理工作树
 
@@ -195,7 +195,7 @@ Codex 会尽量避免删除仍有用的工作树。如果满足以下任一条�
 
 删除托管工作树之前，Codex 会为其中的工作保存快照。如果您在工作树被删除后打开关联的聊天，就会看到恢复工作树的选项。
 
-<a name="section-14"></a>
+<a name="section-20"></a>
 
 ## 常见问题
 

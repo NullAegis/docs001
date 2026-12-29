@@ -5,11 +5,11 @@
 <details>
 <summary>本章目录</summary>
 
-- [配置桌面通知](#section-1)
-- [配置 Web 通知](#section-4)
-- [配置 CLI 通知](#section-5)
-- [在 IDE 中查看聊天动态](#section-6)
-- [相关文档](#section-7)
+- [配置桌面通知](#section-3)
+- [配置 Web 通知](#section-6)
+- [配置 CLI 通知](#section-7)
+- [在 IDE 中查看聊天动态](#section-8)
+- [相关文档](#section-9)
 
 </details>
 
@@ -17,13 +17,13 @@
 
 **app**
 
-<a name="section-1"></a>
+<a name="section-3"></a>
 
 ## 配置桌面通知
 
 打开[**设置**](codex://settings)，选择每轮交互结束时是否显示提醒：从不显示、仅在 ChatGPT 处于后台时显示，或始终显示。您可以分别开启或关闭权限请求通知和提问通知。操作系统可能会提示您允许 ChatGPT 桌面应用发送通知。
 
-<a name="section-2"></a>
+<a name="section-4"></a>
 
 ### 在活动视图中查看聊天
 
@@ -33,7 +33,7 @@
 
 <a id="follow-task-activity-with-a-pet"></a>
 
-<a name="section-3"></a>
+<a name="section-5"></a>
 
 ### 通过智能伙伴查看聊天动态
 
@@ -43,7 +43,7 @@
 
 **web**
 
-<a name="section-4"></a>
+<a name="section-6"></a>
 
 ## 配置 Web 通知
 
@@ -51,23 +51,23 @@
 
 **cli**
 
-<a name="section-5"></a>
+<a name="section-7"></a>
 
 ## 配置 CLI 通知
 
-有关终端通知和外部通知，请参阅高级配置指南中的[通知](config-file/config-advanced.md#notifications)。您可以设置 TUI 何时发出通知，以及 Codex 是否在每轮交互结束时运行外部程序。
+有关终端通知和外部通知，请参阅高级配置指南中的[通知](config-file/config-advanced.md)。您可以设置 TUI 何时发出通知，以及 Codex 是否在每轮交互结束时运行外部程序。
 
 **ide**
 
 <a id="follow-task-activity-in-the-ide"></a>
 
-<a name="section-6"></a>
+<a name="section-8"></a>
 
 ## 在 IDE 中查看聊天动态
 
-IDE 扩展程序没有单独的通知设置。保持聊天窗口打开即可查看聊天动态。如需在每轮交互结束时运行外部程序，请在已连接的 Codex 主机上配置 `notify`。请参阅高级配置指南中的[通知](config-file/config-advanced.md#notifications)。
+IDE 扩展程序没有单独的通知设置。保持聊天窗口打开即可查看聊天动态。如需在每轮交互结束时运行外部程序，请在已连接的 Codex 主机上配置 `notify`。请参阅高级配置指南中的[通知](config-file/config-advanced.md)。
 
-<a name="section-7"></a>
+<a name="section-9"></a>
 
 ## 相关文档
 

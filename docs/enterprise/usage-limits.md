@@ -34,7 +34,7 @@ ChatGPT 工作空间的用量限制与支出控制适用于您所在工作空间
 
 在符合条件的 Enterprise 工作空间中，GPT-6 Astra Ultrafast 默认关闭。工作空间所有者可以通过[工作空间权限](roles-and-workspace-permissions.md)启用此模式。现有的单用户支出上限也适用于符合条件的超快模式用量。由于此模式的费率较高，用户可能会更快用完预算，请在开放使用前检查这些上限。
 
-如需了解哪些套餐符合条件以及如何计费，请参阅[超快模式](../agent-configuration/speed.md#ultrafast-mode)。
+如需了解哪些套餐符合条件以及如何计费，请参阅[超快模式](../agent-configuration/speed.md)。
 
 <a name="section-3"></a>
 

@@ -71,7 +71,7 @@ if (-not (Test-Path -LiteralPath $cookieKey)) {
 New-ItemProperty -Path $cookieKey -Name '1' -PropertyType String -Value 'https://example.com' -Force | Out-Null
 ```
 
-在 [Microsoft Intune 的平台脚本设置](https://learn.microsoft.com/en-us/intune/device-management/tools/run-powershell-scripts-windows)中，将**使用登录凭据运行此脚本**设置为**否**，将**在 64 位 PowerShell 主机中运行脚本**设置为**是**，然后将脚本分配给试点组。脚本运行后，重启 ChatGPT 桌面应用并[验证策略](desktop-browser-policies.md#verify-the-policies)。
+在 [Microsoft Intune 的平台脚本设置](https://learn.microsoft.com/en-us/intune/device-management/tools/run-powershell-scripts-windows)中，将**使用登录凭据运行此脚本**设置为**否**，将**在 64 位 PowerShell 主机中运行脚本**设置为**是**，然后将脚本分配给试点组。脚本运行后，重启 ChatGPT 桌面应用并[验证策略](desktop-browser-policies.md)。
 
 如果使用**组策略**，请按脚本所示的注册表项、值名称、类型和值创建注册表首选项，并将其应用于试点设备。
 
@@ -108,7 +108,7 @@ New-ItemProperty -Path $cookieKey -Name '1' -PropertyType String -Value 'https:/
 - **Microsoft Intune：** 在 macOS 的**模板 → 首选项文件**下创建配置文件，并将**首选项域名**设置为 `com.openai.codex`。为此配置文件准备首选项文件时，仅保存示例最外层 `<dict>` 内的键值对。省略 XML 声明、DOCTYPE、`<plist>` 标签和最外层的 `<dict>` 标签。完整保留嵌套的 `<array>` 元素。请参阅 [Intune 首选项文件说明](https://learn.microsoft.com/en-us/intune/device-configuration/templates/configure-preference-file-macos)。
 - **其他 MDM 工具：** 使用工具提供的受管理偏好设置自定义流程，或为该域部署等效的 `.mobileconfig` 描述文件。
 
-将描述文件分配给试点设备并确认已安装。重启 ChatGPT 桌面应用并[验证策略](desktop-browser-policies.md#verify-the-policies)。请使用受管理偏好设置。通过 `defaults write` 写入普通用户偏好设置无法强制执行策略。
+将描述文件分配给试点设备并确认已安装。重启 ChatGPT 桌面应用并[验证策略](desktop-browser-policies.md)。请使用受管理偏好设置。通过 `defaults write` 写入普通用户偏好设置无法强制执行策略。
 
 <a name="section-6"></a>
 
@@ -119,7 +119,7 @@ New-ItemProperty -Path $cookieKey -Name '1' -PropertyType String -Value 'https:/
 1. 如有需要，创建 `/etc/opt/codex/policies/managed/` 目录。
 2. 使用配置管理工具、软件包或设备管理代理，将 JSON 文件直接部署到该目录中。
 3. 将目录和文件的所有者设为 `root`，确保 ChatGPT 桌面应用的用户可以读取，且只有受信任的管理员可以写入。常用的目录权限为 `0755`，文件权限为 `0644`。
-4. 重启 ChatGPT 桌面应用并[验证策略](desktop-browser-policies.md#verify-the-policies)。
+4. 重启 ChatGPT 桌面应用并[验证策略](desktop-browser-policies.md)。
 
 `/etc/opt/codex/policies/managed/browser.json` 示例：
 

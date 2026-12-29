@@ -10,7 +10,7 @@
 
 </details>
 
-[返回更新动态](../whats-new.md#october-59-2026)
+[返回更新动态](../whats-new.md)
 
 2026 年 10 月 5 日至 9 日
 

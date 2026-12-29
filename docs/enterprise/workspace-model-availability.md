@@ -48,7 +48,7 @@
 
 这些选项只用于设置默认值，不决定访问权限。成员实际可用的模型仍取决于其席位、角色、在工作空间或 API 中使用的身份、工作空间强制执行的要求，以及成员使用的具体产品入口。设置初始默认值无法授予原本不可用的模型的访问权限，也无法覆盖这些要求。Codex 云端不支持更改默认模型。
 
-快速模式是否可用，取决于工作空间、产品入口以及是否对 `features.fast_mode` 强制指定了值。该设置位于 [`requirements.toml`](../config-file/config-reference.md#section-7) 中，可以强制受管理的本地 Codex 客户端开启或关闭快速模式。它不属于初始默认设置，也无法覆盖工作空间或产品对快速模式可用性的限制。
+快速模式是否可用，取决于工作空间、产品入口以及是否对 `features.fast_mode` 强制指定了值。该设置位于 [`requirements.toml`](../config-file/config-reference.md#requirementstoml) 中，可以强制受管理的本地 Codex 客户端开启或关闭快速模式。它不属于初始默认设置，也无法覆盖工作空间或产品对快速模式可用性的限制。
 
 <a name="section-3"></a>
 
@@ -100,7 +100,7 @@
 
 ## Enterprise 和 Edu 中的 GPT-6.2 Astra 和 GPT-6.2 Sol
 
-这两个模型在推出时均默认关闭。要让成员使用这些模型，请在您的[工作空间模型设置](https://help.openai.com/en/articles/8411955)中启用相应模型。成员还需具备相应的 Work 模式或 Codex 权限。符合条件的工作空间可以单独启用[超快](../agent-configuration/speed.md#gpt-62-speed-options)速度选项。
+这两个模型在推出时均默认关闭。要让成员使用这些模型，请在您的[工作空间模型设置](https://help.openai.com/en/articles/8411955)中启用相应模型。成员还需具备相应的 Work 模式或 Codex 权限。符合条件的工作空间可以单独启用[超快](../agent-configuration/speed.md)速度选项。
 
 <a name="section-7"></a>
 
@@ -112,7 +112,7 @@ GPT-6 Sol 和 GPT-6 Luna 推出时，在 Enterprise 工作空间中默认关闭�
 
 ## Enterprise 中的 GPT-6.1 Sol
 
-GPT-6.1 Sol 在 Enterprise 和 Edu 中默认关闭，直至管理员启用。更改工作空间默认值前，请查看您的[工作空间模型设置](https://help.openai.com/en/articles/8411955)和[模型可用性](../pricing.md#feature-availability)。在本地配置中选择模型不会授予访问权限。
+GPT-6.1 Sol 在 Enterprise 和 Edu 中默认关闭，直至管理员启用。更改工作空间默认值前，请查看您的[工作空间模型设置](https://help.openai.com/en/articles/8411955)和[模型可用性](../pricing.md)。在本地配置中选择模型不会授予访问权限。
 
 <a name="section-9"></a>
 
@@ -120,7 +120,7 @@ GPT-6.1 Sol 在 Enterprise 和 Edu 中默认关闭，直至管理员启用。更
 
 Astra 推出时，在符合条件的 ChatGPT Enterprise 和 Edu 工作空间中默认关闭。工作空间所有者必须通过工作空间模型设置启用访问权限。访问权限不会在两周后自动开启。现有的模型抢先体验设置不会授予 Astra 访问权限。工作空间所有者可以为整个工作空间或特定角色启用 Astra。现有的产品使用资格要求仍然适用。请检查您的[工作空间模型设置](https://help.openai.com/en/articles/8411955)，并在用户使用的每个客户端上确认 Astra 是否可用。
 
-启用访问权限和选择初始模型需要分别决定。将 Astra 设为默认模型前，请核对适用的席位、角色和计费安排。有关用量额度和计费的说明，请参阅[定价](../pricing.md)。有关任务暂停以供审查的说明，请参阅[安全监控](../agent-approvals-security.md#safety-monitoring-and-paused-tasks)。
+启用访问权限和选择初始模型需要分别决定。将 Astra 设为默认模型前，请核对适用的席位、角色和计费安排。有关用量额度和计费的说明，请参阅[定价](../pricing.md)。有关任务暂停以供审查的说明，请参阅[安全监控](../agent-approvals-security.md)。
 
 使用 API 密钥登录时，Astra 的访问权限取决于与密钥关联的 API 组织和项目。在 ChatGPT 工作空间中启用 Astra 不会授予 API 访问权限。使用 API 密钥抢先体验 Astra 还需要配置客户端。请向负责您账户的 OpenAI 团队索取设置说明。仅选择模型或更改本地配置无法获得访问权限。
 
@@ -132,7 +132,7 @@ Astra 推出时，在符合条件的 ChatGPT Enterprise 和 Edu 工作空间中�
 
 如果管理员已为受影响的用户启用 GPT-6.2 Sol，请将 GPT-6.2 Sol（`gpt-6.2-sol`）设为 Codex 工作空间的默认模型。请替换工作空间默认设置、已保存的模型设置、受管理的配置、自定义智能体和计划任务中的 `gpt-5.5`。同时检查显式指定 `gpt-5.5` 的脚本和命令。
 
-更改默认值不会授予模型访问权限。请确认受影响的用户在每个客户端上都能使用替代模型。有关迁移指南，请参阅 [Codex 模型](../models.md#gpt-55-retirement)和[受管理的配置](managed-configuration.md)。
+更改默认值不会授予模型访问权限。请确认受影响的用户在每个客户端上都能使用替代模型。有关迁移指南，请参阅 [Codex 模型](../models.md)和[受管理的配置](managed-configuration.md)。
 
 <a name="section-11"></a>
 
@@ -143,7 +143,7 @@ Astra 推出时，在符合条件的 ChatGPT Enterprise 和 Edu 工作空间中�
 - 如果替代模型可用，请将 `gpt-5.4` 替换为 `gpt-6-sol`（GPT-6 Sol）。
 - 如果替代模型可用，请将 `gpt-5.4-mini` 替换为 `gpt-6-luna`（GPT-6 Luna）。在 Enterprise 和 Edu 中，管理员必须先启用 Luna。
 
-OpenAI API 和使用您自己的 API 密钥进行身份验证的 Codex 不受影响。有关迁移详情，请参阅 [Codex 模型](../models.md#deprecated-codex-models)和[受管理的配置](managed-configuration.md)。
+OpenAI API 和使用您自己的 API 密钥进行身份验证的 Codex 不受影响。有关迁移详情，请参阅 [Codex 模型](../models.md)和[受管理的配置](managed-configuration.md)。
 
 <a name="section-12"></a>
 
@@ -172,7 +172,7 @@ OpenAI API 和使用您自己的 API 密钥进行身份验证的 Codex 不受影
 - [管理工作空间设置](https://help.openai.com/en/articles/8411955)
 - [基于角色的访问控制](https://help.openai.com/en/articles/11750701-rbac)
 - [Codex 模型](../models.md)
-- [各套餐支持的 Codex 功能](../pricing.md#feature-availability)
+- [各套餐支持的 Codex 功能](../pricing.md)
 - [身份验证](../auth.md)
 
 <a name="section-15"></a>

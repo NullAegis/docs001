@@ -5,11 +5,11 @@
 <details>
 <summary>本章目录</summary>
 
-- [Understand the change](#section-1)
-- [For admins: Prepare your workspace](#section-4)
-- [For GPT creators: Prepare your GPT](#section-13)
-- [For GPT creators: Migrate, test, and share](#section-14)
-- [Admin FAQ](#section-20)
+- [Understand the change](#section-21)
+- [For admins: Prepare your workspace](#section-24)
+- [For GPT creators: Prepare your GPT](#section-33)
+- [For GPT creators: Migrate, test, and share](#section-34)
+- [Admin FAQ](#section-40)
 
 </details>
 
@@ -17,32 +17,34 @@ Custom GPTs helped you make ChatGPT your own. Plugins build on that work, bringi
 
 This guide is for ChatGPT Enterprise workspace admins and people migrating GPTs they created. Start with the path that fits your role:
 
-- Workspace admins: [Prepare your workspace](migrate-custom-gpts.md#plan-your-transition), check permissions, and [migrate GPTs in bulk](migrate-custom-gpts.md#admin-bulk-migration). 
-- GPT creators: [Prepare your GPT](migrate-custom-gpts.md#identify-gpts-that-may-need-extra-attention), then [migrate, test, and share it](migrate-custom-gpts.md#migrate-test-and-share). 
+- Workspace admins: [Prepare your workspace](migrate-custom-gpts.md) , check permissions, and [migrate GPTs in bulk](migrate-custom-gpts.md) . 
+- GPT creators: [Prepare your GPT](migrate-custom-gpts.md) , then [migrate, test, and share it](migrate-custom-gpts.md) . 
 
-Using someone else’s GPT? Ask its creator or a workspace admin to migrate it, then [install the replacement they share with you](migrate-custom-gpts.md#section-17).
+Using someone else’s GPT? Ask its creator or a workspace admin to migrate it, then [install the replacement they share with you](migrate-custom-gpts.md#step-3-share-and-verify-access) .
 
 Create or refine a plugin
 
-See [Build plugins](https://learn.chatgpt.com/codex/build-plugins) for guidance on building a new plugin or updating one after migration.
+See [Build plugins](https://learn.chatgpt.com/codex/build-plugins)  for guidance on building a new plugin or updating one after migration.
 
-<a name="section-1"></a>
+<a name="understand-the-change"></a>
+
+<a name="section-21"></a>
 
 ## Understand the change
 
 We’re transitioning custom GPTs to plugins. Use the milestones below to plan your migration before custom GPTs are retired.
 
-A [plugin](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex) is a reusable package for a workflow that can include skills, apps, or both. [Skills](https://help.openai.com/en/articles/20001066) explain how to do a task, such as writing in your team’s style. [Apps](https://help.openai.com/en/articles/11487775) connect ChatGPT to other services for information or supported actions.
+A [plugin](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex)  is a reusable package for a workflow that can include skills, apps, or both. [Skills](https://help.openai.com/en/articles/20001066)  explain how to do a task, such as writing in your team’s style. [Apps](https://help.openai.com/en/articles/11487775)  connect ChatGPT to other services for information or supported actions.
 
 PluginA package for a workflow Can include one or both  SkillsInstructions for how to do the work AppsConnections to tools and information    
 
-In an enterprise workspace, [your admin](https://help.openai.com/en/articles/11509118) decides which plugins you can use, including access by role where supported. They can make plugins available for you to install or install them automatically for eligible users. Sharing a plugin or publishing it to the workspace requires separate permissions.
+In an enterprise workspace, [your admin](https://help.openai.com/en/articles/11509118)  decides which plugins you can use, including access by role where supported. They can make plugins available for you to install or install them automatically for eligible users. Sharing a plugin or publishing it to the workspace requires separate permissions.
 
 Your existing permissions still apply
 
-Plugins respect your [existing app access](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex). For example, signing in to Google Drive through ChatGPT lets its plugin work with documents your account can already access. It doesn’t unlock other files or add Google Drive permissions.
+Plugins respect your [existing app access](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex) . For example, signing in to Google Drive through ChatGPT lets its plugin work with documents your account can already access. It doesn’t unlock other files or add Google Drive permissions.
 
-You may need to [connect your account](https://help.openai.com/en/articles/20001494) or [approve an action](https://help.openai.com/en/articles/20001495). Available features depend on your app access, workspace settings, and where you use ChatGPT.
+You may need to [connect your account](https://help.openai.com/en/articles/20001494)  or [approve an action](https://help.openai.com/en/articles/20001495) . Available features depend on your app access, workspace settings, and where you use ChatGPT.
 
 Plugins with only skills and reference files need no app connection. For each required app, users need access and any account connection or action permissions the workflow needs. If an optional app is unavailable, other capabilities may still work; capabilities that require an unavailable app cannot.
 
@@ -85,21 +87,23 @@ Skills
 - 1 more
 Skills: reusable instructions for specific tasks.
 
-With a custom GPT, you explicitly [choose the GPT](https://help.openai.com/en/articles/8554407-gpts-in-chatgpt) (by opening it or mentioning it with @ on ChatGPT web), then send it your request.
+With a custom GPT, you explicitly [choose the GPT](https://help.openai.com/en/articles/8554407-gpts-in-chatgpt)  (by opening it or mentioning it with @ on ChatGPT web), then send it your request.
 
-With plugins, you can choose an available plugin or skill directly. In ChatGPT, [use an @ mention or open + and select More](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex), where supported.
+With plugins, you can choose an available plugin or skill directly. In ChatGPT, [use an @ mention or open + and select More](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex) , where supported.
 
  Your browser does not support the video tag.  
 
 Select an available plugin from the composer, then describe the task you want it to help with.
 
-You can also describe your task: ChatGPT can [automatically use a relevant installed skill](https://learn.chatgpt.com/codex/build-skills#how-chatgpt-and-codex-use-skills), including a skill packaged in a plugin, when its description matches what you need.
+You can also describe your task: ChatGPT can [automatically use a relevant installed skill](https://learn.chatgpt.com/codex/build-skills#how-chatgpt-and-codex-use-skills) , including a skill packaged in a plugin, when its description matches what you need.
 
 Test how your plugin gets selected
 
 Automatic skill selection depends on the task and available capabilities; an installed plugin won’t run on every request. After migration, test both explicit selection and a normal task request.
 
-<a name="section-2"></a>
+<a name="what-can-a-plugin-do-compared-with-a-custom-gpt"></a>
+
+<a name="section-22"></a>
 
 ### What can a plugin do compared with a custom GPT?
 
@@ -112,7 +116,7 @@ Automatic skill selection depends on the task and available capabilities; an ins
 | Start a workflow | You open or explicitly select the GPT. | You can select a plugin or skill. ChatGPT may also use a relevant installed skill automatically. |
 | Share with your team | You share the GPT with an allowed audience. | You share or publish the plugin under workspace permissions. Review access before rollout. |
 
-<a name="section-3"></a>
+<a name="section-23"></a>
 
 #### What transfers to a plugin
 
@@ -122,7 +126,9 @@ See what moves into a plugin and what needs rebuilding.
 
 See how a GPT’s instructions and reference files become a skill and connected apps remain part of the plugin. Custom actions do not transfer; plan to replace them with a supported app’s read or write actions, or a custom MCP server.
 
-<a name="section-4"></a>
+<a name="for-admins-prepare-your-workspace"></a>
+
+<a name="section-24"></a>
 
 ## For admins: Prepare your workspace
 
@@ -132,7 +138,9 @@ Help your team carry its work forward: agree on migration owners, check their pe
 - Migration. GPT creators and workspace admins can migrate published GPTs to plugins. 
 - Custom GPT retirement. Custom GPTs stop working. Move the workflows you want to keep to plugins and test them before retirement. 
 
-<a name="section-5"></a>
+<a name="choose-priority-migrations"></a>
+
+<a name="section-25"></a>
 
 ### Choose priority migrations
 
@@ -143,7 +151,7 @@ Start with GPTs your team relies on most. Agree with their creators on what to k
 - Ask owners to save a few familiar prompts and good results, including one harder case, so they can compare the replacement. 
 - Confirm which GPTs are published. Have creators publish needed drafts while GPT creation is still available; public sharing isn’t required. 
 
-<a name="section-6"></a>
+<a name="section-26"></a>
 
 #### Choose priority workflows
 
@@ -153,11 +161,13 @@ Use ownership and recent usage to prioritize your GPT migrations.
 
 Identify the GPTs your team still relies on and consider leaving unused workflows behind. Admins with access to the ChatGPT admin plugin can request GPT names, owners, and message counts from the last 30 days to help prioritize.
 
-<a name="section-7"></a>
+<a name="review-workspace-permissions"></a>
+
+<a name="section-27"></a>
 
 ### Review workspace permissions
 
-Before migrating, check that everyone has the access they need. Permissions control actions such as using, sharing, or publishing plugins; roles group permissions for similar responsibilities. With [role-based access control (RBAC)](https://help.openai.com/en/articles/11750701), workspace owners assign roles to people or groups.
+Before migrating, check that everyone has the access they need. Permissions control actions such as using, sharing, or publishing plugins; roles group permissions for similar responsibilities. With [role-based access control (RBAC)](https://help.openai.com/en/articles/11750701) , workspace owners assign roles to people or groups.
 
 Use this table to check access for migration and the replacement plugins.
 
@@ -173,9 +183,11 @@ Built-in migration doesn’t require upload permissions
 
 You do not need to enable Upload plugins or Upload plugins with custom MCP servers just for the built-in migration. Set any permissions for separately rebuilt integrations according to your workspace’s policies.
 
-For current settings, see [Plugin and app admin controls](https://help.openai.com/en/articles/11509118) and [Skill admin controls](https://help.openai.com/en/articles/20001066).
+For current settings, see [Plugin and app admin controls](https://help.openai.com/en/articles/11509118)  and [Skill admin controls](https://help.openai.com/en/articles/20001066) .
 
-<a name="section-8"></a>
+<a name="check-installation-and-app-access"></a>
+
+<a name="section-28"></a>
 
 ### Check installation and app access
 
@@ -183,9 +195,11 @@ Decide how teammates will get each replacement. Available lets eligible users in
 
 Review required apps separately: check workspace and role access, account sign-in, and action approvals. Test access with an account that has the same permissions as a typical teammate.
 
-In ChatGPT, start a chat with access to plugins. Type @ and select [ChatGPT Admin](https://learn.chatgpt.com/codex/enterprise/admin-plugin). Check that its Admin app shows Connected. For Codex, use the open or copy button on a prompt below. Review the prompt and selected plugin before sending.
+In ChatGPT, start a chat with access to plugins. Type @ and select [ChatGPT Admin](https://learn.chatgpt.com/codex/enterprise/admin-plugin) . Check that its Admin app shows Connected. For Codex, use the open or copy button on a prompt below. Review the prompt and selected plugin before sending.
 
-<a name="section-9"></a>
+<a name="1-run-the-gpt-report"></a>
+
+<a name="section-29"></a>
 
 ### 1. Run the GPT report
 
@@ -195,7 +209,9 @@ The report is ordered by recent use and includes owners, usage, migration status
 
 @ChatGPT Admin Run the GPT report and include a summary of GPTs that haven’t been migrated.            @ChatGPT Admin Run the GPT report and include which GPTs have knowledge files attached.        
 
-<a name="section-10"></a>
+<a name="2-export-and-use-the-results"></a>
+
+<a name="section-30"></a>
 
 ### 2. Export and use the results
 
@@ -203,15 +219,19 @@ Ask for your preferred format, such as Excel, CSV, or Google Sheets. Sort, filte
 
 @ChatGPT Admin Run the GPT report and export it as [preferred format].        
 
-<a name="section-11"></a>
+<a name="3-schedule-a-recurring-report"></a>
+
+<a name="section-31"></a>
 
 ### 3. Schedule a recurring report
 
 @ChatGPT Admin Run the GPT report for [workspace] every [day] at [time and time zone]. Post the results here.        
 
-[Scheduled tasks](https://learn.chatgpt.com/codex/automations) must be enabled, with the Admin plugin available to the task. Review the schedule and first runs in Scheduled.
+[Scheduled tasks](https://learn.chatgpt.com/codex/automations)  must be enabled, with the Admin plugin available to the task. Review the schedule and first runs in Scheduled.
 
-<a name="section-12"></a>
+<a name="4-migrate-selected-gpts"></a>
+
+<a name="section-32"></a>
 
 ### 4. Migrate selected GPTs
 
@@ -223,13 +243,15 @@ Bulk migration does not copy sharing settings. Record who needs access, then sha
 
 @ChatGPT Admin Migrate [GPT IDs or a description of the GPTs] to plugins. Show me the selection and ask for confirmation before migrating.        
 
-Have owners [test the replacement plugins](migrate-custom-gpts.md#section-16) and verify access. Custom actions need to be rebuilt separately.
+Have owners [test the replacement plugins](migrate-custom-gpts.md#step-2-test-with-familiar-work)  and verify access. Custom actions need to be rebuilt separately.
 
 Make this your own: replace the placeholders before sending.
 
 Subject: Please migrate your custom GPTs by [deadline] Hi [name], We’re moving our custom GPT workflows to plugins. Please migrate, test, and share these GPTs by [deadline]: [GPT names/links] If you no longer need one, let us know. For those you’re keeping: 1. Migrate. Save the intended audience and finish important edits first. Go to My GPTs > Created by me > Migrate to plugin. The GPT must be published; after migration, it becomes read-only. 2. Test. Try familiar tasks and one harder case. Check the instructions, attached files, results, and required apps or tools. 3. Share. Each replacement starts private. Share it with the intended people or groups, then ask a teammate to test access. Keep private workflows private. Follow [migration guide link] for the steps. Custom actions need rebuilding; contact [admin contact] if yours uses them or you need help. Please reply with each plugin’s link, testing status, and any blockers. Thanks for helping your team make the switch, [admin name/team]         
 
-<a name="section-13"></a>
+<a name="for-gpt-creators-prepare-your-gpt"></a>
+
+<a name="section-33"></a>
 
 ## For GPT creators: Prepare your GPT
 
@@ -237,13 +259,15 @@ Before migrating a GPT you created, save its intended audience and a few familia
 
 | If your custom GPT… | What to review |
 | --- | --- |
-| Uses custom actions | Custom actions don’t transfer. Rebuild needed integrations with a supported connector or [custom MCP connection](https://learn.chatgpt.com/codex/extend/mcp#replacing-a-gpt-custom-action), then test them before your team switches. |
+| Uses custom actions | Custom actions don’t transfer. Rebuild needed integrations with a supported connector or [custom MCP connection](https://learn.chatgpt.com/codex/extend/mcp#replacing-a-gpt-custom-action) , then test them before your team switches. |
 | Depends on a model, detailed instructions, or a strict format | The selected model doesn’t carry over; Enterprise defaults apply. Compare familiar prompts and results. Check that the right skill is selected and follows your instructions and format, since behavior can differ. |
 | Relies on files, tools, or previous chat context | Check that files, templates, and examples are present and used correctly; transfer and retrieval may differ. Test required tools, such as web search, images, data analysis, or file creation. GPT capability settings don’t guarantee the same setup. Conversation starters and previous chats may not copy, so save useful prompts and identify needed context. |
 | Is shared with teammates or people outside your workspace | Record the intended audience and verify they can install and use the replacement. Show users how to install or select it. Check the replacement’s sharing settings. Check access for external users: public GPTs in affected Enterprise workspaces are included, but public sharing and timelines for other plans may differ. |
 | Needs updates during the transition | The original GPT stays usable until retirement. Maintain and test the replacement plugin as your workflow changes. |
 
-<a name="section-14"></a>
+<a name="for-gpt-creators-migrate-test-and-share"></a>
+
+<a name="section-34"></a>
 
 ## For GPT creators: Migrate, test, and share
 
@@ -251,7 +275,9 @@ Use these steps for a published GPT you created. Workspace admins can also use t
 
 Before you migrate: The original GPT becomes read-only after migration. You can continue using it until retirement, but future edits must be made in the replacement plugin.
 
-<a name="section-15"></a>
+<a name="step-1-convert-your-gpt"></a>
+
+<a name="section-35"></a>
 
 ### Step 1: Convert your GPT
 
@@ -259,7 +285,7 @@ Go to My GPTs, find your GPT under Created by me, and select Migrate to plugin. 
 
 Migration turns your GPT’s instructions into a skill and brings over its knowledge files and connected apps. Rebuild custom actions separately. Save familiar prompts: conversation starters do not transfer one-to-one. The selected model does not carry over, and capability settings do not guarantee the same tools or behavior. Review migrated files and test required tools before sharing.
 
-If you don’t see Migrate to plugin, see [Why don’t I see the migration option?](migrate-custom-gpts.md#why-dont-i-see-the-migration-option) in the Admin FAQ.
+If you don’t see Migrate to plugin, see [Why don’t I see the migration option?](migrate-custom-gpts.md)  in the Admin FAQ.
 
 Your new plugin starts private. Test it, then share it with the people who need access—even if they could already use the original GPT.
 
@@ -269,7 +295,9 @@ Follow the migration steps, then review and install your plugin.
 
 This video shows an earlier app interface. In the current app, select Customize, then Plugins, in the left navigation to find your plugins.
 
-<a name="section-16"></a>
+<a name="step-2-test-with-familiar-work"></a>
+
+<a name="section-36"></a>
 
 ### Step 2: Test with familiar work
 
@@ -288,7 +316,9 @@ If a required capability is missing, wait to switch that workflow until you have
 
 Test familiar workflows and refine the plugin before sharing it.
 
-<a name="section-17"></a>
+<a name="step-3-share-and-verify-access"></a>
+
+<a name="section-37"></a>
 
 ### Step 3: Share and verify access
 
@@ -298,35 +328,43 @@ For people using the replacement: After the creator or admin shares the plugin w
 
 If you can’t share or publish the plugin, ask your admin to check your permissions before announcing the switch.
 
-<a name="section-18"></a>
+<a name="step-4-help-your-team-switch"></a>
+
+<a name="section-38"></a>
 
 ### Step 4: Help your team switch
 
 Share the replacement link, explain key differences, and demonstrate a familiar task. Update onboarding, instructions, and saved resources, and name an owner for future changes and questions.
 
-After migration, the plugin’s creator or a workspace owner or admin can [edit the replacement](https://learn.chatgpt.com/codex/build-plugins). Rerun your important tests after each change.
+After migration, the plugin’s creator or a workspace owner or admin can [edit the replacement](https://learn.chatgpt.com/codex/build-plugins) . Rerun your important tests after each change.
 
-<a name="section-19"></a>
+<a name="what-happens-to-the-original-gpt"></a>
+
+<a name="section-39"></a>
 
 ### What happens to the original GPT?
 
 Until retirement, the original GPT stays usable, and you can continue editing an existing GPT that you have not migrated, even after new GPT creation stops. Once you migrate a GPT, the original becomes read-only. At retirement, custom GPTs stop running and leave the GPT directory.
 
-<a name="section-20"></a>
+<a name="admin-faq"></a>
+
+<a name="section-40"></a>
 
 ## Admin FAQ
 
 Find answers to common questions about preparing your workspace and helping your team switch.
 
-<a name="section-21"></a>
+<a name="preparing-your-workspace"></a>
+
+<a name="section-41"></a>
 
 ### Preparing your workspace
 
 Can admins migrate many GPTs at once?
 
-Yes. Workspace admins can use the [ChatGPT Admin plugin](https://learn.chatgpt.com/codex/enterprise/admin-plugin) to migrate selected batches. Start with the GPTs your team needs most.
+Yes. Workspace admins can use the [ChatGPT Admin plugin](https://learn.chatgpt.com/codex/enterprise/admin-plugin)  to migrate selected batches. Start with the GPTs your team needs most.
 
-Use the [admin walkthrough](migrate-custom-gpts.md#admin-bulk-migration) to run a report and migrate selected GPTs. Sharing settings do not carry over in bulk; share each replacement manually.
+Use the [admin walkthrough](migrate-custom-gpts.md)  to run a report and migrate selected GPTs. Sharing settings do not carry over in bulk; share each replacement manually.
 
 Who can migrate a GPT, and how does the process work?
 
@@ -362,19 +400,21 @@ Any included apps still require the appropriate app access and authorization. Co
 
 Can employees use migrated plugins in Chat, or do they need Work?
 
-You can use migrated plugins in ChatGPT when plugins are enabled for your account. Available tools still depend on the plugin, workspace settings, and where it is used. For the creation and editing workflow and its prerequisites, see [Build plugins](https://learn.chatgpt.com/codex/build-plugins).
+You can use migrated plugins in ChatGPT when plugins are enabled for your account. Available tools still depend on the plugin, workspace settings, and where it is used. For the creation and editing workflow and its prerequisites, see [Build plugins](https://learn.chatgpt.com/codex/build-plugins) .
 
 Check access for each task separately: using the plugin, creating or editing it, and sharing or publishing it. Before assigning maintainers, ask your admin to confirm that they can access the creation and editing experience; the built-in migration requirements do not answer that question.
 
 How should I manage access when we roll out the replacements?
 
-Review each plugin’s audience and [installation policy](https://help.openai.com/en/articles/11509118), then ask someone in the intended audience to test access.
+Review each plugin’s audience and [installation policy](https://help.openai.com/en/articles/11509118) , then ask someone in the intended audience to test access.
 
 An Available plugin lets eligible users install it, while an Installed plugin is installed for them by default. Role controls and app permissions still apply.
 
 The replacement starts private. Access to the original GPT does not automatically give someone access to the plugin. Share it with the intended people or groups, then ask a recipient to install and test it, unless their admin has already installed it for them. Identify who will maintain the replacement and help teammates with access.
 
-<a name="section-22"></a>
+<a name="testing-and-ongoing-administration"></a>
+
+<a name="section-42"></a>
 
 ### Testing and ongoing administration
 
@@ -390,7 +430,7 @@ The GPT’s selected model does not carry over; Enterprise defaults apply.
 
 What should I do about GPTs that use custom actions?
 
-Custom actions do not transfer through the migration workflow. The person maintaining that workflow will need to rebuild the integration using a supported connector or a custom MCP server. See [Replacing a GPT custom action](https://learn.chatgpt.com/codex/extend/mcp#replacing-a-gpt-custom-action) for the steps and a prompt you can adapt.
+Custom actions do not transfer through the migration workflow. The person maintaining that workflow will need to rebuild the integration using a supported connector or a custom MCP server. See [Replacing a GPT custom action](https://learn.chatgpt.com/codex/extend/mcp#replacing-a-gpt-custom-action)  for the steps and a prompt you can adapt.
 
 Identify these GPTs early so the appropriate technical and security teams have time to review the replacement and its permissions.
 
@@ -398,11 +438,11 @@ What happens to the original GPT after migration?
 
 The original GPT remains usable until retirement. At retirement, custom GPTs stop running and leave the GPT directory.
 
-Owners should maintain the plugin going forward. See [What happens to the original GPT?](migrate-custom-gpts.md#section-19).
+Owners should maintain the plugin going forward. See [What happens to the original GPT?](migrate-custom-gpts.md#what-happens-to-the-original-gpt) .
 
 Which admin controls apply after migration?
 
-Migrated plugins follow the workspace’s [plugin permissions](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex). Admins can control who uses and shares plugins, as well as who publishes them to the workspace. You can review role permissions and manage individual plugins.
+Migrated plugins follow the workspace’s [plugin permissions](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt-and-codex) . Admins can control who uses and shares plugins, as well as who publishes them to the workspace. You can review role permissions and manage individual plugins.
 
 Included apps retain their own access and action controls, so making a plugin available does not grant access to the data or actions in its apps.
 
@@ -410,9 +450,9 @@ How should admins plan for plugin usage and costs?
 
 Converting a custom GPT to a plugin does not consume credits. Under credit-based pricing, editing or updating a plugin does consume credits. Conversion is separate from using the replacement plugin, so review the usage and costs of the workflow before rolling it out.
 
-Usage depends on the models and features the plugin uses and your workspace’s agreement. Under credit-based pricing, Instant Chat is generally unlimited, but a request can switch to a reasoning model or use a feature that consumes credits. Work consumes credits based on the model and tokens used. Enterprise agreements billed in USD have different terms, including charges for Instant usage. Review your workspace’s [credit-based rate card](https://help.openai.com/en/articles/11481834) or [USD rate card](https://help.openai.com/en/articles/20001415) before rollout.
+Usage depends on the models and features the plugin uses and your workspace’s agreement. Under credit-based pricing, Instant Chat is generally unlimited, but a request can switch to a reasoning model or use a feature that consumes credits. Work consumes credits based on the model and tokens used. Enterprise agreements billed in USD have different terms, including charges for Instant usage. Review your workspace’s [credit-based rate card](https://help.openai.com/en/articles/11481834)  or [USD rate card](https://help.openai.com/en/articles/20001415)  before rollout.
 
-Review users’ effective usage limits and workspace spending controls separately. In a credit-based workspace, a zero overage limit prevents spending beyond the shared credit allocation; it does not prevent use of remaining credits. Usage alerts notify admins but do not stop usage. See [Manage usage limits and overages](https://help.openai.com/en/articles/20001001) for the controls that apply to your workspace.
+Review users’ effective usage limits and workspace spending controls separately. In a credit-based workspace, a zero overage limit prevents spending beyond the shared credit allocation; it does not prevent use of remaining credits. Usage alerts notify admins but do not stop usage. See [Manage usage limits and overages](https://help.openai.com/en/articles/20001001)  for the controls that apply to your workspace.
 
 ---
 

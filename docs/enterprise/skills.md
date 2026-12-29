@@ -5,9 +5,9 @@
 <details>
 <summary>本章目录</summary>
 
-- [技能的分发与管理](#section-1)
-- [各项功能的管理方式](#section-2)
-- [相关文档](#section-3)
+- [技能的分发与管理](#section-2)
+- [各项功能的管理方式](#section-3)
+- [相关文档](#section-4)
 
 </details>
 
@@ -17,7 +17,7 @@
 
 <a id="distinguish-the-distribution-models"></a>
 
-<a name="section-1"></a>
+<a name="section-2"></a>
 
 ## 技能的分发与管理
 
@@ -31,7 +31,7 @@
 
 ChatGPT 网页版、桌面版和移动版均支持插件。您也可以在 ChatGPT 桌面应用的 Codex 中使用插件，或通过 Codex CLI 的插件浏览器使用插件。IDE 扩展程序不支持插件。在这些支持插件的界面中，公开插件均来自 ChatGPT 和 Codex 共用的同一个目录。
 
-<a name="section-2"></a>
+<a name="section-3"></a>
 
 ## 各项功能的管理方式
 
@@ -39,7 +39,7 @@ ChatGPT 网页版、桌面版和移动版均支持插件。您也可以在 ChatG
 
 ChatGPT 工作空间的管理功能不会安装本地文件系统技能或插件。通过文件系统分发技能不会分配 ChatGPT 工作空间中的所有权或角色。安装插件不会授予对连接器、MCP 服务器或已连接服务的访问权限。请在各项功能对应的管理界面中分别进行配置。
 
-<a name="section-3"></a>
+<a name="section-4"></a>
 
 ## 相关文档
 

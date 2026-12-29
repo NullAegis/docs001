@@ -73,7 +73,7 @@
 
 ## 浏览器开发者模式
 
-在 **开发者模式** 下，开启 **启用完整 CDP 访问权限**，即可让 ChatGPT 使用 Chrome DevTools Protocol 分析性能，并进行更深入的浏览器调试。如果您的组织已禁用完整 CDP 访问权限，您就无法在本地启用它。有关设置步骤、风险、审批和管理员要求，请参阅[开发者模式](browser.md#app-developer-mode)。
+在 **开发者模式** 下，开启 **启用完整 CDP 访问权限**，即可让 ChatGPT 使用 Chrome DevTools Protocol 分析性能，并进行更深入的浏览器调试。如果您的组织已禁用完整 CDP 访问权限，您就无法在本地启用它。有关设置步骤、风险、审批和管理员要求，请参阅[开发者模式](browser.md)。
 
 **cli**
 
@@ -97,7 +97,7 @@ Codex CLI 从 `~/.codex/config.toml` 读取您的个人默认设置。如果某�
 
 如果有专用命令行参数，请使用该参数。常见参数包括 `--model`、`--sandbox`、`--ask-for-approval`、`--profile` 和 `--search`。使用 `-c` 或 `--config` 可在单次运行中覆盖任何受支持的配置键。
 
-以下示例指定的模型需要 GPT-6.2 Sol 访问权限。如果您的账号或工作空间无法使用该模型，请省略 `--model`，或选择 `/model` 列出的模型。请参阅[各套餐的模型可用情况](pricing.md#feature-availability)。
+以下示例指定的模型需要 GPT-6.2 Sol 访问权限。如果您的账号或工作空间无法使用该模型，请省略 `--model`，或选择 `/model` 列出的模型。请参阅[各套餐的模型可用情况](pricing.md)。
 
 ```bash
 codex --model gpt-6.2-sol

@@ -141,7 +141,7 @@
 
 **app**
 
-- [Codex 定价](pricing.md#image-generation-usage-limits)
+- [Codex 定价](pricing.md)
 - [图像输入](image-inputs.md)
 - [图像生成 API 指南](https://developers.openai.com/zh-Hans/api/docs/guides/image-generation)
 - [处理文件](artifacts-viewer.md)
@@ -164,7 +164,7 @@
 
 **cli,ide**
 
-- [Codex 定价](pricing.md#image-generation-usage-limits)
+- [Codex 定价](pricing.md)
 - [图像输入](image-inputs.md)
 - [图像生成 API 指南](https://developers.openai.com/zh-Hans/api/docs/guides/image-generation)
 - [处理文件](artifacts-viewer.md)

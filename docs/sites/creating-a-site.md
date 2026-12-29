@@ -5,17 +5,19 @@
 <details>
 <summary>本章目录</summary>
 
-- [开始使用站点功能](#section-1)
-- [使用 Remix 基于现有站点创建新站点](#section-2)
-- [保存记录和进度](#section-3)
-- [构建站点的技巧](#section-4)
-- [项目实战教程](#section-6)
+- [开始使用站点功能](#section-7)
+- [使用 Remix 基于现有站点创建新站点](#section-8)
+- [保存记录和进度](#section-9)
+- [构建站点的技巧](#section-10)
+- [项目实战教程](#section-12)
 
 </details>
 
 先在 ChatGPT 或 Codex 中描述您想构建的站点。查看初版后，您可以边试用边调整。
 
-<a name="section-1"></a>
+<a name="开始使用站点功能"></a>
+
+<a name="section-7"></a>
 
 ## 开始使用站点功能
 
@@ -23,47 +25,49 @@
 
 为我的运营团队创建一个项目申请看板网站（website）。使用我已连接的 Google Drive 插件，找到我们的申请受理指南，并据此建议看板应使用哪些字段和状态标签。先请我确认这些建议，再开始构建。让团队成员可以提交申请、查看每项申请的负责人、更新状态和筛选申请列表。要求用户使用工作空间账号登录，并保存申请数据，以便下次访问时继续使用。         
 
-ChatGPT Enterprise 用户请注意：工作空间管理员必须先为您的工作空间或角色启用站点功能，您才能创建站点。如果您看不到站点功能，请联系管理员了解访问权限。[参阅站点管理指南](../enterprise/sites.md)。
+ChatGPT Enterprise 用户请注意：工作空间管理员必须先为您的工作空间或角色启用站点功能，您才能创建站点。如果您看不到站点功能，请联系管理员了解访问权限。[参阅站点管理指南](../enterprise/sites.md) 。
 
 看板只是一个示例。您可以根据要构建的站点调整以下步骤。
 
-描述站点
+1. 描述站点
 
-告诉 ChatGPT 站点面向哪些人，以及您希望他们能在站点上做什么。提供站点所需的文档或数据。例如，创建申请看板时，您可以提供申请样例、负责人和状态标签。用 `@` 提及插件，并说明要用它查找哪些资料。例如，用 Google Drive 查找申请受理指南，或用 Slack 查找近期有关申请的讨论。如果不确定有哪些插件可用，可以询问 ChatGPT。要在站点中直接使用已连接的数据，请参阅[数据和连接](data-and-connections.md#bring-user-data-to-your-site-with-plugins)。
+告诉 ChatGPT 站点面向哪些人，以及您希望他们能在站点上做什么。提供站点所需的文档或数据。例如，创建申请看板时，您可以提供申请样例、负责人和状态标签。用 `@` 提及插件，并说明要用它查找哪些资料。例如，用 Google Drive 查找申请受理指南，或用 Slack 查找近期有关申请的讨论。如果不确定有哪些插件可用，可以询问 ChatGPT。要在站点中直接使用已连接的数据，请参阅[数据和连接](data-and-connections.md) 。
 
 What should we work on?Google Drive 为我的运营团队创建一个项目申请看板网站（website）。使用我已连接的 Google Drive 插件，找到我们的申请受理指南，并据此建议看板应使用哪些字段和状态标签。先请我确认这些建议，再开始构建。让团队成员可以提交申请、查看每项申请的负责人、更新状态和筛选申请列表。要求用户使用工作空间账号登录，并保存申请数据，以便下次访问时继续使用。GPT-6.2 Sol Medium选择项目文件插件打开桌面应用   
-检查站点
+1. 检查站点
 
 试用您要求实现的操作，并对照原始资料核对站点内容和操作结果。例如，在申请看板上，您可以提交申请、更改申请状态或按负责人筛选。确认站点如何使用和保存信息。
 
-完善站点
+1. 完善站点
 
 告诉 ChatGPT 您想调整哪些地方。如果有助于说明需求，可以提供截图或参考网站。例如，您可以这样提出看板的修改要求：“把负责人和状态筛选器放到申请列表上方。”
 
 把负责人和状态筛选器放到申请列表上方。其他功能、已保存的记录和访问规则都保持不变。   
-管理和分享站点
+1. 管理和分享站点
 
-返回站点，重新打开或编辑您的站点。发布前，请按[审核和分享检查清单](publishing-and-sharing.md#review-before-you-share)逐项检查。选择允许访问的人员，并以目标访客的身份打开已发布的链接进行检查。
+返回站点，重新打开或编辑您的站点。发布前，请按[审核和分享检查清单](publishing-and-sharing.md) 逐项检查。选择允许访问的人员，并以目标访客的身份打开已发布的链接进行检查。
 
 查找站点并在预览中编辑
 
 在 ChatGPT 桌面应用中打开站点。您可以通过提示词创建站点，也可以基于兼容的本地项目创建站点，之后可返回站点视图进行管理。
 
-在网页版中，选择更多 > 站点，或直接前往 [ChatGPT 中的站点](https://chatgpt.com/sites)，即可找到您创建的站点。 在预览中选择编辑。在描述网站修改内容下说明您想做哪些调整。如需补充背景信息，可以使用截图或添加文件等。
+在网页版中，选择更多 > 站点，或直接前往 [ChatGPT 中的站点](https://chatgpt.com/sites) ，即可找到您创建的站点。 在预览中选择编辑。在描述网站修改内容下说明您想做哪些调整。如需补充背景信息，可以使用截图或添加文件等。
 
 Codex CLI 和 IDE 扩展程序中没有单独的站点管理视图。请在 ChatGPT 网页版或桌面应用中创建、保存、部署和管理站点。发布本地项目前，您仍可使用 CLI 或 IDE 扩展程序进行编辑和测试。
 
 每个站点部署 URL 都指向生产环境中的部署。如果您想在某个版本上线前检查它，请让 ChatGPT 先保存该版本，暂不部署。
 
-<a name="section-2"></a>
+<a name="使用-remix-基于现有站点创建新站点"></a>
+
+<a name="section-8"></a>
 
 ## 使用 Remix 基于现有站点创建新站点
 
 如果同事的站点已经能满足您的大部分需求，除了从提示词开始创建，您还可以使用 Remix。例如，您可以保留项目中心原有的实用布局和导航，将其改成适合新团队的站点。
 
-根据您希望访客完成的任务，选择一个能帮助他们完成这项任务的站点。改编前，先确定要保留什么、替换什么，以及目标用户应能在站点上执行哪些操作。如果您想和同事共同维护同一个站点，请[协作管理该站点](publishing-and-sharing.md#collaborate-on-a-site)。
+根据您希望访客完成的任务，选择一个能帮助他们完成这项任务的站点。改编前，先确定要保留什么、替换什么，以及目标用户应能在站点上执行哪些操作。如果您想和同事共同维护同一个站点，请[协作管理该站点](publishing-and-sharing.md) 。
 
-打开源站点并选择 Remix
+1. 打开源站点并选择 Remix
 
 使用 ChatGPT 工作空间账号登录后，打开源站点。在右下角的工具栏中选择 Remix，也可以打开工具栏菜单找到该选项。
 
@@ -72,22 +76,24 @@ Project Plan Progress Dashboardproject-plan.openai.chatgpt.siteProject Plan Prog
 接下来在 ChatGPT 中继续操作。如果消息输入框在工具栏中打开，请选择打开 ChatGPT。ChatGPT 消息输入框中会显示 Remix 和源站点的名称。本例中的源站点名为 Project Plan Progress Dashboard。
 
 What should we work on?RemixProject Plan Progress DashboardGPT-6.2 Sol Medium选择项目文件插件打开桌面应用   
-写明要求并发送
+1. 写明要求并发送
 
 在消息输入框中保留源站点，描述您想做哪些调整。说明站点面向哪些人、要保留哪些内容，以及要替换哪些内容。添加 ChatGPT 所需的文件或背景信息，然后发送请求。
 
 RemixProject Plan Progress Dashboard请调整这个看板，让它适用于我们的新客户入门项目。保留里程碑布局。使用我提供的项目日期、资源和联系人信息。如果缺少任何信息，请问我。在顶部显示下一个里程碑及其负责人。发布前先保存一个版本，供我检查。   
-检查并完善改编后的站点
+1. 检查并完善改编后的站点
 
 检查页面、链接、示例和各项操作是否符合团队需求。以这个看板为例，试着找到下一个里程碑及其负责人，然后打开一份相关资料。如果有需要改进的地方，请提出具体的修改要求。
 
-准备就绪后分享站点
+1. 准备就绪后分享站点
 
-发布前，请按[审核和分享检查清单](publishing-and-sharing.md#review-before-you-share)逐项检查。请一位团队成员试着在站点上完成它所支持的任务。
+发布前，请按[审核和分享检查清单](publishing-and-sharing.md) 逐项检查。请一位团队成员试着在站点上完成它所支持的任务。
 
-如需了解站点功能目前的可用范围、访问条件和管理方法，请参阅帮助中心的[创建和使用 ChatGPT 站点](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites)。
+如需了解站点功能目前的可用范围、访问条件和管理方法，请参阅帮助中心的[创建和使用 ChatGPT 站点](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites) 。
 
-<a name="section-3"></a>
+<a name="保存记录和进度"></a>
+
+<a name="section-9"></a>
 
 ## 保存记录和进度
 
@@ -97,9 +103,11 @@ RemixProject Plan Progress Dashboard请调整这个看板，让它适用于我�
 
 如果您提供了文件，请说明站点应使用文件副本，还是从数据源刷新内容。检查信息的最近更新时间。
 
-有关存储和登录选项，请参阅[数据和连接](data-and-connections.md#choose-storage-and-sign-in-features)。
+有关存储和登录选项，请参阅[数据和连接](data-and-connections.md) 。
 
-<a name="section-4"></a>
+<a name="构建站点的技巧"></a>
+
+<a name="section-10"></a>
 
 ## 构建站点的技巧
 
@@ -110,9 +118,11 @@ RemixProject Plan Progress Dashboard请调整这个看板，让它适用于我�
 - 标明示例数据。如果最终内容尚未准备好，请要求生成示例记录，并将其标为示例。分享站点前，请替换这些记录。 
 - 每次专注于一项修改。一次只提出一项修改，并说明哪些内容应保留。例如，移动筛选器时，保留已保存的记录、访问规则和现有操作。每次修改后，都试用一下受影响的交互功能。 
 
-[站点案例展示](https://developers.openai.com/showcase?translationFallback=zh-Hans)列出了您可以使用站点功能构建的网页应用示例。
+[站点案例展示](https://developers.openai.com/showcase?translationFallback=zh-Hans) 列出了您可以使用站点功能构建的网页应用示例。
 
-<a name="section-5"></a>
+<a name="提示词示例"></a>
+
+<a name="section-11"></a>
 
 ### 提示词示例
 
@@ -132,15 +142,17 @@ RemixProject Plan Progress Dashboard请调整这个看板，让它适用于我�
 
 为这个游戏添加玩家积分和头像上传功能。保存积分和已上传的头像，以便玩家下次访问时继续使用。        
 
-<a name="section-6"></a>
+<a name="项目实战教程"></a>
+
+<a name="section-12"></a>
 
 ## 项目实战教程
 
 选择一篇教程，跟随其中的步骤与团队一起构建站点。
 
-- [管理创意需求，从需求简报到成果交付](https://learn.chatgpt.com/zh-Hans/use-cases/collect-and-schedule-team-requests) 
-- [构建新员工入职门户](https://learn.chatgpt.com/zh-Hans/use-cases/build-personal-onboarding-plan) 
-- [查看哪些营销活动带来了销售线索](https://learn.chatgpt.com/zh-Hans/use-cases/compare-campaign-performance) 
+- [管理创意需求，从需求简报到成果交付](https://learn.chatgpt.com/zh-Hans/use-cases/collect-and-schedule-team-requests)  
+- [构建新员工入职门户](https://learn.chatgpt.com/zh-Hans/use-cases/build-personal-onboarding-plan)  
+- [查看哪些营销活动带来了销售线索](https://learn.chatgpt.com/zh-Hans/use-cases/compare-campaign-performance)  
 - [构建黑客松活动网站](https://learn.chatgpt.com/zh-Hans/use-cases/build-workshop-practice-site)
 
 ---

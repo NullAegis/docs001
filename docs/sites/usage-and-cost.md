@@ -5,17 +5,19 @@
 <details>
 <summary>本章目录</summary>
 
-- [每月托管额度](#section-1)
-- [托管用量费率](#section-2)
-- [估算每月费用](#section-4)
+- [每月托管额度](#section-11)
+- [托管用量费率](#section-12)
+- [估算每月费用](#section-14)
 
 </details>
 
 我们计划自 2027 年 1 月 1 日起，在应用中显示您的站点托管用量。托管服务免费至 2027 年 1 月 31 日（含当日）。对于 Plus、Pro 和 Business 客户，我们计划自 2027 年 2 月 1 日起，对超出每月托管额度的用量收费。Enterprise 客户的费用按其组织签订的协议计算。
 
-您可以创建任意数量的站点。创建和编辑站点所产生的用量计入套餐的 [Codex 用量](../pricing.md)。托管用量包括站点的访问流量和占用的存储空间。
+您可以创建任意数量的站点。创建和编辑站点所产生的用量计入套餐的 [Codex 用量](../pricing.md) 。托管用量包括站点的访问流量和占用的存储空间。
 
-<a name="section-1"></a>
+<a name="每月托管额度"></a>
+
+<a name="section-11"></a>
 
 ## 每月托管额度
 
@@ -30,7 +32,9 @@
 
 如果您的 Enterprise 协议以美元约定了承诺消费金额，Codex Token 和站点托管按各自的费率计费，两项费用均从同一笔承诺金额中扣除。例如，10 美元的 Codex 用量费用和 2 美元的托管费用合计抵扣 12 美元的承诺金额。请联系您的客户团队，了解适用的托管费率。
 
-<a name="section-2"></a>
+<a name="托管用量费率"></a>
+
+<a name="section-12"></a>
 
 ## 托管用量费率
 
@@ -50,7 +54,9 @@
 
 不计访问流量，使用空数据库的站点每月约消耗 25 额度。如果该站点整月存储了 1 GiB 的记录，基本费用和数据库存储费用合计约消耗 175 额度。1 GiB 约等于 1.07 GB。
 
-<a name="section-3"></a>
+<a name="enterprise-套餐的专用连接"></a>
+
+<a name="section-13"></a>
 
 ### Enterprise 套餐的专用连接
 
@@ -60,7 +66,9 @@
 - 一个站点在同一个 UTC 日内连接两条隧道，计为两个连接。从一条隧道切换到另一条隧道时也按两个连接计算。 
 - 在同一个 UTC 日内，同一站点断开与某条隧道的连接后再连接到该隧道，只计为一个连接。 
 
-<a name="section-4"></a>
+<a name="估算每月费用"></a>
+
+<a name="section-14"></a>
 
 ## 估算每月费用
 
@@ -68,11 +76,31 @@
 
 所有费用均以额度为单位估算，尚未扣除套餐包含的额度。
 
-从示例站点开始从示例站点开始Custom example
+从示例站点开始
+
+<a name="select-trigger-_r27R_27_"></a>
+
+<a name="_r27R_1u7H1_"></a>
+
+从示例站点开始
+
+<a name="_r27R_1u7_"></a>
+
+Custom example
 
 示例提供初始值。请根据您站点的实际情况调整滑块。选择“自定义示例”可保留当前输入值。
 
-预计每月用量1.5 credits与您的套餐比较与您的套餐比较Plus · 125 credits/month
+预计每月用量1.5 credits与您的套餐比较
+
+<a name="select-trigger-_r27R_2b_"></a>
+
+<a name="_r27R_3qbH1_"></a>
+
+与您的套餐比较
+
+<a name="_r27R_3qb_"></a>
+
+Plus · 125 credits/month
 
 This Site’s estimated usage is 123.5 credits below the 125-credit monthly allowance.
 
@@ -90,7 +118,7 @@ Requests · 10,000 at 15 credits per 100,0001.5 creditsSite with storage · no d
 
 每月托管费用约为 1.5 credits。
 
-存储费用按存满一个月估算。勾选此站点有数据库后，即使已保存的记录数为零，估算结果也会计入基本费用。如果使用自定义域名，或在 Enterprise 套餐中将站点连接到隧道，请加上[托管用量费率](usage-and-cost.md#hosting-usage-rates)中列出的相应费用。
+存储费用按存满一个月估算。勾选此站点有数据库后，即使已保存的记录数为零，估算结果也会计入基本费用。如果使用自定义域名，或在 Enterprise 套餐中将站点连接到隧道，请加上[托管用量费率](usage-and-cost.md) 中列出的相应费用。
 
 ---
 

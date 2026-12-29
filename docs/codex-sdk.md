@@ -246,6 +246,8 @@ with tempfile.TemporaryDirectory(prefix="codex-docs-example-") as directory:
 
 Python SDK 通过 JSON-RPC 控制本地 Codex App Server。它需要 Python 3.10 或更高版本。已发布的 SDK 构建版本依赖固定版本的 Codex CLI 运行时。
 
+<a name="section-6"></a>
+
 ### 安装
 
 运行以下命令安装 SDK：
@@ -258,9 +260,11 @@ pip install openai-codex
 
 Python SDK 已发布稳定版。运行 `pip install openai-codex` 可安装最新稳定版。如果您希望安装更新的预发布版本，请使用 `pip install --pre openai-codex`。
 
+<a name="section-7"></a>
+
 ### 用法
 
-启动 Codex，创建对话线程，然后传入提示词来运行任务。以下示例使用 GPT-6.1 Sol，您登录的账号必须有权使用该模型。如果您的账号无权使用，请省略 `model`，以使用您配置的默认模型。请参阅[各套餐的模型可用性](pricing.md#feature-availability)。
+启动 Codex，创建对话线程，然后传入提示词来运行任务。以下示例使用 GPT-6.1 Sol，您登录的账号必须有权使用该模型。如果您的账号无权使用，请省略 `model`，以使用您配置的默认模型。请参阅[各套餐的模型可用性](pricing.md)。
 
 ```typescript
 import { Codex } from "@openai/codex-sdk";
@@ -318,13 +322,13 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-<a name="section-6"></a>
+<a name="section-8"></a>
 
 ### 传入来自其他系统的内容
 
 如果内容来自工具、应用或其他智能体，请将 `ExternalMessage` 作为 `thread.run()` 或 `thread.turn()` 的完整输入。例如，`ExternalMessage(tool_name="issue_tracker", content=issue_body)` 指明了提供议题描述的工具。Codex 将该描述视为工具输出，其优先级低于用户指令和开发者指令。这条消息既可以开启新一轮对话，也可以加入正在进行的常规轮次。
 
-<a name="section-7"></a>
+<a name="section-9"></a>
 
 ### 继续对话和恢复线程
 
@@ -378,7 +382,7 @@ with tempfile.TemporaryDirectory(prefix="codex-docs-example-") as directory:
     run_example(directory)
 ```
 
-<a name="section-8"></a>
+<a name="section-10"></a>
 
 ### 在 Python 中覆盖配置
 
@@ -422,7 +426,7 @@ with tempfile.TemporaryDirectory(prefix="codex-docs-example-") as directory:
     run_example(directory)
 ```
 
-<a name="section-9"></a>
+<a name="section-11"></a>
 
 ### 恢复线程时跳过历史记录加载
 
@@ -430,7 +434,7 @@ with tempfile.TemporaryDirectory(prefix="codex-docs-example-") as directory:
 
 使用 Codex CLI 0.166.0 或更高版本时，请使用线程中保存的模型提供商来恢复线程。如果切换模型提供商，请调用 `codex.thread_fork(thread_id)`，以便通过新的提供商基于同一份历史记录继续对话。
 
-<a name="section-10"></a>
+<a name="section-12"></a>
 
 ### 为单个轮次设置服务层级
 
@@ -438,7 +442,7 @@ with tempfile.TemporaryDirectory(prefix="codex-docs-example-") as directory:
 
 如果您自行提供 Codex 可执行文件，则使用 `ExternalMessage`、在恢复或派生线程时显式指定 `include_turns`，以及使用 `turn_service_tier` 均需要 Codex CLI 0.151.0 或更高版本。
 
-<a name="section-11"></a>
+<a name="section-13"></a>
 
 ### 沙盒预设
 

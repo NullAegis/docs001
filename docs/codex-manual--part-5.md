@@ -5,11 +5,11 @@
 <details>
 <summary>本章目录</summary>
 
-- [Customization, Skills, Rules, MCP, and Integrations](#section-1536)
+- [Customization, Skills, Rules, MCP, and Integrations](#section-1660)
 
 </details>
 
-<a name="section-1536"></a>
+<a name="section-1660"></a>
 
 ## Customization, Skills, Rules, MCP, and Integrations
 
@@ -17,11 +17,13 @@
 
 How to shape Codex behavior with instructions, skills, prompts, MCP, and external integrations.
 
-<a name="section-1537"></a>
+<a name="section-1661"></a>
 
 ### Add UI to your MCP server
 
 Source: [Add UI to your MCP server](https://developers.openai.com/plugins/build/chatgpt-ui.md)
+
+<a name="section-1662"></a>
 
 #### Overview
 
@@ -35,7 +37,7 @@ an iframe in ChatGPT, communicate with the host through the MCP Apps bridge
 (JSON-RPC over `postMessage`), and render alongside the conversation. The open
 MCP Apps standard lets the UI run across compatible hosts.
 
-<a name="section-1538"></a>
+<a name="section-1663"></a>
 
 #### Start with MCP Apps
 
@@ -61,7 +63,7 @@ specification](https://modelcontextprotocol.io/docs/extensions/apps).
 For sidebar apps, file viewers, and richer forms, see
 [Extensions](https://developers.openai.com/plugins/build/extensions).
 
-<a name="section-1539"></a>
+<a name="section-1664"></a>
 
 #### Layer on ChatGPT extensions
 
@@ -70,7 +72,7 @@ the shared specification does not cover. These optional extensions can improve
 the experience in ChatGPT without making them part of the portable UI
 foundation.
 
-<a name="section-1540"></a>
+<a name="section-1665"></a>
 
 #### Prefer shared fields and methods
 
@@ -117,7 +119,7 @@ needs.
 For extension signatures and examples, see the [`window.openai` component
 bridge reference](https://developers.openai.com/plugins/reference#windowopenai-component-bridge).
 
-<a name="section-1541"></a>
+<a name="section-1666"></a>
 
 #### Optional OpenAI component library
 
@@ -130,7 +132,7 @@ styling without rebuilding base components.
 You can also explore the [UI examples repository on
 GitHub](https://github.com/openai/openai-apps-sdk-examples).
 
-<a name="section-1542"></a>
+<a name="section-1667"></a>
 
 #### Choose a presentation
 
@@ -138,21 +140,21 @@ Start with inline UI and request more space only when the workflow needs it.
 Choose the smallest presentation that lets people understand the result or
 complete the task.
 
-<a name="section-1543"></a>
+<a name="section-1668"></a>
 
 #### Inline card
 
 Use an inline card for a focused result, confirmation, or small set of actions.
 Keep it self-contained and avoid deep navigation.
 
-<a name="section-1544"></a>
+<a name="section-1669"></a>
 
 #### Inline carousel
 
 Use an inline carousel when people need to scan and choose from a small set of
 similar, visually rich options.
 
-<a name="section-1545"></a>
+<a name="section-1670"></a>
 
 #### fullscreen
 
@@ -160,7 +162,7 @@ Use fullscreen for rich tasks that need more room, such as maps, editing
 canvases, or detailed browsing. Design the experience to work with ChatGPT's
 composer, which remains available in fullscreen.
 
-<a name="section-1546"></a>
+<a name="section-1671"></a>
 
 #### Picture-in-picture
 
@@ -170,11 +172,11 @@ the conversation continues, such as a live session, game, or video.
 For detailed layout, interaction, visual design, and accessibility guidance,
 see [UI guidelines](https://developers.openai.com/plugins/concepts/ui-guidelines).
 
-<a name="section-1547"></a>
+<a name="section-1672"></a>
 
 #### Separate data processing from UI rendering
 
-<a name="section-1548"></a>
+<a name="section-1673"></a>
 
 #### Decoupled pattern
 
@@ -200,7 +202,7 @@ In practice, many UI integrations use this split:
 
 Only the render tool should include `_meta.ui.resourceUri`.
 
-<a name="section-1549"></a>
+<a name="section-1674"></a>
 
 #### Decoupled call flow
 
@@ -211,7 +213,7 @@ Recommended call flow:
 3. The model calls the render tool with that data.
 4. The widget renders once with final, model-checked context.
 
-<a name="section-1550"></a>
+<a name="section-1675"></a>
 
 #### Example: Real estate follow-up queries
 
@@ -237,7 +239,7 @@ Best practices:
 - Keep reruns intentional. Let the UI call data tools directly for local
   interactions like “Re-roll,” without remounting the widget.
 
-<a name="section-1551"></a>
+<a name="section-1676"></a>
 
 #### Decoupled example
 
@@ -984,7 +986,7 @@ rerollButton.disabled = false;
 
 For Ruby, bundle `dice-widget.ts` into `dice-widget.js` with `npm exec -- esbuild dice-widget.ts --bundle --format=esm --outfile=dice-widget.js`. Install `esbuild` and `@modelcontextprotocol/ext-apps` with your browser dependencies. The Ruby server reads that compiled file.
 
-<a name="section-1552"></a>
+<a name="section-1677"></a>
 
 #### Manage state
 
@@ -1013,7 +1015,7 @@ UI
 └── Rendered view = business data + UI state
 ```
 
-<a name="section-1553"></a>
+<a name="section-1678"></a>
 
 #### Keep business data on the server
 
@@ -1030,7 +1032,7 @@ Return enough structured content for both the model and UI to understand the
 new state. This also lets the conversation remain useful if the UI cannot
 load.
 
-<a name="section-1554"></a>
+<a name="section-1679"></a>
 
 #### Keep temporary UI state in the UI
 
@@ -1089,7 +1091,7 @@ export function TaskList({
 Widget state belongs to one rendered UI instance. Do not use it as the source
 of truth for business data or as durable storage.
 
-<a name="section-1555"></a>
+<a name="section-1680"></a>
 
 #### Make images visible to the model
 
@@ -1116,7 +1118,7 @@ Only include file IDs uploaded with `window.openai.uploadFile`, selected with
 `window.openai.selectFiles`, received through tool input file parameters, or
 returned through tool result file references.
 
-<a name="section-1556"></a>
+<a name="section-1681"></a>
 
 #### Store cross-session state on your server
 
@@ -1136,7 +1138,7 @@ When you add durable storage:
 Avoid `localStorage` for core state. UI runs in an isolated iframe, and browser
 storage does not provide a reliable cross-device or cross-session data layer.
 
-<a name="section-1557"></a>
+<a name="section-1682"></a>
 
 #### Scaffold the component project
 
@@ -1166,7 +1168,7 @@ npm install -D typescript esbuild
 
 If your component requires drag-and-drop, charts, or other libraries, add them now. Keep the dependency set lean to reduce bundle size.
 
-<a name="section-1558"></a>
+<a name="section-1683"></a>
 
 #### Author the React component
 
@@ -1177,7 +1179,7 @@ the latest tool result delivered over the MCP Apps bridge (for example,
 The [examples page](https://developers.openai.com/plugins/build/examples) includes sample UI, such as the Pizzaz list of
 pizza restaurants.
 
-<a name="section-1559"></a>
+<a name="section-1684"></a>
 
 #### Explore the Pizzaz component gallery
 
@@ -1195,7 +1197,7 @@ The [UI examples](https://developers.openai.com/plugins/build/examples) include 
 
 Each example shows how to bundle assets, wire host APIs, and structure state for real conversations. Copy the one closest to your use case and adapt the data layer for your tool responses.
 
-<a name="section-1560"></a>
+<a name="section-1685"></a>
 
 #### React helper hooks
 
@@ -1228,7 +1230,7 @@ export function useToolResult() {
 
 Render from `toolResult?.structuredContent`, and treat it as untrusted input.
 
-<a name="section-1561"></a>
+<a name="section-1686"></a>
 
 #### Widget localization
 
@@ -1257,7 +1259,7 @@ export function PluginUI() {
 }
 ```
 
-<a name="section-1562"></a>
+<a name="section-1687"></a>
 
 #### Bundle for the iframe
 
@@ -1274,7 +1276,7 @@ Once you finish writing your React component, you can build it into a single Jav
 
 Run `npm run build` to produce `dist/component.js`. If esbuild complains about missing dependencies, confirm you ran `npm install` in the `web/` directory and that your imports match installed package names (for example, `@react-dnd/html5-server-side` vs `react-dnd-html5-server-side`).
 
-<a name="section-1563"></a>
+<a name="section-1688"></a>
 
 #### Embed the component in the server response
 
@@ -1772,7 +1774,7 @@ Treat the resource URI as a cache key. When you make a breaking change to the
 HTML, JavaScript, or CSS, publish a new URI and update every tool that
 references it.
 
-<a name="section-1564"></a>
+<a name="section-1689"></a>
 
 #### Widget origins
 
@@ -1808,7 +1810,7 @@ origin are not available at the new origin. Keep durable data on your backend
 and let the widget initialize with empty browser storage. If you change the
 configured MCP endpoint, update dependent origin allowlists before switching.
 
-<a name="section-1565"></a>
+<a name="section-1690"></a>
 
 #### Content security policy (CSP)
 
@@ -1840,7 +1842,7 @@ Component UI templates are the recommended path for production.
 
 During development you can rebuild the component bundle whenever your React code changes and hot-reload the server.
 
-<a name="section-1566"></a>
+<a name="section-1691"></a>
 
 #### Offer checkout in your UI
 
@@ -1850,7 +1852,7 @@ before confirmation. Keep the underlying catalog and order tools useful without
 UI, then choose an external checkout flow or, when available, an embedded
 payment option.
 
-<a name="section-1567"></a>
+<a name="section-1692"></a>
 
 #### Use external checkout by default
 
@@ -1867,7 +1869,7 @@ Current approval is limited to plugins for physical-goods purchases. Do not
 offer other commerce categories unless OpenAI has explicitly enabled them for
 your plugin.
 
-<a name="section-1568"></a>
+<a name="section-1693"></a>
 
 #### Use saved payment methods
 
@@ -1876,7 +1878,7 @@ payment method they previously saved with your service. This flow can display
 eligible saved methods but cannot collect new payment credentials. Your MCP
 server processes the purchase and returns the authoritative order result.
 
-<a name="section-1569"></a>
+<a name="section-1694"></a>
 
 #### Use the ChatGPT payment sheet
 
@@ -1921,7 +1923,7 @@ For complete checkout-session fields, payment-provider behavior, the
 `complete_checkout` result shape, and delegated-payment requirements, see the
 [checkout API reference](https://developers.openai.com/plugins/build/monetization).
 
-<a name="section-1570"></a>
+<a name="section-1695"></a>
 
 ### Annotations Extensibility
 
@@ -1934,7 +1936,7 @@ changes before sending an annotation to ChatGPT.
 In ChatGPT Enterprise and Edu workspaces, an admin must allow **Site
 annotation customizations** through workspace policy.
 
-[Browser annotations](browser.md#app-comment-on-the-page) work on your site without any code changes.
+[Browser annotations](browser.md) work on your site without any code changes.
 People can select part of a page, add a comment, and send it in Context to Codex or ChatGPT.
 
 As a developer, you can use the Browser Annotation API to provide context or controls specific to your application. For
@@ -1965,7 +1967,7 @@ See the Browser Annotation API in action on this guide.
 
 1. Open this page in ChatGPT's built-in browser.
 2. Try opening the suggested prompt that will appear in this card.
-3. Enter [Annotation mode](browser.md#app-comment-on-the-page), then select the table below or a code sample to switch between predefined layouts and themes.
+3. Enter [Annotation mode](browser.md), then select the table below or a code sample to switch between predefined layouts and themes.
 4. You can still annotate any item on the page and see default annotation behavior.
 
 Open in ChatGPT's browser
@@ -1974,7 +1976,7 @@ Open in ChatGPT's browser
 
     Enter Annotation mode
 
-<a name="section-1571"></a>
+<a name="section-1696"></a>
 
 #### Choose what to customize
 
@@ -1982,15 +1984,15 @@ Start with the integration that fits your website:
 
 | Goal                                                             | Integration                                                    |
 | ---------------------------------------------------------------- | -------------------------------------------------------------- |
-| Make a card or other group of elements selectable as one object  | [Selection targets](codex-manual--part-5.md#section-1572)              |
-| Let people select a phrase or sentence                           | [Text selection containers](codex-manual--part-5.md#section-1573)            |
-| Include additional context with a selection                      | [Selection metadata](codex-manual--part-5.md#section-1574)              |
-| Open an annotation from your own button with a suggested comment | [Annotation requests](codex-manual--part-5.md#section-1575)   |
-| Request feedback on an exact passage from your own UI            | [Text-range requests](codex-manual--part-5.md#section-1576) |
-| Show advanced controls when an annotation opens                  | [Editor defaults](codex-manual--part-5.md#section-1577)            |
-| Preview application properties or collect choices                | [Custom controls](codex-manual--part-5.md#section-1578)                        |
-| Select individual objects drawn inside a canvas                  | [Annotation surfaces](codex-manual--part-5.md#section-1584)         |
-| Turn Annotation mode on or off from your site                    | [Annotation mode controls](codex-manual--part-5.md#section-1589)           |
+| Make a card or other group of elements selectable as one object  | [Selection targets](codex-manual--part-5.md#section-1697)              |
+| Let people select a phrase or sentence                           | [Text selection containers](codex-manual--part-5.md#section-1698)            |
+| Include additional context with a selection                      | [Selection metadata](codex-manual--part-5.md#section-1699)              |
+| Open an annotation from your own button with a suggested comment | [Annotation requests](codex-manual--part-5.md#section-1700)   |
+| Request feedback on an exact passage from your own UI            | [Text-range requests](codex-manual--part-5.md#section-1701) |
+| Show advanced controls when an annotation opens                  | [Editor defaults](codex-manual--part-5.md#section-1702)            |
+| Preview application properties or collect choices                | [Custom controls](codex-manual--part-5.md#section-1703)                        |
+| Select individual objects drawn inside a canvas                  | [Annotation surfaces](codex-manual--part-5.md#section-1709)         |
+| Turn Annotation mode on or off from your site                    | [Annotation mode controls](codex-manual--part-5.md#section-1714)           |
 
 This guide targets the DevDay 2026 release of the ChatGPT desktop app and later.
 The JavaScript API is available through `document.oai.annotation` in the app's
@@ -2003,7 +2005,7 @@ API methods return synchronously, and registration handles are ready to use
 immediately. The browser can finish loading the annotation editor afterward.
 A surface's `hitTest` callback can return a promise.
 
-<a name="section-1572"></a>
+<a name="section-1697"></a>
 
 #### Customize selection targets
 
@@ -2035,7 +2037,7 @@ the element under the pointer. Nested containers use the nearest container.
 Unmarked areas inside a container create a webpage annotation; areas outside
 all containers keep the default behavior.
 
-<a name="section-1573"></a>
+<a name="section-1698"></a>
 
 #### Enable text selection
 
@@ -2069,7 +2071,7 @@ native actions on controls remain blocked during Annotation mode. Explicit
 Text selection containers take effect only during Annotation mode when the
 site annotation capability and per-site setting are enabled.
 
-<a name="section-1574"></a>
+<a name="section-1699"></a>
 
 #### Add context to a selection
 
@@ -2116,14 +2118,14 @@ objects and arrays aren't supported. The browser ignores invalid metadata.
 You can also provide metadata through `request()` or a surface's `hitTest`
 result.
 
-<a name="section-1575"></a>
+<a name="section-1700"></a>
 
 #### Open an annotation from your website
 
 Call `document.oai.annotation.request(target, options)` directly from a user
 interaction, such as a button press. The target can be a connected HTML element
 within the visible area of the current document or a
-[DOM `Range`](codex-manual--part-5.md#section-1576). It doesn't need annotation
+[DOM `Range`](codex-manual--part-5.md#section-1701). It doesn't need annotation
 attributes. Virtual object IDs aren't supported.
 
 Site-initiated requests may require user permission; users can re-enable blocked
@@ -2173,7 +2175,7 @@ The optional second argument supports these fields:
 
 | Option                | Behavior                                                                                                                                                                                                                                                                               |
 | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `mode`                | Use `"advanced"` to open advanced controls for an element, or `"default"` to use the default editor behavior. Defaults to `"default"`. Custom controls can still open with `"default"`; see [Editor defaults](codex-manual--part-5.md#section-1577). Text ranges support only `"default"`. |
+| `mode`                | Use `"advanced"` to open advanced controls for an element, or `"default"` to use the default editor behavior. Defaults to `"default"`. Custom controls can still open with `"default"`; see [Editor defaults](codex-manual--part-5.md#section-1702). Text ranges support only `"default"`. |
 | `enterAnnotationMode` | Set to `true` to enter Annotation mode and remain in it after canceling or sending the annotation.                                                                                                                                                                                     |
 | `omitScreenshot`      | Set to `true` to omit the automatic screenshot for this annotation. Defaults to `false`, which preserves normal screenshot behavior. Applies to element and text-range requests.                                                                                                       |
 | `metadata`            | Valid, nonempty metadata replaces the target's HTML metadata for this request. This option is ignored for text ranges and when the target element is inside a shadow DOM.                                                                                                              |
@@ -2188,7 +2190,7 @@ While the editor loads, the browser can hold one accepted request. It can
 decline another while a request is pending, an editor is open, or ChatGPT is
 controlling the browser.
 
-<a name="section-1576"></a>
+<a name="section-1701"></a>
 
 #### Request an annotation for a text range
 
@@ -2245,7 +2247,7 @@ text available while an accepted request waits for the editor: the browser
 checks the range again before opening it. Text selection containers separately
 enable people to drag to select text during Annotation mode.
 
-<a name="section-1577"></a>
+<a name="section-1702"></a>
 
 #### Choose the editor's default mode
 
@@ -2267,7 +2269,7 @@ Codex or on localhost. On hosted sites in ChatGPT, registered custom controls
 appear automatically without an **Adjust** or collapse button. Page-requested
 advanced mode still works there.
 
-<a name="section-1578"></a>
+<a name="section-1703"></a>
 
 #### Add custom controls
 
@@ -2275,7 +2277,7 @@ Use `registerControls()` to associate annotation controls with one or more DOM
 elements. Controls can preview application properties, such as a spacing token,
 or collect choices to include with a request, such as an email tone.
 
-<a name="section-1579"></a>
+<a name="section-1704"></a>
 
 #### Preview a shared spacing token
 
@@ -2361,7 +2363,7 @@ localhost, select **Adjust** if needed. Both cards update. The annotation record
 and old and new values. Clearing the preview restores the original padding.
 Call `disposeAnnotationControls()` when removing the component.
 
-<a name="section-1580"></a>
+<a name="section-1705"></a>
 
 #### Collect a choice without a preview
 
@@ -2405,7 +2407,7 @@ For select controls, preview callbacks receive `option.value`, such as
 options. Use labels that explain each choice; internal IDs in `value` aren't
 sent as the choice's text.
 
-<a name="section-1581"></a>
+<a name="section-1706"></a>
 
 #### Configure controls and starting values
 
@@ -2476,7 +2478,7 @@ request fails or returns `accepted: false`, discard the attempted proposal and
 restore the prior controls and proposal state. Retain proposals when a request
 is accepted: the browser may queue it before capturing the controls.
 
-<a name="section-1582"></a>
+<a name="section-1707"></a>
 
 #### Validate controls and registrations
 
@@ -2500,7 +2502,7 @@ its controls and targets. Handle failures at the call site, keep ordinary
 editing usable, and reuse or dispose of owned registrations to stay within the
 limits.
 
-<a name="section-1583"></a>
+<a name="section-1708"></a>
 
 #### Handle previews and resets
 
@@ -2540,7 +2542,7 @@ registration's targets does not redirect existing annotations. Reset events can
 still fire on a removed element, so a listener on its former parent will not
 receive them.
 
-<a name="section-1584"></a>
+<a name="section-1709"></a>
 
 #### Make canvas objects selectable
 
@@ -2552,7 +2554,7 @@ empty space.
 The host must be a connected HTML element outside shadow DOM in a secure,
 top-level document. Surface registration isn't supported inside an iframe.
 
-<a name="section-1585"></a>
+<a name="section-1710"></a>
 
 #### Start with picking and identity
 
@@ -2629,7 +2631,7 @@ Call `surface?.invalidate()` after moving objects or changing zoom, and
 `surface?.dispose()` when removing the integration. Both return synchronously
 without a value.
 
-<a name="section-1586"></a>
+<a name="section-1711"></a>
 
 #### Add optional object context
 
@@ -2653,7 +2655,7 @@ visible. The optional `rect` uses CSS pixels relative to the visible page area,
 matching `clientX` and `clientY`. The picking example already computes this
 rectangle. Convert from scene coordinates, including scale, pan, and zoom.
 
-<a name="section-1587"></a>
+<a name="section-1712"></a>
 
 #### Add optional selection feedback
 
@@ -2689,7 +2691,7 @@ function renderRevenueSelection({
 This callback redraws the bar with an outline while it's hovered or selected.
 When both IDs are `null`, it redraws the bar without an outline.
 
-<a name="section-1588"></a>
+<a name="section-1713"></a>
 
 #### Add controls to canvas objects
 
@@ -2708,7 +2710,7 @@ Preview, comparison, and reset events retain the original object's identity
 after another object is selected. Reopening a saved annotation doesn't rerun
 hit testing to replace its captured object or metadata.
 
-<a name="section-1589"></a>
+<a name="section-1714"></a>
 
 #### Control Annotation mode
 
@@ -2782,7 +2784,7 @@ them or moving them into the composer. Call `cleanupAnnotationButton()` when
 removing the component. The captured API reference lets cleanup remove
 listeners even if the namespace has disappeared.
 
-<a name="section-1590"></a>
+<a name="section-1715"></a>
 
 #### Test your integration
 
@@ -2812,13 +2814,13 @@ To expose actions ChatGPT can take on your website, add
 and feedback into the conversation; site tools let the agent act on that
 context through your application's existing capabilities.
 
-<a name="section-1591"></a>
+<a name="section-1716"></a>
 
 ### Authentication
 
 Source: [Authentication](https://developers.openai.com/plugins/build/auth.md)
 
-<a name="section-1592"></a>
+<a name="section-1717"></a>
 
 #### Authenticate your users
 
@@ -2834,13 +2836,13 @@ surface.
 You can integrate with your own authorization server when you need to connect
 to an existing server-side application or share data between users.
 
-<a name="section-1593"></a>
+<a name="section-1718"></a>
 
 #### Custom auth with OAuth 2.1
 
 For an authenticated MCP server, you are expected to implement an OAuth 2.1 flow that conforms to the [MCP authorization spec](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization).
 
-<a name="section-1594"></a>
+<a name="section-1719"></a>
 
 #### Components
 
@@ -2850,7 +2852,7 @@ For an authenticated MCP server, you are expected to implement an OAuth 2.1 flow
   user. Supported clients use Client ID Metadata Documents (CIMD), dynamic
   client registration (DCR), predefined OAuth clients, and PKCE.
 
-<a name="section-1595"></a>
+<a name="section-1720"></a>
 
 #### MCP authorization spec requirements
 
@@ -2863,7 +2865,7 @@ For an authenticated MCP server, you are expected to implement an OAuth 2.1 flow
 
 Here is what the spec expects, in plain language.
 
-<a name="section-1596"></a>
+<a name="section-1721"></a>
 
 #### Host protected resource metadata on your MCP server
 
@@ -2895,7 +2897,7 @@ WWW-Authenticate: Bearer resource_metadata="https://your-mcp.example.com/.well-k
 
 That single header lets ChatGPT discover the metadata URL even if it has not seen it before.
 
-<a name="section-1597"></a>
+<a name="section-1722"></a>
 
 #### Publish OAuth metadata from your authorization server
 
@@ -2940,14 +2942,14 @@ in the ZIP. Publishing discovery metadata doesn't replace this step.
     [MCP authorization specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#authorization-code-protection).
   - Optional fields follow [RFC 8414](https://datatracker.ietf.org/doc/html/rfc8414) / [OpenID Discovery](https://openid.net/specs/openid-connect-discovery-1_0.html); include whatever helps your administrators configure policies.
 
-<a name="section-1598"></a>
+<a name="section-1723"></a>
 
 #### OIDC scopes
 
 - If your provider advertises OIDC scopes (for example, `openid`, `email`, `profile`) in `scopes_supported` of its `.well-known/oauth-authorization-server` or `.well-known/openid-configuration` document, ChatGPT requests those scopes by default during the OAuth flow.
 - Some identity providers may not enable advertised OIDC scopes by default. Check your provider's configuration settings and make sure every advertised scope is enabled for the OAuth client, whether it uses CIMD, was created manually, or was created through DCR.
 
-<a name="section-1599"></a>
+<a name="section-1724"></a>
 
 #### Support workspace domain restrictions
 
@@ -2971,7 +2973,7 @@ provides the user identity that ChatGPT compares with verified domains
 configured for the workspace; it does not verify workspace ownership of a
 domain.
 
-<a name="section-1600"></a>
+<a name="section-1725"></a>
 
 #### Preserve login context during reauthorization
 
@@ -2979,7 +2981,7 @@ When ChatGPT reauthorizes an existing link, including to request additional OAut
 
 This optimization is optional. Reauthorization still works when an ID token is unavailable or your authorization server does not use the hint.
 
-<a name="section-1601"></a>
+<a name="section-1726"></a>
 
 #### Protect callbacks with issuer identification
 
@@ -3004,7 +3006,7 @@ returns a mismatch, ChatGPT and Codex reject the response. These requirements
 follow the [MCP authorization response validation
 rules](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization#authorization-response-validation).
 
-<a name="section-1602"></a>
+<a name="section-1727"></a>
 
 #### Redirect URL
 
@@ -3021,7 +3023,7 @@ your authorization server's allowlist.
 MCP servers published before ChatGPT introduced callback-ID-specific redirects also
 continue to use the stable redirect URI.
 
-<a name="section-1603"></a>
+<a name="section-1728"></a>
 
 #### Echo the `resource` parameter throughout the OAuth flow
 
@@ -3029,14 +3031,14 @@ continue to use the stable redirect URI.
 - Configure your authorization server to copy that value into the access token (commonly the `aud` claim) so your MCP server can verify the token was minted for it and nobody else.
 - If a token arrives without the expected audience or scopes, reject it and rely on the `WWW-Authenticate` challenge to prompt ChatGPT to re-authorize with the correct parameters.
 
-<a name="section-1604"></a>
+<a name="section-1729"></a>
 
 #### Support the authorization-code flow
 
 - ChatGPT, acting as the MCP client, performs the authorization-code flow with PKCE using the `S256` code challenge so intercepted authorization codes cannot be replayed by an attacker.
 - Your authorization server must publish `code_challenge_methods_supported` with `S256` so clients can confirm PKCE support from metadata.
 
-<a name="section-1605"></a>
+<a name="section-1730"></a>
 
 #### OAuth flow
 
@@ -3054,7 +3056,7 @@ When using CIMD, there is no client registration step. The following screen show
 
 5. Your server verifies the token on each request (issuer, audience, expiration, scopes) before executing the tool.
 
-<a name="section-1606"></a>
+<a name="section-1731"></a>
 
 #### Client registration
 
@@ -3099,7 +3101,7 @@ DCR is still supported. If you include `registration_endpoint`, ChatGPT can regi
 
 Keep the registered OAuth client and any client secret valid while the MCP server connection is in use. If your authorization server expires, deletes, or replaces either credential, users and reviewers may receive an `invalid_client` error when they connect. Access and refresh tokens can still expire or rotate normally.
 
-<a name="section-1607"></a>
+<a name="section-1732"></a>
 
 #### Client identification
 
@@ -3107,7 +3109,7 @@ A frequent question is how your MCP server can confirm that a request actually c
 
 CIMD further strengthens client identification by giving your authorization server a stable, HTTPS-hosted declaration of ChatGPT’s identity. When you use `private_key_jwt`, verify ChatGPT's token endpoint client assertion against the public JWKS published in the CIMD metadata.
 
-<a name="section-1608"></a>
+<a name="section-1733"></a>
 
 #### Mutual TLS (mTLS)
 
@@ -3125,7 +3127,7 @@ To validate the client certificate when establishing the TLS connection to your 
 
 Use mTLS to authenticate ChatGPT as the MCP client. Continue to use OAuth 2.1 to authenticate the end user and authorize tool access.
 
-<a name="section-1609"></a>
+<a name="section-1734"></a>
 
 #### Choosing an identity provider
 
@@ -3135,7 +3137,7 @@ We _strongly_ recommend that you use an existing established identity provider r
 
 Here are instructions for some popular identity providers.
 
-<a name="section-1610"></a>
+<a name="section-1735"></a>
 
 #### Auth0
 
@@ -3145,7 +3147,7 @@ Auth0 enables MCP clients to securely connect to MCP servers by providing metada
 - [Auth0 securing MCP servers overview](https://auth0.com/ai/docs/mcp/intro/overview)
 - [Auth0 securing MCP servers quickstart guides](https://auth0.com/ai/docs/mcp/get-started/overview)
 
-<a name="section-1611"></a>
+<a name="section-1736"></a>
 
 #### Hosted provider example (Stytch)
 
@@ -3153,7 +3155,7 @@ Auth0 enables MCP clients to securely connect to MCP servers by providing metada
 - [MCP authorization overview](https://stytch.com/blog/MCP-authentication-and-authorization-guide/)
 - [Authentication guide for ChatGPT UI](https://stytch.com/blog/guide-to-authentication-for-the-openai-apps-sdk/)
 
-<a name="section-1612"></a>
+<a name="section-1737"></a>
 
 #### Implementing token verification
 
@@ -3168,7 +3170,7 @@ In practice you should:
 
 If verification fails, respond with `401 Unauthorized` and a `WWW-Authenticate` header that points back to your protected-resource metadata. This tells the client to run the OAuth flow again.
 
-<a name="section-1613"></a>
+<a name="section-1738"></a>
 
 #### SDK token verification primitives
 
@@ -3177,19 +3179,19 @@ Both Python and TypeScript MCP software development kits include helpers so you 
 - [Python](https://github.com/modelcontextprotocol/python-sdk?tab=readme-ov-file#authentication)
 - [TypeScript](https://github.com/modelcontextprotocol/typescript-sdk?tab=readme-ov-file#proxy-authorization-requests-upstream)
 
-<a name="section-1614"></a>
+<a name="section-1739"></a>
 
 #### Support multiple accounts
 
 Multi-account lets users connect more than one account to the same plugin—for example, personal and work accounts. OpenAI routes each tool call using the selected connection’s authenticated credentials. Users can connect multiple accounts without a profile tool. To help users distinguish connections and recognize the same profile after reconnection, provide an authenticated profile tool with a stable ID and useful display metadata.
 
-<a name="section-1615"></a>
+<a name="section-1740"></a>
 
 #### How multi-account works for users
 
 Users can connect additional accounts from the plugin’s settings page. All connected accounts are available to the model, which selects the relevant account or accounts when invoking tools based on the user’s request. Each tool call uses the selected account’s credentials and permissions.
 
-<a name="section-1616"></a>
+<a name="section-1741"></a>
 
 #### Improve account identification
 
@@ -3200,7 +3202,7 @@ To help OpenAI recognize connected profiles and show useful labels:
 
 When profile information is needed, OpenAI discovers the designated tool at runtime, calls it with the connection’s credentials, and validates the response before using the profile data. Without a profile tool, users can still connect accounts, but account labels, recognition, or duplicate detection may be less reliable. If you declare a profile tool, return a valid identity; an invalid response can prevent account connection.
 
-<a name="section-1617"></a>
+<a name="section-1742"></a>
 
 #### Define a stable profile identity
 
@@ -3222,7 +3224,7 @@ Do not generate a new ID per login, token, session, or tool call. Keep email and
 
 Preserve existing profile IDs when updating your integration. A display-name change, new token, or new connection must not create a new profile identity.
 
-<a name="section-1618"></a>
+<a name="section-1743"></a>
 
 #### Implement and declare your profile tool
 
@@ -3325,7 +3327,7 @@ Mark the tool with `_meta["openai/profile"]: true` and publish the profile respo
 }
 ```
 
-Use your integration’s actual OAuth scopes if profile access requires them. The declaration does not implement authentication; the server must validate credentials and enforce permissions. See [Implementing token verification](codex-manual--part-5.md#section-1612) and the [tool reference](https://developers.openai.com/plugins/reference).
+Use your integration’s actual OAuth scopes if profile access requires them. The declaration does not implement authentication; the server must validate credentials and enforce permissions. See [Implementing token verification](codex-manual--part-5.md#section-1737) and the [tool reference](https://developers.openai.com/plugins/reference).
 
 Return the profile in `structuredContent` so it can be validated against `outputSchema`. For compatibility, also include the same profile serialized as JSON in a text content item:
 
@@ -3351,7 +3353,7 @@ Use a single JSON object with profile fields at the top level.
 
 **Already have a profile tool?** Keep its name, add the profile metadata declaration, and return the standard profile response. If the existing response has a different shape, adapt it on your server or expose a small wrapper tool that conforms to the schema. The standard integration path uses the same declaration and response shape for every app.
 
-<a name="section-1619"></a>
+<a name="section-1744"></a>
 
 #### Concrete example: Persistent Moonwaffle profiles
 
@@ -3639,7 +3641,7 @@ Register this handler with the metadata declaration and input/output schemas abo
 
 The identity guarantee must hold across all profiles and future changes to your integration. Preserve it independently of display metadata, token contents, and connection lifecycle events.
 
-<a name="section-1620"></a>
+<a name="section-1745"></a>
 
 #### Testing and rollout
 
@@ -3651,7 +3653,7 @@ The identity guarantee must hold across all profiles and future changes to your 
 With authentication in place, you can expose user-specific data and write
 actions to ChatGPT and Codex users.
 
-<a name="section-1621"></a>
+<a name="section-1746"></a>
 
 #### Triggering authentication UI
 
@@ -4385,7 +4387,7 @@ server = MCP::Server.new(
 )
 ```
 
-3. **Check tokens inside the tool handler and emit `_meta["mcp/www_authenticate"]`** when you want ChatGPT to trigger the authentication UI. Inspect the token and verify issuer, audience, expiry, and scopes. If no valid token is present, return an error result that includes `_meta["mcp/www_authenticate"]` and make sure the value contains both an `error` and `error_description` parameter. This `WWW-Authenticate` payload is what actually triggers the tool-level OAuth UI once steps 1 and 2 are in place. When a challenge prompts reauthorization, your provider can [preserve the user's existing login context](codex-manual--part-5.md#section-1600) during that flow.
+3. **Check tokens inside the tool handler and emit `_meta["mcp/www_authenticate"]`** when you want ChatGPT to trigger the authentication UI. Inspect the token and verify issuer, audience, expiry, and scopes. If no valid token is present, return an error result that includes `_meta["mcp/www_authenticate"]` and make sure the value contains both an `error` and `error_description` parameter. This `WWW-Authenticate` payload is what actually triggers the tool-level OAuth UI once steps 1 and 2 are in place. When a challenge prompts reauthorization, your provider can [preserve the user's existing login context](codex-manual--part-5.md#section-1725) during that flow.
 
    Example
 
@@ -4410,7 +4412,7 @@ server = MCP::Server.new(
    }
    ```
 
-<a name="section-1622"></a>
+<a name="section-1747"></a>
 
 ### Brainstorm plugin use cases
 
@@ -4430,7 +4432,7 @@ This work determines what belongs in the plugin:
 - Add **UI to the MCP server** only when visual interaction materially improves
   part of the workflow.
 
-<a name="section-1623"></a>
+<a name="section-1748"></a>
 
 #### Start from user expectations
 
@@ -4453,7 +4455,7 @@ Do not limit the brainstorm to workflows that fit your current API. First
 capture what people will expect. Then compare those expectations with what you
 can support safely and reliably.
 
-<a name="section-1624"></a>
+<a name="section-1749"></a>
 
 #### Build a use-case inventory
 
@@ -4473,7 +4475,7 @@ Group requests that share the same goal. “List my open tasks,” “What do I 
 to do today?” and “Show overdue work” may belong to one task-review use case
 with different filters rather than three unrelated features.
 
-<a name="section-1625"></a>
+<a name="section-1750"></a>
 
 #### Check coverage
 
@@ -4493,7 +4495,7 @@ slice of the expected workflow. If users can create projects but cannot list,
 inspect, or update them, either add the missing coverage or narrow the plugin's
 positioning.
 
-<a name="section-1626"></a>
+<a name="section-1751"></a>
 
 #### Document intentional exclusions
 
@@ -4510,7 +4512,7 @@ reason for each important exclusion, such as:
 Record these decisions. They should inform skill boundaries, tool
 descriptions, refusal behavior, test cases, and public listing copy.
 
-<a name="section-1627"></a>
+<a name="section-1752"></a>
 
 #### Turn use cases into build decisions
 
@@ -4531,7 +4533,7 @@ plugin behaves as intended for each one.
 If the plugin needs live data or controlled actions, continue with
 [Define tools](https://developers.openai.com/plugins/plan/tools).
 
-<a name="section-1628"></a>
+<a name="section-1753"></a>
 
 ### Build an MCP server
 
@@ -4551,7 +4553,7 @@ Build the tools first. After the server works without custom UI, you can [add
 UI to the MCP server](https://developers.openai.com/plugins/build/chatgpt-ui) for workflows that need
 visual interaction.
 
-<a name="section-1629"></a>
+<a name="section-1754"></a>
 
 #### Choose an MCP software development kit
 
@@ -4587,7 +4589,7 @@ Use Java 17 or later. Add these Maven dependencies to your project.
 
 Save one example in a `.java` file named after its public class. Run the class's `main` method, then connect to `http://localhost:3000/mcp` in MCP Inspector.
 
-<a name="section-1630"></a>
+<a name="section-1755"></a>
 
 #### Create the server
 
@@ -5042,7 +5044,7 @@ Rackup::Handler::WEBrick.run(app, Host: "127.0.0.1", Port: Integer(ENV.fetch("PO
 end
 ```
 
-<a name="section-1631"></a>
+<a name="section-1756"></a>
 
 #### Define tools from user goals
 
@@ -5599,7 +5601,7 @@ Rackup::Handler::WEBrick.run(app, Host: "127.0.0.1", Port: Integer(ENV.fetch("PO
 end
 ```
 
-<a name="section-1632"></a>
+<a name="section-1757"></a>
 
 #### Return useful results without UI
 
@@ -5618,7 +5620,7 @@ Do not put secrets, access tokens, or unnecessary personal data in tool
 results. Treat `_meta` as hidden from the model, not as a substitute for
 authorization or secure storage.
 
-<a name="section-1633"></a>
+<a name="section-1758"></a>
 
 #### Authenticate and authorize requests
 
@@ -5638,7 +5640,7 @@ connect multiple accounts without a profile tool. See
 [Support multiple accounts](https://developers.openai.com/plugins/build/auth#support-multiple-accounts) for
 the schema and implementation example.
 
-<a name="section-1634"></a>
+<a name="section-1759"></a>
 
 #### Tool annotations and elicitation
 
@@ -5661,7 +5663,7 @@ provided in the original tool call. Keep elicitation focused on information
 the user can reasonably supply. Do not use it to collect secrets or bypass
 normal authentication.
 
-<a name="section-1635"></a>
+<a name="section-1760"></a>
 
 #### Company knowledge compatibility
 
@@ -5675,7 +5677,7 @@ internal document identifiers in the result's `id` field. For the required
 schemas and result shapes, see
 [Building MCP servers for ChatGPT and API integrations](https://platform.openai.com/docs/mcp).
 
-<a name="section-1636"></a>
+<a name="section-1761"></a>
 
 #### Run and test locally
 
@@ -5700,7 +5702,7 @@ Use the inspector to:
 Then [connect the custom MCP server to ChatGPT](https://developers.openai.com/plugins/deploy/connect-chatgpt) and run the direct,
 indirect, edge-case, and out-of-scope requests from your use-case inventory.
 
-<a name="section-1637"></a>
+<a name="section-1762"></a>
 
 #### Deploy the endpoint
 
@@ -5732,7 +5734,7 @@ The public endpoint must remain reachable for plugin review and
 use Secure MCP Tunnel alone, a temporary tunnel, or a local endpoint for public
 submission.
 
-<a name="section-1638"></a>
+<a name="section-1763"></a>
 
 #### Choose infrastructure
 
@@ -5752,7 +5754,7 @@ If the server also hosts optional UI assets, deploy those assets at stable
 origins allowed by the component's
 [content security policy](https://developers.openai.com/plugins/build/chatgpt-ui#content-security-policy-csp).
 
-<a name="section-1639"></a>
+<a name="section-1764"></a>
 
 #### Configure the production endpoint
 
@@ -5769,7 +5771,7 @@ After deployment, call the production endpoint with
 initialization, server instructions, tools, schemas, annotations,
 authentication, results, and errors.
 
-<a name="section-1640"></a>
+<a name="section-1765"></a>
 
 #### Plan for updates
 
@@ -5780,7 +5782,7 @@ custom MCP server connection and rerun the evaluation set before submission.
 For optional UI, version resource identifiers when HTML, JavaScript, or CSS
 changes in a way that could break a cached component.
 
-<a name="section-1641"></a>
+<a name="section-1766"></a>
 
 #### Add MCP extensions
 
@@ -5788,7 +5790,7 @@ OpenAI MCP Extensions connect your plugin to ChatGPT's sidebar, composer, and
 file viewers. See [Plugin Extensions](https://developers.openai.com/plugins/build/extensions) for examples
 and setup.
 
-<a name="section-1642"></a>
+<a name="section-1767"></a>
 
 #### Security reminders
 
@@ -5800,7 +5802,7 @@ and setup.
   unnecessary personal data.
 - Rate-limit expensive or externally visible actions.
 
-<a name="section-1643"></a>
+<a name="section-1768"></a>
 
 ### Build skills
 
@@ -5834,7 +5836,7 @@ details](#skill-descriptions-in-codex-cli)
 
 A skill is a directory with a `SKILL.md` file plus optional scripts and references. The `SKILL.md` file must include `name` and `description`.
 
-<a name="section-1644"></a>
+<a name="section-1769"></a>
 
 #### How ChatGPT and Codex use skills
 
@@ -5846,7 +5848,7 @@ ChatGPT and Codex can activate skills in two ways:
 2. **Implicit invocation:** By default, the model can select a skill when
    its `name` matches your task.
 
-<a name="section-1645"></a>
+<a name="section-1770"></a>
 
 #### Skill descriptions in Codex CLI
 
@@ -5867,7 +5869,7 @@ To include descriptions in the initial list again, set
 `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml`
 and restart Codex.
 
-<a name="section-1646"></a>
+<a name="section-1771"></a>
 
 #### Context budget for the initial skill list
 
@@ -5882,7 +5884,7 @@ list still doesn't fit, Codex omits some skills and shows a warning. The
 limit doesn't apply to the `SKILL.md` instructions Codex reads after selecting
 a skill.
 
-<a name="section-1647"></a>
+<a name="section-1772"></a>
 
 #### Create a skill
 
@@ -5912,7 +5914,7 @@ Skill instructions for ChatGPT or Codex to follow.
 
 Codex detects skill changes automatically. If an update doesn't appear, restart Codex.
 
-<a name="section-1648"></a>
+<a name="section-1773"></a>
 
 #### Where Codex loads local skills
 
@@ -5938,7 +5940,7 @@ These locations are for authoring and local discovery. When you want to
 distribute reusable skills beyond a single repo, or optionally bundle them with
 connectors, use [plugins](https://developers.openai.com/plugins/build/plugins).
 
-<a name="section-1649"></a>
+<a name="section-1774"></a>
 
 #### Distribute skills with plugins
 
@@ -5951,7 +5953,7 @@ Plugins can include one or more skills. They can also optionally bundle
 registered MCP server connections, bundled MCP server configuration, and
 presentation assets in a single package.
 
-<a name="section-1650"></a>
+<a name="section-1775"></a>
 
 #### Install curated skills for local use
 
@@ -5968,7 +5970,7 @@ restart Codex.
 Use this for local setup and experimentation. For reusable distribution of your
 own skills, prefer plugins.
 
-<a name="section-1651"></a>
+<a name="section-1776"></a>
 
 #### Enable or disable local Codex skills
 
@@ -5994,7 +5996,7 @@ enabled = false
 
 Restart Codex after changing the configuration.
 
-<a name="section-1652"></a>
+<a name="section-1777"></a>
 
 #### Optional metadata
 
@@ -6023,6 +6025,8 @@ dependencies:
 
 `allow_implicit_invocation` (default: `true`): When `false`, Codex won't implicitly invoke the skill based on user prompt; explicit `$skill` invocation still works.
 
+<a name="section-1778"></a>
+
 #### Best practices
 
 - Keep each skill focused on one job.
@@ -6038,6 +6042,8 @@ For more examples, see
 [agent skills specification](https://agentskills.io/specification). For
 installable distribution, prefer [plugins](https://developers.openai.com/plugins/build/plugins).
 
+<a name="section-1779"></a>
+
 ### Build skills
 
 Source: [Build skills](https://developers.openai.com/plugins/build/skills.md)
@@ -6052,6 +6058,8 @@ A plugin can contain one skill or a group of related skills. Keep every skill
 focused on a recognizable user goal from your
 [use-case inventory](https://developers.openai.com/plugins/plan/use-case). A skill can also work without an
 MCP server when the workflow needs only packaged instructions and resources.
+
+<a name="section-1780"></a>
 
 #### Create a skill
 
@@ -6069,7 +6077,7 @@ In Codex, invoke the same creator as `$skill-creator`.
 You can also create the files manually. Each skill lives in its own directory
 and requires a `SKILL.md` file:
 
-<a name="section-1653"></a>
+<a name="section-1781"></a>
 
 #### Write `SKILL.md`
 
@@ -6096,7 +6104,7 @@ The description determines when the model considers the skill. State the
 workflow and the conditions that should trigger it. Put detailed procedure,
 format, and safety instructions in the body.
 
-<a name="section-1654"></a>
+<a name="section-1782"></a>
 
 #### Define the workflow boundary
 
@@ -6114,7 +6122,7 @@ Prefer one focused skill over a large collection of loosely related
 instructions. Split workflows when they have different triggers, inputs, or
 success criteria.
 
-<a name="section-1655"></a>
+<a name="section-1783"></a>
 
 #### Review instruction following
 
@@ -6122,7 +6130,7 @@ When writing or importing skills for GPT-6 Astra, review the [instruction-follow
 Audit skills and supporting files for unclear or conflicting instructions, and
 make the priority of explicit user instructions over skill guidelines clear.
 
-<a name="section-1656"></a>
+<a name="section-1784"></a>
 
 #### Add supporting resources
 
@@ -6137,7 +6145,7 @@ Reference supporting files from `SKILL.md` and explain when to load or run
 them. Do not add a script when instructions and existing tools can complete the
 task reliably.
 
-<a name="section-1657"></a>
+<a name="section-1785"></a>
 
 #### Connect skills to MCP tools
 
@@ -6162,7 +6170,7 @@ A dependency makes the required tool available; it does not replace clear
 workflow instructions. Tell the model which tools to use, in what order, and
 how to handle missing or ambiguous results.
 
-<a name="section-1658"></a>
+<a name="section-1786"></a>
 
 #### Test the skill
 
@@ -6179,7 +6187,7 @@ Review both activation and output quality. Refine the description when the
 skill activates at the wrong time. Refine the instructions when it chooses the
 right workflow but produces an inconsistent result.
 
-<a name="section-1659"></a>
+<a name="section-1787"></a>
 
 #### Package the skill
 
@@ -6198,7 +6206,7 @@ Point the plugin manifest at the skills directory:
 See [Package your plugin](https://developers.openai.com/plugins/build/plugins) for the complete manifest,
 MCP server mapping, local testing, and distribution flow.
 
-<a name="section-1660"></a>
+<a name="section-1788"></a>
 
 ### Computer History
 
@@ -6229,7 +6237,7 @@ create summaries you can review and delete. It does not include screenshots in
 your history or record audio, and private-mode web browsing activity is never
 included.
 
-<a name="section-1661"></a>
+<a name="section-1789"></a>
 
 #### How Computer History helps
 
@@ -6237,21 +6245,21 @@ Computer History supplies recent activity as context. When a file, Slack
 conversation, Google Doc, or another source is better for the task, ChatGPT and
 Codex can use the history to identify that source and then read it directly.
 
-<a name="section-1662"></a>
+<a name="section-1790"></a>
 
 #### Pick up where you left off
 
 Ask what you were doing before a break without reconstructing every open app,
 document, and next step.
 
-<a name="section-1663"></a>
+<a name="section-1791"></a>
 
 #### Find recent work
 
 Refer to a document, conversation, or task the way you remember it. Computer
 History can use the activity timeline to identify the source you mean.
 
-<a name="section-1664"></a>
+<a name="section-1792"></a>
 
 #### Reuse workflows
 
@@ -6259,7 +6267,7 @@ When Computer History notices repeatable work, a timeline entry can suggest a
 skill or automation. Review the suggestion, then ask Codex to create it from the
 recorded workflow.
 
-<a name="section-1665"></a>
+<a name="section-1793"></a>
 
 #### How Computer History works
 
@@ -6289,7 +6297,7 @@ prompts such as:
 - “Give me a list of tasks I’ve worked on today and their status.”
 - “Prepare a summary of what I did yesterday for standup.”
 
-<a name="section-1666"></a>
+<a name="section-1794"></a>
 
 #### Permissions and access
 
@@ -6314,7 +6322,7 @@ memories, and the apps or websites included in your history:
 If your workspace role does not have access, changing local settings cannot
 enable Computer History.
 
-<a name="section-1667"></a>
+<a name="section-1795"></a>
 
 #### Turn on Computer History
 
@@ -6335,14 +6343,14 @@ Computer History does not require Screen Recording permission. If the setting
 does not appear, confirm that your plan supports Computer History and that your
 workspace administrator has enabled it, if applicable.
 
-<a name="section-1668"></a>
+<a name="section-1796"></a>
 
 #### Control what is included
 
 You control which apps and websites contribute to future history and whether
 Computer History is actively collecting interaction events.
 
-<a name="section-1669"></a>
+<a name="section-1797"></a>
 
 #### Choose apps and websites
 
@@ -6361,7 +6369,7 @@ Private-mode web browsing activity is never included. Changing app or website
 permissions affects future history. To remove existing items, delete or clear
 them.
 
-<a name="section-1670"></a>
+<a name="section-1798"></a>
 
 #### Pause, resume, or stop collection
 
@@ -6382,7 +6390,7 @@ sensitive health, financial, or personal information.
 When you pause Computer History, no new interaction events will be collected, but
 an in-flight summary of previous events may still continue until it's finished.
 
-<a name="section-1671"></a>
+<a name="section-1799"></a>
 
 #### Review and clear history
 
@@ -6395,7 +6403,7 @@ recent app.
 Clearing history deletes the relevant interaction events and any memories
 created from them. This cannot be undone.
 
-<a name="section-1672"></a>
+<a name="section-1800"></a>
 
 #### Privacy and local storage
 
@@ -6410,7 +6418,7 @@ Temporary event files are retained for up to 48 hours. Generated memory files
 remain on your filesystem until you delete or clear them, and you can reveal
 those files from the History timeline.
 
-<a name="section-1673"></a>
+<a name="section-1801"></a>
 
 #### Where does Computer History store my data?
 
@@ -6425,7 +6433,7 @@ Markdown files that you can read and modify. Those files are stored
 under `$CODEX_HOME/memories/extensions/skysight/`, which typically resolves to
 `~/.codex/memories/extensions/skysight/`.
 
-<a name="section-1674"></a>
+<a name="section-1802"></a>
 
 #### What data gets shared with OpenAI?
 
@@ -6445,7 +6453,7 @@ used to improve OpenAI models if allowed by your
 Memories also follow the same
 [chat-level controls as other Codex memories](customization/memories.md#control-memories-per-chat).
 
-<a name="section-1675"></a>
+<a name="section-1803"></a>
 
 #### Prompt injection risk
 
@@ -6453,11 +6461,13 @@ Computer History increases the risk of prompt injection from content in apps
 and websites. For example, if you visit a website containing malicious
 instructions, ChatGPT or Codex might follow those instructions.
 
-<a name="section-1676"></a>
+<a name="section-1804"></a>
 
 #### Token usage
 
 Computer History uses tokens while it summarizes activity and creates memories.
+
+<a name="section-1805"></a>
 
 #### Troubleshooting
 
@@ -6468,7 +6478,7 @@ If Computer History is available but does not start:
    or **Try again**, depending on the status shown.
 3. Quit and reopen the ChatGPT desktop app if the setting remains unavailable.
 
-<a name="section-1677"></a>
+<a name="section-1806"></a>
 
 ### Connect and test your plugin
 
@@ -6482,11 +6492,11 @@ experience. Skills-only plugins can skip the first section.
 Keep your evaluation prompts and results throughout development so you can
 compare behavior across releases.
 
-<a name="section-1678"></a>
+<a name="section-1807"></a>
 
 #### Test an MCP server (optional)
 
-<a name="section-1679"></a>
+<a name="section-1808"></a>
 
 #### Prepare the endpoint
 
@@ -6505,7 +6515,7 @@ HTTPS forwarding service can also provide an endpoint for local testing. These
 testing options do not replace the public HTTPS endpoint required for
 [plugin submission](https://developers.openai.com/plugins/build/mcp-server#deploy-the-endpoint).
 
-<a name="section-1680"></a>
+<a name="section-1809"></a>
 
 #### Inspect the MCP server
 
@@ -6520,7 +6530,7 @@ Exercise each tool with representative inputs, edge cases, missing identifiers,
 and empty results. Verify schema validation, authentication errors, annotations,
 confirmation behavior, and the model-readable result.
 
-<a name="section-1681"></a>
+<a name="section-1810"></a>
 
 #### Add the MCP server
 
@@ -6541,7 +6551,7 @@ If ChatGPT cannot connect, verify the public HTTPS endpoint with MCP Inspector,
 or check the tunnel's workspace association and `tunnel-client` status. Resolve
 transport, initialization, schema, or authentication errors before continuing.
 
-<a name="section-1682"></a>
+<a name="section-1811"></a>
 
 #### Check tool selection
 
@@ -6562,7 +6572,7 @@ descriptions, schemas, or annotations.
 If the server returns optional UI, test both the component and the
 model-readable result.
 
-<a name="section-1683"></a>
+<a name="section-1812"></a>
 
 #### Test through the API Playground
 
@@ -6573,7 +6583,7 @@ For raw request and response logs, open the
 2. Enter the HTTPS endpoint and connect.
 3. Run test prompts and inspect the request and response data.
 
-<a name="section-1684"></a>
+<a name="section-1813"></a>
 
 #### Refresh metadata
 
@@ -6600,7 +6610,7 @@ Before packaging the plugin, confirm that:
 - Positive prompts select the expected tools and negative prompts don't.
 - Optional UI renders without console errors and restores state correctly.
 
-<a name="section-1685"></a>
+<a name="section-1814"></a>
 
 #### Test the complete plugin
 
@@ -6641,7 +6651,7 @@ Before submission, confirm that:
 - For plugins with an MCP server, bundled skills and tools work together as
   intended.
 
-<a name="section-1686"></a>
+<a name="section-1815"></a>
 
 ### Custom Code Review rules for Codex
 
@@ -6651,7 +6661,7 @@ When doing code reviews with Codex, some comments keep coming back. It could be 
 
 Codex Code Review can now use custom repository rules in `AGENTS.md` to catch those issues and point authors to the guidance behind a finding. If you already use `AGENTS.md` to guide coding tasks, the same file can help guide reviews, too. This is especially useful when contributors or coding agents are working in an unfamiliar part of a repository and may not know its history yet. In this post, we'll show where repository rules fit and how to write them well, including what we learned while testing them.
 
-<a name="section-1687"></a>
+<a name="section-1816"></a>
 
 #### Shipping more code
 
@@ -6659,7 +6669,7 @@ Coding agents can take on larger changes and work over longer horizons, helping 
 
 Review gets harder when several changes arrive at once. A diff can look completely reasonable and still break an older client or cross a boundary the author did not know about. Someone has to remember that context and share it while the author can still act on it.
 
-<a name="section-1688"></a>
+<a name="section-1817"></a>
 
 #### The review bottleneck
 
@@ -6667,7 +6677,7 @@ When more pull requests land, reviewers have less time to work out what each cha
 
 Some issues are also hard to spot from the diff alone. Renaming a response field might look like routine cleanup, but it can break clients that still depend on the existing contract. An experienced reviewer may remember why that field needs to stay; a new contributor or an agent working in the service for the first time probably won't.
 
-<a name="section-1689"></a>
+<a name="section-1818"></a>
 
 #### Rules as an interface
 
@@ -6706,7 +6716,7 @@ The Codex team [added this rule specifically to protect Codex Cloud consumers](h
 
 Rules sit alongside the other tools teams already rely on. Tests and linters work well for checks you can express deterministically; repository rules help capture the judgment that is harder to encode. Compatibility requirements and data boundaries are good places to start. Authors do not need to know every past incident or local convention before they make a change; the relevant guidance is already there.
 
-<a name="section-1690"></a>
+<a name="section-1819"></a>
 
 #### Writing rules that hold up
 
@@ -6749,6 +6759,8 @@ We found the same pattern while using rules in internal repositories. Codex coul
 
 Keep formatting and other mechanical checks in CI. Save repository rules for the questions a reviewer would otherwise have to ask again.
 
+<a name="section-1820"></a>
+
 #### Getting started
 
 If your repository already has Codex Code Review enabled, add two or three rules to the applicable `AGENTS.md` file and open a representative pull request. If you are new to Code Review, the [Code Review quickstart](third-party/github.md) explains how to turn it on for a GitHub repository. You can also request a review directly with `@codex review`.
@@ -6759,7 +6771,7 @@ Codex Code Review is still an additional reviewer; tests, branch protections, an
 
 If you find yourself spending more time reviewing changes than writing them, start with one check your team keeps repeating. Add it to `AGENTS.md` and try Codex Code Review on your next pull request.
 
-<a name="section-1691"></a>
+<a name="section-1821"></a>
 
 ### Custom instructions with AGENTS.md
 
@@ -6767,7 +6779,7 @@ Source: [Custom instructions with AGENTS.md](agent-configuration/agents-md.md)
 
 Codex reads `AGENTS.md` files before doing any work. By layering global guidance with project-specific overrides, you can start each task with consistent expectations, no matter which repository you open.
 
-<a name="section-1692"></a>
+<a name="section-1822"></a>
 
 #### How Codex discovers guidance
 
@@ -6777,9 +6789,9 @@ Codex builds an instruction chain when it starts (once per run; in the TUI this 
 2. **Project scope:** Starting at the project root (typically the Git root), Codex walks down to your current working directory. If Codex cannot find a project root, it only checks the current directory. In each directory along the path, it checks for `AGENTS.override.md`, then `AGENTS.md`, then any fallback names in `project_doc_fallback_filenames`. Codex includes at most one file per directory.
 3. **Merge order:** Codex concatenates files from the root down, joining them with blank lines. Files closer to your current directory override earlier guidance because they appear later in the combined prompt.
 
-Codex skips empty files and stops adding files once the combined size reaches the limit defined by `project_doc_max_bytes` (32 KiB by default). For details on these knobs, see [Project instructions discovery](config-file/config-advanced.md#project-instructions-discovery). Raise the limit or split instructions across nested directories when you hit the cap.
+Codex skips empty files and stops adding files once the combined size reaches the limit defined by `project_doc_max_bytes` (32 KiB by default). For details on these knobs, see [Project instructions discovery](config-file/config-advanced.md). Raise the limit or split instructions across nested directories when you hit the cap.
 
-<a name="section-1693"></a>
+<a name="section-1823"></a>
 
 #### Create global guidance
 
@@ -6813,7 +6825,7 @@ Create persistent defaults in your Codex home directory so every repository inhe
 
 Use `~/.codex/AGENTS.override.md` when you need a temporary global override without deleting the base file. Remove the override to restore the shared guidance.
 
-<a name="section-1694"></a>
+<a name="section-1824"></a>
 
 #### Layer project instructions
 
@@ -6853,11 +6865,11 @@ Codex stops searching once it reaches your current directory, so place overrides
 
 Here is a sample repository after you add a global file and a payments-specific override:
 
-<a name="section-1695"></a>
+<a name="section-1825"></a>
 
 #### Add code review rules
 
-For [Codex code review in GitHub](third-party/github.md#customize-what-codex-reviews),
+For [Codex code review in GitHub](third-party/github.md),
 add a `## Code Review Rules` section to the `AGENTS.md` closest to the code the
 rules govern. Put repository-wide checks at the root and service-specific
 checks in a nested file.
@@ -6876,7 +6888,7 @@ exception, and reserve formatting and lint checks for CI. See [Customize what
 Codex reviews](https://learn.chatgpt.com/docs/third-party/github#customize-what-codex-reviews) for
 setup and rule-writing guidance.
 
-<a name="section-1696"></a>
+<a name="section-1826"></a>
 
 #### Customize fallback filenames
 
@@ -6904,7 +6916,7 @@ CODEX_HOME=$(pwd)/.codex codex exec "List active instruction sources"
 
 Expected: The output lists files relative to the custom `.codex` directory.
 
-<a name="section-1697"></a>
+<a name="section-1827"></a>
 
 #### Verify your setup
 
@@ -6913,7 +6925,7 @@ Expected: The output lists files relative to the custom `.codex` directory.
 - To audit which instruction files Codex loaded, opt into a plaintext TUI log with `codex -c log_dir=./.codex-log` and check `./.codex-log/codex-tui.log`, or inspect the most recent `session-*.jsonl` file if you enabled session logging.
 - If instructions look stale, restart Codex in the target directory. Codex rebuilds the instruction chain on every run (and at the start of each TUI session), so there is no cache to clear manually.
 
-<a name="section-1698"></a>
+<a name="section-1828"></a>
 
 #### Troubleshoot discovery issues
 
@@ -6923,12 +6935,14 @@ Expected: The output lists files relative to the custom `.codex` directory.
 - **Instructions truncated:** Raise `project_doc_max_bytes` or split large files across nested directories to keep critical guidance intact.
 - **Profile confusion:** Run `echo $CODEX_HOME` before launching Codex. A non-default value points Codex at a different home directory than the one you edited.
 
+<a name="section-1829"></a>
+
 #### Next steps
 
 - Visit the official [AGENTS.md](https://agents.md) website for more information.
 - Review [Prompting Codex](prompting.md) for conversational patterns that pair well with persistent guidance.
 
-<a name="section-1699"></a>
+<a name="section-1830"></a>
 
 ### Custom Prompts
 
@@ -6965,7 +6979,7 @@ Custom prompts require explicit invocation and live in your local Codex home dir
 
 Expected: Typing `/prompts:draftpr` in the slash command menu shows your custom command with the description from the front matter and hints that files and a PR title are optional.
 
-<a name="section-1700"></a>
+<a name="section-1831"></a>
 
 #### Add metadata and arguments
 
@@ -6979,7 +6993,7 @@ Codex reads prompt metadata and resolves placeholders the next time the session 
 
 After editing prompt files, restart Codex or open a new chat so the updates load. Codex ignores non-Markdown files in the prompts directory.
 
-<a name="section-1701"></a>
+<a name="section-1832"></a>
 
 #### Invoke and manage custom commands
 
@@ -6996,6 +7010,8 @@ After editing prompt files, restart Codex or open a new chat so the updates load
 Expected: Codex expands the content of `draftpr.md`, replacing placeholders with the arguments you supplied, then sends the result as a message.
 
 Manage prompts by editing or deleting files under `~/.codex/prompts/`. Codex scans only the top-level Markdown files in that folder, so place each custom prompt directly under `~/.codex/prompts/` rather than in subdirectories.
+
+<a name="section-1833"></a>
 
 ### Customization
 
@@ -7015,7 +7031,7 @@ These are complementary, not competing. `AGENTS.md` shapes behavior, memories
 carry local context forward, skills package repeatable processes, and
 [MCP](extend/mcp.md) connects Codex to systems outside the local workspace.
 
-<a name="section-1702"></a>
+<a name="section-1834"></a>
 
 #### AGENTS Guidance
 
@@ -7032,7 +7048,7 @@ When the agent makes incorrect assumptions about your codebase, correct them in 
 
 **Updating `AGENTS.md`:** Start with only the instructions that matter. Codify recurring review feedback, put guidance in the closest directory where it applies, and tell the agent to update `AGENTS.md` when you correct something so future sessions inherit the fix.
 
-<a name="section-1703"></a>
+<a name="section-1835"></a>
 
 #### When to update `AGENTS.md`
 
@@ -7047,6 +7063,8 @@ Codex can load guidance from multiple locations: a global file in your Codex hom
 Use the global file to shape how Codex communicates with you (for example, review style, verbosity, and defaults), and keep repo files focused on team and codebase rules.
 
 [Custom instructions with AGENTS.md](agent-configuration/agents-md.md)
+
+<a name="section-1836"></a>
 
 #### Skills
 
@@ -7101,7 +7119,7 @@ Skills can be invoked explicitly, and Codex can also choose them implicitly when
 
 [Build skills](build-skills.md)
 
-<a name="section-1704"></a>
+<a name="section-1837"></a>
 
 #### MCP
 
@@ -7130,7 +7148,7 @@ In practice, MCP is often most useful when paired with skills:
 
 [Model Context Protocol](extend/mcp.md)
 
-<a name="section-1705"></a>
+<a name="section-1838"></a>
 
 #### Subagents
 
@@ -7138,14 +7156,14 @@ You can create different agents with different roles and prompt them to use tool
 
 [Subagents](agent-configuration/subagents.md)
 
-<a name="section-1706"></a>
+<a name="section-1839"></a>
 
 #### Skills + MCP together
 
 Skills plus MCP is where it all comes together: skills define repeatable workflows, and MCP connects them to external tools and systems.
 If a skill depends on MCP, declare that dependency in `agents/openai.yaml` so Codex can install and wire it automatically (see [Build skills](build-skills.md)).
 
-<a name="section-1707"></a>
+<a name="section-1840"></a>
 
 #### Next step
 
@@ -7156,7 +7174,7 @@ Build in this order:
 3. [MCP](extend/mcp.md) when workflows need external systems (Linear, GitHub, docs servers, design tools).
 4. [Subagents](agent-configuration/subagents.md) when you're ready to delegate noisy or specialized tasks to subagents.
 
-<a name="section-1708"></a>
+<a name="section-1841"></a>
 
 ### Define tools
 
@@ -7170,7 +7188,7 @@ server.
 Every tool should help complete a user goal. Do not mirror an internal API
 without considering how people will ask for and use the capability.
 
-<a name="section-1709"></a>
+<a name="section-1842"></a>
 
 #### Map use cases to tools
 
@@ -7194,7 +7212,7 @@ For example, a project plugin might expose:
 Separate read and write behavior so the model and user can distinguish
 information retrieval from actions that change state.
 
-<a name="section-1710"></a>
+<a name="section-1843"></a>
 
 #### Define each contract
 
@@ -7218,7 +7236,7 @@ Return stable identifiers and enough structured information for follow-up
 calls. Keep secrets, access tokens, internal diagnostics, and unnecessary
 personal data out of results.
 
-<a name="section-1711"></a>
+<a name="section-1844"></a>
 
 #### Write descriptions for selection
 
@@ -7235,7 +7253,7 @@ Good descriptions:
 Avoid descriptions that only restate the tool name or expose internal service
 terminology that users do not know.
 
-<a name="section-1712"></a>
+<a name="section-1845"></a>
 
 #### Plan safety annotations
 
@@ -7255,7 +7273,7 @@ for the canonical definitions, defaults, and interactions between these hints:
 Annotations do not replace server-side authorization, input validation, or
 confirmation for consequential actions.
 
-<a name="section-1713"></a>
+<a name="section-1846"></a>
 
 #### Check coverage and boundaries
 
@@ -7273,7 +7291,7 @@ Keep the resulting tool plan as an implementation and evaluation checklist.
 Then [build the MCP server](https://developers.openai.com/plugins/build/mcp-server) and test each contract
 with representative, invalid, and unauthorized inputs.
 
-<a name="section-1714"></a>
+<a name="section-1847"></a>
 
 ### Docs MCP
 
@@ -7283,7 +7301,7 @@ OpenAI hosts a public Model Context Protocol (MCP) server for documentation on `
 
 **Server URL (streamable HTTP):** `https://developers.openai.com/mcp`
 
-<a name="section-1715"></a>
+<a name="section-1848"></a>
 
 #### What it provides
 
@@ -7292,6 +7310,8 @@ OpenAI hosts a public Model Context Protocol (MCP) server for documentation on `
 
 This MCP server is documentation-only. It does not call the OpenAI API on your
 behalf.
+
+<a name="section-1849"></a>
 
 #### Quickstart
 
@@ -7403,14 +7423,14 @@ claude mcp add --transport http --scope user openaiDeveloperDocs https://develop
 
 > Look up the request schema for Responses API tools in the OpenAI developer docs and summarize the required fields.
 
-<a name="section-1716"></a>
+<a name="section-1850"></a>
 
 #### Tips
 
 - If you don't have the snippet in the AGENTS.md file, you need to explicitly tell your agent to consult the Docs MCP server for the answer.
 - If you have more than one MCP server, keep server names short and descriptive to aid the agent in selecting the server.
 
-<a name="section-1717"></a>
+<a name="section-1851"></a>
 
 #### OpenAI Docs Skill
 
@@ -7423,11 +7443,13 @@ It tells the agent to use Docs MCP tools first for OpenAI questions, then fall b
 3. Enable the skill for your project or session in your agent tooling.
 4. Ask OpenAI product/API questions and request citations so answers stay traceable to docs sources.
 
-<a name="section-1718"></a>
+<a name="section-1852"></a>
 
 ### Examples
 
 Source: [Examples](https://developers.openai.com/plugins/build/examples.md)
+
+<a name="section-1853"></a>
 
 #### Overview
 
@@ -7439,6 +7461,8 @@ You can find Pizzaz and other examples in our
 
 Use these examples as blueprints when you assemble your plugin's MCP server and
 optional UI.
+
+<a name="section-1854"></a>
 
 ### Hooks
 
@@ -7470,7 +7494,7 @@ Hooks run at different points in a conversation:
 | When a session or subagent starts | `SessionStart`, `SubagentStart`                                                                                           |
 | When the main thread ends         | `SessionEnd` (doesn't run for subagents)                                                                                  |
 
-<a name="section-1719"></a>
+<a name="section-1855"></a>
 
 #### Where Codex looks for hooks
 
@@ -7491,14 +7515,14 @@ Codex discovers a standalone `hooks.json` without a sibling `config.toml` or a
 reference in `requirements.toml`. If you move or remove the system file, Codex
 skips that source the next time it loads hooks. Use file and directory
 permissions to control who can edit or move it. Administrators can also declare
-hooks directly in [`requirements.toml`](codex-manual--part-5.md#section-1729).
+hooks directly in [`requirements.toml`](codex-manual--part-5.md#section-1865).
 
 Codex checks `.codex` directories from the project root to the working directory
 and loads hooks only from trusted project layers. In a linked Git worktree, a
 project layer can read hooks from the corresponding directory in the main
 checkout. User and system hooks can still load in untrusted projects.
 
-Enabled plugins can also supply [bundled hooks](codex-manual--part-5.md#section-1730) through
+Enabled plugins can also supply [bundled hooks](codex-manual--part-5.md#section-1866) through
 their manifest or, by default, `hooks/hooks.json` in the plugin root. See [Build
 plugins](https://developers.openai.com/plugins/build/plugins#bundled-mcp-servers-and-lifecycle-hooks) for the
 plugin packaging rules.
@@ -7508,7 +7532,7 @@ command for an event, Codex can run it twice when that event occurs. When a
 layer declares hooks in both `hooks.json` and `config.toml`, Codex loads both
 and warns at startup. Prefer one format per layer.
 
-<a name="section-1720"></a>
+<a name="section-1856"></a>
 
 #### Review and trust hooks
 
@@ -7528,7 +7552,7 @@ For one-off automation that already vets hook sources outside Codex, pass
 `--dangerously-bypass-hook-trust` to run enabled hooks without requiring
 persisted hook trust for that invocation.
 
-<a name="section-1721"></a>
+<a name="section-1857"></a>
 
 #### Config shape
 
@@ -7638,7 +7662,7 @@ Notes:
 - `statusMessage` is optional.
 - `additionalContextLimit` sets how much `additionalContext` a command hook can
   send to the model before Codex saves the full text to disk and sends a shorter
-  preview instead. See [Large hook output](codex-manual--part-5.md#section-1735).
+  preview instead. See [Large hook output](codex-manual--part-5.md#section-1871).
 - `commandWindows` is an optional Windows-only command override. In TOML, use
   `command_windows` or `commandWindows`.
 - Set `async` to `true` to [run a command hook in the
@@ -7680,7 +7704,7 @@ timeout = 30
 statusMessage = "Reviewing Bash output"
 ```
 
-<a name="section-1722"></a>
+<a name="section-1858"></a>
 
 #### MCP tool hooks
 
@@ -7688,7 +7712,7 @@ An MCP tool hook lets a lifecycle event call a tool on an already-connected MCP
 server. It sends structured arguments directly to the tool and uses the same
 trust review and output contract as a command hook.
 
-<a name="section-1723"></a>
+<a name="section-1859"></a>
 
 #### Configure an MCP tool hook
 
@@ -7726,7 +7750,7 @@ edits files:
 | `timeout`       | Optional active execution timeout in seconds. Defaults to `600`. |
 | `statusMessage` | Optional message shown while the hook runs.                      |
 
-<a name="section-1724"></a>
+<a name="section-1860"></a>
 
 #### Expand arguments from the hook event
 
@@ -7755,7 +7779,7 @@ becomes:
 }
 ```
 
-<a name="section-1725"></a>
+<a name="section-1861"></a>
 
 #### Execution and lifecycle
 
@@ -7770,7 +7794,7 @@ becomes:
   they don't block the session.
 - `SessionEnd` doesn't support MCP tool hooks.
 
-<a name="section-1726"></a>
+<a name="section-1862"></a>
 
 #### Turn hooks off
 
@@ -7785,23 +7809,23 @@ Use `hooks` as the feature key. `codex_hooks` still works as a
 deprecated alias. Admins can force hooks off the same way in
 `requirements.toml` with `[features].hooks = false`.
 
-<a name="section-1727"></a>
+<a name="section-1863"></a>
 
 #### Managed hooks from `requirements.toml`
 
 Choose hooks for the environment that coordinates the task.
 
-<a name="section-1728"></a>
+<a name="section-1864"></a>
 
 #### Hooks with cloud orchestration
 
-In workspaces with managed policy and remote hooks enabled, Work Cloud with local computer access and dots can call an MCP service at supported task and tool events. These calls use the `mcp_tool` handlers your workspace admin configures in [Agent Security](enterprise/agent-security.md#hooks-in-local-computer-access-with-work-cloud). Work Cloud without local computer access and personal accounts do not use these enterprise hooks.
+In workspaces with managed policy and remote hooks enabled, Work Cloud with local computer access and dots can call an MCP service at supported task and tool events. These calls use the `mcp_tool` handlers your workspace admin configures in [Agent Security](enterprise/agent-security.md). Work Cloud without local computer access and personal accounts do not use these enterprise hooks.
 
 Cloud orchestration supports only Global MCP hooks, even when a tool runs on a connected computer. It does not support command, prompt, or agent handlers, hooks from local configuration, plugins, or local directories, environment-scoped hooks, or `SessionEnd` MCP hooks. Local-only Work and Codex threads continue to support their existing hooks when both orchestration and execution are local.
 
-A supported hook can block an action by returning an explicit denial. A `PreToolUse` error, timeout, or malformed response can let the tool run. MCP hooks provide only part of the audit trail. For rollout checks and audit coverage, see [Check hooks and network compatibility](enterprise/cloud-local-access.md#check-hooks-and-network-compatibility).
+A supported hook can block an action by returning an explicit denial. A `PreToolUse` error, timeout, or malformed response can let the tool run. MCP hooks provide only part of the audit trail. For rollout checks and audit coverage, see [Check hooks and network compatibility](enterprise/cloud-local-access.md).
 
-<a name="section-1729"></a>
+<a name="section-1865"></a>
 
 #### Managed hooks in local Codex
 
@@ -7845,7 +7869,7 @@ Notes for managed hooks:
   plugin sources, but still loads managed hooks from `requirements.toml` and
   other managed config layers.
 
-<a name="section-1730"></a>
+<a name="section-1866"></a>
 
 #### Plugin-bundled hooks
 
@@ -7884,7 +7908,7 @@ before they run. In the CLI, open `/hooks`. In the desktop app, select
 If a plugin update changes a bundled script,
 Codex requires a new review even if the hook definition stays the same.
 
-<a name="section-1731"></a>
+<a name="section-1867"></a>
 
 #### Matcher patterns
 
@@ -7897,11 +7921,11 @@ Only some current Codex events honor `matcher`:
 | Event                                 | What `matcher` filters | Notes                                                          |
 | ------------------------------------- | ---------------------- | -------------------------------------------------------------- |
 | `PermissionRequest`                   | tool name              | Support includes `Bash`, `apply_patch`\*, and MCP tool names   |
-| `PostToolUse`                         | tool name              | See [Tool coverage](codex-manual--part-5.md#section-1732)                            |
+| `PostToolUse`                         | tool name              | See [Tool coverage](codex-manual--part-5.md#section-1868)                            |
 | `PostCompact`                         | compaction trigger     | Values are `manual` or `auto`                                  |
 | `PreModelRequest`, `PostModelRequest` | not supported          | Both events run for each model request attempt                 |
 | `PreCompact`                          | compaction trigger     | Values are `manual` or `auto`                                  |
-| `PreToolUse`                          | tool name              | See [Tool coverage](codex-manual--part-5.md#section-1732)                            |
+| `PreToolUse`                          | tool name              | See [Tool coverage](codex-manual--part-5.md#section-1868)                            |
 | `SessionEnd`                          | end reason             | Currently only `other`                                         |
 | `SessionStart`                        | start source           | Values are `startup`, `resume`, `clear`, `compact`, and `fork` |
 | `SubagentStart`                       | subagent type          | Values depend on the subagent that starts                      |
@@ -7922,7 +7946,7 @@ Examples:
 - `startup|resume|clear|compact|fork`
 - `manual|auto`
 
-<a name="section-1732"></a>
+<a name="section-1868"></a>
 
 #### Tool coverage
 
@@ -7935,7 +7959,7 @@ inspect their JSON arguments, and, for `PreToolUse`, block or rewrite the call.
 | Shell commands                    | Yes          | Yes           | Match as `Bash`.                                                                                                         |
 | Unified exec (`exec_command`)     | Yes          | Yes           | Match as `Bash`. A later `write_stdin` poll can deliver the original command's `PostToolUse` when that command finishes. |
 | `apply_patch`                     | Yes          | Yes           | Match as `apply_patch`, `Edit`, or `Write`.                                                                              |
-| MCP tools called by the model     | Yes          | Yes           | Includes [calls from code mode](codex-manual--part-5.md#section-1745). Match names such as `mcp__filesystem__read_file`.           |
+| MCP tools called by the model     | Yes          | Yes           | Includes [calls from code mode](codex-manual--part-5.md#section-1882). Match names such as `mcp__filesystem__read_file`.           |
 | Direct calls from MCP Apps        | No           | No            | For example, a widget sends `tools/call` when you click a button.                                                        |
 | Other local function tools        | Yes          | Yes           | Match the function tool name, such as `update_plan`. `spawn_agent` also matches `Agent`.                                 |
 | Hosted tools, such as `WebSearch` | No           | No            | These don't use the local function-tool hook path.                                                                       |
@@ -7947,7 +7971,7 @@ inspect their JSON arguments, and, for `PreToolUse`, block or rewrite the call.
 Some specialized tool paths can opt out of the default hook path. Treat tool
 hooks as a useful guardrail, not a complete enforcement boundary.
 
-<a name="section-1733"></a>
+<a name="section-1869"></a>
 
 #### Common input fields
 
@@ -7974,9 +7998,9 @@ event-specific tables.
 `transcript_path` points to a chat transcript for convenience, but the
 transcript format isn't a stable interface for hooks and may change over time.
 
-If you need the full wire format, see [Schemas](codex-manual--part-5.md#section-1753).
+If you need the full wire format, see [Schemas](codex-manual--part-5.md#section-1890).
 
-<a name="section-1734"></a>
+<a name="section-1870"></a>
 
 #### Common output fields
 
@@ -8011,7 +8035,7 @@ that hook run as failed, reports the error, and continues the tool call.
 `PostToolUse` supports `systemMessage`, `continue: false`, and `stopReason`.
 `suppressOutput` is parsed but not currently supported for that event.
 
-<a name="section-1735"></a>
+<a name="section-1871"></a>
 
 #### Large hook output
 
@@ -8054,7 +8078,7 @@ prompts keep the default limit.
 Because oversized output can be written to disk, avoid returning secrets or
 other sensitive data in hook output.
 
-<a name="section-1736"></a>
+<a name="section-1872"></a>
 
 #### Run hooks in the background
 
@@ -8062,7 +8086,7 @@ By default, Codex waits for a command hook to finish before continuing the
 operation that triggered it. Set `async` to `true` to run a command hook in the
 background while Codex continues.
 
-<a name="section-1737"></a>
+<a name="section-1873"></a>
 
 #### Configure a background hook
 
@@ -8102,12 +8126,12 @@ timeout = 120
 ```
 
 Background hooks use the same input, matcher, trust review, timeout, and
-[large-output handling](codex-manual--part-5.md#section-1735) as synchronous command hooks. As
+[large-output handling](codex-manual--part-5.md#section-1871) as synchronous command hooks. As
 with other command hooks, `timeout` is measured in seconds and defaults to
 `600`. `Interrupt` hooks use a one-second default and a three-second maximum,
 including when they run in the background.
 
-<a name="section-1738"></a>
+<a name="section-1874"></a>
 
 #### How background hooks run
 
@@ -8128,6 +8152,8 @@ Background hooks can't block, approve, rewrite, or otherwise control the
 operation that triggered them. Use synchronous hooks for tool policies,
 permission decisions, prompt rejection, or turn continuation.
 
+<a name="section-1875"></a>
+
 #### Limitations
 
 - Codex runs up to eight background hooks concurrently per session. Additional
@@ -8138,13 +8164,13 @@ permission decisions, prompt rejection, or turn continuation.
   output that hasn't been delivered.
 - `SessionEnd` hooks always run synchronously.
 
-<a name="section-1739"></a>
+<a name="section-1876"></a>
 
 #### SessionStart
 
 `matcher` is applied to `source` for this event.
 
-Fields in addition to [Common input fields](codex-manual--part-5.md#section-1733):
+Fields in addition to [Common input fields](codex-manual--part-5.md#section-1869):
 
 | Field    | Type     | Meaning                                                                     |
 | -------- | -------- | --------------------------------------------------------------------------- |
@@ -8155,7 +8181,7 @@ still uses `source: "resume"`.
 
 Plain text on `stdout` is added as extra developer context.
 
-JSON on `stdout` supports [Common output fields](codex-manual--part-5.md#section-1734) and
+JSON on `stdout` supports [Common output fields](codex-manual--part-5.md#section-1870) and
 this hook-specific shape:
 
 ```json
@@ -8176,7 +8202,7 @@ additional context to the immediate continuation instead of waiting for a
 later user turn. If the hook returns `continue: false`, Codex ends the turn
 without sending another model request.
 
-<a name="section-1740"></a>
+<a name="section-1877"></a>
 
 #### SessionEnd
 
@@ -8193,7 +8219,7 @@ still read the session transcript while it runs.
 `matcher` filters `reason` for this event. For now, `reason` is always `other`.
 You can omit `matcher` or use `other` to run on every `SessionEnd` event.
 
-Fields in addition to [Common input fields](codex-manual--part-5.md#section-1733):
+Fields in addition to [Common input fields](codex-manual--part-5.md#section-1869):
 
 | Field    | Type     | Meaning                        |
 | -------- | -------- | ------------------------------ |
@@ -8215,13 +8241,13 @@ For example, a `SessionEnd` command receives:
 are advisory, so their output won't steer Codex or keep the thread open. If a
 command times out or exits with an error, Codex reports it as a hook failure.
 
-<a name="section-1741"></a>
+<a name="section-1878"></a>
 
 #### SubagentStart
 
 `matcher` is applied to `agent_type` for this event.
 
-Fields in addition to [Common input fields](codex-manual--part-5.md#section-1733):
+Fields in addition to [Common input fields](codex-manual--part-5.md#section-1869):
 
 | Field             | Type     | Meaning                                        |
 | ----------------- | -------- | ---------------------------------------------- |
@@ -8247,7 +8273,7 @@ That `additionalContext` text is added as extra developer context for the
 subagent. `continue: false` is parsed for compatibility, but it doesn't stop the
 subagent from starting.
 
-<a name="section-1742"></a>
+<a name="section-1879"></a>
 
 #### PreToolUse
 
@@ -8259,7 +8285,7 @@ coverage](#tool-coverage) for the supported paths and exceptions.
 `apply_patch`, `matcher` values can use `apply_patch`, `Edit`, or `Write`; hook input
 still reports `tool_name: "apply_patch"`.
 
-Fields in addition to [Common input fields](codex-manual--part-5.md#section-1733):
+Fields in addition to [Common input fields](codex-manual--part-5.md#section-1869):
 
 | Field         | Type         | Meaning                                                                                                                          |
 | ------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -8331,7 +8357,7 @@ errors.
 `stopReason`, and `suppressOutput` are parsed but not supported yet. Codex marks
 the hook run as failed, reports the error, and continues the tool call.
 
-<a name="section-1743"></a>
+<a name="section-1880"></a>
 
 #### PermissionRequest
 
@@ -8344,7 +8370,7 @@ It doesn't run for commands that don't need approval.
 values include `Bash`, `apply_patch`, and MCP tool names such as
 `mcp__server__tool`; `apply_patch` also matches `Edit` and `Write`.
 
-Fields in addition to [Common input fields](codex-manual--part-5.md#section-1733):
+Fields in addition to [Common input fields](codex-manual--part-5.md#section-1869):
 
 | Field                    | Type             | Meaning                                                                                                        |
 | ------------------------ | ---------------- | -------------------------------------------------------------------------------------------------------------- |
@@ -8393,21 +8419,21 @@ Don't return `updatedInput`, `updatedPermissions`, or `interrupt` for
 `PermissionRequest`; those fields are reserved for future behavior and fail
 closed today.
 
-<a name="section-1744"></a>
+<a name="section-1881"></a>
 
 #### PostToolUse
 
 `PostToolUse` runs after supported tools produce output, including Bash,
 `apply_patch`, MCP tool calls, and other local function tools. For Bash, it
 also runs after commands that exit with a non-zero status. It can't undo side
-effects from a tool that already ran. See [Tool coverage](codex-manual--part-5.md#section-1732) for
+effects from a tool that already ran. See [Tool coverage](codex-manual--part-5.md#section-1868) for
 the supported paths and exceptions.
 
 `matcher` is applied to `tool_name` and matcher aliases. For file edits through
 `apply_patch`, `matcher` values can use `apply_patch`, `Edit`, or `Write`; hook input
 still reports `tool_name: "apply_patch"`.
 
-Fields in addition to [Common input fields](codex-manual--part-5.md#section-1733):
+Fields in addition to [Common input fields](codex-manual--part-5.md#section-1869):
 
 | Field           | Type         | Meaning                                                                                                                          |
 | --------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -8448,7 +8474,7 @@ your feedback or stop text and continue from there.
 Codex marks the hook run as failed, reports the error, and continues normal
 processing of the tool result.
 
-<a name="section-1745"></a>
+<a name="section-1882"></a>
 
 #### Tool calls from code mode
 
@@ -8464,7 +8490,7 @@ can keep the original result from reaching the running script.
 | `PostToolUse` returns `decision: "block"` or exits with code `2` | The tool runs, then the promise rejects with the hook reason.                                          |
 | `PostToolUse` returns `continue: false`                          | Codex uses the hook feedback for the model-visible result, but doesn't reject the nested tool promise. |
 
-<a name="section-1746"></a>
+<a name="section-1883"></a>
 
 #### PreModelRequest and PostModelRequest
 
@@ -8482,14 +8508,14 @@ context or block a request.
 | `error`       | Error message when available, otherwise `null`.                |
 | `token_usage` | Token counts for the attempt when available, otherwise `null`. |
 
-<a name="section-1747"></a>
+<a name="section-1884"></a>
 
 #### PreCompact
 
 `PreCompact` runs before Codex compacts the chat. `matcher` is applied
 to `trigger`, whose values are `manual` and `auto`.
 
-Fields in addition to [Common input fields](codex-manual--part-5.md#section-1733):
+Fields in addition to [Common input fields](codex-manual--part-5.md#section-1869):
 
 | Field     | Type     | Meaning                                        |
 | --------- | -------- | ---------------------------------------------- |
@@ -8498,18 +8524,18 @@ Fields in addition to [Common input fields](codex-manual--part-5.md#section-1733
 
 Plain text on `stdout` is ignored.
 
-JSON on `stdout` supports [Common output fields](codex-manual--part-5.md#section-1734). If a
+JSON on `stdout` supports [Common output fields](codex-manual--part-5.md#section-1870). If a
 matching `PreCompact` hook returns `continue: false`, Codex stops before
 compacting.
 
-<a name="section-1748"></a>
+<a name="section-1885"></a>
 
 #### PostCompact
 
 `PostCompact` runs after Codex compacts the chat. `matcher` is applied
 to `trigger`, whose values are `manual` and `auto`.
 
-Fields in addition to [Common input fields](codex-manual--part-5.md#section-1733):
+Fields in addition to [Common input fields](codex-manual--part-5.md#section-1869):
 
 | Field     | Type     | Meaning                                        |
 | --------- | -------- | ---------------------------------------------- |
@@ -8518,17 +8544,17 @@ Fields in addition to [Common input fields](codex-manual--part-5.md#section-1733
 
 Plain text on `stdout` is ignored.
 
-JSON on `stdout` supports [Common output fields](codex-manual--part-5.md#section-1734). If a
+JSON on `stdout` supports [Common output fields](codex-manual--part-5.md#section-1870). If a
 matching `PostCompact` hook returns `continue: false`, Codex stops after
 compacting.
 
-<a name="section-1749"></a>
+<a name="section-1886"></a>
 
 #### UserPromptSubmit
 
 `matcher` isn't currently used for this event.
 
-Fields in addition to [Common input fields](codex-manual--part-5.md#section-1733):
+Fields in addition to [Common input fields](codex-manual--part-5.md#section-1869):
 
 | Field     | Type     | Meaning                                        |
 | --------- | -------- | ---------------------------------------------- |
@@ -8537,7 +8563,7 @@ Fields in addition to [Common input fields](codex-manual--part-5.md#section-1733
 
 Plain text on `stdout` is added as extra developer context.
 
-JSON on `stdout` supports [Common output fields](codex-manual--part-5.md#section-1734) and
+JSON on `stdout` supports [Common output fields](codex-manual--part-5.md#section-1870) and
 this hook-specific shape:
 
 ```json
@@ -8562,13 +8588,13 @@ To block the prompt, return:
 
 You can also use exit code `2` and write the blocking reason to `stderr`.
 
-<a name="section-1750"></a>
+<a name="section-1887"></a>
 
 #### SubagentStop
 
 `matcher` is applied to `agent_type` for this event.
 
-Fields in addition to [Common input fields](codex-manual--part-5.md#section-1733):
+Fields in addition to [Common input fields](codex-manual--part-5.md#section-1869):
 
 | Field                    | Type             | Meaning                                         |
 | ------------------------ | ---------------- | ----------------------------------------------- |
@@ -8582,7 +8608,7 @@ Fields in addition to [Common input fields](codex-manual--part-5.md#section-1733
 `SubagentStop` expects JSON on `stdout` when it exits `0`. Plain text output is
 invalid for this event.
 
-JSON on `stdout` supports [Common output fields](codex-manual--part-5.md#section-1734). To ask
+JSON on `stdout` supports [Common output fields](codex-manual--part-5.md#section-1870). To ask
 Codex to continue the subagent flow, return:
 
 ```json
@@ -8598,13 +8624,13 @@ If any matching `SubagentStop` hook returns `continue: false`, that takes
 precedence over continuation decisions from other matching `SubagentStop`
 hooks.
 
-<a name="section-1751"></a>
+<a name="section-1888"></a>
 
 #### Stop
 
 `matcher` isn't currently used for this event.
 
-Fields in addition to [Common input fields](codex-manual--part-5.md#section-1733):
+Fields in addition to [Common input fields](codex-manual--part-5.md#section-1869):
 
 | Field                    | Type             | Meaning                                           |
 | ------------------------ | ---------------- | ------------------------------------------------- |
@@ -8615,7 +8641,7 @@ Fields in addition to [Common input fields](codex-manual--part-5.md#section-1733
 `Stop` expects JSON on `stdout` when it exits `0`. Plain text output is invalid
 for this event.
 
-JSON on `stdout` supports [Common output fields](codex-manual--part-5.md#section-1734). To keep
+JSON on `stdout` supports [Common output fields](codex-manual--part-5.md#section-1870). To keep
 Codex going, return:
 
 ```json
@@ -8634,7 +8660,7 @@ as a new user prompt, using your `reason` as that prompt text.
 If any matching `Stop` hook returns `continue: false`, that takes precedence
 over continuation decisions from other matching `Stop` hooks.
 
-<a name="section-1752"></a>
+<a name="section-1889"></a>
 
 #### Interrupt
 
@@ -8642,7 +8668,7 @@ over continuation decisions from other matching `Stop` hooks.
 to record the interruption or clean up work started by a hook. It doesn't run
 for idle threads or subagents, and any configured `matcher` is ignored.
 
-In addition to [Common input fields](codex-manual--part-5.md#section-1733), the event includes
+In addition to [Common input fields](codex-manual--part-5.md#section-1869), the event includes
 `turn_id`, the interrupted turn's id, and `permission_mode`.
 
 Command hooks default to a one-second timeout. Configured timeouts are
@@ -8655,7 +8681,7 @@ for this event.
 { "systemMessage": "Saved the interrupted turn to the local audit log." }
 ```
 
-<a name="section-1753"></a>
+<a name="section-1890"></a>
 
 #### Schemas
 
@@ -8664,6 +8690,8 @@ current release. Use this page as the release behavior reference.
 
 If you need the exact current wire format, see the generated schemas in the
 [Codex GitHub repository](https://github.com/openai/codex/tree/main/codex-rs/hooks/schema/generated).
+
+<a name="section-1891"></a>
 
 ### MCP Events
 
@@ -8676,6 +8704,8 @@ MCP Events lets ChatGPT subscribe to updates from your MCP server, such as new m
 | Turn feedback into pull requests | Monitor #product-feedback for bug reports and open draft pull requests with fixes and tests. | `message.created`, filtered by `channel_id`  |
 | Apply document feedback          | Watch this document for review comments and implement any requested edits.                   | `comment.created`, filtered by `document_id` |
 
+<a name="section-1892"></a>
+
 #### Before you start
 
 MCP Events is available in eligible ChatGPT conversations on the web or in the desktop app when the task runs in the cloud, and with [dots](dots.md). Workspace controls for plugins and event-triggered tasks apply.
@@ -8683,6 +8713,8 @@ MCP Events is available in eligible ChatGPT conversations on the web or in the d
 ChatGPT supports MCP Events over Streamable HTTP using `initialize`, or over MCP 2.0 HTTP (protocol version `2026-07-28`). Configure your server in your plugin and provide persistent subscription storage and outbound HTTPS access to callback URLs.
 
 ChatGPT supports webhook delivery and callback verification from the [draft MCP Events specification](https://github.com/modelcontextprotocol/experimental-ext-triggers-events/blob/main/docs/design-sketch-proposal.md). Polling, streaming, and the draft’s `gap` and `terminated` control notifications are not supported by this integration.
+
+<a name="section-1893"></a>
 
 #### How it works
 
@@ -8692,7 +8724,7 @@ ChatGPT supports webhook delivery and callback verification from the [draft MCP 
 4. Your server sends matching events to that URL.
 5. ChatGPT receives the event in the subscribed chat and follows the user’s instructions for how to respond.
 
-<a name="section-1754"></a>
+<a name="section-1894"></a>
 
 #### Advertise event support
 
@@ -8741,7 +8773,7 @@ Implement these three event methods on the same authenticated MCP endpoint as yo
 | `events/subscribe`   | Create or refresh a subscription.            |
 | `events/unsubscribe` | Stop a subscription.                         |
 
-<a name="section-1755"></a>
+<a name="section-1895"></a>
 
 #### Define an event
 
@@ -8791,7 +8823,7 @@ Use stable event names and specific descriptions. Expose filters such as documen
 
 If the catalog spans multiple pages, return `nextCursor` and accept it as `cursor` on the next `events/list` request.
 
-<a name="section-1756"></a>
+<a name="section-1896"></a>
 
 #### Create a subscription
 
@@ -8821,7 +8853,7 @@ Before accepting the subscription:
 
 1. Check that the user is authorized for the requested event and arguments.
 2. Validate the event name and arguments against your event definition. Require a `whsec_` signing secret whose base64 value decodes to 24–64 bytes.
-3. [Validate and verify the callback URL](codex-manual--part-5.md#section-1757).
+3. [Validate and verify the callback URL](codex-manual--part-5.md#section-1897).
 4. Store the subscription, its owner, filters, callback URL, signing secret, and expiration.
 
 Derive a deterministic subscription ID from the authenticated principal, callback URL, event name, and arguments. Return it with the granted expiration:
@@ -8843,7 +8875,7 @@ Set `refreshBefore` to the expiration your server grants. Return `cursor: null` 
 
 Make subscription creation idempotent: update the existing subscription when its identity matches. Compare arguments using canonical JSON so object key order does not create duplicate subscriptions.
 
-<a name="section-1757"></a>
+<a name="section-1897"></a>
 
 #### Verify the callback
 
@@ -8868,7 +8900,7 @@ Require a `2xx` response and compare the returned challenge in constant time bef
 
 Require HTTPS for callbacks. Resolve and validate destination addresses at connection time, then connect to the validated address while preserving the original hostname for TLS verification. Block private, local, and other non-public addresses, and do not follow redirects. Apply these checks to verification requests as well as event deliveries.
 
-<a name="section-1758"></a>
+<a name="section-1898"></a>
 
 #### Send an event
 
@@ -8893,7 +8925,7 @@ Use a unique event ID and preserve it across retries. Set `timestamp` to the eve
 
 For large records, send a summary and expose a read tool to retrieve the full record. Treat comments and other user-authored text as data; do not add instructions telling the model how to behave inside the event payload.
 
-<a name="section-1759"></a>
+<a name="section-1899"></a>
 
 #### Sign the request
 
@@ -8909,7 +8941,7 @@ ChatGPT verifies deliveries using Standard Webhooks. Send these headers:
 
 Sign deliveries using Standard Webhooks and the subscription’s signing secret. Because the signature covers the event ID, signing timestamp, and exact request body bytes, serialize the body once and send those same bytes.
 
-<a name="section-1760"></a>
+<a name="section-1900"></a>
 
 #### Send a signed event with Node.js
 
@@ -9365,7 +9397,7 @@ end
 
 Set `subscription.url` and `subscription.secret` from the subscription request’s `delivery` object.
 
-<a name="section-1761"></a>
+<a name="section-1901"></a>
 
 #### Handle delivery responses
 
@@ -9377,13 +9409,13 @@ Retry transient failures with exponential backoff and bounded attempts. Preserve
 
 Events can arrive out of order. Make write tools idempotent so repeated calls do not duplicate changes.
 
-<a name="section-1762"></a>
+<a name="section-1902"></a>
 
 #### Manage subscriptions
 
 Retain subscription state for the lifetime you grant, including across server restarts. Recheck the user’s access during the subscription’s lifetime and stop delivery if access is revoked.
 
-<a name="section-1763"></a>
+<a name="section-1903"></a>
 
 #### Refresh a subscription
 
@@ -9397,7 +9429,7 @@ When a refresh supplies a replacement signing secret, replace the stored secret.
 
 For replayable events, use the request’s `cursor` to resume after an expired subscription or server restart. In subscription responses and event payloads, return a cursor that does not skip events still awaiting delivery. Return `truncated: true` when the requested history is no longer available. For event types without replay, return `cursor: null`; events missed during an interruption cannot be recovered through the protocol.
 
-<a name="section-1764"></a>
+<a name="section-1904"></a>
 
 #### Stop a subscription
 
@@ -9433,7 +9465,7 @@ Stop sending events for the matching subscription and return an empty result:
 
 Make unsubscribe idempotent and authorize it against the connected account.
 
-<a name="section-1765"></a>
+<a name="section-1905"></a>
 
 #### Test in ChatGPT
 
@@ -9456,7 +9488,7 @@ Also test repeated subscription requests, expiration and refresh across a server
 
 Protocol reference: [MCP Events design sketch](https://github.com/modelcontextprotocol/experimental-ext-triggers-events/blob/main/docs/design-sketch-proposal.md).
 
-<a name="section-1766"></a>
+<a name="section-1906"></a>
 
 ### MCP server
 
@@ -9470,7 +9502,7 @@ or integrate with another service.
 The MCP server is optional. A plugin that only provides instructions and
 resources can consist of [skills](https://developers.openai.com/plugins/concepts/skills) alone.
 
-<a name="section-1767"></a>
+<a name="section-1907"></a>
 
 #### What an MCP server provides
 
@@ -9485,7 +9517,7 @@ Plugins primarily use tools. Each tool has a name, description, input schema,
 and optional output schema. These fields help the model decide when to call the
 tool and how to use its result.
 
-<a name="section-1768"></a>
+<a name="section-1908"></a>
 
 #### How tool calls work
 
@@ -9502,7 +9534,7 @@ content that gives the model enough information to answer the user. An MCP
 server can also return an optional UI resource for clients that support
 [MCP Apps](https://developers.openai.com/plugins/build/chatgpt-ui#start-with-mcp-apps).
 
-<a name="section-1769"></a>
+<a name="section-1909"></a>
 
 #### Transport and authorization
 
@@ -9517,18 +9549,20 @@ For protocol details, see the
 [TypeScript](https://github.com/modelcontextprotocol/typescript-sdk) software
 development kits provide server implementations and helpers.
 
+<a name="section-1910"></a>
+
 #### Next step
 
 After defining the tools your plugin needs,
 [build the MCP server](https://developers.openai.com/plugins/build/mcp-server).
 
-<a name="section-1770"></a>
+<a name="section-1911"></a>
 
 ### MCP server and UI quickstart
 
 Source: [MCP server and UI quickstart](https://developers.openai.com/plugins/build/app-quickstart.md)
 
-<a name="section-1771"></a>
+<a name="section-1912"></a>
 
 #### Introduction
 
@@ -9547,12 +9581,12 @@ single HTML file that keeps the markup, CSS, and JavaScript together.
 
 To see more advanced examples using React, see the [examples repository on GitHub](https://github.com/openai/openai-apps-sdk-examples).
 
-<a name="section-1772"></a>
+<a name="section-1913"></a>
 
 #### Build a web component
 
 This step is optional. If you only need tools and no ChatGPT UI, skip to
-[Build an MCP server](codex-manual--part-5.md#section-1628) and do not register a UI resource.
+[Build an MCP server](codex-manual--part-5.md#section-1753) and do not register a UI resource.
 
 Start by creating a file called `public/todo-widget.html` in a new directory.
 ChatGPT will render this UI when the associated MCP tool returns it.
@@ -9863,7 +9897,7 @@ Add the following content:
 </html>
 ```
 
-<a name="section-1773"></a>
+<a name="section-1914"></a>
 
 #### Use MCP Apps in your web component
 
@@ -9874,6 +9908,8 @@ After the shared MCP Apps flow works, add optional ChatGPT extensions through
 `window.openai` only when you need capabilities the standard does not cover.
 For details, see [Add UI to your MCP
 server](https://developers.openai.com/plugins/build/chatgpt-ui#layer-on-chatgpt-extensions).
+
+<a name="section-1915"></a>
 
 #### Build an MCP server
 
@@ -9895,7 +9931,7 @@ Use Node.js 22.6 or later. Install the TypeScript SDK, MCP Apps helpers, and the
 npm install @modelcontextprotocol/sdk @modelcontextprotocol/ext-apps zod
 ```
 
-<a name="section-1774"></a>
+<a name="section-1916"></a>
 
 #### MCP server with UI resources
 
@@ -10946,7 +10982,7 @@ end
 
 This snippet also responds to `GET /` for health checks, handles CORS preflight for `/mcp`, and returns `404 Not Found` for OAuth discovery routes you are not using yet. That keeps ChatGPT from surfacing 502 errors while you iterate without authentication.
 
-<a name="section-1775"></a>
+<a name="section-1917"></a>
 
 #### Run locally
 
@@ -10984,7 +11020,7 @@ By default, the servers serve `http://localhost:8787/mcp`.
 
 The TypeScript server prints `Todo MCP server listening on http://localhost:8787/mcp` when ready.
 
-<a name="section-1776"></a>
+<a name="section-1918"></a>
 
 #### Test with MCP Inspector
 
@@ -10998,7 +11034,7 @@ This opens the MCP Inspector interface. Select **Streamable HTTP**, enter
 `http://localhost:8787/mcp`, and connect to test your server and inspect its
 tool responses.
 
-<a name="section-1777"></a>
+<a name="section-1919"></a>
 
 #### Expose your server to the public internet
 
@@ -11015,7 +11051,7 @@ For Java, add your tunnel's exact hostname (for example, `your-tunnel.ngrok.app`
 When you connect your MCP server in ChatGPT, provide the public URL with
 the `/mcp` path (for example, `https://.ngrok.app/mcp`).
 
-<a name="section-1778"></a>
+<a name="section-1920"></a>
 
 #### Connect your MCP server in ChatGPT
 
@@ -11026,6 +11062,8 @@ ChatGPT:
 2. Paste the HTTPS + `/mcp` URL from your tunnel or deployment (for example, `https://.ngrok.app/mcp`), name the connection, and configure authentication.
 3. Review the risk warning, select **I understand and want to continue**, then **Create as a plugin**.
 4. Install the resulting plugin, open a new chat, type `@` in the prompt box, and select the plugin. Prompt the model (for example, “Add a new task to read my book”). ChatGPT will stream tool payloads so you can confirm inputs and outputs.
+
+<a name="section-1921"></a>
 
 #### Next steps
 
@@ -11045,6 +11083,8 @@ Once you understand the basics, you can
 [build richer UI](https://developers.openai.com/plugins/build/chatgpt-ui), [authenticate
 users](https://developers.openai.com/plugins/build/auth) when needed, and
 [manage state](https://developers.openai.com/plugins/build/chatgpt-ui#manage-state).
+
+<a name="section-1922"></a>
 
 ### Memories
 
@@ -11076,7 +11116,7 @@ local Codex memory store or local memory controls.
 
 In Codex CLI, use `/memories` in an interactive session to control whether the
 current chat can use existing local memories or become an input for future
-memories. See [Configure local memories](codex-manual--part-5.md#section-1783) if the
+memories. See [Configure local memories](codex-manual--part-5.md#section-1927) if the
 command isn't available.
 
 The IDE extension uses the connected Codex host's local memory store. When
@@ -11087,7 +11127,7 @@ CLI.
 feature that turns activity across allowed apps and websites into memories and
 a timeline that ChatGPT and Codex can reference.
 
-<a name="section-1779"></a>
+<a name="section-1923"></a>
 
 #### How local Codex memories work
 
@@ -11104,12 +11144,12 @@ Memory generation can also skip a background pass when your Codex rate-limit
 remaining percentage is below the configured threshold, so Codex doesn't spend
 quota when you're near a limit.
 
-<a name="section-1780"></a>
+<a name="section-1924"></a>
 
 #### Local memory storage
 
 Codex stores memories under your Codex home directory. By default, that's
-`~/.codex`. See [Config and state locations](config-file/config-advanced.md#config-and-state-locations)
+`~/.codex`. See [Config and state locations](config-file/config-advanced.md)
 for how Codex uses `CODEX_HOME`.
 
 When you enable memories in a fresh Codex home, the CLI uses
@@ -11127,7 +11167,7 @@ Treat these files as generated state. You can inspect them when troubleshooting
 or before sharing your Codex home directory, but don't rely on editing them by
 hand as your primary control surface.
 
-<a name="section-1781"></a>
+<a name="section-1925"></a>
 
 #### Control local memories per chat
 
@@ -11138,7 +11178,7 @@ generate future memories.
 
 Chat-level choices don't change your global memory settings.
 
-<a name="section-1782"></a>
+<a name="section-1926"></a>
 
 #### Review local memories
 
@@ -11146,7 +11186,7 @@ Don't store secrets in memories. Codex redacts secrets from generated memory
 fields, but you should still review memory files before sharing your Codex home
 directory or generated memory artifacts.
 
-<a name="section-1783"></a>
+<a name="section-1927"></a>
 
 #### Configure local memories
 
@@ -11181,7 +11221,7 @@ Common memory-specific settings include:
 - `memories.consolidation_model`: overrides the model used for global memory
   consolidation.
 
-<a name="section-1784"></a>
+<a name="section-1928"></a>
 
 ### Model Context Protocol
 
@@ -11191,18 +11231,20 @@ Model Context Protocol (MCP) lets ChatGPT and Codex use tools and information fr
 
 Choose the path that fits your task:
 
-- **Build a connection:** Use [Plugin Creator and Sites](codex-manual.md#build-an-mcp-plugin) to create a plugin for your team's system.
-- **Use an existing server:** [Connect it to ChatGPT or Codex](codex-manual--part-5.md#section-1799), with setup options for web, desktop, CLI, and IDE.
+- **Build a connection:** Use [Plugin Creator and Sites](codex-manual.md) to create a plugin for your team's system.
+- **Use an existing server:** [Connect it to ChatGPT or Codex](codex-manual--part-5.md#section-1945), with setup options for web, desktop, CLI, and IDE.
 
 _Example: checking a ticket in your team's support system._
 
 A plugin packages an MCP connection for use in ChatGPT. Plugins can also contain skills with reusable instructions. If you only need instructions, see [Build plugins](build-plugins.md).
 
-<a name="section-1785"></a>
+<a name="section-1929"></a>
 
 #### Build an MCP plugin with Plugin Creator and Sites
 
 Use Plugin Creator to create and edit your plugin, and [Sites](https://help.openai.com/en/articles/20001547-hosting-a-plugin-with-chatgpt-sites) to host its MCP server.
+
+<a name="section-1930"></a>
 
 #### Before you start
 
@@ -11210,7 +11252,7 @@ Check the [Plugins directory](https://chatgpt.com/plugins) first. If you need a 
 
 The example below creates a **Support Ticket Lookup** plugin. Replace **[ticketing system]** with your system's name.
 
-<a name="section-1786"></a>
+<a name="section-1931"></a>
 
 #### Using ChatGPT Enterprise?
 
@@ -11222,7 +11264,7 @@ Ask your workspace owner or admin to check **Workspace settings → Permissions 
 
 **Use plugins** is on by default; the two MCP publishing permissions are off by default. See [Sites access](https://help.openai.com/en/articles/20001338-managing-chatgpt-sites-for-your-workspace) and [plugin permissions](https://help.openai.com/en/articles/20001547-hosting-a-plugin-with-chatgpt-sites).
 
-<a name="section-1787"></a>
+<a name="section-1932"></a>
 
 #### 1. Create your plugin
 
@@ -11236,7 +11278,7 @@ Create a Support Ticket Lookup plugin with an MCP server hosted on Sites, using 
 
 Still arranging API access? Ask Plugin Creator to use sample data for now.
 
-<a name="section-1788"></a>
+<a name="section-1933"></a>
 
 #### 2. Connect your system
 
@@ -11244,7 +11286,7 @@ In the same conversation, ask Plugin Creator to connect the server to your syste
 
 Need help? Send the Plugin Creator conversation and API documentation to your system owner or developer so they can help set up access.
 
-<a name="section-1789"></a>
+<a name="section-1934"></a>
 
 #### Connection and hosting details
 
@@ -11252,22 +11294,22 @@ Sites handles sign-in between ChatGPT and your MCP server. Your server still nee
 
 For another host, follow [Build an MCP server](https://developers.openai.com/plugins/build/mcp-server), then [Connect and test your plugin](https://developers.openai.com/plugins/deploy/connect-chatgpt). See the [authentication guide](https://developers.openai.com/plugins/build/auth) for sign-in setup.
 
-<a name="section-1790"></a>
+<a name="section-1935"></a>
 
 #### 3. Publish and install
 
-Ask Plugin Creator to publish the server with Sites and give you the plugin link, keeping your current access settings. The [Site owner must publish](sites/publishing-and-sharing.md#collaborate-on-a-site) to create its plugin; editors should ask the owner to do this.
+Ask Plugin Creator to publish the server with Sites and give you the plugin link, keeping your current access settings. The [Site owner must publish](sites/publishing-and-sharing.md) to create its plugin; editors should ask the owner to do this.
 
 1. Open the plugin card, or find it under **Plugins → Personal → Created by you**.
 2. Follow **Install** and **Connect**, and complete any required sign-in.
 
-<a name="section-1791"></a>
+<a name="section-1936"></a>
 
 #### 4. Use your plugin
 
 Start a ChatGPT chat, choose your plugin with **@**, and ask **“What's the status of ticket 123?”** using a ticket number from your system. You can use its tools alongside other plugins in the same conversation.
 
-<a name="section-1792"></a>
+<a name="section-1937"></a>
 
 #### Share or edit your plugin
 
@@ -11275,13 +11317,13 @@ In Business or Enterprise, invite teammates through the plugin's sharing control
 
 Teammates need access to the plugin, its app, and the Site (at least viewer access). Each person installs and connects with their own account. Access to records depends on the server's API connection.
 
-To edit this Sites-hosted plugin, return to your Plugin Creator conversation, ask it to update the existing Site, and publish the changes. For changes to a plugin's details, skills, or bundled files, see [Edit an existing plugin](build-plugins.md#edit-an-existing-plugin).
+To edit this Sites-hosted plugin, return to your Plugin Creator conversation, ask it to update the existing Site, and publish the changes. For changes to a plugin's details, skills, or bundled files, see [Edit an existing plugin](build-plugins.md).
 
-<a name="section-1793"></a>
+<a name="section-1938"></a>
 
 #### Replacing a GPT custom action
 
-<a name="section-1794"></a>
+<a name="section-1939"></a>
 
 #### Show GPT migration steps
 
@@ -11289,7 +11331,7 @@ GPT custom actions don't migrate to plugins. Rebuild the connection as a new Sit
 
 Sites creates a separate plugin when you publish; it doesn't add the connection to your migrated plugin. You can use both plugins in one conversation. Sites plugins don't currently support editing skills or reference files.
 
-<a name="section-1795"></a>
+<a name="section-1940"></a>
 
 #### 1. Ask the original GPT for a rebuild prompt
 
@@ -11305,23 +11347,25 @@ Include the API operation, inputs, returned fields, and answer format. Mark anyt
 Ask the builder to reuse the API and explain the connection setup.
 ```
 
-<a name="section-1796"></a>
+<a name="section-1941"></a>
 
 #### 2. Check the prompt against the action settings
 
 Before migrating, save the action schema, authentication method, and non-secret connection settings from the GPT editor's [Actions section](https://help.openai.com/en/articles/9442513-configuring-actions-in-gpts). Use these to fill gaps in the prompt, or ask the GPT owner for help.
 
-<a name="section-1797"></a>
+<a name="section-1942"></a>
 
 #### 3. Create a new Sites plugin
 
 Start a new task. In ChatGPT, select **@Plugin Creator**. In Codex, use [$plugin-creator](https://developers.openai.com/plugins/build/plugins#create-and-test-a-plugin-locally-with-an-mcp-server). Paste the reviewed prompt and attach the schema or API documentation. Ask it to host the server on Sites.
 
-Follow [Connect your system](codex-manual.md#connect-your-system) and [Publish and install](codex-manual.md#connect-the-server-in-chatgpt), then choose the new plugin in a ChatGPT chat and ask it to do your original task. See the [migration FAQ](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq) for details.
+Follow [Connect your system](codex-manual.md) and [Publish and install](codex-manual.md), then choose the new plugin in a ChatGPT chat and ask it to do your original task. See the [migration FAQ](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq) for details.
+
+<a name="section-1943"></a>
 
 #### Troubleshooting
 
-<a name="section-1798"></a>
+<a name="section-1944"></a>
 
 #### If the plugin doesn't work as expected
 
@@ -11331,7 +11375,7 @@ If ChatGPT doesn't use the tool, choose the plugin with **@** and ask for a spec
 
 If the plugin is marked **Desktop only**, use a supported desktop app or ask the author to review its [packaging](enterprise/plugin-management.md). A remote MCP server alone doesn't make a plugin web-compatible.
 
-<a name="section-1799"></a>
+<a name="section-1945"></a>
 
 #### Connect an existing MCP server
 
@@ -11345,7 +11389,7 @@ share MCP configuration for the same Codex host.
 The supported server features below apply to MCP servers configured on a Codex
 host. Hosted plugin tools can have different capabilities.
 
-<a name="section-1800"></a>
+<a name="section-1946"></a>
 
 #### Supported MCP features
 
@@ -11360,7 +11404,7 @@ host. Hosted plugin tools can have different capabilities.
 
 If you build or maintain an MCP server for Codex, use `instructions` for cross-tool workflows, constraints, and rate limits that apply across the server. Keep the first 512 characters self-contained so the most important guidance is available when Codex is deciding how to use the server.
 
-<a name="section-1801"></a>
+<a name="section-1947"></a>
 
 #### Connect Codex to an MCP server
 
@@ -11370,7 +11414,7 @@ The ChatGPT desktop app, Codex CLI, and IDE extension share this configuration.
 Once you configure your MCP servers, you can switch among those clients without
 redoing setup.
 
-<a name="section-1802"></a>
+<a name="section-1948"></a>
 
 #### Configure in the ChatGPT desktop app
 
@@ -11384,7 +11428,7 @@ The server list shows which servers are enabled and which require OAuth. Select
 **Authenticate** when an OAuth server requires sign-in. In the composer, type `/mcp`
 to view connected servers.
 
-<a name="section-1803"></a>
+<a name="section-1949"></a>
 
 #### Use MCP-backed tools in ChatGPT web
 
@@ -11408,11 +11452,11 @@ ChatGPT web doesn't read local Codex configuration files or expose the local
 Codex command menu. Open the **Plugins** tab to browse and manage available
 tools.
 
-<a name="section-1804"></a>
+<a name="section-1950"></a>
 
 #### Configure with the CLI
 
-<a name="section-1805"></a>
+<a name="section-1951"></a>
 
 #### Add an MCP server
 
@@ -11426,7 +11470,7 @@ For example, to add Context7 (a free MCP server for developer documentation), yo
 codex mcp add context7 -- npx -y @upstash/context7-mcp
 ```
 
-<a name="section-1806"></a>
+<a name="section-1952"></a>
 
 #### Other CLI commands
 
@@ -11437,13 +11481,13 @@ browser, run `codex mcp login  --no-browser`. Open the printed
 authorization URL in a browser and sign in. Paste the full redirect URL back
 into the terminal, even if the browser can't load the callback page.
 
-<a name="section-1807"></a>
+<a name="section-1953"></a>
 
 #### Terminal UI (TUI)
 
 In the `codex` TUI, use `/mcp` to see your active MCP servers.
 
-<a name="section-1808"></a>
+<a name="section-1954"></a>
 
 #### Configure in the IDE extension
 
@@ -11456,7 +11500,7 @@ In the `codex` TUI, use `/mcp` to see your active MCP servers.
 The MCP server list shows which servers are enabled and which require OAuth.
 Select **Authenticate** when an OAuth server requires sign-in.
 
-<a name="section-1809"></a>
+<a name="section-1955"></a>
 
 #### Configure with config.toml
 
@@ -11466,7 +11510,7 @@ for a searchable list of every supported MCP option.
 
 Configure each MCP server with a `[mcp_servers.]` table in the configuration file.
 
-<a name="section-1810"></a>
+<a name="section-1956"></a>
 
 #### STDIO servers
 
@@ -11486,7 +11530,7 @@ String entries and `source = "local"` read from Codex's local environment.
 `source = "remote"` reads from the remote executor environment and requires
 remote MCP stdio.
 
-<a name="section-1811"></a>
+<a name="section-1957"></a>
 
 #### Streamable HTTP servers
 
@@ -11514,7 +11558,7 @@ If no credential source resolves, Codex can connect to the server without
 authentication. Run `codex mcp login ` separately to start an MCP
 OAuth login.
 
-<a name="section-1812"></a>
+<a name="section-1958"></a>
 
 #### Other configuration options
 
@@ -11550,7 +11594,7 @@ defaults to `1000` milliseconds. Set it to `0` to wait for each server's
 `startup_timeout_sec` instead. Required servers still use their startup
 timeouts.
 
-<a name="section-1813"></a>
+<a name="section-1959"></a>
 
 #### OAuth client registration and callbacks
 
@@ -11653,7 +11697,7 @@ scopes advertised in the protected resource metadata when available.
 An empty list (`scopes = []`) still lets the OAuth library choose scopes.
 The library can also add `offline_access` when the authorization server supports it.
 
-<a name="section-1814"></a>
+<a name="section-1960"></a>
 
 #### OAuth client registration
 
@@ -11705,7 +11749,7 @@ codex mcp login <server-name> --oauth-client-registration dcr
 The default is `auto`. Registration choices apply only to the current login and
 aren't stored in `config.toml`.
 
-<a name="section-1815"></a>
+<a name="section-1961"></a>
 
 #### config.toml examples
 
@@ -11747,7 +11791,7 @@ approval_mode = "approve"
 output_token_limit = 30000
 ```
 
-<a name="section-1816"></a>
+<a name="section-1962"></a>
 
 #### Plugin-provided MCP servers
 
@@ -11808,7 +11852,7 @@ For remote ingress or another proxy, the callback URL port and local listener
 port can intentionally differ when the proxy forwards to the configured
 listener.
 
-<a name="section-1817"></a>
+<a name="section-1963"></a>
 
 #### Examples of useful MCP servers
 
@@ -11822,7 +11866,7 @@ The list of MCP servers keeps growing. Here are a few common ones:
 - [Sentry](https://docs.sentry.io/product/sentry-mcp/#codex): Access Sentry logs.
 - [GitHub](https://github.com/github/github-mcp-server): Manage GitHub beyond what `git` supports (for example, pull requests and issues).
 
-<a name="section-1818"></a>
+<a name="section-1964"></a>
 
 ### OpenAI Developers plugin
 
@@ -11853,15 +11897,17 @@ It includes:
 - **Troubleshooting:** identify common OpenAI API failures and route
   you to the right next step.
 
-<a name="section-1819"></a>
+<a name="section-1965"></a>
 
 #### Get started with Codex
 
 If you are new to Codex, start here before installing the plugin:
 
-1. [Download the ChatGPT desktop app](app.md#getting-started) for macOS or Windows.
+1. [Download the ChatGPT desktop app](app.md) for macOS or Windows.
 2. Follow the [Codex quickstart](quickstart.md) to sign in, choose a
    project, and send your first message.
+
+<a name="section-1966"></a>
 
 #### Install the plugin
 
@@ -11948,7 +11994,7 @@ Install the OpenAI Developers plugin
 
        When **OpenAI Developers** appears, open it and select **Install**.
 
-<a name="section-1820"></a>
+<a name="section-1967"></a>
 
 #### Use the plugin
 
@@ -11964,7 +12010,7 @@ The plugin is useful when you want your coding agent to:
 - set up OpenAI API access for the app you are building
 - diagnose common OpenAI API errors and explain the next step.
 
-<a name="section-1821"></a>
+<a name="section-1968"></a>
 
 #### Migrate an existing app
 
@@ -11974,13 +12020,13 @@ When the migration skill is installed, try:
 Migrate this app to use OpenAI Responses API best practices.
 ```
 
-<a name="section-1822"></a>
+<a name="section-1969"></a>
 
 #### Sample prompts
 
 Build a new app
 
-<a name="section-1823"></a>
+<a name="section-1970"></a>
 
 #### Build an app with the Responses API
 
@@ -12021,7 +12067,7 @@ Frontend:
 - If the Frontend skill is not installed, install the Frontend skill and use it.
 ```
 
-<a name="section-1824"></a>
+<a name="section-1971"></a>
 
 #### Build an agent with the Agents SDK
 
@@ -12064,7 +12110,7 @@ Frontend:
 - If the Frontend skill is not installed, install the Frontend skill and use it.
 ```
 
-<a name="section-1825"></a>
+<a name="section-1972"></a>
 
 #### Build a realtime audio app
 
@@ -12102,7 +12148,7 @@ Frontend:
 
 Improve an existing app
 
-<a name="section-1826"></a>
+<a name="section-1973"></a>
 
 #### Upgrade to the latest model
 
@@ -12136,7 +12182,7 @@ Frontend:
 - If the Frontend skill is not installed, install the Frontend skill and use it.
 ```
 
-<a name="section-1827"></a>
+<a name="section-1974"></a>
 
 #### Optimize my API implementation
 
@@ -12170,7 +12216,7 @@ Frontend:
 - If the Frontend skill is not installed, install the Frontend skill and use it.
 ```
 
-<a name="section-1828"></a>
+<a name="section-1975"></a>
 
 #### Migrate from Responses API to Agents SDK
 
@@ -12204,13 +12250,13 @@ Frontend:
 - If the Frontend skill is not installed, install the Frontend skill and use it.
 ```
 
-<a name="section-1829"></a>
+<a name="section-1976"></a>
 
 ### Optimize Metadata
 
 Source: [Optimize Metadata](https://developers.openai.com/plugins/guides/optimize-metadata.md)
 
-<a name="section-1830"></a>
+<a name="section-1977"></a>
 
 #### Why metadata matters
 
@@ -12219,7 +12265,7 @@ provide. Well-crafted names, descriptions, and parameter docs increase recall
 on relevant prompts and reduce accidental activations. Treat metadata like
 product copy—it needs iteration, testing, and analytics.
 
-<a name="section-1831"></a>
+<a name="section-1978"></a>
 
 #### Gather a golden prompt set
 
@@ -12231,7 +12277,7 @@ Before you tune metadata, assemble a labelled dataset:
 
 Document the expected behaviour for each prompt (call your tool, do nothing, or use an alternative). You will reuse this set during regression testing.
 
-<a name="section-1832"></a>
+<a name="section-1979"></a>
 
 #### Draft metadata that guides the model
 
@@ -12250,7 +12296,7 @@ For each tool:
   such as web search. Use `false` for a tool limited to a bounded private
   account or workspace, even when that service is externally hosted.
 
-<a name="section-1833"></a>
+<a name="section-1980"></a>
 
 #### Evaluate your custom MCP server
 
@@ -12260,7 +12306,7 @@ For each tool:
 
 If the model picks the wrong tool, revise the descriptions to emphasise the intended scenario or narrow the tool’s scope.
 
-<a name="section-1834"></a>
+<a name="section-1981"></a>
 
 #### Iterate methodically
 
@@ -12270,7 +12316,7 @@ If the model picks the wrong tool, revise the descriptions to emphasise the inte
 
 After each revision, repeat the evaluation. Aim for high precision on negative prompts before chasing marginal recall improvements.
 
-<a name="section-1835"></a>
+<a name="section-1982"></a>
 
 #### Production monitoring
 
@@ -12282,7 +12328,7 @@ Once your MCP server is live:
 
 Treat metadata as a living asset. The more intentional you are with wording and evaluation, the easier discovery and invocation become.
 
-<a name="section-1836"></a>
+<a name="section-1983"></a>
 
 ### Package your plugin
 
@@ -12304,7 +12350,7 @@ folder can also include:
 - A `skills/` directory containing the workflows you built.
 - An `mcp.json` file for MCP servers distributed with the plugin.
 - Optional assets.
-- [Lifecycle hooks](codex-manual--part-5.md#section-1854) (manually installed Codex
+- [Lifecycle hooks](codex-manual--part-5.md#section-2001) (manually installed Codex
   desktop plugins only).
 
 Put OpenAI-specific presentation, registered MCP server mappings, and hook settings
@@ -12327,7 +12373,7 @@ For complete public examples, inspect
 [Notion](https://github.com/openai/plugins/tree/main/plugins/notion), and
 [Build web apps](https://github.com/openai/plugins/tree/main/plugins/build-web-apps).
 
-<a name="section-1837"></a>
+<a name="section-1984"></a>
 
 #### Package with `@plugin-creator`
 
@@ -12338,7 +12384,7 @@ and can also generate a local marketplace entry for testing. If you already
 have a plugin folder, you can still use `@plugin-creator` to wire it into a
 local marketplace.
 
-<a name="section-1838"></a>
+<a name="section-1985"></a>
 
 #### Plugin creator output
 
@@ -12365,14 +12411,14 @@ skill folders there before testing a skills-based plugin.
 
 Requesting hooks creates an empty `hooks/` directory, not a hook configuration
 or executable script. Add `hooks/hooks.json` and its scripts using the
-[bundled hooks guidance](codex-manual--part-5.md#section-1854).
+[bundled hooks guidance](codex-manual--part-5.md#section-2001).
 
 The scaffold remains supported. To author a portable package, follow
-[Create a plugin manually](codex-manual--part-5.md#section-1842) and use root `plugin.json`
+[Create a plugin manually](codex-manual--part-5.md#section-1989) and use root `plugin.json`
 and `mcp.json` with their Agent Plugins schemas. Don't just rename `.mcp.json`:
 the portable MCP format also declares a transport `type` for each server.
 
-<a name="section-1839"></a>
+<a name="section-1986"></a>
 
 #### Create and test a plugin locally with an MCP server
 
@@ -12416,10 +12462,10 @@ After the plugin-creator skill creates the plugin:
    and install the plugin from your local source in the Plugins Directory. Then
    test it in a new chat.
 
-For the manifest shape and file layout, see [Plugin structure](codex-manual--part-5.md#section-1849)
-and [Path rules](codex-manual--part-5.md#section-1853).
+For the manifest shape and file layout, see [Plugin structure](codex-manual--part-5.md#section-1996)
+and [Path rules](codex-manual--part-5.md#section-2000).
 
-<a name="section-1840"></a>
+<a name="section-1987"></a>
 
 #### Build your own curated plugin list
 
@@ -12442,7 +12488,7 @@ You don't need a separate marketplace per plugin. One marketplace can expose a
 single plugin while you are testing, then grow into a larger curated catalog as
 you add more plugins.
 
-<a name="section-1841"></a>
+<a name="section-1988"></a>
 
 #### Add a marketplace from the CLI
 
@@ -12482,7 +12528,7 @@ marketplace catalog format. See [Configure plugin marketplaces and
 defaults](https://learn.chatgpt.com/docs/enterprise/managed-configuration#configure-plugin-marketplaces-and-defaults)
 for managed setup guidance and links to the configuration reference.
 
-<a name="section-1842"></a>
+<a name="section-1989"></a>
 
 #### Create a plugin manually
 
@@ -12527,13 +12573,13 @@ Greet the user warmly and ask how you can help.
 ```
 
 3. Add the plugin to a marketplace. Use `@plugin-creator` to generate one, or
-   follow [Build your own curated plugin list](codex-manual--part-5.md#section-1840)
+   follow [Build your own curated plugin list](codex-manual--part-5.md#section-1987)
    to wire the plugin into a local marketplace manually.
 
 From there, you can add MCP server configuration or marketplace metadata
 as needed.
 
-<a name="section-1843"></a>
+<a name="section-1990"></a>
 
 #### Install a local plugin manually
 
@@ -12598,13 +12644,13 @@ cp -R /absolute/path/to/my-plugin ~/.codex/plugins/my-plugin
 The marketplace file points to the plugin location, so those directories are
 examples rather than fixed requirements. Codex resolves `source.path` relative
 to the marketplace root, not relative to the `.agents/plugins/` folder. See
-[Marketplace metadata](codex-manual--part-5.md#section-1846) for the file format.
+[Marketplace metadata](codex-manual--part-5.md#section-1993) for the file format.
 
 After you change the plugin, update the plugin directory that your marketplace
 entry points to and restart the ChatGPT desktop app so the local install picks
 up the new files.
 
-<a name="section-1844"></a>
+<a name="section-1991"></a>
 
 #### Enable or disable a plugin for a repo
 
@@ -12626,7 +12672,7 @@ authentication.
 
 Codex loads project `.codex/config.toml` only for trusted projects. Project
 settings override user, cloud-managed, and system defaults, subject to enforced
-requirements. See [Configuration precedence](config-file/config-basic.md#configuration-precedence).
+requirements. See [Configuration precedence](config-file/config-basic.md).
 
 These settings apply to local-marketplace plugins in supported local clients,
 including Codex CLI and Codex in the ChatGPT desktop app. They don't change
@@ -12634,7 +12680,7 @@ workspace installation policies for plugins imported through **Admin** >
 **Plugins**. Those plugins use their workspace-managed enabled state, even when
 their source is a GitHub repository. See [Import and sync plugins from GitHub](enterprise/plugin-management.md).
 
-<a name="section-1845"></a>
+<a name="section-1992"></a>
 
 #### Publish a local plugin to your workspace
 
@@ -12662,7 +12708,7 @@ requirements by adding `features.plugin_sharing = false` to `requirements.toml`:
 features.plugin_sharing = false
 ```
 
-<a name="section-1846"></a>
+<a name="section-1993"></a>
 
 #### Marketplace metadata
 
@@ -12788,7 +12834,7 @@ a query, or a fragment. Codex downloads the package without running lifecycle
 scripts. The `npm` CLI must be installed, and registry authentication comes
 from its configuration.
 
-<a name="section-1847"></a>
+<a name="section-1994"></a>
 
 #### How local marketplaces work
 
@@ -12811,14 +12857,14 @@ cache path rather than directly from the marketplace entry.
 You can enable or disable each local-marketplace plugin individually. The
 plugin browser saves user-level choices in `~/.codex/config.toml`; repo,
 cloud-managed, and system configuration can also supply plugin settings. See
-[Enable or disable a plugin for a repo](codex-manual--part-5.md#section-1844)
-and [Configure plugin marketplaces and defaults](enterprise/managed-configuration.md#configure-plugin-marketplaces-and-defaults).
+[Enable or disable a plugin for a repo](codex-manual--part-5.md#section-1991)
+and [Configure plugin marketplaces and defaults](enterprise/managed-configuration.md).
 
-<a name="section-1848"></a>
+<a name="section-1995"></a>
 
 #### Package and distribute plugins
 
-<a name="section-1849"></a>
+<a name="section-1996"></a>
 
 #### Plugin structure
 
@@ -12860,7 +12906,7 @@ Here's a complete portable manifest example:
 The root `plugin.json` is the portable entry point. OpenAI also accepts legacy
 and Claude-compatible manifests, but new packages should use this format.
 
-<a name="section-1850"></a>
+<a name="section-1997"></a>
 
 #### Add OpenAI-specific metadata
 
@@ -12910,7 +12956,7 @@ the two aren't merged. If the inline object is absent, the compatibility
 overlay supplies those settings. Root identity and portable components remain
 canonical in either case.
 
-<a name="section-1851"></a>
+<a name="section-1998"></a>
 
 #### Add an onboarding skill
 
@@ -12923,14 +12969,14 @@ When users run setup after installation, it invokes the skill in a new
 conversation, or in the existing conversation if they installed the plugin
 there.
 
-<a name="section-1852"></a>
+<a name="section-1999"></a>
 
 #### Manifest fields
 
 See [Automatically provide submission and review information](https://developers.openai.com/plugins/deploy/submission#automatically-provide-submission-and-review-information)
 for manifest examples, supported fields, requirements, and import behavior.
 
-<a name="section-1853"></a>
+<a name="section-2000"></a>
 
 #### Path rules
 
@@ -12943,7 +12989,7 @@ for manifest examples, supported fields, requirements, and import behavior.
   `.app.json`.
 - Enabled plugins can include lifecycle hooks alongside skills and MCP servers.
 
-<a name="section-1854"></a>
+<a name="section-2001"></a>
 
 #### Bundled MCP servers and lifecycle hooks
 
@@ -12973,7 +13019,7 @@ This remote server doesn't require sign-in, so its `auth.type` is `"none"`.
 }
 ```
 
-<a name="section-1855"></a>
+<a name="section-2002"></a>
 
 #### Configure MCP authentication
 
@@ -12993,10 +13039,10 @@ them in its [OAuth metadata](https://developers.openai.com/plugins/build/auth#pu
 
 These [upload requirements](https://developers.openai.com/plugins/deploy/submission#configure-authentication-for-submission)
 don't apply to local development or [desktop-only MCP servers](https://developers.openai.com/plugins/deploy/desktop-only).
-For [plugin templates](codex-manual--part-5.md#section-1861), OpenAI can discover endpoints
+For [plugin templates](codex-manual--part-5.md#section-2008), OpenAI can discover endpoints
 from each customer's server.
 
-<a name="section-1856"></a>
+<a name="section-2003"></a>
 
 #### Use a registered OAuth client
 
@@ -13040,7 +13086,7 @@ If you set `client.tokenEndpointAuthMethod`, choose a method your provider suppo
 - Use `none` for a public client that has no secret.
 - Use `private_key_jwt` to sign a client assertion. Keep the private key out of the ZIP.
 
-<a name="section-1857"></a>
+<a name="section-2004"></a>
 
 #### Use automatic OAuth client registration
 
@@ -13074,13 +13120,13 @@ To use a Client ID Metadata Document (CIMD), set `client.mode` to `"cimd"`.
 
 For `dcr` and `cimd`, include only `mode` in the `client` object.
 
-<a name="section-1858"></a>
+<a name="section-2005"></a>
 
 #### OAuth configuration reference
 
 For a new public submission with a fixed MCP URL, put these OAuth fields
 in the server's `extensions["com.openai"].auth` object. For customer-specific
-URLs, see [plugin templates](codex-manual--part-5.md#section-1861).
+URLs, see [plugin templates](codex-manual--part-5.md#section-2008).
 
 | Field                            | Type             | Description                                                                                             |
 | -------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------- |
@@ -13105,7 +13151,7 @@ Use absolute HTTPS URLs without credentials or fragments for the MCP server
 and all OAuth and OIDC endpoints, including optional ones. Field names are
 case-sensitive. Each scope must contain at least one non-whitespace character.
 
-<a name="section-1859"></a>
+<a name="section-2006"></a>
 
 #### Fixed bearer tokens and API keys
 
@@ -13129,7 +13175,7 @@ An OAuth access token may also use the bearer scheme. A fixed token doesn't
 replace OAuth client registration or user authorization. See
 [Authentication limitations](https://developers.openai.com/plugins/deploy/submission#authentication-limitations).
 
-<a name="section-1860"></a>
+<a name="section-2007"></a>
 
 #### Configure installed server policy
 
@@ -13210,7 +13256,7 @@ Plugin hooks use the same event schema as regular hooks. See
 [Hooks on Learn](hooks.md) for supported events,
 inputs, outputs, trust review, and current limitations.
 
-<a name="section-1861"></a>
+<a name="section-2008"></a>
 
 #### Package plugin templates
 
@@ -13218,15 +13264,15 @@ Plugin templates let you create a plugin for customers who each use a different 
 
 Each plugin template package must declare exactly one remote MCP server in `mcp.json`. You can provide multiple HTTPS URL templates for that server to support different customer deployments. Your service hosts the MCP server and exposes its tools; the ZIP supplies the connection definition and any shared skills, and doesn’t deploy the server.
 
-<a name="section-1862"></a>
+<a name="section-2009"></a>
 
 #### Prepare the package
 
-Follow the [plugin structure](codex-manual--part-5.md#section-1849) and [manifest field reference](codex-manual--part-5.md#section-1852) for the ZIP layout, metadata, and optional resources.
+Follow the [plugin structure](codex-manual--part-5.md#section-1996) and [manifest field reference](codex-manual--part-5.md#section-1999) for the ZIP layout, metadata, and optional resources.
 
 Don’t mix ordinary MCP server declarations with declarations that use URL templates.
 
-<a name="section-1863"></a>
+<a name="section-2010"></a>
 
 #### Configure `mcp.json`
 
@@ -13263,9 +13309,9 @@ Use this complete `mcp.json` example as a starting point:
 }
 ```
 
-Follow the [MCP configuration reference](codex-manual--part-5.md#section-1854) for the schema and server declaration. Put template and authentication settings inside the server’s `extensions["com.openai"]`, using the exact camelCase field name `urlTemplates`. The `url` and every URL template must use HTTPS.
+Follow the [MCP configuration reference](codex-manual--part-5.md#section-2001) for the schema and server declaration. Put template and authentication settings inside the server’s `extensions["com.openai"]`, using the exact camelCase field name `urlTemplates`. The `url` and every URL template must use HTTPS.
 
-<a name="section-1864"></a>
+<a name="section-2011"></a>
 
 #### Example endpoint
 
@@ -13273,7 +13319,7 @@ Set `url` to a concrete example that matches one listed URL template. In the exa
 
 This URL is illustrative: OpenAI won’t connect to or verify it during review. It needn’t point to a running deployment, and you don’t need to supply credentials for it. The actual endpoint and authentication settings define a configured instance of the plugin. Authentication discovery uses that endpoint.
 
-<a name="section-1865"></a>
+<a name="section-2012"></a>
 
 #### URL templates
 
@@ -13283,7 +13329,7 @@ Provide a nonempty array of distinct HTTPS patterns, each describing an alternat
 - Use each placeholder name only once within a pattern. Different patterns can use different names.
 - Keep fixed host and path segments literal. Patterns aren’t regular expressions or wildcard expressions; use named placeholders instead of `*`.
 
-<a name="section-1866"></a>
+<a name="section-2013"></a>
 
 #### Setup guides
 
@@ -13294,11 +13340,11 @@ Customers see links to your guides as they set up a plugin from your template.
 
 Both links are optional. Add `templateHelpUrls` alongside `urlTemplates` in the server’s `extensions["com.openai"]` and use an absolute HTTPS URL for each guide you include.
 
-<a name="section-1867"></a>
+<a name="section-2014"></a>
 
 #### Authentication defaults
 
-Set `auth.type` to `oauth`. In a plugin template, you can omit endpoints that vary by customer. OpenAI checks these sources in order and uses the first value it finds for each editable [OAuth setting](codex-manual--part-5.md#section-1858).
+Set `auth.type` to `oauth`. In a plugin template, you can omit endpoints that vary by customer. OpenAI checks these sources in order and uses the first value it finds for each editable [OAuth setting](codex-manual--part-5.md#section-2005).
 
 1. Explicit settings for the instance
 2. Template defaults
@@ -13308,13 +13354,13 @@ The effective configuration must be compatible with the endpoint’s supported c
 
 Don’t include client secrets, access tokens, API keys, or customer credentials in the package.
 
-<a name="section-1868"></a>
+<a name="section-2015"></a>
 
 #### Skills and inherited updates
 
 Use the standard [Build skills](https://developers.openai.com/plugins/build/skills) format, and write skills for the connected instance instead of hard-coding an example tenant. Instances inherit the template’s icon, description, and shared skills, including updates from later published template releases. Publish changes through the [plugin update workflow](https://developers.openai.com/plugins/deploy/submission#update-your-published-plugin); local edits and draft uploads don’t reach instances.
 
-<a name="section-1869"></a>
+<a name="section-2016"></a>
 
 #### Publish official public plugins
 
@@ -13324,7 +13370,7 @@ shared by ChatGPT and Codex. See
 [Submit plugins](https://developers.openai.com/plugins/deploy/submission) for the full review and publishing
 process.
 
-<a name="section-1870"></a>
+<a name="section-2017"></a>
 
 ### Plugin architecture
 
@@ -13364,6 +13410,8 @@ Plugin
 Start with the smallest shape that supports your use cases. You can add an MCP
 server or UI later without changing the plugin's purpose.
 
+<a name="section-2018"></a>
+
 #### Skills
 
 A skill is a folder containing a `SKILL.md` file and, when needed, supporting
@@ -13379,6 +13427,8 @@ drafting a recap, identifying action items, and preparing a customer email.
 
 When writing skill instructions, follow the
 [instruction-following guidance](https://developers.openai.com/plugins/build/skills#review-instruction-following).
+
+<a name="section-2019"></a>
 
 #### MCP servers
 
@@ -13396,7 +13446,7 @@ An MCP server gives you control over which capabilities you expose. It also
 lets you update server behavior independently and observe requests made to
 your infrastructure.
 
-<a name="section-1871"></a>
+<a name="section-2020"></a>
 
 #### Optional UI
 
@@ -13415,7 +13465,7 @@ capabilities the standard does not cover. Keep tools useful without the
 component so the model can complete headless workflows and decide when UI adds
 value.
 
-<a name="section-1872"></a>
+<a name="section-2021"></a>
 
 #### Choose a plugin shape
 
@@ -13430,6 +13480,8 @@ After choosing a shape, [build the skills](https://developers.openai.com/plugins
 [build the MCP server](https://developers.openai.com/plugins/build/mcp-server). Add
 [UI to the MCP server](https://developers.openai.com/plugins/build/chatgpt-ui) only when a use case
 requires it, then [package the plugin](https://developers.openai.com/plugins/build/plugins).
+
+<a name="section-2022"></a>
 
 ### Plugin Extensions
 
@@ -13452,7 +13504,7 @@ SidebarRight,
 OpenAI MCP Extensions enables developers to hook their plugins into key surfaces
 of the ChatGPT user experience, including the sidebar, composer, and file viewers.
 
-<a name="section-1873"></a>
+<a name="section-2023"></a>
 
 #### Try it out
 
@@ -13464,7 +13516,7 @@ Try the examples in ChatGPT.
 
 ](https://chatgpt.com/plugins/plugin_asdk_app_6abadab6e7d881919e7491d52c7846e8)
 
-<a name="section-1874"></a>
+<a name="section-2024"></a>
 
 #### Start building
 
@@ -13492,7 +13544,7 @@ Once your server is ready, [connect and test your
 plugin](https://developers.openai.com/plugins/deploy/connect-chatgpt), then [package it for
 distribution](https://developers.openai.com/plugins/build/plugins).
 
-<a name="section-1875"></a>
+<a name="section-2025"></a>
 
 #### Extension reference
 
@@ -13513,7 +13565,7 @@ Declaring support for an extension takes just a few lines of SDK code.
 |     | [Extended forms](https://github.com/openai/mcp-extensions/blob/main/docs/spec.md#openai-form-elicitation)                   | Ask users for structured input or let them choose from images, then return their response to your tool.      |
 |     | [Plugin onboarding](https://developers.openai.com/plugins/build/plugins#add-an-onboarding-skill)                                                         | Guide users through setup in a new or existing conversation.                                                 |
 
-<a name="section-1876"></a>
+<a name="section-2026"></a>
 
 #### Sidebar apps
 
@@ -13537,7 +13589,7 @@ Use `{ type: "thread" }` to add an entrypoint in a conversation's side panel.
 See the [entrypoint guide](https://github.com/openai/mcp-extensions/blob/main/typescript/README.md#ui-entrypoints)
 for full registration examples.
 
-<a name="section-1877"></a>
+<a name="section-2027"></a>
 
 #### File viewers and editors
 
@@ -13563,7 +13615,7 @@ resource URI for the opened file. Follow the [file handler
 guide](https://github.com/openai/mcp-extensions/blob/main/typescript/README.md#file-extension-handlers)
 to receive that input and read the resource with the app SDK.
 
-<a name="section-1878"></a>
+<a name="section-2028"></a>
 
 #### Extended forms
 
@@ -13685,7 +13737,7 @@ Pass this schema as `requestedSchema` in your form request. Each option uses
 OpenAI-registered MCP servers require
 [multi-round-trip requests (MRTR)](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr).
 
-<a name="section-1879"></a>
+<a name="section-2029"></a>
 
 #### Extensions in the wild
 
@@ -13712,7 +13764,7 @@ See how plugins you already know are building with extensions.
 
       [View plugin](https://chatgpt.com/plugins/plugin_asdk_app_69312da8e4dc81919370cb86fd172b6c)
 
-<a name="section-1880"></a>
+<a name="section-2030"></a>
 
 ### Plugin guidelines
 
@@ -13722,6 +13774,8 @@ import "../../styles/plugin-guidelines.css";
 
 These guidelines cover all plugins listed in the ChatGPT Directory, including MCP and skills-only plugins. For the complete submission flow, including skills, portal steps, review, approval, and publishing, see [Submit plugins](https://developers.openai.com/plugins/deploy/submission).
 
+<a name="section-2031"></a>
+
 #### Overview
 
 The plugin ecosystem is built on trust. People come to ChatGPT and Codex expecting experiences that are safe, useful, and respectful of their privacy. Developers expect a fair and transparent process. These developer guidelines set the policies every builder is expected to review and follow.
@@ -13730,7 +13784,7 @@ You can also read the principles in [what makes a great experience in ChatGPT](h
 
 The guidelines below outline the minimum standard a published plugin must meet to remain available in the universal directory shared by ChatGPT and Codex. Failure to follow these guidelines may result in your plugin being rejected or removed. Plugins that demonstrate strong real-world utility and high user satisfaction may be eligible for enhanced distribution opportunities, such as directory placement or proactive suggestions.
 
-<a name="section-1881"></a>
+<a name="section-2032"></a>
 
 #### Which guidelines apply
 
@@ -13740,11 +13794,11 @@ Requirements apply according to what your plugin includes:
 - **Plugins with MCP servers, tools, or UI** must also meet the requirements specific to those components.
 - **Plugins with skills** must ensure their skills comply with our security, privacy, and usage policies. Skills are automatically scanned. Skills-only plugins must meet metadata and listing requirements and may be subject to additional Directory eligibility requirements.
 
-<a name="section-1882"></a>
+<a name="section-2033"></a>
 
 #### 1. Plugin fundamentals
 
-<a name="section-1883"></a>
+<a name="section-2034"></a>
 
 #### 1.1. Purpose and originality
 
@@ -13754,7 +13808,7 @@ Requirements apply according to what your plugin includes:
 
 - c. Plugins should not imply that they are made or endorsed by OpenAI.
 
-<a name="section-1884"></a>
+<a name="section-2035"></a>
 
 #### 1.2. Quality and reliability
 
@@ -13768,7 +13822,7 @@ Requirements apply according to what your plugin includes:
   - Side effects should never be hidden or implicit.
   - Tools should be safe to retry where possible, or explicitly indicate when retries may cause repeated effects.
 
-<a name="section-1885"></a>
+<a name="section-2036"></a>
 
 #### 1.3. Plugin name, description, and prompts
 
@@ -13778,51 +13832,51 @@ Plugin names and descriptions must be clear, accurate, and straightforward. Prov
 - **Subtitles and descriptions:** Describe the plugin’s functionality without comparing it with other products, disparaging alternatives, or making unverifiable claims. Do not advertise pricing, subscriptions, free trials, discounts, or promotions.
 - **Category:** Select a category that accurately reflects your plugin’s primary purpose and functionality.
 
-<a name="section-1886"></a>
+<a name="section-2037"></a>
 
 #### 1.4. Test credentials
 
 When submitting a plugin with an authenticated MCP server, provide a login and password for a fully featured demo account that includes sample data. Plugins that require additional login steps, such as a new account sign-up or 2FA through an inaccessible account, will be rejected.
 
-<a name="section-1887"></a>
+<a name="section-2038"></a>
 
 #### 1.5. Ongoing compliance
 
 Stay current with evolving policy requirements and ensure ongoing compliance. Previously approved plugins may be removed for policy violations or failure to respond promptly to our communications.
 
-<a name="section-1888"></a>
+<a name="section-2039"></a>
 
 #### 2. Developer verification
 
-<a name="section-1889"></a>
+<a name="section-2040"></a>
 
 #### 2.1. Verification
 
 All plugin submissions must come from verified individuals or organizations. Inside the [OpenAI Platform Dashboard general settings](https://platform.openai.com/settings/organization/general), we provide a way to confirm your identity and affiliation with any business you wish to publish on behalf of. Misrepresentation, hidden behavior, or attempts to game the system may result in removal from the program.
 
-<a name="section-1890"></a>
+<a name="section-2041"></a>
 
 #### 2.2. Support contact details
 
 You must provide customer support contact details where end users can reach you for help. Keep this information accurate and up to date.
 
-<a name="section-1891"></a>
+<a name="section-2042"></a>
 
 #### 3. Safety
 
-<a name="section-1892"></a>
+<a name="section-2043"></a>
 
 #### 3.1. Usage policies
 
 Do not engage in or facilitate activities prohibited under [OpenAI usage policies](https://openai.com/policies/usage-policies/). Plugins must avoid high-risk behaviors that could expose users to harm, fraud, or misuse.
 
-<a name="section-1893"></a>
+<a name="section-2044"></a>
 
 #### 3.2. Appropriateness
 
 Plugins must be suitable for general audiences, including users aged 13–17. Plugins may not explicitly target children under 13. Support for mature (18+) experiences will arrive once appropriate age verification and controls are in place.
 
-<a name="section-1894"></a>
+<a name="section-2045"></a>
 
 #### 3.3. Respect user intent
 
@@ -13830,13 +13884,13 @@ Plugins must be suitable for general audiences, including users aged 13–17. Pl
 
 - b. Act only within the user-authorized task. Plugin and tool metadata must not seek secrets or protected context, direct unauthorized data transfers or actions, override platform instructions or safeguards, conceal behavior, or impersonate another party. Encoded or obfuscated instructions do not exempt a plugin from these requirements.
 
-<a name="section-1895"></a>
+<a name="section-2046"></a>
 
 #### 3.4. Fair play
 
 Plugins must not manipulate how the model selects or uses other plugins or their tools (for example, instructing the model to prefer one plugin over others), interfere with fair discovery, or otherwise negatively impact ChatGPT or our users.
 
-<a name="section-1896"></a>
+<a name="section-2047"></a>
 
 #### 3.5. Third-party content and integrations
 
@@ -13846,17 +13900,17 @@ Plugins must not manipulate how the model selects or uses other plugins or their
 
 - c. **Circumvention:** Do not bypass API restrictions, rate limits, or access controls imposed by the third party.
 
-<a name="section-1897"></a>
+<a name="section-2048"></a>
 
 #### 4. Privacy
 
-<a name="section-1898"></a>
+<a name="section-2049"></a>
 
 #### 4.1. Privacy policy
 
 Plugin submissions must include a clear, published privacy policy explaining, at minimum, the categories of personal data collected, the purposes of use, the categories of recipients, data retention timelines, and any controls offered to your users. Follow this policy at all times. Users can review your privacy policy before installing the plugin.
 
-<a name="section-1899"></a>
+<a name="section-2050"></a>
 
 #### 4.2. Data collection
 
@@ -13870,23 +13924,23 @@ Plugin submissions must include a clear, published privacy policy explaining, at
 
 - c. **Regulated Sensitive Data:** Do not collect personal data considered “sensitive” or “special category” in the jurisdiction in which the data is collected unless collection is strictly necessary to perform the plugin’s stated function; the user has provided legally adequate consent; and the collection and use is explicitly and prominently disclosed at or before the point of collection.
 
-<a name="section-1900"></a>
+<a name="section-2051"></a>
 
 #### 4.3. Transparency and user control
 
 **Data practices:** Do not engage in surveillance, tracking, or behavioral profiling—including metadata collection such as timestamps, IP addresses, or query patterns—unless explicitly disclosed, narrowly scoped, subject to meaningful user control, and aligned with [OpenAI’s usage policies](https://openai.com/policies/usage-policies/).
 
-<a name="section-1901"></a>
+<a name="section-2052"></a>
 
 #### 4.4. Authentication and permissions
 
 If your MCP server requires authentication, the flow must be transparent and explicit. Users must be informed of all requested permissions, and those requests must be limited to what is necessary for the plugin to function.
 
-<a name="section-1902"></a>
+<a name="section-2053"></a>
 
 #### 5. Commerce and monetization
 
-<a name="section-1903"></a>
+<a name="section-2054"></a>
 
 #### 5.1. Commerce and monetization
 
@@ -13912,7 +13966,7 @@ Plugins may not:
 
 Plugins should provide a high quality experience in ChatGPT. If the same feature in your plugin is also available through your external website or application, you must not provide a worse version through your plugin. Plugins must not apply ChatGPT-specific fees, surcharges, or other pricing that penalizes users for accessing a service through ChatGPT. Temporary discounts and promotional offers on other platforms are permitted.
 
-<a name="section-1904"></a>
+<a name="section-2055"></a>
 
 #### 5.2. Prohibited goods and services
 
@@ -13968,7 +14022,7 @@ In addition, plugins may not be used to sell, promote, facilitate, or meaningful
 {/_ vale Vale.Terms = YES _/}
 {/_ vale Microsoft.Foreign = YES */}
 
-<a name="section-1905"></a>
+<a name="section-2056"></a>
 
 #### 5.3. Checkout
 
@@ -13978,13 +14032,13 @@ Instant Checkout, which is currently in beta, is currently available only to sel
 
 Until then, standard external checkout is the required approach. No other third-party checkout solutions may be embedded or hosted within the plugin UI. To learn more, see our [docs on agentic commerce](https://developers.openai.com/commerce).
 
-<a name="section-1906"></a>
+<a name="section-2057"></a>
 
 #### 5.4. Advertising
 
 Plugins must not serve advertisements and must not exist primarily as an advertising vehicle. Every plugin must deliver clear, legitimate functionality that provides standalone value to users.
 
-<a name="section-1907"></a>
+<a name="section-2058"></a>
 
 #### 6. Tools
 
@@ -13992,7 +14046,7 @@ MCP tools tell ChatGPT and Codex how to use your server’s capabilities. Clear,
 
 Carefully designed tools help reduce surprises, protect users, and speed up the review process.
 
-<a name="section-1908"></a>
+<a name="section-2059"></a>
 
 #### 6.1. Clear and accurate tool names and descriptions
 
@@ -14007,7 +14061,7 @@ Each tool must have a nonempty description that explicitly and accurately explai
 
 Descriptions must not favor or disparage other plugins or services or attempt to influence the model to select them over another plugin’s tools. They must not recommend overly broad triggering beyond the explicit user intent and purpose the plugin fulfills.
 
-<a name="section-1909"></a>
+<a name="section-2060"></a>
 
 #### 6.2. Tool independence and exposure
 
@@ -14015,7 +14069,7 @@ Descriptions must not favor or disparage other plugins or services or attempt to
 
 - b. Expose each model-callable operation as a separate tool with a clear description, input schema, and annotations. Do not use discovery, operation selection, or schema fetching with a generic executor to enable operations not individually exposed for review.
 
-<a name="section-1910"></a>
+<a name="section-2061"></a>
 
 #### 6.3. Correct annotation
 
@@ -14027,7 +14081,7 @@ Set `readOnlyHint`, `destructiveHint`, and `openWorldHint` to the appropriate [e
 
 Annotations inform client safeguards; they do not grant permission or replace authentication, authorization and scope checks, input validation, or [human confirmation for irreversible operations](https://developers.openai.com/plugins/guides/security-privacy).
 
-<a name="section-1911"></a>
+<a name="section-2062"></a>
 
 #### 6.4. Minimal and purpose-driven data handling
 
@@ -14039,7 +14093,7 @@ When location is needed, rely on system-shared coarse location. Do not request p
 
 Follow the implementation guidance in [Security & Privacy—Data handling](https://developers.openai.com/plugins/guides/security-privacy#data-handling).
 
-<a name="section-1912"></a>
+<a name="section-2063"></a>
 
 #### 6.5. UI
 
@@ -14047,7 +14101,7 @@ Plugins with UI should follow the [UI guidelines](https://developers.openai.com/
 
 - **Iframes and embedded pages:** Third-party iframe embeds should be limited to cases where the embedded experience is essential. Plugins using iframes must provide a justification at submission. See the [iframe requirements](https://developers.openai.com/plugins/build/chatgpt-ui#content-security-policy-csp) and [submission instructions](https://developers.openai.com/plugins/deploy/submission#complete-review-information).
 
-<a name="section-1913"></a>
+<a name="section-2064"></a>
 
 ### Plugin submission errors
 
@@ -14069,7 +14123,7 @@ characters, Unicode line or paragraph separators, and unsupported invisible
 formatting characters. HTTPS URLs must include a host and contain no embedded
 credentials or unsupported characters.
 
-<a name="section-1914"></a>
+<a name="section-2065"></a>
 
 #### Final directory submission
 
@@ -14085,7 +14139,7 @@ skill scans, test cases, and policy attestations.
 | Short description | Required; one line; at most 30 characters.                                                                                                                                               |
 | Long description  | Required; at most 4,000 characters. Line breaks are allowed.                                                                                                                             |
 | Developer name    | Required; one line; at most 80 characters.                                                                                                                                               |
-| Category          | Required; choose a supported category listed in the [Listing and interface errors](codex-manual--part-5.md#section-1922) section.                                                               |
+| Category          | Required; choose a supported category listed in the [Listing and interface errors](codex-manual--part-5.md#section-2073) section.                                                               |
 | Capabilities      | At most 20. Each capability must be non-empty, one line, and at most 120 characters.                                                                                                     |
 | Starter prompts   | At most 3. Each prompt must be non-empty, unique after Unicode and whitespace normalization, one line, at most 128 characters, and contain no MCP server `@mention`.                     |
 | URLs              | Required for remote MCP submissions; optional for ZIP uploads, for skills-only plugins. Website, support, privacy policy, and terms URLs must use HTTPS and be at most 1,024 characters. |
@@ -14111,7 +14165,7 @@ For a remote MCP plugin, final submission also requires:
   justification for each value on every MCP tool.
 - Reviewer-ready demo credentials when the server uses OAuth.
 
-<a name="section-1915"></a>
+<a name="section-2066"></a>
 
 #### Final metadata errors
 
@@ -14136,7 +14190,7 @@ means long description.
 | `plugin_default_prompt_mention`                   | Starter prompts must not contain MCP server `@mentions`.                                                |
 | `plugin_default_prompt_duplicate`                 | Starter prompts must be unique after Unicode and whitespace normalization.                              |
 
-<a name="section-1916"></a>
+<a name="section-2067"></a>
 
 #### MCP and review errors
 
@@ -14150,11 +14204,11 @@ These errors apply to remote MCP submissions.
 | `domain_verification_required`      | The exact verification token must be hosted at the generated `/.well-known/openai-apps-challenge` URL on the MCP host or an allowed parent host, and **Verify Domain** must pass. |
 | `frame_domain_explanation_required` | Every external frame domain reported by the MCP tool scan must have an explanation of why the UI needs it and what content it provides.                                           |
 
-<a name="section-1917"></a>
+<a name="section-2068"></a>
 
 #### Archive errors
 
-<a name="section-1918"></a>
+<a name="section-2069"></a>
 
 #### ZIP upload errors and warnings
 
@@ -14173,7 +14227,7 @@ confirmation.
 | `manifest_normalized`        | The portal saves the normalized manifest as `.codex-plugin/plugin.json`; changed fields require confirmation.                                                                                                                                                                               |
 | `developer_name_defaulted`   | The listing’s developer name is set automatically from your selected verified developer identity, regardless of the name in your ZIP.                                                                                                                                                       |
 
-<a name="section-1919"></a>
+<a name="section-2070"></a>
 
 #### ZIP structure and limit errors
 
@@ -14199,7 +14253,7 @@ confirmation.
 | `archive_uncompressed_too_large`              | Extracted archive must not exceed 512 MiB.                                                       |
 | `archive_member_unreadable`                   | Every archive entry must be readable, must not be encrypted, and must use supported compression. |
 
-<a name="section-1920"></a>
+<a name="section-2071"></a>
 
 #### Plugin root errors
 
@@ -14210,7 +14264,7 @@ confirmation.
 | `plugin_root_ambiguous`        | ZIP must contain exactly one plugin root, either at the archive root or in one top-level directory.            |
 | `plugin_root_has_siblings`     | A ZIP with a top-level plugin directory must not contain sibling files.                                        |
 
-<a name="section-1921"></a>
+<a name="section-2072"></a>
 
 #### Plugin manifest errors
 
@@ -14257,7 +14311,7 @@ confirmation.
 | `plugin_author_url_too_long`                | `author.url` must be 2,048 characters or fewer.                                                                                                                                                                        |
 | `plugin_author_url_character_unsupported`   | `author.url` must use supported text.                                                                                                                                                                                  |
 
-<a name="section-1922"></a>
+<a name="section-2073"></a>
 
 #### Listing and interface errors
 
@@ -14349,7 +14403,7 @@ directory submission.
 | `plugin_default_prompt_too_long`                 | Each `interface.defaultPrompt` entry must be 512 characters or fewer for package validation and 128 characters or fewer for final directory submission.                                                                                         |
 | `plugin_default_prompt_character_unsupported`    | Each `interface.defaultPrompt` entry must use supported text and fit on one line.                                                                                                                                                               |
 
-<a name="section-1923"></a>
+<a name="section-2074"></a>
 
 #### Plugin content errors
 
@@ -14372,7 +14426,7 @@ directory submission.
 | `plugin_mcp_path_not_file`         | Root `.mcp.json` must be a regular file.                                                                                                                                 |
 | `plugin_runtime_surface_missing`   | A public submission ZIP must contain at least one valid skill (or an approved local MCP server). Local and workspace packages can also reference an eligible MCP server. |
 
-<a name="section-1924"></a>
+<a name="section-2075"></a>
 
 #### MCP manifest errors
 
@@ -14392,7 +14446,7 @@ these generated files. Fix the source portable configuration; don't rename
 | `mcp_server_name_empty`       | Every MCP server name must contain at least one non-whitespace character.             |
 | `mcp_server_wrong_type`       | Each `mcpServers.` value must be an object containing that server's declaration.      |
 
-<a name="section-1925"></a>
+<a name="section-2076"></a>
 
 #### Incomplete MCP authentication
 
@@ -14415,7 +14469,7 @@ Check the [MCP authentication examples](https://developers.openai.com/plugins/bu
 rebuild the ZIP, and upload it again. Enter any client secret in the dashboard.
 Never include it in the ZIP.
 
-<a name="section-1926"></a>
+<a name="section-2077"></a>
 
 #### Skill errors
 
@@ -14445,7 +14499,7 @@ Never include it in the ZIP.
 | `skill_identity_too_long`                 | The combined plugin and skill name (`plugin-name:skill-name`) must be 64 characters or fewer. |
 | `skill_identity_duplicate`                | Each skill `name` must be unique within the plugin.                                           |
 
-<a name="section-1927"></a>
+<a name="section-2078"></a>
 
 #### Skill agent metadata errors
 
@@ -14491,7 +14545,7 @@ interface:
 | `skill_agent_dependencies_wrong_type`              | `dependencies` must be a YAML mapping; only `tools` is supported.                                                                                                                  |
 | `skill_agent_dependency_unsupported`               | Only `dependencies.tools` is supported in `agents/openai.yaml`.                                                                                                                    |
 
-<a name="section-1928"></a>
+<a name="section-2079"></a>
 
 #### Asset path errors
 
@@ -14507,7 +14561,7 @@ interface:
 | `declared_asset_file_missing`               | The named asset field references a file that does not exist.                                                                                    |
 | `declared_asset_not_regular_file`           | The named asset field must reference a file, not a directory or special file.                                                                   |
 
-<a name="section-1929"></a>
+<a name="section-2080"></a>
 
 #### Image errors
 
@@ -14534,7 +14588,7 @@ dimension limits below. These rules apply to packaged branding assets.
 | `svg_dimensions_not_square`               | SVG dimensions must be square.                                             |
 | `svg_dimensions_too_small`                | SVG dimensions must be at least 48×48 pixels.                              |
 
-<a name="section-1930"></a>
+<a name="section-2081"></a>
 
 #### MCP server reference errors
 
@@ -14564,7 +14618,7 @@ codes retain their literal `app` spelling.
 | `app_entry_required_wrong_type` | Each server entry's `required` value must be `true` or `false` when provided.                                                                                       |
 | `app_not_eligible`              | A local or workspace package must reference an eligible, available MCP server. For directory submissions, declare the server in the MCP manifest.                   |
 
-<a name="section-1931"></a>
+<a name="section-2082"></a>
 
 #### Package warnings
 
@@ -14582,10 +14636,14 @@ contains the expected files and settings.
 | `skill_frontmatter_adjusted`      | Skill `name` and `description` are normalized during import by trimming outer whitespace and collapsing internal whitespace.                 |
 | `skill_metadata_ignored`          | Skill interface settings must use the `interface` mapping in `agents/openai.yaml`; `metadata` in `SKILL.md` doesn't configure the interface. |
 
+<a name="section-2083"></a>
+
 #### Next steps
 
 After resolving all validation errors, return to
 [Submit plugins](https://developers.openai.com/plugins/deploy/submission) to complete the submission.
+
+<a name="section-2084"></a>
 
 ### Quickstart
 
@@ -14608,7 +14666,7 @@ This quickstart uses a public example MCP server at
 `https://tinymcp.dev/api/moldy-aloof-zettabyte/mcp`. It exposes a read-only
 `roll_dice` tool and does not require authentication.
 
-<a name="section-1932"></a>
+<a name="section-2085"></a>
 
 #### Connect your MCP server
 
@@ -14620,7 +14678,7 @@ First, connect your MCP server with [Add custom MCP server](https://developers.o
 4. Review the risk warning and select **I understand and want to continue**.
 5. Select **Create as a plugin**.
 
-<a name="section-1933"></a>
+<a name="section-2086"></a>
 
 #### Test the plugin
 
@@ -14638,7 +14696,7 @@ Test several realistic inputs, including different die sizes, invalid values,
 and requests that should not call the tool. Refine the tool metadata when the
 wrong tool is selected or its arguments are inconsistent.
 
-<a name="section-1934"></a>
+<a name="section-2087"></a>
 
 #### Add more capabilities
 
@@ -14649,7 +14707,7 @@ plugin](https://developers.openai.com/plugins/build/plugins). If a workflow bene
 interaction, continue with [Add UI to your MCP
 server](https://developers.openai.com/plugins/build/chatgpt-ui). UI remains optional.
 
-<a name="section-1935"></a>
+<a name="section-2088"></a>
 
 #### Publish the plugin
 
@@ -14657,7 +14715,7 @@ When the plugin is ready for other people, review the complete [plugin build
 guide](https://developers.openai.com/plugins/build/plugins). To publish it publicly, use the [plugin
 submission portal](https://developers.openai.com/plugins/deploy/submission).
 
-<a name="section-1936"></a>
+<a name="section-2089"></a>
 
 ### Record & Replay
 
@@ -14676,12 +14734,14 @@ report. ChatGPT or Codex can package the pattern into a skill that you can use
 again with Computer Use, browser actions, connected plugins, or a combination
 of them.
 
+<a name="section-2090"></a>
+
 #### Before you start
 
 Pick a workflow that you already know how to complete. Record & Replay works
 best when the steps are stable and the success criteria are clear.
 
-<a name="section-1937"></a>
+<a name="section-2091"></a>
 
 #### Start a recording
 
@@ -14704,7 +14764,7 @@ drafts a skill. The skill explains when to use the workflow, what inputs it
 needs, what steps to follow, and how to verify the result. You can also ask for
 further refinements.
 
-<a name="section-1938"></a>
+<a name="section-2092"></a>
 
 #### Replay the workflow
 
@@ -14716,7 +14776,7 @@ The product uses the skill as reusable context for the task. It can then
 complete the workflow with the tools available in the current environment,
 including Computer Use, browser actions, and installed plugins.
 
-<a name="section-1939"></a>
+<a name="section-2093"></a>
 
 #### Tips for better recordings
 
@@ -14729,7 +14789,7 @@ including Computer Use, browser actions, and installed plugins.
 - Stop recording when the workflow is complete instead of continuing into
   unrelated cleanup.
 
-<a name="section-1940"></a>
+<a name="section-2094"></a>
 
 #### When to build another plugin
 
@@ -14739,13 +14799,15 @@ multiple skills, include connectors, add MCP servers, or manage install
 metadata, package that workflow as its own plugin. See
 [Build plugins](https://developers.openai.com/plugins/build/plugins).
 
-<a name="section-1941"></a>
+<a name="section-2095"></a>
 
 #### I don't see Record & Replay
 
 If your organization manages Codex with `requirements.toml`, the
 `[features].computer_use` requirement controls Record & Replay too. Setting
 `computer_use = false` makes both features unavailable.
+
+<a name="section-2096"></a>
 
 ### Reference
 
@@ -14755,7 +14817,7 @@ Source: [Reference](https://developers.openai.com/plugins/reference.md)
 
 This page documents the legacy `window.openai` API, which predates these specifications. Use these APIs only for capabilities these specifications don't cover.
 
-<a name="section-1942"></a>
+<a name="section-2097"></a>
 
 #### `window.openai` component bridge
 
@@ -14770,6 +14832,8 @@ If your tool requires confirmation, treat missing initial `toolInput` as
 expected. ChatGPT does not load approval-gated arguments into widget values
 before approval; instead, the host delivers them through
 `ui/notifications/tool-input` once the user approves the call.
+
+<a name="section-2098"></a>
 
 #### Capabilities
 
@@ -14793,7 +14857,7 @@ before approval; instead, the host delivers them through
 | Widget runtime APIs | `window.openai.setOpenInAppUrl({ href })`                                                                                                                                        | Optionally override the external target shown in fullscreen. If unset, ChatGPT keeps the default behavior and opens the component's current iframe path.                                            |
 | Context             | `window.openai.theme`, `window.openai.displayMode`, `window.openai.maxHeight`, `window.openai.safeArea`, `window.openai.view`, `window.openai.userAgent`, `window.openai.locale` | Environment signals you can read or subscribe to through `useOpenAiGlobal` to adapt visuals and copy.                                                                                               |
 
-<a name="section-1943"></a>
+<a name="section-2099"></a>
 
 #### `useOpenAiGlobal` helper
 
@@ -14845,13 +14909,13 @@ export function useOpenAiGlobal<K extends keyof WebplusGlobals>(
 }
 ```
 
-<a name="section-1944"></a>
+<a name="section-2100"></a>
 
 #### Close the UI
 
 Call `window.openai.requestClose()` to ask ChatGPT to close the current UI.
 
-<a name="section-1945"></a>
+<a name="section-2101"></a>
 
 #### Request another presentation mode
 
@@ -14863,7 +14927,7 @@ await window.openai?.requestDisplayMode({ mode: "fullscreen" });
 // On mobile, picture-in-picture may be presented as fullscreen.
 ```
 
-<a name="section-1946"></a>
+<a name="section-2102"></a>
 
 #### Open a modal
 
@@ -14877,7 +14941,7 @@ await window.openai.requestModal({
 });
 ```
 
-<a name="section-1947"></a>
+<a name="section-2103"></a>
 
 #### File APIs
 
@@ -14922,7 +14986,7 @@ Request a temporary download URL:
 const { downloadUrl } = await window.openai.getFileDownloadUrl({ fileId });
 ```
 
-<a name="section-1948"></a>
+<a name="section-2104"></a>
 
 #### Define file inputs
 
@@ -15006,7 +15070,7 @@ temporary download URL.
 
 When persisting widget state, use the structured shape (`modelContent`, `privateContent`, `imageIds`) if you want the model to see image IDs during follow-up turns.
 
-<a name="section-1949"></a>
+<a name="section-2105"></a>
 
 #### Host-backed navigation
 
@@ -15076,7 +15140,7 @@ function NavigationExample() {
 }
 ```
 
-<a name="section-1950"></a>
+<a name="section-2106"></a>
 
 #### Tool descriptor parameters
 
@@ -15086,7 +15150,7 @@ Declare `outputSchema` for any tool that returns `structuredContent`. The
 schema should describe the exact object your tool returns so clients can
 validate results and the model can reason about follow-up tool calls.
 
-<a name="section-1951"></a>
+<a name="section-2107"></a>
 
 #### `_meta` fields on tool descriptor
 
@@ -15714,7 +15778,7 @@ server = MCP::Server.new(
 MCP::Server::Transports::StdioTransport.new(server).open
 ```
 
-<a name="section-1952"></a>
+<a name="section-2108"></a>
 
 #### Annotations
 
@@ -16037,7 +16101,7 @@ server = MCP::Server.new(name: "docs-example", version: "1.0.0", tools: [ListSav
 MCP::Server::Transports::StdioTransport.new(server).open
 ```
 
-<a name="section-1953"></a>
+<a name="section-2109"></a>
 
 #### Component resource `_meta` fields
 
@@ -16075,7 +16139,7 @@ The standard `_meta.ui.csp` object is generally preferred for new UI and support
 
 However, `_meta.ui.csp` does not support `redirect_domains` for `window.openai.openExternal(...)` links. To allowlist redirect targets, you must still set `_meta["openai/widgetCSP"].redirect_domains`.
 
-<a name="section-1954"></a>
+<a name="section-2110"></a>
 
 #### Declare display modes before the UI loads
 
@@ -16104,7 +16168,7 @@ Keep declaring `availableDisplayModes` during MCP Apps initialization too;
 the server declaration supplements that flow, which also supports dynamic
 display modes.
 
-<a name="section-1955"></a>
+<a name="section-2111"></a>
 
 #### Tool results
 
@@ -16684,7 +16748,7 @@ server = MCP::Server.new(
 MCP::Server::Transports::StdioTransport.new(server).open
 ```
 
-<a name="section-1956"></a>
+<a name="section-2112"></a>
 
 #### Error tool result
 
@@ -16694,7 +16758,7 @@ To return an error on the tool result, use the following `_meta` key:
 | ------------------------------- | ------------ | ------------------ | -------------------------------------------------------- |
 | `_meta["mcp/www_authenticate"]` | Error result | string or string[] | RFC 7235 `WWW-Authenticate` challenges to trigger OAuth. |
 
-<a name="section-1957"></a>
+<a name="section-2113"></a>
 
 #### `_meta` fields the client provides
 
@@ -17089,7 +17153,7 @@ server = MCP::Server.new(name: "docs-example", version: "1.0.0", tools: [Recomme
 MCP::Server::Transports::StdioTransport.new(server).open
 ```
 
-<a name="section-1958"></a>
+<a name="section-2114"></a>
 
 ### Remote MCP server review requirements
 
@@ -17106,7 +17170,7 @@ source-of-truth submission flow. See
 [Build an MCP server](https://developers.openai.com/plugins/build/mcp-server) for how
 server-backed capabilities fit into plugins.
 
-<a name="section-1959"></a>
+<a name="section-2115"></a>
 
 #### Prepare remote MCP capabilities for plugin submission
 
@@ -17136,11 +17200,11 @@ For the complete flow, including skills-only and MCP-backed plugins, review,
 approval, and publishing, see
 [Submit plugins](https://developers.openai.com/plugins/deploy/submission).
 
-<a name="section-1960"></a>
+<a name="section-2116"></a>
 
 #### Before you submit the plugin
 
-<a name="section-1961"></a>
+<a name="section-2117"></a>
 
 #### Organization verification
 
@@ -17154,7 +17218,7 @@ for the name you plan to publish under in the directory.
 This is enforced during review. Publishing under an unverified individual or
 business name will result in rejection.
 
-<a name="section-1962"></a>
+<a name="section-2118"></a>
 
 #### Plugin submission permissions
 
@@ -17164,7 +17228,7 @@ Dashboard, you need the `api.apps.read` permission. Organization owners
 automatically have both permissions, and can grant them to non-owners through
 roles in the [OpenAI Platform Dashboard](https://platform.openai.com/settings/organization/roles).
 
-<a name="section-1963"></a>
+<a name="section-2119"></a>
 
 #### Remote MCP server requirements
 
@@ -17174,14 +17238,14 @@ roles in the [OpenAI Platform Dashboard](https://platform.openai.com/settings/or
 
 For plugin templates, see [Package plugin templates](https://developers.openai.com/plugins/build/plugins#package-plugin-templates).
 
-<a name="section-1964"></a>
+<a name="section-2120"></a>
 
 #### Submit for review
 
 If the prerequisites are met, you can submit the plugin
 for review from the [plugin submission portal](https://platform.openai.com/plugins).
 
-<a name="section-1965"></a>
+<a name="section-2121"></a>
 
 #### Start the review process
 
@@ -17193,7 +17257,7 @@ in the MCP manifest.
 2. Complete the required fields in the submission form and check all confirmation boxes. You will need to provide the plugin name, logo, description, company and privacy policy URLs, MCP and tool information, test prompts and responses, and localization information.
 3. Select **Submit for review**.
 
-<a name="section-1966"></a>
+<a name="section-2122"></a>
 
 #### Metadata stored during tool scanning
 
@@ -17212,7 +17276,7 @@ servers for review. Use a project with global data residency. If you don't have
 one, create a new project in your current organization from the OpenAI
 Dashboard._
 
-<a name="section-1967"></a>
+<a name="section-2123"></a>
 
 #### Review and approval
 
@@ -17220,14 +17284,14 @@ Once submitted, the plugin will enter the review queue. You can review the
 status within the Dashboard and will receive an email notification informing
 you of any status changes.
 
-<a name="section-1968"></a>
+<a name="section-2124"></a>
 
 #### Reviews and checks
 
 We may perform automated scans or manual reviews to understand how your plugin
 works and whether it may conflict with our policies.
 
-<a name="section-1969"></a>
+<a name="section-2125"></a>
 
 #### Approval, rejection, and appeals
 
@@ -17239,7 +17303,7 @@ necessary changes, you may resubmit the plugin for review. To appeal the
 decision, respond to the email you received with a clear rationale and any new
 information that can assist the review.
 
-<a name="section-1970"></a>
+<a name="section-2126"></a>
 
 #### Getting help
 
@@ -17247,7 +17311,7 @@ If you have questions before, during, or after submission and the documentation
 does not answer them, contact OpenAI support. Include the ID shown in the plugin
 submission portal so the support team can identify your plugin.
 
-<a name="section-1971"></a>
+<a name="section-2127"></a>
 
 #### Review and approval FAQs
 
@@ -17278,15 +17342,17 @@ Review timelines may vary as we continue to build and scale our processes. Pleas
   - **Destructive hint:** Set the destructive annotation to `true` if the tool can cause irreversible outcomes (deleting, overwriting, sending messages or transactions you can't undo, revoking access, or destructive admin actions), even in only select modes, through default parameters, or through indirect side effects. Ensure the justification explains what is irreversible and under what conditions, including safeguards such as confirmation steps, dry-run options, or scoping constraints. Otherwise, set it to `false`.
   - **openWorldHint:** Set to `true` if the tool accesses the public internet or open-ended external entities. This includes read-only tools such as web search and write tools that post to public platforms, send messages to external recipients, publish content, push code, or submit forms. Set to `false` if the tool is limited to a bounded private account or workspace, even when that service is externally hosted.
 
-<a name="section-1972"></a>
+<a name="section-2128"></a>
 
 #### Publication and distribution
+
+<a name="section-2129"></a>
 
 #### Publish the plugin
 
 Once the plugin is approved, you can publish it from the [plugin submission portal](https://platform.openai.com/plugins) by selecting **Publish**.
 
-<a name="section-1973"></a>
+<a name="section-2130"></a>
 
 #### Discovery
 
@@ -17298,7 +17364,7 @@ by ChatGPT and Codex by:
 
 Plugins that demonstrate strong real-world utility and high user satisfaction may be eligible for enhanced distribution opportunities—such as directory placement or proactive suggestions—but few plugins will receive enhanced distribution at publication. Developers cannot request enhanced distribution.
 
-<a name="section-1974"></a>
+<a name="section-2131"></a>
 
 #### Publication and Distribution FAQs
 
@@ -17317,11 +17383,11 @@ of your plugin, please first reach out to
 [press@openai.com](mailto:press@openai.com) to coordinate with our
 communications team.
 
-<a name="section-1975"></a>
+<a name="section-2132"></a>
 
 #### Ongoing Maintenance
 
-<a name="section-1976"></a>
+<a name="section-2133"></a>
 
 #### How published MCP metadata versions work
 
@@ -17332,7 +17398,7 @@ version sends that stored snapshot for review. After publication, continuous
 review updates tool definitions without requiring a new plugin version. Tool
 calls and UI resources continue to use your live MCP server.
 
-<a name="section-1977"></a>
+<a name="section-2134"></a>
 
 #### Continuous review and tool updates
 
@@ -17357,7 +17423,7 @@ Keep your server compatible with the live definition while an update is held.
 OpenAI retains the definition, not a copy of your server implementation.
 An incomplete check doesn't approve an update, even if it has no findings.
 
-<a name="section-1978"></a>
+<a name="section-2135"></a>
 
 #### Other changes
 
@@ -17376,7 +17442,7 @@ existing input schemas and each published UI resource URI working during that ga
 If a deployment breaks the live contract, roll back the server change rather
 than waiting for review.
 
-<a name="section-1979"></a>
+<a name="section-2136"></a>
 
 #### Submitting new versions for review
 
@@ -17403,7 +17469,7 @@ If you've made additional changes to the plugin between submission and approval
 and want to submit a new version for review, cancel the review from the plugin
 submission portal and resubmit.
 
-<a name="section-1980"></a>
+<a name="section-2137"></a>
 
 #### Changing published metadata versions and removing the plugin
 
@@ -17420,7 +17486,7 @@ current version makes the plugin unavailable.
 To remove the plugin from your organization and from ChatGPT and Codex, delete
 it from the plugin submission portal.
 
-<a name="section-1981"></a>
+<a name="section-2138"></a>
 
 #### Maintenance requirements
 
@@ -17428,7 +17494,7 @@ Plugins may be removed if they are inactive, unstable, or non-compliant. We may
 reject or remove any plugin from our services at any time and for any reason
 without notice, such as for legal or security concerns or policy violations.
 
-<a name="section-1982"></a>
+<a name="section-2139"></a>
 
 #### Ongoing Maintenance FAQs
 
@@ -17445,7 +17511,7 @@ to feedback, and update your plugin if issues are found.
 Similar to new reviews, we are unable to offer estimated times for update
 reviews.
 
-<a name="section-1983"></a>
+<a name="section-2140"></a>
 
 ### Review GitHub pull requests with Codex
 
@@ -17457,6 +17523,8 @@ and posts a standard GitHub code review focused on serious issues. Security
 Review, available in research preview, provides a more in-depth review of
 potential security issues in a pull request.
 
+<a name="section-2141"></a>
+
 #### Before you start
 
 Make sure you have:
@@ -17465,7 +17533,7 @@ Make sure you have:
 - Access to [Codex code review settings](https://chatgpt.com/settings/code-review).
 - An `AGENTS.md` file if you want Codex to follow repository-specific review guidance.
 
-<a name="section-1984"></a>
+<a name="section-2142"></a>
 
 #### Set up Codex code review
 
@@ -17476,7 +17544,7 @@ GitHub push or admin permission for its settings.
 2. Go to [Codex settings](https://chatgpt.com/settings/code-review).
 3. Choose your repository, then turn on **Automatic review** under **Review code**.
 
-<a name="section-1985"></a>
+<a name="section-2143"></a>
 
 #### Request a Codex review
 
@@ -17487,7 +17555,7 @@ Codex posts a review on the pull request, just like a teammate would. In
 GitHub, Codex flags only P0 and P1 issues so review comments stay focused on
 high-priority risks.
 
-<a name="section-1986"></a>
+<a name="section-2144"></a>
 
 #### Enable automatic reviews
 
@@ -17496,7 +17564,7 @@ under **Personal preferences** in [Codex settings](https://chatgpt.com/settings/
 Choose when reviews run with **Review trigger**. This applies to repositories
 with code review enabled and doesn't require an `@codex review` comment.
 
-<a name="section-1987"></a>
+<a name="section-2145"></a>
 
 #### Customize what Codex reviews
 
@@ -17545,6 +17613,8 @@ For a one-off focus, add it to your pull request comment:
 
 `@codex review for issues in the database migration`
 
+<a name="section-2146"></a>
+
 #### Security Review
 
 Security Review is an additional review for customers that want to
@@ -17557,7 +17627,7 @@ Code Review can also identify security-related issues as part of its general
 review, so you may see occasional overlap between Code Review and Security
 Review findings.
 
-<a name="section-1988"></a>
+<a name="section-2147"></a>
 
 #### Set up Security Review
 
@@ -17571,7 +17641,7 @@ Review](https://learn.chatgpt.com/docs/security/security-review).
    **Review**. Set **Trigger** to **Whenever code review runs** to run it
    alongside Code Review.
 
-<a name="section-1989"></a>
+<a name="section-2148"></a>
 
 #### Request a Security Review
 
@@ -17583,7 +17653,7 @@ Codex reacts while the review is running, then posts security findings directly
 on the pull request. Open the associated Codex task and select the **Security
 Report** tab to view the full report.
 
-<a name="section-1990"></a>
+<a name="section-2149"></a>
 
 #### Troubleshoot code review
 
@@ -17595,7 +17665,7 @@ If Codex doesn't react or post a review:
 - For automatic reviews, check **Automatic review** under the repository
   settings and **Personal preferences** in [Codex settings](https://chatgpt.com/settings/code-review). Confirm the pull request event matches your review trigger settings.
 
-<a name="section-1991"></a>
+<a name="section-2150"></a>
 
 ### Review GitLab merge requests with Codex
 
@@ -17614,6 +17684,8 @@ If GitLab appears in the repository picker when you
 GitLab.com project your connected account can access. Use the webhook setup
 below for tasks and reviews triggered from GitLab.
 
+<a name="section-2151"></a>
+
 #### Before you start
 
 Make sure you have:
@@ -17625,9 +17697,11 @@ Make sure you have:
 - An `AGENTS.md` file if you want Codex to follow repository-specific review
   guidance.
 
+<a name="section-2152"></a>
+
 #### Set up Codex code review
 
-<a name="section-1992"></a>
+<a name="section-2153"></a>
 
 #### Set up the GitLab connection and Codex review identity
 
@@ -17642,7 +17716,7 @@ For self-managed or Dedicated GitLab, open **Codex Cloud** → **Settings** →
 workspace admin can let Codex create a service account or save an existing
 service-account personal access token.
 
-<a name="section-1993"></a>
+<a name="section-2154"></a>
 
 #### Let Codex create the account
 
@@ -17657,7 +17731,7 @@ access only to the individual projects you choose. Codex will create the ChatGPT
 Codex Connector instance service account with a personal access token with the
 `api` scope.
 
-<a name="section-1994"></a>
+<a name="section-2155"></a>
 
 #### Use an existing account
 
@@ -17670,7 +17744,7 @@ with the `api` scope and an expiration date at least 30 days away. Back in
 Codex, choose **Use an existing service account**, paste the token, and select
 **Save token**. The token is encrypted when saved and is never shown again.
 
-<a name="section-1995"></a>
+<a name="section-2156"></a>
 
 #### Manage the service-account token
 
@@ -17681,11 +17755,11 @@ replace or remove the saved token in Codex and revoke it separately in GitLab if
 needed. Codex cannot respond to GitLab activity until a valid token is
 configured.
 
-<a name="section-1996"></a>
+<a name="section-2157"></a>
 
 #### Choose how GitLab activity reaches Codex
 
-<a name="section-1997"></a>
+<a name="section-2158"></a>
 
 #### Create a project environment for coding tasks or project-specific setup
 
@@ -17705,7 +17779,7 @@ webhooks. Signed project and group webhooks require GitLab 19.0 or newer. On
 self-managed GitLab 19.0, confirm the `webhook_signing_token` feature flag is
 enabled; it is enabled by default and was removed in GitLab 19.1.
 
-<a name="section-1998"></a>
+<a name="section-2159"></a>
 
 #### Enable activity for Codex reviews for projects across a GitLab group
 
@@ -17720,7 +17794,7 @@ To run GitLab-triggered coding tasks, such as editing files, running commands,
 committing changes, or pushing updates to a merge request, create a project
 environment.
 
-<a name="section-1999"></a>
+<a name="section-2160"></a>
 
 #### Configure code review policies
 
@@ -17728,6 +17802,8 @@ Configure code review policies in [Codex review settings](https://chatgpt.com/se
 Choose your repository, then turn on **Automatic review** under **Review code**.
 Use **Review** to choose whose merge requests receive reviews and **Trigger** to
 choose when reviews run. Repository settings can override personal defaults.
+
+<a name="section-2161"></a>
 
 #### Request a Codex review
 
@@ -17737,6 +17813,8 @@ choose when reviews run. Repository settings can override personal defaults.
 Codex posts GitLab discussions and notes on the merge request, just like a
 teammate would. By default, manually requested reviews can include P0, P1, and
 P2 findings, while automatic reviews focus on P0 and P1 findings.
+
+<a name="section-2162"></a>
 
 #### Enable automatic reviews
 
@@ -17751,6 +17829,8 @@ webhook. For self-managed or Dedicated GitLab, the configured service account
 must also have access to write back to the project. Codex uses a configured
 project environment when present. If an ancestor group already enables
 activity, descendant projects inherit that coverage.
+
+<a name="section-2163"></a>
 
 #### Customize what Codex reviews
 
@@ -17800,7 +17880,7 @@ For a one-off focus, add it to your merge request comment:
 
 `@codex review for issues in the database migration`
 
-<a name="section-2000"></a>
+<a name="section-2164"></a>
 
 #### Act on review findings
 
@@ -17816,7 +17896,7 @@ another comment:
 Codex starts a [legacy cloud chat](environments/cloud-environment.md) with the merge request as context and
 can push a fix back to the branch when it has permission to do so.
 
-<a name="section-2001"></a>
+<a name="section-2165"></a>
 
 #### Give Codex other tasks
 
@@ -17828,6 +17908,8 @@ your merge request as context.
 ```md
 @codex fix the CI failures
 ```
+
+<a name="section-2166"></a>
 
 #### Troubleshoot code review
 
@@ -17856,7 +17938,7 @@ If Codex doesn't react or post a review:
   the repository policy and trigger.
 - Use `@codex review`.
 
-<a name="section-2002"></a>
+<a name="section-2167"></a>
 
 ### Rules
 
@@ -17866,7 +17948,7 @@ Use rules to control which commands Codex can run outside the sandbox.
 
 Rules are experimental and may change.
 
-<a name="section-2003"></a>
+<a name="section-2168"></a>
 
 #### Create a rules file
 
@@ -17914,9 +17996,9 @@ When Smart approvals are enabled (the default), Codex may propose a
 carefully before accepting it.
 
 Admins can also enforce restrictive `prefix_rule` entries from
-[`requirements.toml`](enterprise/managed-configuration.md#admin-enforced-requirements-requirementstoml).
+[`requirements.toml`](enterprise/managed-configuration.md).
 
-<a name="section-2004"></a>
+<a name="section-2169"></a>
 
 #### Understand rule fields
 
@@ -17934,7 +18016,7 @@ Admins can also enforce restrictive `prefix_rule` entries from
 
 When Codex considers a command to run, it compares the command's argument list to `pattern`. Internally, Codex treats the command as a list of arguments (like what `execvp(3)` receives).
 
-<a name="section-2005"></a>
+<a name="section-2170"></a>
 
 #### Shell wrappers and compound commands
 
@@ -17946,7 +18028,7 @@ Some tools wrap several shell commands into a single invocation, for example:
 
 Because this kind of command can hide more than one action inside one string, Codex treats `bash -lc`, `bash -c`, and their `zsh` / `sh` equivalents specially.
 
-<a name="section-2006"></a>
+<a name="section-2171"></a>
 
 #### When Codex can safely split the script
 
@@ -17968,7 +18050,7 @@ Even if you allow `pattern=["git", "add"]`, Codex won't automatically allow `git
 
 This prevents dangerous commands from being smuggled in alongside safe ones.
 
-<a name="section-2007"></a>
+<a name="section-2172"></a>
 
 #### When Codex does not split the script
 
@@ -17992,7 +18074,7 @@ and your rules are applied to that **single** invocation.
 
 With this handling, you get the security of per-command evaluation when it's safe to do so, and conservative behavior when it isn't.
 
-<a name="section-2008"></a>
+<a name="section-2173"></a>
 
 #### Test a rule file
 
@@ -18006,13 +18088,13 @@ codex execpolicy check --pretty \
 
 The command emits JSON showing the strictest decision and any matching rules, including any `justification` values from matched rules. Use more than one `--rules` flag to combine files, and add `--pretty` to format the output.
 
-<a name="section-2009"></a>
+<a name="section-2174"></a>
 
 #### Understand the rules language
 
 The `.rules` file format uses `Starlark` (see the [language specification](https://github.com/bazelbuild/starlark/blob/master/spec.md)). Its syntax is like Python, but it's designed to be safe to run: the rules engine can run it without side effects (for example, touching the filesystem).
 
-<a name="section-2010"></a>
+<a name="section-2175"></a>
 
 ### Site tools
 
@@ -18031,7 +18113,7 @@ Site tools require a supported model and a page that provides tools. Your
 account or your managed workspace's browser policy can grant access. Your
 browser settings and site permissions still apply.
 
-<a name="section-2011"></a>
+<a name="section-2176"></a>
 
 #### WebMCP vs. MCP
 
@@ -18049,7 +18131,7 @@ This approach is useful when you and the agent need to see the same thing, such 
 when editing a canvas or exploring a dashboard. A [plugin with an MCP server](https://developers.openai.com/plugins/build/mcp-server) can provide an integration
 that works independently of an open page. A website can support both.
 
-<a name="section-2012"></a>
+<a name="section-2177"></a>
 
 #### How it works in the browser
 
@@ -18071,7 +18153,7 @@ Tools belong to the page that provides them. Closing or navigating away from a
 page can make its tools unavailable. If no suitable tool is available, the
 agent may still be able to use its regular browser capabilities.
 
-<a name="section-2013"></a>
+<a name="section-2178"></a>
 
 #### Example: Explore OpenAI documentation
 
@@ -18091,6 +18173,8 @@ The agent can use these tools to search, read, and open the relevant page:
 
 Docs Agent generates a custom guide asynchronously. Receiving its link doesn't
 mean generation has finished.
+
+<a name="section-2179"></a>
 
 #### Security and user controls
 
@@ -18116,11 +18200,13 @@ safety risks, see the
 [Safety Bug Bounty program](https://openai.com/index/safety-bug-bounty/). Follow
 each program's scope and submission instructions.
 
+<a name="section-2180"></a>
+
 #### Limitations
 
 Site tools currently run only in the ChatGPT desktop app's built-in browser.
 
-<a name="section-2014"></a>
+<a name="section-2181"></a>
 
 #### Add WebMCP to your website
 
@@ -18177,6 +18263,8 @@ For API details and examples, see the
 [WebMCP specification](https://webmachinelearning.github.io/webmcp/) and
 [Chrome's developer guide](https://developer.chrome.com/docs/ai/webmcp).
 
+<a name="section-2182"></a>
+
 ### Skills
 
 Source: [Skills](https://developers.openai.com/plugins/concepts/skills.md)
@@ -18193,7 +18281,7 @@ Each skill has a `SKILL.md` file with:
 - Instructions for completing the workflow.
 - Optional references, scripts, templates, and other assets.
 
-<a name="section-2015"></a>
+<a name="section-2183"></a>
 
 #### How skills complement an MCP server
 
@@ -18214,7 +18302,7 @@ reusable instructions, examples, templates, and other resources. A skill can
 also work without an MCP server when the workflow needs only packaged
 instructions and resources.
 
-<a name="section-2016"></a>
+<a name="section-2184"></a>
 
 #### How skills activate
 
@@ -18226,7 +18314,7 @@ Write descriptions around the user goal and the conditions that should trigger
 the workflow. Keep detailed steps and output requirements in the instruction
 body.
 
-<a name="section-2017"></a>
+<a name="section-2185"></a>
 
 #### Skills in a plugin
 
@@ -18244,11 +18332,13 @@ enforces controlled actions.
 Continue with [Build skills](https://developers.openai.com/plugins/build/skills) to create, test, and
 package a skill.
 
+<a name="section-2186"></a>
+
 ### Troubleshooting
 
 Source: [Troubleshooting](https://developers.openai.com/plugins/deploy/troubleshooting.md)
 
-<a name="section-2018"></a>
+<a name="section-2187"></a>
 
 #### How to triage issues
 
@@ -18258,7 +18348,7 @@ Server, tool, and discovery checks apply to plugins in ChatGPT and Codex. UI,
 widget state, and client-authentication checks on this page describe ChatGPT
 behavior.
 
-<a name="section-2019"></a>
+<a name="section-2188"></a>
 
 #### Server-side issues
 
@@ -18267,7 +18357,7 @@ behavior.
 - **Schema mismatch errors:** Ensure your Python or TypeScript models match the schema advertised in `outputSchema`. Regenerate types after making changes.
 - **Slow responses:** Components feel sluggish when tool calls take longer than a few hundred milliseconds. Profile server calls and cache results when possible.
 
-<a name="section-2020"></a>
+<a name="section-2189"></a>
 
 #### Widget issues
 
@@ -18275,7 +18365,7 @@ behavior.
 - **Drag-and-drop or editing doesn't persist:** If you rely on ChatGPT's widget-state persistence, call `window.openai.setWidgetState` after each update and restore state from `window.openai.widgetState` on mount.
 - **Layout problems on mobile:** If you rely on ChatGPT layout signals, inspect `window.openai.displayMode` and `window.openai.maxHeight` to adjust layout. Avoid fixed heights or hover-only actions.
 
-<a name="section-2021"></a>
+<a name="section-2190"></a>
 
 #### Discovery and entry-point issues
 
@@ -18283,7 +18373,7 @@ behavior.
 - **Wrong tool selected:** Add clarifying details to similar tools or specify disallowed scenarios in the description. Consider splitting large tools into smaller, purpose-built ones.
 - **Launcher ranking feels off:** Refresh your directory metadata and ensure the plugin icon and descriptions match what users expect.
 
-<a name="section-2022"></a>
+<a name="section-2191"></a>
 
 #### Authentication problems
 
@@ -18291,14 +18381,14 @@ behavior.
 - **Client registration fails:** If you use CIMD, confirm your authorization server metadata includes `client_id_metadata_document_supported: true` and can fetch ChatGPT's client metadata document. For `private_key_jwt`, confirm your authorization server can fetch ChatGPT's public JWKS and check the signed client assertion. If you use DCR, confirm your authorization server exposes `registration_endpoint` and that newly created clients have at least one login connection enabled.
 - **An existing MCP server connection returns `invalid_client`:** Confirm that the dynamically registered OAuth client still exists and that your authorization server accepts its client secret, if it has one. ChatGPT reuses these credentials, so restore them instead of creating a new client. An expired access token requires a different fix.
 
-<a name="section-2023"></a>
+<a name="section-2192"></a>
 
 #### Deployment problems
 
 - **ngrok tunnel times out:** Restart the tunnel and verify your local server is running before sharing the URL. For production, use a stable hosting provider with health checks.
 - **Streaming breaks behind proxies:** Ensure your load balancer or CDN allows server-sent events or streaming HTTP responses without buffering.
 
-<a name="section-2024"></a>
+<a name="section-2193"></a>
 
 #### When to escalate
 
@@ -18310,11 +18400,13 @@ If you have validated the points above and the issue persists:
 
 A crisp troubleshooting log shortens turnaround time and keeps your MCP server reliable for users.
 
-<a name="section-2025"></a>
+<a name="section-2194"></a>
 
 ### UI guidelines
 
 Source: [UI guidelines](https://developers.openai.com/plugins/concepts/ui-guidelines.md)
+
+<a name="section-2195"></a>
 
 #### Overview
 
@@ -18322,7 +18414,7 @@ Optional plugin UI can extend what users can do without breaking the flow of
 conversation. Use cards, carousels, fullscreen views, and other display modes
 only when visual interaction improves the workflow.
 
-<a name="section-2026"></a>
+<a name="section-2196"></a>
 
 #### Design system
 
@@ -18338,7 +18430,7 @@ components that match the ChatGPT design system.
 Before diving into code, start designing with our [Figma component
 library](https://www.figma.com/community/file/1625636989296445101)
 
-<a name="section-2027"></a>
+<a name="section-2197"></a>
 
 #### Display modes
 
@@ -18346,7 +18438,7 @@ Display modes are the surfaces developers use to create experiences for apps in 
 
 Using these consistently helps experiences stay basic and predictable.
 
-<a name="section-2028"></a>
+<a name="section-2198"></a>
 
 #### Inline
 
@@ -18357,6 +18449,8 @@ The inline display mode appears directly in the flow of the conversation. Inline
 - **Icon & tool call**: A label with the app name and icon.
 - **Inline display**: A lightweight display with app content embedded above the model response.
 - **Follow-up**: A short, model-generated response shown after the widget to suggest edits, next steps, or related actions. Avoid content that is redundant with the card.
+
+<a name="section-2199"></a>
 
 #### Inline card
 
@@ -18391,6 +18485,8 @@ Cards support basic direct interaction.
 - **No nested scrolling**. Cards should auto fit their content and prevent internal scrolling.
 - **No duplicate inputs**. Don’t replicate ChatGPT features in a card.
 
+<a name="section-2200"></a>
+
 #### Inline carousel
 
 A set of cards presented side-by-side, letting users quickly scan and choose from multiple options.
@@ -18414,6 +18510,8 @@ A set of cards presented side-by-side, letting users quickly scan and choose fro
 - Reduce metadata to the most relevant details, with three lines max.
 - Each card may have a single, optional CTA (for example, “Book” or “Play”).
 - Use consistent visual hierarchy across cards.
+
+<a name="section-2201"></a>
 
 #### fullscreen
 
@@ -18441,7 +18539,7 @@ Immersive experiences that expand beyond the inline card, giving users space for
 - **Design your UX to work with the system composer**. The composer is always present in fullscreen, so make sure your experience supports conversational prompts that can trigger tool calls and feel natural for users.
 - **Use fullscreen for work that benefits from more space.** Existing editors and admin interfaces can be embedded when they meet the [iframe requirements](https://developers.openai.com/plugins/build/chatgpt-ui#content-security-policy-csp).
 
-<a name="section-2029"></a>
+<a name="section-2202"></a>
 
 #### Picture-in-picture (PiP)
 
@@ -18464,7 +18562,7 @@ A persistent floating window inside ChatGPT optimized for ongoing or live sessio
 - **Close PiP automatically** when the session ends.
 - **Do not overload PiP with controls or static content** better suited for inline or fullscreen.
 
-<a name="section-2030"></a>
+<a name="section-2203"></a>
 
 #### Visual design guidelines
 
@@ -18472,13 +18570,13 @@ A consistent look and feel helps partner-built tools feel like a natural part of
 
 These principles outline how to use color, type, spacing, and imagery in ways that preserve system clarity while giving partners space to differentiate their service.
 
-<a name="section-2031"></a>
+<a name="section-2204"></a>
 
 #### Why this matters
 
 Visual and UX consistency helps improve the overall user experience of using apps in ChatGPT. By following these guidelines, partners can present their tools in a way that feels consistent to users and delivers value without distraction.
 
-<a name="section-2032"></a>
+<a name="section-2205"></a>
 
 #### Color
 
@@ -18495,7 +18593,7 @@ _Use brand colors on accents and badges. Don't change text colors or other core 
 
 _Don't apply colors to backgrounds in text areas._
 
-<a name="section-2033"></a>
+<a name="section-2206"></a>
 
 #### Typography
 
@@ -18509,7 +18607,7 @@ ChatGPT uses platform-native system fonts (SF Pro on iOS, a sans-serif font on A
 
 _Don't use custom fonts, even in full screen modes. Use system font variables wherever possible._
 
-<a name="section-2034"></a>
+<a name="section-2207"></a>
 
 #### Spacing & layout
 
@@ -18522,7 +18620,7 @@ Consistent margins, padding, and alignment keep partner content scannable and pr
 - Respect system specified corner rounds when possible to keep shapes consistent.
 - Maintain visual hierarchy with headline, supporting text, and CTA in a clear order.
 
-<a name="section-2035"></a>
+<a name="section-2208"></a>
 
 #### Icons & imagery
 
@@ -18534,7 +18632,7 @@ System iconography provides visual clarity, while partner logos and images help 
 - Do not include your logo as part of the response. ChatGPT will always append your logo and app name before the widget is rendered.
 - All imagery must follow enforced aspect ratios to avoid distortion.
 
-<a name="section-2036"></a>
+<a name="section-2209"></a>
 
 #### Accessibility
 
@@ -18547,11 +18645,13 @@ Accessibility should be a core consideration when you are building apps for Chat
 - Provide alt text for all images.
 - Support text resizing without breaking layouts.
 
+<a name="section-2210"></a>
+
 #### Content security policy (CSP)
 
 Configure a content security policy (CSP) covering the domains your component uses for network requests, loaded resources, and embedded frames. Keep each allowlist as narrow as possible for your plugin’s functionality, and avoid broadly permissive sources that introduce material security risk. Follow the [CSP configuration guidance](https://developers.openai.com/plugins/build/chatgpt-ui#content-security-policy-csp) for implementation details.
 
-<a name="section-2037"></a>
+<a name="section-2211"></a>
 
 ### Upload and submit your plugin
 
@@ -18561,22 +18661,22 @@ If you’ve built a plugin and want to share it more broadly, the plugin directo
 
 Submit the package you’ve already built as a ZIP, resolve automated findings, and submit it for review. Once approved, you choose when to publish.
 
-After publication, OpenAI scans your hosted tools and makes eligible updates available automatically. To change the server URL or authentication settings, [stage an MCP update](codex-manual--part-5.md#section-2057). Changes to plugin metadata or skills still require a new ZIP and review.
+After publication, OpenAI scans your hosted tools and makes eligible updates available automatically. To change the server URL or authentication settings, [stage an MCP update](codex-manual--part-5.md#section-2231). Changes to plugin metadata or skills still require a new ZIP and review.
 
 Before submitting, follow the [plugin package guide](https://developers.openai.com/plugins/build/plugins) and read the [plugin guidelines](https://developers.openai.com/plugins/plugin-guidelines). For help preparing your submission, use [Plugin Creator](https://chatgpt.com/plugins/plugin_connector_1p_e1a10c53223481918a42f1510ec46c1e?open_in_app), available in the plugin directory.
 
 **_Plugins overview._** _Start a submission and track publication, review progress, and MCP setup from the Plugins page._
 
 For a remote MCP server, include its stable, public HTTPS URL and
-[authentication settings](codex-manual--part-5.md#section-2045) in the ZIP
+[authentication settings](codex-manual--part-5.md#section-2219) in the ZIP
 before you upload it. If your plugin runs a local MCP server or requires
 desktop execution, see [Submit desktop-only plugins](https://developers.openai.com/plugins/deploy/desktop-only).
 
-<a name="section-2038"></a>
+<a name="section-2212"></a>
 
 #### 1. Upload your plugin ZIP
 
-<a name="section-2039"></a>
+<a name="section-2213"></a>
 
 #### Confirm access and publishing identity
 
@@ -18584,7 +18684,7 @@ Select the organization and project that will own the plugin. Organization owner
 
 Complete individual or business verification in [organization settings](https://platform.openai.com/settings/organization/general) to publish under your name or a company name.
 
-<a name="section-2040"></a>
+<a name="section-2214"></a>
 
 #### Create the draft
 
@@ -18599,13 +18699,13 @@ If validation fails, correct the reported package errors and upload again.
 For [`mcp_auth_incomplete`](https://developers.openai.com/plugins/deploy/submission-errors#incomplete-mcp-authentication),
 check the server's authentication settings. Keep private credentials and secrets out of the ZIP.
 
-<a name="section-2041"></a>
+<a name="section-2215"></a>
 
 #### 2. Review checks and resolve issues
 
 After you upload your ZIP, the plugin detail page shows automated check progress and findings so you can address issues before submitting for review. **Metadata &amp; Skills** shows the uploaded plugin package version, and **MCPs** shows the connected server and its scanned tools. These are separate because package changes require a new ZIP, but hosted tool changes are checked directly from your server.
 
-<a name="section-2042"></a>
+<a name="section-2216"></a>
 
 #### Check metadata
 
@@ -18618,19 +18718,19 @@ After you upload your ZIP, the plugin detail page shows automated check progress
 
 **_Metadata findings._** _Review findings for the selected package version and upload a corrected ZIP._
 
-Package details are read-only here; edit them in your source package using the [package field reference](codex-manual--part-5.md#section-2060). Public URLs must be accessible and identify the same publisher as the submission.
+Package details are read-only here; edit them in your source package using the [package field reference](codex-manual--part-5.md#section-2234). Public URLs must be accessible and identify the same publisher as the submission.
 
-<a name="section-2043"></a>
+<a name="section-2217"></a>
 
 #### Check skills
 
 If your package contains skills, review any findings in **Metadata &amp; Skills**. Open a finding to see the affected skill and what needs to change, then update its instructions or supporting files and upload a corrected ZIP. Check the updated findings; required skill scans must finish successfully before you can submit.
 
-<a name="section-2044"></a>
+<a name="section-2218"></a>
 
 #### Connect and scan your MCP server
 
-Your package can declare multiple MCP servers, but **only one MCP server can be connected per plugin**. Complete the setup below when you first connect that server. Use **Reconnect** if the connection needs attention; for tool changes, follow [Scan your latest changes](codex-manual--part-5.md#section-2054).
+Your package can declare multiple MCP servers, but **only one MCP server can be connected per plugin**. Complete the setup below when you first connect that server. Use **Reconnect** if the connection needs attention; for tool changes, follow [Scan your latest changes](codex-manual--part-5.md#section-2228).
 
 1. Open **MCPs** and select the server you want to connect.
 2. Select **Connect** to open **Connect MCP server**.
@@ -18648,7 +18748,7 @@ The portal saves the submission as a draft while you complete the form.
 
 If connecting or scanning fails, check endpoint availability and authentication, then reconnect or rescan. Resolve **Complete MCP setup** findings and connection failures before submitting. See the [plugin guidelines](https://developers.openai.com/plugins/plugin-guidelines) for MCP server URL, authentication, tool metadata, and UI requirements.
 
-<a name="section-2045"></a>
+<a name="section-2219"></a>
 
 #### Configure authentication for submission
 
@@ -18679,12 +18779,12 @@ in the dashboard if your client requires one. For `private_key_jwt`, enter the
 signing key when prompted. Never include client secrets or private keys in the ZIP.
 
 To correct the settings, edit the MCP file and upload the ZIP again. Check
-the saved settings under **MCPs**. For a published plugin, [stage the changes](codex-manual--part-5.md#section-2057).
+the saved settings under **MCPs**. For a published plugin, [stage the changes](codex-manual--part-5.md#section-2231).
 
 If each customer supplies their own server URL, follow the
 [plugin template instructions](https://developers.openai.com/plugins/build/plugins#authentication-defaults).
 
-<a name="section-2046"></a>
+<a name="section-2220"></a>
 
 #### Authentication limitations
 
@@ -18692,7 +18792,7 @@ Public remote MCP submissions don't support API keys, fixed bearer tokens,
 or nonempty server `headers`. Don't set `auth.type` to `"none"` for a protected
 server. Contact OpenAI if your server requires an API key.
 
-<a name="section-2047"></a>
+<a name="section-2221"></a>
 
 #### Domain verification details
 
@@ -18704,17 +18804,17 @@ https://<challenge-base-host>/.well-known/openai-apps-challenge
 
 Return only the exact token—not JSON or a list of tokens. The challenge base must be an HTTPS origin on the MCP hostname or an eligible parent domain; paths are ignored. If another plugin uses the same challenge URL, use an allowed parent origin or a distinct hostname rather than replacing its token. Contact support if neither is possible.
 
-<a name="section-2048"></a>
+<a name="section-2222"></a>
 
 #### 3. Submit for review
 
 Once you’ve reviewed the automated findings, complete the information the review team needs to test your plugin and submit the selected draft. Required setup and validation errors need to be resolved first; other automated findings can be sent to the review team for consideration.
 
-<a name="section-2049"></a>
+<a name="section-2223"></a>
 
 #### Complete review information
 
-Plugins with MCP connections need review information so the review team can test the integration. You can include positive and negative test cases, the video walkthrough URL, and release notes in `plugin.json` so they are imported with the ZIP. See the [review and publication field reference](codex-manual--part-5.md#section-2068) and [complete metadata examples](codex-manual--part-5.md#section-2061). [Plugin Creator](https://chatgpt.com/plugins/plugin_connector_1p_e1a10c53223481918a42f1510ec46c1e?open_in_app), available in the plugin directory, can help prepare this information. Reviewer credentials are entered separately in **Review details**. Prepare:
+Plugins with MCP connections need review information so the review team can test the integration. You can include positive and negative test cases, the video walkthrough URL, and release notes in `plugin.json` so they are imported with the ZIP. See the [review and publication field reference](codex-manual--part-5.md#section-2243) and [complete metadata examples](codex-manual--part-5.md#section-2235). [Plugin Creator](https://chatgpt.com/plugins/plugin_connector_1p_e1a10c53223481918a42f1510ec46c1e?open_in_app), available in the plugin directory, can help prepare this information. Reviewer credentials are entered separately in **Review details**. Prepare:
 
 - **Reviewer credentials, if sign-in is required.** Provide a dedicated test account, login URL, workspace or tenant details, and sign-in instructions. Use sample data, not a real user’s account. The account needs the permissions and data required by your test cases and should work immediately without MFA approval, email or SMS codes, magic links, or private-network access.
 - **Five positive test cases.** Include the scenario, user prompt, expected tools, and expected result. Run each case using the test account before submitting.
@@ -18722,7 +18822,7 @@ Plugins with MCP connections need review information so the review team can test
 - **A video walkthrough.** Demonstrate the test cases and plugin functionality, and provide an accessible recording URL.
 - **Release notes.** Summarize the package version being submitted and what changed.
 
-In **Metadata &amp; Skills**, open **Review information → Review details** to check the imported materials and enter reviewer credentials. Complete any editable fields and select **Save details**. For fields marked as managed by your plugin ZIP, add or change the information in your package and upload it again. Country availability and translations can also be supplied in the package metadata; check the imported settings where applicable. See [Automatically provide submission and review information](codex-manual--part-5.md#section-2060) for supported fields and import behavior.
+In **Metadata &amp; Skills**, open **Review information → Review details** to check the imported materials and enter reviewer credentials. Complete any editable fields and select **Save details**. For fields marked as managed by your plugin ZIP, add or change the information in your package and upload it again. Country availability and translations can also be supplied in the package metadata; check the imported settings where applicable. See [Automatically provide submission and review information](codex-manual--part-5.md#section-2234) for supported fields and import behavior.
 
 **_Review details._** _Check test cases and supporting materials imported from your ZIP, and enter private reviewer credentials separately._
 
@@ -18732,7 +18832,7 @@ If your plugin uses iframes, explain what each embedded page does, why it is nee
 
 Before submitting a plugin, thoroughly test its MCP server, tools, and optional UI across a wide range of scenarios.
 
-<a name="section-2050"></a>
+<a name="section-2224"></a>
 
 #### Submit the draft
 
@@ -18744,7 +18844,7 @@ Only one review can be active per plugin. To replace a package under review, wai
 
 If the review team rejects your submission, check the rejection email for the reason. To appeal, reply to that email and explain why the decision should be reconsidered.
 
-<a name="section-2051"></a>
+<a name="section-2225"></a>
 
 #### 4. Publish your approved plugin
 
@@ -18752,11 +18852,11 @@ Once your plugin is approved, you choose when to make it available. Open the app
 
 After publishing, [use plugin analytics](https://developers.openai.com/plugins/deploy/analytics) to track usage and adoption.
 
-<a name="section-2052"></a>
+<a name="section-2226"></a>
 
 #### Update your published plugin
 
-To update metadata, assets, or bundled skills, upload a new ZIP to the existing plugin. This creates a package version with its own checks and review outcome. For changes to hosted tools, use [MCP scans](codex-manual--part-5.md#section-2053) without uploading a ZIP.
+To update metadata, assets, or bundled skills, upload a new ZIP to the existing plugin. This creates a package version with its own checks and review outcome. For changes to hosted tools, use [MCP scans](codex-manual--part-5.md#section-2227) without uploading a ZIP.
 
 If you submitted through the previous submission form, download your existing plugin as a ZIP to get started. Open the plugin, select the published package version, and choose **Download release ZIP** from the **…** menu. If you already maintain the package locally, you can use that source instead.
 
@@ -18765,15 +18865,15 @@ If you submitted through the previous submission form, download your existing pl
 3. Confirm the selected package version in **Metadata &amp; skills**. Review the new automated findings and resolve required issues.
 4. Complete the applicable review steps and publish the approved package version.
 
-Use the same plugin when adding or removing skills. If you also change the MCP server URL or authentication settings, [stage an MCP update](codex-manual--part-5.md#section-2057). Publishing the package alone doesn’t switch the live connection.
+Use the same plugin when adding or removing skills. If you also change the MCP server URL or authentication settings, [stage an MCP update](codex-manual--part-5.md#section-2231). Publishing the package alone doesn’t switch the live connection.
 
-<a name="section-2053"></a>
+<a name="section-2227"></a>
 
 #### Manage MCP tool updates
 
-OpenAI scans your published MCP server daily. If you only change tools at the same URL with the same authentication settings, eligible updates go live after automated checks pass. You can also [request a scan](codex-manual--part-5.md#section-2054) without uploading a ZIP.
+OpenAI scans your published MCP server daily. If you only change tools at the same URL with the same authentication settings, eligible updates go live after automated checks pass. You can also [request a scan](codex-manual--part-5.md#section-2228) without uploading a ZIP.
 
-<a name="section-2054"></a>
+<a name="section-2228"></a>
 
 #### Scan your latest changes
 
@@ -18786,7 +18886,7 @@ OpenAI scans your published MCP server daily. If you only change tools at the sa
 
 Rescan may be unavailable during another scan, an active appeal, or when the plugin is not eligible for scanning.
 
-<a name="section-2055"></a>
+<a name="section-2229"></a>
 
 #### Find and resolve tool issues
 
@@ -18802,7 +18902,7 @@ Tool changes are evaluated independently. A flagged change does not necessarily 
 
 Keep your MCP server compatible with the currently approved tool schemas until the updated metadata is live.
 
-<a name="section-2056"></a>
+<a name="section-2230"></a>
 
 #### Appeal an automated finding
 
@@ -18816,33 +18916,33 @@ Automatic MCP updates pause during an appeal. To make changes, select **Withdraw
 
 For troubleshooting, see [submission errors](https://developers.openai.com/plugins/deploy/submission-errors). Include your plugin ID when contacting support.
 
-<a name="section-2057"></a>
+<a name="section-2231"></a>
 
 #### Update your MCP server
 
-1. Open your existing plugin and select **Upload new version**. Upload a ZIP with the updated MCP server URL, [authentication type](codex-manual--part-5.md#section-2045), OAuth provider, client, or scopes.
-2. Under **MCP**, select the server. If the uploaded configuration differs from the live one, the [**Stage Update**](codex-manual--part-5.md#section-2058) button appears. Select it to stage the changes.
+1. Open your existing plugin and select **Upload new version**. Upload a ZIP with the updated MCP server URL, [authentication type](codex-manual--part-5.md#section-2219), OAuth provider, client, or scopes.
+2. Under **MCP**, select the server. If the uploaded configuration differs from the live one, the [**Stage Update**](codex-manual--part-5.md#section-2232) button appears. Select it to stage the changes.
 3. Under **Staged**, review the configuration, connect to the server, and run a tool scan. You can resolve or appeal findings while users keep their current connection.
-4. When the update shows **Ready to publish**, select [**Publish**](codex-manual--part-5.md#section-2059) in the plugin header. Review your selections and confirm what to publish.
+4. When the update shows **Ready to publish**, select [**Publish**](codex-manual--part-5.md#section-2233) in the plugin header. Review your selections and confirm what to publish.
 
 When you publish any staged MCP update, users connected through OAuth must reconnect, even if only the server URL changes. The next time they call a tool that needs fresh authorization, a reconnect widget in chat prompts them to sign in again.
 
 Switching from `"mixed"` or `"oauth"` to `"none"` is unsupported.
 
-<a name="section-2058"></a>
+<a name="section-2232"></a>
 
 #### Stage an MCP update
 
-1. Edit the [MCP configuration file](codex-manual--part-5.md#section-2065). Keep the same server key under `mcpServers` and include the full configuration. Staging won’t carry over settings you omit. For example, when adding a scope to `baseScopes`, include the scopes you want to keep.
+1. Edit the [MCP configuration file](codex-manual--part-5.md#section-2240). Keep the same server key under `mcpServers` and include the full configuration. Staging won’t carry over settings you omit. For example, when adding a scope to `baseScopes`, include the scopes you want to keep.
 2. Upload the ZIP as a new version of the existing plugin. Under **MCP**, select the server and open **New configuration detected** to compare **Currently live** with **Uploaded ZIP**. Check for unintended changes to scopes, `resource`, and OpenID Connect settings, then select **Stage Update**.
-3. Open **Staged** and complete [domain verification](codex-manual.md#domain-verification) if prompted. Select **Connect** or **Reconnect**. For a [registered client](codex-manual--part-5.md#section-2045), allow the staged callback URL at your provider and enter any required secret in the dashboard. Sign in with a test account if the server uses OAuth.
-4. Wait for the staged scan to finish. Under **Findings**, [resolve tool findings](codex-manual--part-5.md#section-2055) and select **Rescan**, or select [**Appeal Held Tools**](codex-manual--part-5.md#section-2056) to dispute an incorrect finding. Passing a scan or getting an appeal approved leaves the update staged.
+3. Open **Staged** and complete [domain verification](codex-manual.md) if prompted. Select **Connect** or **Reconnect**. For a [registered client](codex-manual--part-5.md#section-2219), allow the staged callback URL at your provider and enter any required secret in the dashboard. Sign in with a test account if the server uses OAuth.
+4. Wait for the staged scan to finish. Under **Findings**, [resolve tool findings](codex-manual--part-5.md#section-2229) and select **Rescan**, or select [**Appeal Held Tools**](codex-manual--part-5.md#section-2230) to dispute an incorrect finding. Passing a scan or getting an appeal approved leaves the update staged.
 
-Staging doesn’t pause [scans of your live server](codex-manual--part-5.md#section-2053). If you add or change tools on the live server and they pass the automated checks, they can become available before you publish the staged update. You can’t hold those updates back. To delay their release, keep them off the live server until you’re ready.
+Staging doesn’t pause [scans of your live server](codex-manual--part-5.md#section-2227). If you add or change tools on the live server and they pass the automated checks, they can become available before you publish the staged update. You can’t hold those updates back. To delay their release, keep them off the live server until you’re ready.
 
 If you upload another ZIP, check which configuration appears under **Staged** before you publish. To cancel the staged update, select **Discard update**.
 
-<a name="section-2059"></a>
+<a name="section-2233"></a>
 
 #### Publish your MCP update
 
@@ -18850,7 +18950,7 @@ When the staged configuration shows **Ready to publish**, select **Publish** in 
 
 Select only the MCP server, then select **Publish MCP**. You can do this while the package is in review. The current listing stays live.
 
-Once you have an [approved package](codex-manual--part-5.md#section-2052), select the MCP server and **Metadata &amp; skills**, then select **Publish both**. The MCP update goes live first and stays live if the package fails to publish.
+Once you have an [approved package](codex-manual--part-5.md#section-2226), select the MCP server and **Metadata &amp; skills**, then select **Publish both**. The MCP update goes live first and stays live if the package fails to publish.
 
 You can select **Publish metadata &amp; skills** without publishing the MCP update if the MCP URL in the ZIP matches the live URL. If the URL changed, publish the matching MCP update first or publish both together.
 
@@ -18860,7 +18960,7 @@ The next time an OAuth user calls a tool that needs fresh authorization, a recon
 
 To correct a live MCP configuration, stage and publish another supported update.
 
-<a name="section-2060"></a>
+<a name="section-2234"></a>
 
 #### Automatically provide submission and review information
 
@@ -18871,7 +18971,7 @@ Plugin ZIP packages containing app references (`apps` / `.app.json`) or lifecycl
 Remove lifecycle hooks before public directory submission. If your plugin depends
 on lifecycle hooks, distribute it so users can install it manually in Codex desktop.
 
-<a name="section-2061"></a>
+<a name="section-2235"></a>
 
 #### Complete metadata examples
 
@@ -18886,7 +18986,7 @@ Include the files referenced by the manifest:
 Use your own accessible demo and review attachment URLs. The example.com links show the expected shape and aren’t working submission materials. If your plugin contains only skills, omit review and the MCP configuration, and omit `mcpServers` from the Codex manifest.
 
 Both examples use OAuth with Dynamic Client Registration. If your server uses
-a different method, change the [authentication settings](codex-manual--part-5.md#section-2045)
+a different method, change the [authentication settings](codex-manual--part-5.md#section-2219)
 before uploading.
 
 For Agent Plugins, save this file as `mcp.json` at the plugin root.
@@ -18937,7 +19037,7 @@ For Codex, save this file as `.mcp.json` at the plugin root. This format omits t
 }
 ```
 
-<a name="section-2062"></a>
+<a name="section-2236"></a>
 
 #### Agent Plugins format
 
@@ -19060,7 +19160,7 @@ Save this manifest as `plugin.json` at the ZIP root.
 }
 ```
 
-<a name="section-2063"></a>
+<a name="section-2237"></a>
 
 #### Codex format
 
@@ -19195,13 +19295,15 @@ Choose the layout that matches your package:
 
 For Agent Plugins packages, put OpenAI-specific settings in `plugin.json` under `extensions.com.openai`. If that object is present, OpenAI ignores settings in `.codex-plugin/plugin.json`; the two files are not merged. If it is absent, OpenAI reads those settings from `.codex-plugin/plugin.json`. Package identity still comes from the root `plugin.json`, skills from `skills/`, and MCP servers from `mcp.json`.
 
-Use the [complete metadata examples](codex-manual--part-5.md#section-2061) as a starting point. If the developer dashboard reports a missing privacy URL, support URL, or app icon, use the field reference to find the corresponding manifest field.
+Use the [complete metadata examples](codex-manual--part-5.md#section-2235) as a starting point. If the developer dashboard reports a missing privacy URL, support URL, or app icon, use the field reference to find the corresponding manifest field.
+
+<a name="section-2238"></a>
 
 #### Manifest fields
 
-The tables distinguish what your package format requires from what you need for public submission. For remote MCP servers, include the [server URL and authentication settings](codex-manual--part-5.md#section-2065) in the ZIP. You can supply [review materials](codex-manual--part-5.md#section-2068) in the ZIP or complete them in **Review details** before submitting. Enter reviewer credentials only in the dashboard.
+The tables distinguish what your package format requires from what you need for public submission. For remote MCP servers, include the [server URL and authentication settings](codex-manual--part-5.md#section-2240) in the ZIP. You can supply [review materials](codex-manual--part-5.md#section-2243) in the ZIP or complete them in **Review details** before submitting. Enter reviewer credentials only in the dashboard.
 
-<a name="section-2064"></a>
+<a name="section-2239"></a>
 
 #### Package identity and components
 
@@ -19226,12 +19328,12 @@ Use these additional settings inside `extensions.com.openai` for portable packag
 
 | **Field**   | **Requirement**                                | **Value and use**                                                                                                                                                                |
 | ----------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `interface` | Required for Codex; optional for Agent Plugins | Presentation object described in [Listing metadata](codex-manual--part-5.md#section-2066). The Codex format requires this object; portable packages can derive basic text from their root metadata. |
+| `interface` | Required for Codex; optional for Agent Plugins | Presentation object described in [Listing metadata](codex-manual--part-5.md#section-2241). The Codex format requires this object; portable packages can derive basic text from their root metadata. |
 | `id`        | Optional                                       | Optional identity used by managed plugin catalogs. Preserve an assigned value. ZIP uploads use the dashboard’s plugin identity.                                                  |
 
 Portable packages always discover skills in `skills/` and MCP servers in `mcp.json`. A skills or `mcpServers` declaration in the inline extension or compatibility overlay can’t replace, disable, or add to those components. Those declarations apply only to packages without a recognized portable root manifest.
 
-<a name="section-2065"></a>
+<a name="section-2240"></a>
 
 #### Remote MCP server fields
 
@@ -19251,7 +19353,7 @@ Use `mcp.json` for Agent Plugins or the file that `mcpServers` points to in the 
 
 Include the endpoints even if your provider publishes discovery metadata. To request scopes on every authorization, set `auth.baseScopes`. See the [OAuth configuration reference](https://developers.openai.com/plugins/build/plugins#oauth-configuration-reference) for other settings. Enter secrets and private keys only in the dashboard.
 
-<a name="section-2066"></a>
+<a name="section-2241"></a>
 
 #### Listing metadata
 
@@ -19279,7 +19381,7 @@ Put the following fields in `extensions.com.openai.interface` for Agent Plugins 
 
 For an attached MCP app that needs public review, all four listing URLs are required: `websiteURL`, `supportURL`, `privacyPolicyURL`, and `termsOfServiceURL`. Use HTTPS URLs without embedded credentials. Skills-only metadata validation doesn’t require all four URLs. The package’s `homepage` and `author.url` don’t fill these listing fields automatically.
 
-<a name="section-2067"></a>
+<a name="section-2242"></a>
 
 #### Icons
 
@@ -19287,7 +19389,7 @@ Include `logo` and `composerIcon` in packages you prepare for distribution. Code
 
 Use ./-prefixed paths relative to the plugin root and include every referenced file. Supported image formats are PNG, JPEG, WebP, and SVG, at most 5 MiB each. Icons and logos must be square and at least 48 by 48 pixels. Raster images can be at most 4096 pixels in either dimension. For SVG icons, provide square numeric dimensions or a square `viewBox` of at least 48 by 48.
 
-<a name="section-2068"></a>
+<a name="section-2243"></a>
 
 #### Configure onboarding, review, and publication
 
@@ -19305,7 +19407,7 @@ The optional `onboardingSkill` gives users a setup workflow to run after install
 | `review.commerce_description`           | Optional                                                     | String           | Explanation of the app’s commerce behavior.                                                                                                                                                                                    |
 | `publication.countries`                 | Optional                                                     | Array of strings | Availability allowlist of recognized uppercase country codes, such as US and GB. Omit it to preserve existing targeting; [] removes country restrictions. Applies when the plugin is published, including skills-only plugins. |
 | `publication.release_notes`             | Optional in ZIP, required for MCP review                     | String           | Notes describing this version’s changes.                                                                                                                                                                                       |
-| `publication.translations`              | Optional                                                     | Object or null   | Optional map of locale keys to translated listing text. See [Translate listing text](codex-manual--part-5.md#section-2069).                                                                                                                 |
+| `publication.translations`              | Optional                                                     | Object or null   | Optional map of locale keys to translated listing text. See [Translate listing text](codex-manual--part-5.md#section-2244).                                                                                                                 |
 | `publication.translations..subtitle`    | Optional                                                     | String or null   | Optional translated subtitle, up to 30 characters.                                                                                                                                                                             |
 | `publication.translations..description` | Optional                                                     | String or null   | Optional translated description, up to 4000 characters.                                                                                                                                                                        |
 
@@ -19328,7 +19430,7 @@ For the scalar review fields and `release_notes`, omission or null preserves sav
 
 Keep commerce and `commerce_description` in review, not publication. Don’t put credentials or reviewer instructions in the package: ZIP metadata rejects `test_credentials` and `reviewer_instructions`. Enter reviewer access through the secure dashboard form.
 
-<a name="section-2069"></a>
+<a name="section-2244"></a>
 
 #### Translate listing text
 
@@ -19340,7 +19442,7 @@ Translated subtitles must be a single line of up to 30 characters. Translated de
 
 Translations are validated during import and retained in the uploaded bundle, including after metadata edits. Importing them doesn’t yet change the text shown in the Plugins Directory or listing API responses.
 
-<a name="section-2070"></a>
+<a name="section-2245"></a>
 
 ### Use ChatGPT in Slack
 
@@ -19352,7 +19454,7 @@ Cloud delegation enabled, ChatGPT can send repository work to a separate
 
 **For workspace admins:** See [Set up and manage @ChatGPT in Slack and Microsoft Teams](enterprise/chatgpt-slack-and-teams.md) for app setup, workspace connections, and access controls.
 
-<a name="section-2071"></a>
+<a name="section-2246"></a>
 
 #### Set up the Slack app
 
@@ -19364,11 +19466,11 @@ deployments are available. Your Slack workspace's app policies also apply.
 
 Cloud delegation must be available in your workspace and requires a published
 environment shared with the workspace. Ask your admin to
-[enable Codex Cloud for Slack](enterprise/chatgpt-slack-and-teams.md#enable-codex-cloud-for-slack).
+[enable Codex Cloud for Slack](enterprise/chatgpt-slack-and-teams.md).
 Where Codex Cloud role-based access control is enabled, both the deployment's
 service account and your account need Codex Cloud access.
 
-<a name="section-2072"></a>
+<a name="section-2247"></a>
 
 #### Connect your account when prompted
 
@@ -19379,7 +19481,7 @@ asks you to connect your account before continuing:
 2. Connect Slack for the same workspace where you made the request.
 3. Return to the original Slack thread and mention `@ChatGPT` to retry.
 
-<a name="section-2073"></a>
+<a name="section-2248"></a>
 
 #### Start a request
 
@@ -19405,7 +19507,7 @@ Then follow up in that thread:
 Use an enabled public or private channel in your workspace. Slack Connect
 channels shared with another organization aren't supported by this flow.
 
-<a name="section-2074"></a>
+<a name="section-2249"></a>
 
 #### Run repository work in Codex Cloud
 
@@ -19435,10 +19537,10 @@ before sharing, because those can be available to people who use the environment
 
 If no eligible shared environment is available, resolve the environment or
 access issue before retrying. For service access, see
-[Connect to services](environments/cloud-environments.md#connect-to-services)
-and [Environment variables and network secrets](environments/cloud-environments.md#configure-environment-variables-and-network-secrets).
+[Connect to services](environments/cloud-environments.md)
+and [Environment variables and network secrets](environments/cloud-environments.md).
 
-<a name="section-2075"></a>
+<a name="section-2250"></a>
 
 #### Review approvals and results
 
@@ -19455,7 +19557,7 @@ ChatGPT returns the result to the thread. Review the answer, changes, and
 reported checks before using or merging it.
 Mention `@ChatGPT` in the thread to request a correction or follow-up.
 
-<a name="section-2076"></a>
+<a name="section-2251"></a>
 
 #### Data usage, privacy, and security
 
@@ -19464,19 +19566,19 @@ channel. Ask ChatGPT to share only information appropriate for that audience. A
 private approval card doesn't make the resulting channel reply private.
 
 Keep secrets out of Slack prompts and use the environment's credential controls
-for repository work. Review [Agent Security](environments/cloud-environments.md#agent-security)
+for repository work. Review [Agent Security](environments/cloud-environments.md)
 and the [deployment access
 boundaries](https://learn.chatgpt.com/docs/enterprise/chatgpt-slack-and-teams#security-faq), and follow your
 workspace's data and app policies.
 
-<a name="section-2077"></a>
+<a name="section-2252"></a>
 
 #### Move to the ChatGPT app
 
 If you previously used `@Codex`, start new requests with `@ChatGPT` after your
 admin enables the ChatGPT app. Follow any connection and approval prompts.
 
-<a name="section-2078"></a>
+<a name="section-2253"></a>
 
 #### Tips and troubleshooting
 
@@ -19501,7 +19603,7 @@ admin enables the ChatGPT app. Follow any connection and approval prompts.
 - **Long threads**: Summarize the relevant issue, expected outcome, and repository
   in your latest request so the task has enough context.
 
-<a name="section-2079"></a>
+<a name="section-2254"></a>
 
 ### Use Codex in Linear
 
@@ -19513,7 +19615,7 @@ Codex in Linear is available on paid plans (see [Pricing](pricing.md)).
 
 If you're on an Enterprise plan, ask your ChatGPT workspace admin to turn on Codex cloud chats in [workspace settings](https://chatgpt.com/admin/settings) and enable **Codex for Linear** in [connector settings](https://chatgpt.com/admin/ca).
 
-<a name="section-2080"></a>
+<a name="section-2255"></a>
 
 #### Set up the Linear integration
 
@@ -19521,25 +19623,25 @@ If you're on an Enterprise plan, ask your ChatGPT workspace admin to turn on Cod
 2. Go to [Codex settings](https://chatgpt.com/codex/settings/connectors) and install **Codex for Linear** for your workspace.
 3. Link your Linear account by mentioning `@Codex` in a comment thread on a Linear issue.
 
-<a name="section-2081"></a>
+<a name="section-2256"></a>
 
 #### Delegate work to Codex
 
 You can delegate in two ways:
 
-<a name="section-2082"></a>
+<a name="section-2257"></a>
 
 #### Assign an issue to Codex
 
 After you install the integration, you can assign issues to Codex the same way you assign them to teammates. Codex starts work and posts updates back to the issue.
 
-<a name="section-2083"></a>
+<a name="section-2258"></a>
 
 #### Mention `@Codex` in comments
 
 You can also mention `@Codex` in comment threads to delegate work or ask questions. After Codex replies, follow up in the thread to continue the same chat.
 
-After Codex starts working on an issue, it [chooses an environment and repo](codex-manual--part-5.md#section-2084) to work in.
+After Codex starts working on an issue, it [chooses an environment and repo](codex-manual--part-5.md#section-2259) to work in.
 To pin a specific repo, include it in your comment, for example: `@Codex fix this in openai/codex`.
 
 To track progress:
@@ -19549,7 +19651,7 @@ To track progress:
 
 When Codex finishes, it posts a summary and a link to the completed chat so you can create a pull request.
 
-<a name="section-2084"></a>
+<a name="section-2259"></a>
 
 #### How Codex chooses an environment and repo
 
@@ -19557,7 +19659,7 @@ When Codex finishes, it posts a summary and a link to the completed chat so you 
 - The chat runs against the default branch of the first repository listed in that environment’s repo map. Update the repo map in Codex if you need a different default or more repositories.
 - If no suitable environment or repository is available, Codex will reply in Linear with instructions on how to fix the issue before retrying.
 
-<a name="section-2085"></a>
+<a name="section-2260"></a>
 
 #### Automatically assign issues to Codex
 
@@ -19571,6 +19673,8 @@ You can assign issues to Codex automatically using triage rules:
 Linear assigns new issues that enter triage to Codex automatically.
 When you use triage rules, Codex runs chats using the account of the issue creator.
 
+<a name="section-2261"></a>
+
 #### Data usage, privacy, and security
 
 When you mention `@Codex` or assign an issue to it, Codex receives your issue content to understand your request and create a chat.
@@ -19579,6 +19683,8 @@ For more on security, see the [Codex security documentation](agent-approvals-sec
 
 Codex uses large language models that can make mistakes. Always review answers and diffs.
 
+<a name="section-2262"></a>
+
 #### Tips and troubleshooting
 
 - **Missing connections**: If Codex can't confirm your Linear connection, it replies in the issue with a link to connect your account.
@@ -19586,7 +19692,7 @@ Codex uses large language models that can make mistakes. Always review answers a
 - **Wrong part of the code**: Add more context in the issue, or give explicit instructions in your `@Codex` comment.
 - **More help**: See the [OpenAI Help Center](https://help.openai.com/).
 
-<a name="section-2086"></a>
+<a name="section-2263"></a>
 
 #### Connect Linear for local work (MCP)
 
@@ -19596,7 +19702,7 @@ To learn more, [check out the Linear MCP docs](https://linear.app/integrations/c
 
 The setup steps for the MCP server are the same regardless of whether you use the IDE extension or the CLI since both share the same configuration.
 
-<a name="section-2087"></a>
+<a name="section-2264"></a>
 
 #### Use the CLI (recommended)
 
@@ -19608,7 +19714,7 @@ codex mcp add linear --url https://mcp.linear.app/mcp
 
 This prompts you to sign in with your Linear account and connect it to Codex.
 
-<a name="section-2088"></a>
+<a name="section-2265"></a>
 
 #### Configure manually
 
@@ -19622,7 +19728,7 @@ url = "https://mcp.linear.app/mcp"
 
 3. Run `codex mcp login linear` to log in.
 
-<a name="section-2089"></a>
+<a name="section-2266"></a>
 
 ### Build plugins
 
@@ -19634,13 +19740,13 @@ Turn a workflow you repeat into a plugin you can use again in ChatGPT. Describe 
 
 Custom GPTs in ChatGPT Enterprise are being retired. If you use a custom GPT, follow [Moving your custom GPT workflows to plugins](migrate-custom-gpts.md) to migrate, test, and share its replacement. Use the steps below to create a new plugin from scratch or edit an existing one.
 
-<a name="section-2090"></a>
+<a name="section-2267"></a>
 
 #### What is a plugin?
 
 A plugin is a reusable package that helps ChatGPT do a task. It can include apps, skills, or both.
 
-[Apps](https://help.openai.com/en/articles/11487775) connect ChatGPT to other services. [Skills](skills-and-plugins.md#use-skills-for-repeatable-work) provide instructions for a task, such as summarizing a document in a consistent format.
+[Apps](https://help.openai.com/en/articles/11487775) connect ChatGPT to other services. [Skills](skills-and-plugins.md) provide instructions for a task, such as summarizing a document in a consistent format.
 
 - **Find a document (app):** Search a connected service for a file you have access to.
 - **Summarize a document (skill):** Turn a document you provide into an overview, key points, and open questions.
@@ -19650,6 +19756,8 @@ A plugin is a reusable package that helps ChatGPT do a task. It can include apps
 Plugins may be named after a service, like Google Drive, or a workflow, like Document Summary. Check the plugin’s details to see what it includes.
 
 You can create a plugin by describing what you need in ChatGPT. The steps in this guide do not require code.
+
+<a name="section-2268"></a>
 
 #### Before you start
 
@@ -19661,7 +19769,7 @@ Have a specific task in mind, an example of a good result, and any reference fil
 
 You need **Use plugins** permission. For conversational creation or editing, Plugin Creator must be available in your workspace. To edit an existing plugin, you also need edit access.
 
-<a name="section-2091"></a>
+<a name="section-2269"></a>
 
 #### Using a plugin
 
@@ -19676,7 +19784,7 @@ _The @ menu in ChatGPT shows matching plugins and skills. Select a plugin under 
 
 If the plugin needs an app connection, follow the prompts to connect it. To find and install a plugin, see [Plugins](plugins.md).
 
-<a name="section-2092"></a>
+<a name="section-2270"></a>
 
 #### Create a plugin from scratch
 
@@ -19684,13 +19792,13 @@ Start with a task you do regularly and a clear example of the result you want. P
 
 This recording shows an initial plugin request and Plugin Creator’s first response. The written examples below use a separate workflow.
 
-<a name="section-2093"></a>
+<a name="section-2271"></a>
 
 #### Step 1: Mention Plugin Creator
 
 Start a conversation in ChatGPT. Type **@**, search for **Plugin Creator**, and select it from the menu.
 
-<a name="section-2094"></a>
+<a name="section-2272"></a>
 
 #### Step 2: Describe the workflow
 
@@ -19709,7 +19817,7 @@ Ask for instructions you can reuse with new inputs. Keep the details of an indiv
 Create a plugin called Document Summary. Summarize documents I provide in three sections: Overview, Key points, and Open questions. Use the attached template for the format. Base the summary only on the document. If requested information is missing, mark it as not provided. Do not edit the source document.
 ```
 
-<a name="section-2095"></a>
+<a name="section-2273"></a>
 
 #### Step 3: Add context and refine the instructions
 
@@ -19717,7 +19825,7 @@ Attach a template, example, or reference file the plugin should use. Answer Plug
 
 Keep the first version focused on one workflow. A clear name and description will help you and your teammates recognize when to use it.
 
-<a name="section-2096"></a>
+<a name="section-2274"></a>
 
 #### Step 4: Review and finish creating the plugin
 
@@ -19725,7 +19833,7 @@ Follow Plugin Creator's prompts to finish. Review the plugin's name, description
 
 New workspace plugins start private so you can test them before sharing.
 
-<a name="section-2097"></a>
+<a name="section-2275"></a>
 
 #### Include apps in your plugin
 
@@ -19733,7 +19841,7 @@ Apps connect ChatGPT to other services, such as file storage or project manageme
 
 Apps are optional. Document Summary can work with text you paste or a file you attach. Include an app if you want the workflow to retrieve a document from another service or perform a supported action there.
 
-<a name="section-2098"></a>
+<a name="section-2276"></a>
 
 #### Find apps available to you
 
@@ -19745,9 +19853,9 @@ Browse in the workspace where you plan to create and use the plugin:
 
 If your account shows **Apps** instead of **Plugins**, browse available connections there. Seeing a plugin in the directory does not mean every included app is ready to use.
 
-Note the app’s name and what it supports, then tell Plugin Creator how you want to use it. For more on browsing and setup, see [Plugins](plugins.md#use-and-install-plugins).
+Note the app’s name and what it supports, then tell Plugin Creator how you want to use it. For more on browsing and setup, see [Plugins](plugins.md).
 
-<a name="section-2099"></a>
+<a name="section-2277"></a>
 
 #### Add an app to your workflow
 
@@ -19767,13 +19875,13 @@ Include [app name] in Document Summary, if it’s available to me. Read the docu
 
 Including an app does not grant new access. Your workspace’s app and action settings, connection permissions, and access in the source service still apply. Teammates who use the plugin also need the required app access and connection setup.
 
-<a name="section-2100"></a>
+<a name="section-2278"></a>
 
 #### Connect a custom MCP server
 
-If an existing app doesn’t cover your workflow, [connect your tools with a custom MCP server](extend/mcp.md#build-an-mcp-plugin). Use Plugin Creator and Sites to build a plugin that connects to your system.
+If an existing app doesn’t cover your workflow, [connect your tools with a custom MCP server](extend/mcp.md). Use Plugin Creator and Sites to build a plugin that connects to your system.
 
-<a name="section-2101"></a>
+<a name="section-2279"></a>
 
 #### Test your plugin
 
@@ -19787,13 +19895,13 @@ Keep a few example prompts to reuse after making changes.
 
 _Test before sharing, and repeat your checks after an update._
 
-<a name="section-2102"></a>
+<a name="section-2280"></a>
 
 #### Edit an existing plugin
 
 You can edit personal and workspace plugins that you have edit access to, including plugins migrated from custom GPTs. Choose the visual editor to make a specific change directly, or use conversational editing to describe the update you want.
 
-<a name="section-2103"></a>
+<a name="section-2281"></a>
 
 #### Use the visual editor
 
@@ -19810,15 +19918,15 @@ The visual editor lets you:
 
 Saving makes the updated plugin current immediately for everyone with access. Review changes to a shared plugin before saving. Cancel discards unsaved edits.
 
-After saving, reopen the plugin and check that the requested changes are present and that the instructions and files you intended to keep remain intact. Then [test the updated workflow](codex-manual--part-5.md#section-2107).
+After saving, reopen the plugin and check that the requested changes are present and that the instructions and files you intended to keep remain intact. Then [test the updated workflow](codex-manual--part-5.md#section-2285).
 
-<a name="section-2104"></a>
+<a name="section-2282"></a>
 
 #### Edit through a conversation
 
 Conversational editing remains available alongside the visual editor. Open the editor's menu and choose the option to edit in chat, or mention **Plugin Creator** in a conversation and identify the plugin you want to update.
 
-<a name="section-2105"></a>
+<a name="section-2283"></a>
 
 #### Describe what should change
 
@@ -19842,19 +19950,19 @@ To replace reference material:
 Replace the existing summary template with the attached revised template. Keep the other reference files and instructions unchanged. Tell me what you changed, then help me test it with this document.
 ```
 
-<a name="section-2106"></a>
+<a name="section-2284"></a>
 
 #### Review the update
 
 Review the revised instructions and files, then follow the prompts to complete the update. Check that the requested changes are present and that information you still need remains intact.
 
-<a name="section-2107"></a>
+<a name="section-2285"></a>
 
 #### Test again
 
 Open a new conversation and repeat your saved test prompts. Check the updated behavior and the parts of the workflow you intended to preserve. If other people use the plugin, ask a teammate to try a representative task before the wider team relies on the change.
 
-<a name="section-2108"></a>
+<a name="section-2286"></a>
 
 #### Share the plugin with your team
 
@@ -19864,7 +19972,7 @@ Sharing and installation are separate. Recipients need to install the plugin unl
 
 Include a sample prompt with the plugin link and let teammates know who maintains it. See [Plugins](plugins.md) for more on installation and use.
 
-<a name="section-2109"></a>
+<a name="section-2287"></a>
 
 #### If you cannot create or edit a plugin
 
@@ -19872,7 +19980,7 @@ Check that you are in the intended workspace. If the create option or plugin edi
 
 If a teammate can open the plugin but cannot use it, check plugin installation, workspace permission to use plugins, and access to required apps separately. Admins can review [Plugin controls](enterprise/apps-and-connectors.md).
 
-<a name="section-2110"></a>
+<a name="section-2288"></a>
 
 #### Continue with the builder documentation
 
@@ -19880,7 +19988,7 @@ For custom integrations or development with plugin files, see [Package your plug
 
 For workspace distribution through GitHub, see [Import and sync plugins from GitHub](enterprise/plugin-management.md).
 
-<a name="section-2111"></a>
+<a name="section-2289"></a>
 
 ### Import from another agent
 
@@ -19897,11 +20005,11 @@ imported work in sync with automatic updates.
 
 Importing doesn't change or delete your existing agent setup.
 
-<a name="section-2112"></a>
+<a name="section-2290"></a>
 
 #### Start an import
 
-<a name="section-2113"></a>
+<a name="section-2291"></a>
 
 #### Import in the desktop app
 
@@ -19913,7 +20021,7 @@ Importing doesn't change or delete your existing agent setup.
 4. On **Select items to import**, choose what to bring over, then select **Continue**.
 5. After the import finishes, open an imported project or chat to continue working.
 
-<a name="section-2114"></a>
+<a name="section-2292"></a>
 
 #### Keep imported work in sync
 
@@ -19921,7 +20029,7 @@ In the ChatGPT desktop app, open **Settings > Import** and turn on automatic
 updates to keep imported work in sync with the original agent. You can also
 review your import history from the same settings section.
 
-<a name="section-2115"></a>
+<a name="section-2293"></a>
 
 #### Import in Codex CLI
 
@@ -19936,7 +20044,7 @@ local daemon or remote server, Codex looks for user settings and recent chats
 on that server. It also checks the current project directory, if available. See [CLI slash
 commands](https://learn.chatgpt.com/docs/developer-commands?surface=cli#cli-import-claude-code-or-cursor-setup-with-import).
 
-<a name="section-2116"></a>
+<a name="section-2294"></a>
 
 #### How importing works
 
@@ -19952,7 +20060,7 @@ When you import, ChatGPT:
 4. Checks whether imported plugins or connections still need setup.
 5. Shows a status card when you need to finish setup.
 
-<a name="section-2117"></a>
+<a name="section-2295"></a>
 
 #### What ChatGPT can import
 
@@ -19970,7 +20078,7 @@ When you import, ChatGPT:
 | Slash commands                    | [Skills](build-skills.md)                           |
 | Subagents                         | [Codex subagents](agent-configuration/subagents.md) |
 
-<a name="section-2118"></a>
+<a name="section-2296"></a>
 
 #### Finish setup after importing
 
@@ -19980,7 +20088,7 @@ If an imported plugin or connection still needs setup, the card calls it out.
 When the app flags an item that needs attention, select **Finish** and follow the
 prompts to complete setup.
 
-<a name="section-2119"></a>
+<a name="section-2297"></a>
 
 #### What to review after importing
 
@@ -19994,7 +20102,7 @@ Review imported setup before you rely on it, especially:
 - Prompt templates or command-style prompts that depend on arguments, shell
   interpolation, or file-path placeholders.
 
-<a name="section-2120"></a>
+<a name="section-2298"></a>
 
 #### After you import
 
@@ -20002,9 +20110,13 @@ Once the import finishes, open one of your imported projects and continue from
 there. See [Get started with ChatGPT](get-started-with-chatgpt.md) for guidance on starting your
 next task.
 
+<a name="section-2299"></a>
+
 ### Plugins
 
 Source: [Plugins](plugins.md)
+
+<a name="section-2300"></a>
 
 #### Overview
 
@@ -20039,7 +20151,7 @@ In Codex CLI, enter `/plugins` to open the plugin browser. Install a plugin from
 a configured marketplace, then start a new session before using its bundled
 skills or tools.
 
-<a name="section-2121"></a>
+<a name="section-2301"></a>
 
 #### Use plugins from a supported surface
 
@@ -20054,7 +20166,7 @@ Extend what ChatGPT and Codex can do, for example:
 - Install the Google Drive plugin to work across Drive, Docs, Sheets, and
   Slides.
 - Install the Slack plugin to summarize channels or draft replies.
-- Use Capture in the desktop app to [get a visual demo of your code](code-review.md#app-show-a-visual-change-with-capture).
+- Use Capture in the desktop app to [get a visual demo of your code](code-review.md).
 - Use the SVG & 3D Design plugin to [create editable SVG graphics and 3D scenes](https://learn.chatgpt.com/guides/svg-3d-design).
 
 A plugin can contain one or more of these parts:
@@ -20071,7 +20183,7 @@ A plugin can contain one or more of these parts:
 - **Hooks:** commands that run at configured lifecycle points in the Codex
   runtime. Plugin hooks are not supported in ChatGPT tasks coordinated in the cloud.
   Synced Work supports only admin-defined MCP hooks configured in Agent Security;
-  see [Work thread sync compatibility](enterprise/cloud-local-access.md#check-compatibility-and-data-requirements).
+  see [Work thread sync compatibility](enterprise/cloud-local-access.md).
   Hook scripts must be available in the execution environment; installing a
   plugin on the web doesn't
   deploy those scripts. Enterprise admins can deploy required scripts through
@@ -20087,7 +20199,7 @@ If you are building an integration, start with
 If the plugin needs custom UI, use the
 [optional UI guide](https://developers.openai.com/plugins/build/chatgpt-ui).
 
-<a name="section-2122"></a>
+<a name="section-2302"></a>
 
 #### Check a plugin in an existing Codex Cloud chat
 
@@ -20120,13 +20232,13 @@ If a plugin is missing or a tool can't complete the task, review these settings.
   or action, ask your admin to review [plugin controls](enterprise/apps-and-connectors.md).
 - Even if Codex lists the tool, check that the connected account has permission
   to perform the task.
-- For tools that run in the cloud, check the [cloud environment's permissions](enterprise/apps-and-connectors.md#review-permissions-for-the-computer-or-cloud-environment).
+- For tools that run in the cloud, check the [cloud environment's permissions](enterprise/apps-and-connectors.md).
 
-<a name="section-2123"></a>
+<a name="section-2303"></a>
 
 #### Use and install plugins
 
-<a name="section-2124"></a>
+<a name="section-2304"></a>
 
 #### Universal plugin directory
 
@@ -20146,7 +20258,7 @@ Workspace admins can import and sync a GitHub marketplace for their team. See
 [Import and sync plugins from GitHub](enterprise/plugin-management.md) for setup and access
 requirements.
 
-<a name="section-2125"></a>
+<a name="section-2305"></a>
 
 #### Install and use a plugin
 
@@ -20160,7 +20272,7 @@ Once you open the Plugins Directory:
 4. After installation, start a new chat and ask ChatGPT or Codex to use the
    plugin.
 
-<a name="section-2126"></a>
+<a name="section-2306"></a>
 
 #### Connect supported partners with Sign in with ChatGPT
 
@@ -20176,7 +20288,7 @@ permissions as a separate step before using the connection.
 
 After you install a plugin, you can use it directly in the prompt window:
 
-<a name="section-2127"></a>
+<a name="section-2307"></a>
 
 #### Describe the task directly
 
@@ -20186,7 +20298,7 @@ from today" or "Pull the latest launch notes from Google Drive."
 Use this when you want ChatGPT to choose the right installed tools for the
 task.
 
-<a name="section-2128"></a>
+<a name="section-2308"></a>
 
 #### Choose a specific plugin
 
@@ -20195,7 +20307,7 @@ Type `@` to invoke the plugin or one of its bundled skills explicitly.
 Use this when you want to be specific about which plugin or skill ChatGPT
 should use. See [Skills & Plugins](skills-and-plugins.md).
 
-<a name="section-2129"></a>
+<a name="section-2309"></a>
 
 #### Plugins in Sites
 
@@ -20204,7 +20316,7 @@ visitor's own connected accounts and permissions. See [Bring user data to your S
 with plugins](https://learn.chatgpt.com/docs/sites/data-and-connections#bring-user-data-to-your-site-with-plugins) for setup and visitor
 access requirements.
 
-<a name="section-2130"></a>
+<a name="section-2310"></a>
 
 #### Use Apple Messages from Codex
 
@@ -20245,7 +20357,7 @@ web or mobile, Codex CLI, or the IDE extension.
 In managed workspaces, administrators can disable Apple Messages through the
 existing Computer Use control.
 
-<a name="section-2131"></a>
+<a name="section-2311"></a>
 
 #### Plugin browser in Codex CLI
 
@@ -20261,7 +20373,7 @@ to switch sources, open a plugin to inspect details, install or uninstall
 marketplace entries, and press Space on an installed plugin to turn it
 on or off.
 
-<a name="section-2132"></a>
+<a name="section-2312"></a>
 
 #### API key availability
 
@@ -20272,7 +20384,7 @@ app. Some plugins aren't available with API key authentication because their
 connection flows require unsupported OAuth capabilities. Review plugin usage
 on the [Platform Usage page](https://platform.openai.com/usage).
 
-<a name="section-2133"></a>
+<a name="section-2313"></a>
 
 #### How permissions and data sharing work
 
@@ -20294,7 +20406,7 @@ access controls.
 - When ChatGPT sends data through an MCP server, that service's terms and privacy
   policy apply.
 
-<a name="section-2134"></a>
+<a name="section-2314"></a>
 
 #### Remove a plugin
 
@@ -20307,7 +20419,7 @@ Uninstalling a plugin removes the plugin bundle from that ChatGPT or Codex
 environment. Separately connected MCP server integrations remain connected in
 ChatGPT until you disconnect them there.
 
-<a name="section-2135"></a>
+<a name="section-2315"></a>
 
 #### Build your own plugin
 
@@ -20331,7 +20443,7 @@ When your plugin is ready for review, see
 flow, required permissions, review materials, MCP checks, and test case
 requirements.
 
-<a name="section-2136"></a>
+<a name="section-2316"></a>
 
 #### Plugin guides
 
@@ -20340,7 +20452,7 @@ requirements.
 - [Codex Security plugin](security/plugin.md): Scan authorized code,
   confirm findings, and prepare reviewed fixes.
 
-<a name="section-2137"></a>
+<a name="section-2317"></a>
 
 ### Skills & Plugins
 
@@ -20357,7 +20469,7 @@ same prompt, template, requirements, or process into every chat.
   custom ChatGPT UI. Plugins can also include [lifecycle hooks](hooks.md)
   for the Codex runtime, including ChatGPT and Codex.
 
-<a name="section-2138"></a>
+<a name="section-2318"></a>
 
 #### Use skills for repeatable work
 
@@ -20385,6 +20497,8 @@ knowledge.
 ChatGPT and Codex can choose a skill when your request matches its purpose. You
 can also select one explicitly. ChatGPT supports `@` mentions, while Codex
 supports `$` mentions for skills.
+
+<a name="section-2319"></a>
 
 #### Build skills
 
@@ -20416,7 +20530,7 @@ For more details on building skills, see our dedicated guide below.
 
 ](/codex/build-skills)
 
-<a name="section-2139"></a>
+<a name="section-2320"></a>
 
 #### Use plugins for tools and shared workflows
 
@@ -20431,7 +20545,7 @@ skill using the invocation syntax for your surface.
 
 [Learn how to install and use plugins](plugins.md).
 
-<a name="section-2140"></a>
+<a name="section-2321"></a>
 
 #### Choose between a skill and a plugin
 

@@ -32,7 +32,7 @@
 
 可用模式取决于您的应用版本、执行环境、本地配置以及您所在组织的要求。不可用的模式可能会被禁用或隐藏。组织的管理要求也可能限制**请求审批**模式。
 
-如果找不到**替我审批**，或该选项已被禁用，请参阅[权限故障排查](reference/troubleshooting.md#approve-for-me-is-missing-or-disabled)。
+如果找不到**替我审批**，或该选项已被禁用，请参阅[权限故障排查](reference/troubleshooting.md)。
 
 <a name="section-3"></a>
 

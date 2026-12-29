@@ -17,7 +17,7 @@
 
 </details>
 
-这些要求适用于使用 API 或提供商凭据通过网关访问模型的场景。如果使用 OpenAI 直接提供的推理服务，请参阅[通过网关使用 ChatGPT 登录](connect-to-a-gateway.md#sign-in-with-chatgpt-through-a-gateway)。
+这些要求适用于使用 API 或提供商凭据通过网关访问模型的场景。如果使用 OpenAI 直接提供的推理服务，请参阅[通过网关使用 ChatGPT 登录](connect-to-a-gateway.md)。
 
 使用 API 或提供商凭据时，网关必须保留下文所述的 Responses API 行为，包括端点、流式传输、对话续接、工具调用、身份验证、路由，以及有助于诊断问题的错误信息。
 
@@ -59,7 +59,7 @@
 
 ## 身份验证和请求头
 
-网关必须支持部署时选定的客户端身份验证方式：使用 `env_key`，或通过命令获取 Bearer Token；如果凭据通过自定义请求头发送，则使用 `env_http_headers`。敏感的请求头值应通过环境变量提供，切勿将其硬编码在配置中。有关配置和凭据辅助程序的接口约定，请参阅[自定义提供商参考文档](../config-file/config-advanced.md#custom-model-providers)。
+网关必须支持部署时选定的客户端身份验证方式：使用 `env_key`，或通过命令获取 Bearer Token；如果凭据通过自定义请求头发送，则使用 `env_http_headers`。敏感的请求头值应通过环境变量提供，切勿将其硬编码在配置中。有关配置和凭据辅助程序的接口约定，请参阅[自定义提供商参考文档](../config-file/config-advanced.md)。
 
 开发者向网关验证身份时，应与网关向上游提供商验证身份时使用不同的凭据。管理员密钥和上游凭据应保存在网关上。保留路由和用户归属识别所依赖的请求头，并测试凭据过期、续期和撤销时的行为。
 

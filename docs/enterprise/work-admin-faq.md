@@ -5,17 +5,17 @@
 <details>
 <summary>本章目录</summary>
 
-- [跨设备使用工作模式](#section-1)
-- [概览](#section-14)
-- [核心管理控制项](#section-15)
-- [访问权限、数据、系统和用户操作](#section-16)
-- [合规](#section-20)
-- [可观测性](#section-24)
-- [治理](#section-28)
-- [用量与费用](#section-32)
-- [事件响应与权限撤销](#section-35)
-- [供团队参考的其他资源](#section-37)
-- [建议管理员采取的措施](#section-38)
+- [跨设备使用工作模式](#section-12)
+- [概览](#section-25)
+- [核心管理控制项](#section-26)
+- [访问权限、数据、系统和用户操作](#section-27)
+- [合规](#section-31)
+- [可观测性](#section-35)
+- [治理](#section-39)
+- [用量与费用](#section-43)
+- [事件响应与权限撤销](#section-46)
+- [供团队参考的其他资源](#section-48)
+- [建议管理员采取的措施](#section-49)
 
 </details>
 
@@ -24,26 +24,26 @@
     **聊天与工作统一体验（测试版）**
 
     切换管理控制台视图不会改变成员的访问权限。请分别检查 
-    [预览和权限控制项](work-admin-faq.md#core-administrative-controls) 
+    [预览和权限控制项](work-admin-faq.md) 
     的设置。
 
     {"有关基本用法和可用性，请参阅帮助中心的《"}
     [{"ChatGPT 和 Codex 的用法与可用性"}](https://help.openai.com/articles/20001275)
     {"》。"}
 
-<a name="section-1"></a>
+<a name="section-12"></a>
 
 ## 跨设备使用工作模式
 
 <a id="what-does-work-sync-enable"></a>
 
-<a name="section-2"></a>
+<a name="section-13"></a>
 
 ### 在工作云端启用本地计算机访问后，可以做什么？
 
-成员可以换一台设备继续符合条件的云端对话，并使用已连接计算机上获准使用的文件或工具。成员操作说明请参阅[跨设备继续聊天](../use-chatgpt-for-work.md#continue-work-across-devices)。
+成员可以换一台设备继续符合条件的云端对话，并使用已连接计算机上获准使用的文件或工具。成员操作说明请参阅[跨设备继续聊天](../use-chatgpt-for-work.md)。
 
-<a name="section-3"></a>
+<a name="section-14"></a>
 
 ### 如何启用这项功能？
 
@@ -57,7 +57,7 @@
 
 如果任何云端策略启用了 `enforce_residency`，工作模式和 dot 的**允许访问本地计算机**设置都会被禁用。这项保护措施不会配置工作空间的数据驻留，也不会单独导致工作云端或 dot 被禁用。
 
-<a name="section-4"></a>
+<a name="section-15"></a>
 
 ### 如果只通过 MDM 下发策略，还能使用这项功能吗？
 
@@ -65,7 +65,7 @@
 
 在本地执行时，MDM 要求和旧版受管设备要求的优先级高于智能体安全策略，而设备上的系统要求文件优先级低于智能体安全策略。这一优先顺序仅适用于本地执行，不会使工作模式的云端容器也强制执行这些企业要求。这些容器继续使用现有的工作云端策略。
 
-<a name="section-5"></a>
+<a name="section-16"></a>
 
 ### 如果已经在使用云端策略，该怎么做？
 
@@ -75,13 +75,13 @@
 
 使用策略 API 管理全局设置。如需管理本地或 Codex 云端设置，请使用“智能体安全”界面。迁移后，现有的全局设置 API 工作流仍然可用。请测试脚本和 Terraform 集成，并确认策略分配和优先顺序保持不变。
 
-<a name="section-6"></a>
+<a name="section-17"></a>
 
 ### 工作云端的本地计算机访问支持哪些钩子？
 
-启用受管策略和远程钩子后，具有本地计算机访问权限的工作模式和 dot 均支持全局 MCP 钩子。在已连接的计算机上配置的命令钩子只能在受支持的纯本地工作流中运行。有关支持的处理程序和事件，以及发生故障时的行为，请参阅[云端编排中的钩子](../hooks.md#hooks-with-cloud-orchestration)。
+启用受管策略和远程钩子后，具有本地计算机访问权限的工作模式和 dot 均支持全局 MCP 钩子。在已连接的计算机上配置的命令钩子只能在受支持的纯本地工作流中运行。有关支持的处理程序和事件，以及发生故障时的行为，请参阅[云端编排中的钩子](../hooks.md)。
 
-<a name="section-7"></a>
+<a name="section-18"></a>
 
 ### 哪项策略优先？
 
@@ -91,7 +91,7 @@
 
 在工作云端使用本地计算机访问时，新的企业 `requirements.toml` 配置适用于本地执行器，不会取代现有的工作云端策略。云端运行时不支持受管 HTTP/SOCKS 监听端口，也不支持监听非回环地址的代理。是否支持套接字规则取决于执行路径。
 
-<a name="section-8"></a>
+<a name="section-19"></a>
 
 ### 哪些智能体安全要求适用于工作云端？
 
@@ -99,39 +99,39 @@
 
 请将审批、网页搜索等编排器控制项保留在全局设置中。如果界面提供用于设置审批策略、审批人和网页搜索模式的控件，请使用相应控件。其他受支持的字段请通过 TOML 配置。有关字段列表及其适用的执行范围，请参阅[配置参考](../config-file/config-reference.md)。
 
-<a name="section-9"></a>
+<a name="section-20"></a>
 
 ### 如果本地计算机不可用，会发生什么？
 
-符合条件的新一轮对话可以在云端容器中运行，并遵循该容器自身的执行要求。容器无法使用本地文件、工具或设备策略。请参阅[计算机离线时成员会遇到什么情况](../use-chatgpt-for-work.md#continue-work-across-devices)。
+符合条件的新一轮对话可以在云端容器中运行，并遵循该容器自身的执行要求。容器无法使用本地文件、工具或设备策略。请参阅[计算机离线时成员会遇到什么情况](../use-chatgpt-for-work.md)。
 
 <a id="what-happens-if-an-admin-turns-work-sync-off"></a>
 
-<a name="section-10"></a>
+<a name="section-21"></a>
 
 ### 如果管理员关闭工作云端的本地计算机访问，会发生什么？
 
-关闭本地计算机访问会中断正在进行的对话轮次。请按照[推广指南中的回滚说明](admin-setup.md#if-you-need-to-turn-local-computer-access-off)帮助成员继续对话。对话保留和删除政策仍然适用。
+关闭本地计算机访问会中断正在进行的对话轮次。请按照[推广指南中的回滚说明](admin-setup.md)帮助成员继续对话。对话保留和删除政策仍然适用。
 
-<a name="section-11"></a>
+<a name="section-22"></a>
 
 ### 启用同步后，项目中的现有聊天和任务会怎样？
 
-现有任务会保留原有模式。如需使用本地计算机访问，请让成员[开始新的云任务](../use-chatgpt-for-work.md#continue-work-across-devices)。
+现有任务会保留原有模式。如需使用本地计算机访问，请让成员[开始新的云任务](../use-chatgpt-for-work.md)。
 
-<a name="section-12"></a>
+<a name="section-23"></a>
 
 ### 这会改变 Codex 的行为吗？
 
 不会。工作云端的本地计算机访问不会改变 Codex 现有配置的行为，使用这项功能的对话也不会出现在 Codex 历史记录中。
 
-<a name="section-13"></a>
+<a name="section-24"></a>
 
 ### 同步是否适用于零数据保留（ZDR）部署？
 
 不适用。工作云端的本地计算机访问不提供严格的零数据保留。要了解目前支持哪些地区，以及需要满足哪些条件才能适用驻留保障，请参阅帮助中心的《[ChatGPT 的数据驻留和推理驻留](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt)》。在已连接的计算机上运行某个步骤，并不能使整个工作流成为 ZDR 部署。
 
-<a name="section-14"></a>
+<a name="section-25"></a>
 
 ## 概览
 
@@ -141,7 +141,7 @@
 
 有关托管执行模式和安全边界，请参阅 [ChatGPT 任务概览](chatgpt-work-overview.md)。
 
-<a name="section-15"></a>
+<a name="section-26"></a>
 
 ## 核心管理控制项
 
@@ -149,7 +149,7 @@
 
 - **企业工作空间访问权限：** 身份与访问控制负责工作空间的身份验证和访问管理。根据套餐和配置，管理员可控制的身份功能可能包括 SSO、域名验证、SCIM 预配、用户生命周期管理和身份组同步。ChatGPT Business 不包含 SCIM 或身份组同步功能。用户可以为自己的 OpenAI 账号启用 MFA。ChatGPT 不支持在整个工作空间强制启用 MFA。如果组织有此要求，请通过身份提供商强制实施 SSO 和 MFA。在[全局管理控制台](https://help.openai.com/en/articles/12289294-admin-portal)中管理 SSO 和相关身份设置。请参阅[多因素身份验证](https://help.openai.com/en/articles/7967234-enabling-or-disabling-multi-factor-authentication-mfa)。
 - **任务权限：** 在支持这些功能的情况下，工作云端权限控制用户在受支持的网页端、移动端和桌面端使用托管的工作模式。工作本地权限控制用户在桌面端本地使用工作模式，Codex 本地权限则控制用户在桌面、CLI 和 IDE 客户端上使用受支持的本地 Codex 功能。云端浏览器和网络设置会进一步限制工作云端。能否自定义基于角色的访问控制 (RBAC) 以及有哪些可用权限，取决于套餐和工作空间。
-- **聊天与工作统一体验预览：** 切换管理视图不会为成员启用预览，也不会授予额外的访问权限。请分别[管理预览参与范围](admin-setup.md#manage-the-unified-chat-and-work-preview)和各项功能的权限。在**智能体安全**中管理适用的策略，在**插件**中管理哪些插件可用。有关各视图中的权限名称，请参阅[角色与工作空间权限](roles-and-workspace-permissions.md#review-work-local-and-work-cloud-permissions)。
+- **聊天与工作统一体验预览：** 切换管理视图不会为成员启用预览，也不会授予额外的访问权限。请分别[管理预览参与范围](admin-setup.md)和各项功能的权限。在**智能体安全**中管理适用的策略，在**插件**中管理哪些插件可用。有关各视图中的权限名称，请参阅[角色与工作空间权限](roles-and-workspace-permissions.md)。
 - **组成员资格：** 在支持 SCIM 的套餐中，通过身份提供商同步组，以便在员工入职、转岗或离职时更新访问权限。请参阅[组与预配](groups-and-provisioning.md)。
 - **工作空间和成员角色：** Enterprise 的内置角色包括所有者、管理员、成员和分析数据查看者。在受支持的套餐中，自定义角色和成员 RBAC 控制对任务委派、插件和其他功能的访问。如果工作空间区分席位类型，成员还需要拥有包含 ChatGPT 的席位。仅限 Codex 的席位不授予工作模式的访问权限。请参阅[角色与工作空间权限](roles-and-workspace-permissions.md)。
 - **插件和应用：** 插件策略决定哪些插件可用、哪些可以安装。应用访问权限、操作控制和审批行为需要单独配置。在支持工作空间智能体的情况下，这些智能体有各自的控制项。请参阅[插件控制](apps-and-connectors.md)、[插件](../plugins.md)和[应用安全白皮书](https://cdn.openai.com/business-guides-and-resources/app-security-whitepaper.pdf)。
@@ -158,11 +158,11 @@
 - **额度：** 请根据协议确认哪些任务会消耗工作空间的额度。符合条件的 Enterprise 和 Edu 管理员可以通过工作空间默认值、组默认值和用户覆盖设置来设定每位用户的月度限额。如果工作空间允许，用户可以申请提高限额。Business 采用单独的额度和支出控制机制。请参阅 [ChatGPT 用量限制与支出控制](usage-limits.md)。
 - **分析与报告：** 管理员可以通过全局管理控制台和工作空间分析了解产品采用情况和额度用量。请在文档规定的事件和产品范围内使用合规 API 和 Codex 报告功能。在承诺能够覆盖特定提示词、文件、审批、操作、错误或工具调用之前，请检查当前的记录模式。请参阅[治理](governance.md)。
 
-<a name="section-16"></a>
+<a name="section-27"></a>
 
 ## 访问权限、数据、系统和用户操作
 
-<a name="section-17"></a>
+<a name="section-28"></a>
 
 ### 如何保护数据和系统访问，并管控用户操作？
 
@@ -177,7 +177,7 @@ ChatGPT 遵循 ChatGPT 工作空间中已有的身份、访问和权限控制。
 
 <a id="how-does-chatgpt-work-access-data-and-context"></a>
 
-<a name="section-18"></a>
+<a name="section-29"></a>
 
 ### ChatGPT 如何访问数据和上下文？
 
@@ -187,7 +187,7 @@ ChatGPT 可以使用当前聊天、已上传的文件和工作空间资源，并
 
 委派的任务继承适用的 ChatGPT 工作空间保护措施。驻留、保留、日志记录和功能可用性因套餐、区域、使用端和已连接的系统而异，请确认您的配置所涵盖的范围。
 
-<a name="section-19"></a>
+<a name="section-30"></a>
 
 ### 哪些影响较大的操作受到限制或需要审查？
 
@@ -204,7 +204,7 @@ ChatGPT 可以使用当前聊天、已上传的文件和工作空间资源，并
 
 对于影响较大的操作，请采用人工审查、受限凭据、较小的授权范围和受支持的审批机制。插件操作仍须遵循各项集成的权限和安全控制。
 
-<a name="section-20"></a>
+<a name="section-31"></a>
 
 ## 合规
 
@@ -213,19 +213,19 @@ ChatGPT 可以使用当前聊天、已上传的文件和工作空间资源，并
 
 <a id="how-does-chatgpt-work-support-enterprise-privacy-and-data-commitments"></a>
 
-<a name="section-21"></a>
+<a name="section-32"></a>
 
 ### ChatGPT 如何落实企业隐私和数据承诺？
 
 ChatGPT 遵循适用于客户 ChatGPT 工作空间的隐私、安全和数据承诺，具体取决于套餐、配置、使用端、功能和区域。对于 ChatGPT Enterprise，这些承诺包括[默认不使用业务数据进行训练](https://help.openai.com/en/articles/8983130-what-if-i-want-to-keep-my-history-on-but-disable-model-training)、对传输中和静态存储的数据进行加密、实施工作空间级访问控制，以及提供受支持的审计日志记录功能。
 
-目前支持的地区和适用的数据要求，请以帮助中心的《[ChatGPT 的数据驻留和推理驻留](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt)》和《[dot 入门指南](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)》为准。启用本地访问的工作模式不提供严格的零数据保留。启用本地访问前，请查看[兼容性与数据要求](cloud-local-access.md#check-compatibility-and-data-requirements)。请确认所用功能和适用协议符合您所在组织的要求。
+目前支持的地区和适用的数据要求，请以帮助中心的《[ChatGPT 的数据驻留和推理驻留](https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt)》和《[dot 入门指南](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)》为准。启用本地访问的工作模式不提供严格的零数据保留。启用本地访问前，请查看[兼容性与数据要求](cloud-local-access.md)。请确认所用功能和适用协议符合您所在组织的要求。
 
 已连接的服务各有自己的保留、日志记录、访问、驻留和合规要求。当 ChatGPT 使用插件、代码仓库或第三方系统时，请同时评估 ChatGPT 工作空间和已连接系统的控制措施。
 
 对于 Codex 活动，企业控制措施还可覆盖开发环境、代码仓库、已配置的工具和相关活动。请结合工作空间控制项，查阅[管理员推广指南](admin-setup.md)和[治理](governance.md)。
 
-<a name="section-22"></a>
+<a name="section-33"></a>
 
 ### 哪些数据会被存储、保留或删除？
 
@@ -235,37 +235,37 @@ ChatGPT 数据的保留和删除取决于 ChatGPT 工作空间套餐、管理设
 
 请同时检查 ChatGPT 工作空间和已连接企业系统的保留要求，确保组织的数据治理、合规和记录保留政策落实到每个系统。
 
-<a name="section-23"></a>
+<a name="section-34"></a>
 
 ### 锁定聊天会如何影响工作空间管理？
 
 管理员无法通过设置或 RBAC 禁用聊天锁定功能，也无法解锁已锁定的聊天或重置用户的账号 PIN 码。工作空间策略和数据保留规则仍然适用于已锁定的聊天。Enterprise 和 Edu 工作空间的对话消息日志仍可通过合规平台获取。
 
-请向用户分享[锁定聊天的操作步骤](../projects.md#web-use-locked-chats)，并查阅[帮助中心](https://help.openai.com/en/articles/20001411-using-locked-chats-in-chatgpt)，了解该功能的可用范围和详细信息。
+请向用户分享[锁定聊天的操作步骤](../projects.md)，并查阅[帮助中心](https://help.openai.com/en/articles/20001411-using-locked-chats-in-chatgpt)，了解该功能的可用范围和详细信息。
 
-<a name="section-24"></a>
+<a name="section-35"></a>
 
 ## 可观测性
 
-<a name="section-25"></a>
+<a name="section-36"></a>
 
 ### 管理员或所有者可以查看哪些用量数据？
 
 管理员和所有者可以通过产品分析和合规日志了解不同方面的活动。全局管理控制台提供受支持的 ChatGPT 和 Codex 采用情况及额度用量视图。能否按用户、产品、智能体和模型细分，取决于分析界面和工作空间。对于符合条件的工作空间，合规 API 提供其覆盖范围内的 ChatGPT 对话记录，其中包括工作模式在云端的受支持活动。覆盖范围取决于产品、使用端、权限、可用端点和文档所述的事件模式。请参阅[工作空间分析](workspace-analytics.md)和[合规 API](compliance-api.md)。
 
-<a name="section-26"></a>
+<a name="section-37"></a>
 
 ### 是否会记录提示词、输出、文件、操作或工具调用？
 
-对于符合条件的 Enterprise 和 Edu 工作空间，合规日志平台提供工作模式中用户的提示词和智能体的响应。[已连接应用的调用会单独记录](https://help.openai.com/en/articles/11509118-admin-controls-security-and-compliance-in-apps-enterprise-edu-and-business)。符合条件的工作空间可以通过受支持的[文件库专用合规 API 端点](https://help.openai.com/en/articles/20001052-library-for-chatgpt)访问文件库中处于活动状态的文件。这些记录无法为每一次托管环境中的文件操作、shell 命令、浏览器交互、工具调用或审批提供完整的审计记录。对于受支持的云端智能体执行活动，请[验证您的首条智能体跟踪记录](compliance-api.md#verify-your-first-agent-trace)，并查看文档中说明的覆盖范围限制。
+对于符合条件的 Enterprise 和 Edu 工作空间，合规日志平台提供工作模式中用户的提示词和智能体的响应。[已连接应用的调用会单独记录](https://help.openai.com/en/articles/11509118-admin-controls-security-and-compliance-in-apps-enterprise-edu-and-business)。符合条件的工作空间可以通过受支持的[文件库专用合规 API 端点](https://help.openai.com/en/articles/20001052-library-for-chatgpt)访问文件库中处于活动状态的文件。这些记录无法为每一次托管环境中的文件操作、shell 命令、浏览器交互、工具调用或审批提供完整的审计记录。对于受支持的云端智能体执行活动，请[验证您的首条智能体跟踪记录](compliance-api.md)，并查看文档中说明的覆盖范围限制。
 
 合规日志平台将数据保留 30 天。如果组织需要更长的保留期限，请持续将记录导出到获准的电子取证、数据丢失防护、SIEM 或数据湖系统。请参阅 [OpenAI 合规平台指南](https://help.openai.com/en/articles/9261474-compliance-api-for-chatgpt-enterprise-edu-and-chatgpt-for-teachers)。
 
 在工作云端启用本地计算机访问后，现有 OpenTelemetry（OTel）收集器接收的事件会发生变化。本地执行器仍可导出受支持的执行事件，但现有 OpenTelemetry 收集器不会收到云端编排事件。
 
-请通过合规 API 获取受支持的云端记录。更改收集器端点无法恢复云端编排事件。合规 API 记录无法替代原有 OpenTelemetry 事件流中的所有事件。请参阅[检查 OpenTelemetry 和审计覆盖范围](cloud-local-access.md#review-opentelemetry-and-audit-coverage)。
+请通过合规 API 获取受支持的云端记录。更改收集器端点无法恢复云端编排事件。合规 API 记录无法替代原有 OpenTelemetry 事件流中的所有事件。请参阅[检查 OpenTelemetry 和审计覆盖范围](cloud-local-access.md)。
 
-<a name="section-27"></a>
+<a name="section-38"></a>
 
 ### 能否快速发现异常行为、故障或用量激增？
 
@@ -273,13 +273,13 @@ ChatGPT 数据的保留和删除取决于 ChatGPT 工作空间套餐、管理设
 
 值得检查的信号包括用量或额度消耗意外增长、异常的用户或智能体活动、反复出现的运行错误，以及相关的身份验证或管理事件。请对照适用的分析、合规和审计日志模式，确认具体可用的信号。
 
-对于 Codex 活动，Codex 分析和分析 API 提供受支持的采用情况和活动指标。使用本地 Codex 客户端的组织可以主动启用 OpenTelemetry 导出，获取 API 请求、错误、提示词元数据、工具审批决定和工具结果等事件。默认会隐去提示词内容，除非单独明确启用 `otel.log_user_prompt = true`。请参阅[监控与遥测](../agent-approvals-security.md#monitoring-and-telemetry)。本地 Codex 遥测不支持通过 OpenTelemetry 导出网页版 ChatGPT 中的任务数据。
+对于 Codex 活动，Codex 分析和分析 API 提供受支持的采用情况和活动指标。使用本地 Codex 客户端的组织可以主动启用 OpenTelemetry 导出，获取 API 请求、错误、提示词元数据、工具审批决定和工具结果等事件。默认会隐去提示词内容，除非单独明确启用 `otel.log_user_prompt = true`。请参阅[监控与遥测](../agent-approvals-security.md)。本地 Codex 遥测不支持通过 OpenTelemetry 导出网页版 ChatGPT 中的任务数据。
 
-<a name="section-28"></a>
+<a name="section-39"></a>
 
 ## 治理
 
-<a name="section-29"></a>
+<a name="section-40"></a>
 
 ### 管理员如何控制访问、权限和策略？
 
@@ -295,7 +295,7 @@ ChatGPT 数据的保留和删除取决于 ChatGPT 工作空间套餐、管理设
 
 对于受支持的本地 Codex 客户端，企业管理员可以应用[受管配置](managed-configuration.md)和[权限配置文件](../permissions.md)。这些本地客户端控制项不会授予 ChatGPT 云任务的访问权限，也不会取代相应的工作空间权限。
 
-<a name="section-30"></a>
+<a name="section-41"></a>
 
 ### 能否按组、角色、工作空间或功能限定访问范围？
 
@@ -305,7 +305,7 @@ ChatGPT 数据的保留和删除取决于 ChatGPT 工作空间套餐、管理设
 
 已连接系统的访问权限仍单独管理。请通过工作空间权限、插件设置和源系统控制项，仅向确有需要的用户开放插件、共享凭据、代码仓库和具有写入能力的操作。对于受支持的本地 Codex 客户端，受管配置可以进一步限制本地运行时功能。托管的工作模式遵循自身的工作空间控制和产品专用控制。
 
-<a name="section-31"></a>
+<a name="section-42"></a>
 
 ### 如何管理运行时和网络边界？
 
@@ -315,7 +315,7 @@ ChatGPT 的安全边界取决于任务。聊天模式中的常规对话、使用
 
 在 ChatGPT 桌面应用、CLI 和 IDE 中本地运行 Codex 时，任务在用户的计算机上执行，并受操作系统沙盒和审批策略约束。Codex 云端在由 OpenAI 管理的隔离环境中运行聊天。对于受支持的本地客户端，企业管理员可以使用受管要求来约束权限配置文件、审批、文件系统和网络访问、MCP 服务器、钩子、命令规则以及其他受支持的运行时行为。
 
-<a name="section-32"></a>
+<a name="section-43"></a>
 
 ## 用量与费用
 
@@ -324,7 +324,7 @@ ChatGPT 的安全边界取决于任务。聊天模式中的常规对话、使用
 
 <a id="how-does-chatgpt-work-usage-translate-into-spend-over-time"></a>
 
-<a name="section-33"></a>
+<a name="section-44"></a>
 
 ### 持续使用 ChatGPT 会如何影响支出？
 
@@ -338,7 +338,7 @@ ChatGPT 的安全边界取决于任务。聊天模式中的常规对话、使用
 
 工作空间分析、合规日志和已连接的监控工具可以帮助管理员检查用量并调查受支持的活动。能否检测到有风险或异常的行为，取决于套餐、日志覆盖范围、归因、数据时效性以及监控系统中配置的规则。
 
-<a name="section-34"></a>
+<a name="section-45"></a>
 
 ### 有哪些用量限制、提醒或上限？
 
@@ -354,11 +354,11 @@ ChatGPT 的安全边界取决于任务。聊天模式中的常规对话、使用
 
 用户可以查看自己的用量，并在申请功能已启用时申请更多额度，但不能更改分配给自己的限额。请参阅[管理用量限制和超额用量](https://help.openai.com/en/articles/20001001-manage-usage-limits-and-overages-in-chatgpt-enterprise-and-edu)和[支出控制操作演示](https://vimeo.com/1207484127/0f2029dd01?share=copy&fl=sv&fe=ci)。
 
-<a name="section-35"></a>
+<a name="section-46"></a>
 
 ## 事件响应与权限撤销
 
-<a name="section-36"></a>
+<a name="section-47"></a>
 
 ### 管理员如何终止访问或停止活动？
 
@@ -373,7 +373,7 @@ ChatGPT 的安全边界取决于任务。聊天模式中的常规对话、使用
 - 禁用相关计划任务，或在支持工作空间智能体 API 触发器的情况下禁用相应触发器。
 - 对于 Codex 访问权限，请分别撤销相关访问令牌、代码仓库连接和云端环境访问权限。受管配置不能用于撤销访问权限。
 
-<a name="section-37"></a>
+<a name="section-48"></a>
 
 ## 供团队参考的其他资源
 
@@ -390,7 +390,7 @@ ChatGPT 的安全边界取决于任务。聊天模式中的常规对话、使用
 | 可观测性 | 如何使用分析、报告和合规数据导出功能 | [治理](governance.md) |
 | 自动化凭据 | 如何创建、限制、撤销和审计访问令牌 | [访问令牌](access-tokens.md) |
 
-<a name="section-38"></a>
+<a name="section-49"></a>
 
 ## 建议管理员采取的措施
 
