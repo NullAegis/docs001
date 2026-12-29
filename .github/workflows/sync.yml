@@ -16,14 +16,14 @@ jobs:
   sync:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v5
-      - name: Refresh official indexes and chapter outlines
-        run: python3 -B sync.py --book
+      - name: Collect all docs and illustrations
+        run: python3 -B -u sync.py
       - name: Publish changes
         run: |
-          git add -- README.md CATALOG.md guide/*.md state.json
+          git add -- README.md CATALOG.md REPORT.md guide/*.md docs/ state.json
           if git diff --cached --quiet; then
             echo "No documentation changes." >> "$GITHUB_STEP_SUMMARY"
             exit 0
@@ -31,5 +31,5 @@ jobs:
           git diff --cached --stat >> "$GITHUB_STEP_SUMMARY"
           git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -m "docs: refresh reading index and chapter outlines"
+              commit -m "docs: sync full chapters and reading index"
           git push origin HEAD:main

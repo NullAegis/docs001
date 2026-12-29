@@ -1,0 +1,273 @@
+# 基础入门
+先用一个真实任务熟悉对话，再学习如何选择模型、补充上下文和判断结果。
+## 第一次使用
+/	文档首页
+quickstart	快速入门
+get-started-with-chatgpt	开始使用 ChatGPT
+auth	登录与身份验证
+import	从其他助手迁移
+use-chatgpt-for-work	用 ChatGPT 处理工作
+## 让回答更有用
+prompting	如何写提示词
+working-with-agents	与智能体协作
+model-selection	选择模型
+personalize	个性化设置
+projects	项目和对话
+long-running-work	长时间任务
+## 查阅
+models	模型一览
+pricing	价格
+glossary	术语表
+feature-maturity	功能成熟度
+
+# 客户端与日常操作
+按你手头的设备选读。桌面版的快捷键、设置和故障排查放在一起，方便随时回来查。
+## 选择客户端
+web	网页版
+app	桌面版
+windows/windows-app	Windows 客户端
+linux/linux-app	Linux 客户端
+mobile	移动端 Codex
+chrome-extension	浏览器扩展
+## 桌面操作
+reference/commands	命令与快捷键
+reference/settings	桌面应用设置
+notifications	通知
+features/codex-micro	Codex Micro
+features/composer-predictions	输入预测
+pets	桌面宠物
+reference/troubleshooting	故障排查
+## 输入与输出
+features	功能总览
+features/voice	语音对话
+features/skydive	Skydive 语音操控
+appshots	Appshots 应用上下文
+artifacts-viewer	处理文件
+image-inputs	图片输入
+image-generation	生成图片
+visualizations	数据可视化
+## 访问外部信息
+web-search	网络搜索
+browser	浏览器
+computer-use	操作电脑
+permission-modes	选择权限模式
+
+# 协作与发布
+把一次对话延伸到团队工作。需要共同编辑就从 Space 开始，需要对外展示就看 Sites。
+## 日常助手
+dots	认识 dots
+dots/getting-started	设置你的 dot
+dots/channels	消息与通话
+dots/computers-and-apps	连接电脑与应用
+dots/tasks-and-memory	任务与记忆
+dots/meetings	会议记录
+dots/controls	控制与权限
+automations	定时任务
+## Space 协作
+space	认识 Space
+space/getting-started	创建第一个工作空间页面
+space/pages	管理页面
+space/agents	与智能体一起编辑
+space/collaboration	共享与协作
+third-party/slack	在 Slack 使用 ChatGPT
+## Sites 发布
+sites	认识 Sites
+sites/creating-a-site	创建网站
+sites/data-and-connections	数据与连接
+sites/publishing-and-sharing	发布与分享
+sites/managing-a-site	维护网站
+sites/usage-and-cost	用量和费用
+
+# Codex 开发工具
+第一次用 Codex 写代码，可以先选 CLI 或 IDE，再读代码审查。命令参考留作查阅。
+## 选择开发界面
+developers	开发者概览
+codex/cli	Codex CLI
+codex/ide	IDE 扩展
+cloud	Codex Cloud
+integrated-terminal	集成终端
+agent-configuration/speed	Fast 与 Ultrafast 模式
+## 命令与设置
+developer-commands?surface=cli	CLI 命令与选项
+cli-customization	自定义 CLI
+developer-commands?surface=ide	IDE 命令
+developer-settings?surface=ide	IDE 设置
+developer-settings	开发者设置
+custom-prompts	自定义提示词
+## 协同开发
+code-review	代码审查
+third-party/github	GitHub 拉取请求
+third-party/gitlab	GitLab 合并请求
+third-party/linear	在 Linear 使用 Codex
+open-source	开源项目
+
+# 配置与运行环境
+从最小配置开始，先理解项目规则，再决定任务运行在哪里、需要哪些权限。
+## 上下文与规则
+configuration	配置总览
+customization/overview	自定义行为
+customization/memories	记忆
+customization/computer-history	电脑使用历史
+agent-configuration/agents-md	用 AGENTS.md 编写项目指令
+agent-configuration/rules	规则
+agent-configuration/subagents	子智能体
+## 配置文件
+config-file/config-basic	基础配置
+config-file/config-sample	配置示例
+config-file/config-advanced	高级配置
+config-file/environment-variables	环境变量
+config-file/config-reference	配置项参考
+## 批准与隔离
+agent-approvals-security	审批与安全
+permissions	权限配置
+sandboxing	沙箱
+sandboxing/auto-review	自动审核
+windows/windows-sandbox	Windows 沙箱
+windows/wsl	WSL
+## 运行环境
+environments/modes	选择运行环境
+environments/local-environment	本地环境
+environments/git-worktrees	Git 工作树
+remote-connections	远程连接
+environments/dev-box	远程开发机
+environments/network-file-systems	NFS 主目录
+environments/cloud-environments	云端环境
+environments/cloud-environment	旧版云环境
+cloud/internet-access	旧版云环境的网络访问
+
+# 扩展与自动化
+把反复出现的操作整理成技能。如果需要接入项目工具，再读 MCP、Hooks 和自动化接口。
+## 复用工作流程
+skills-and-plugins	技能与插件概览
+build-skills	构建技能
+extend/record-and-replay	录制与回放
+plugins	插件
+build-plugins	构建插件
+migrate-custom-gpts	将自定义 GPT 迁移到插件
+## 连接工具
+extend/mcp	MCP 协议
+hooks	Hooks 钩子
+webmcp	WebMCP 站点工具
+annotations-extensibility	浏览器批注扩展
+sign-in-with-chatgpt	通过 ChatGPT 登录
+mcp-server	Codex MCP 服务移除说明
+## 自动运行
+non-interactive-mode	非交互模式
+github-action	Codex GitHub Action
+codex-sdk	Codex SDK
+app-server	App Server
+
+# 组织管理与部署
+个人读者可以跳过本卷。管理员可按部署、人员、应用和用量四条线查阅。
+## 开始部署
+administration	管理概览
+enterprise/admin-setup	部署指南
+enterprise/chatgpt-work-overview	工作任务概览
+enterprise/work-admin-faq	管理员常见问题
+enterprise/admin-plugin	管理员插件
+enterprise/education-plans	教育方案
+enterprise/higher-education-roles-and-permissions	高校工作区配置
+## 成员与身份
+enterprise/roles-and-workspace-permissions	角色与权限
+enterprise/user-lifecycle	用户生命周期
+enterprise/groups-and-provisioning	用户组与预配
+enterprise/dynamic-groups	动态用户组
+enterprise/service-accounts	服务账号
+enterprise/access-tokens	访问令牌
+enterprise/workspace-model-availability	工作区模型可用性
+## 客户端与配置
+enterprise/windows-deployment	Windows 部署
+enterprise/manage-app-updates	应用更新
+enterprise/desktop-browser-policies	浏览器策略
+enterprise/managed-configuration	托管配置
+enterprise/configuration-server	自托管团队配置
+enterprise/cloud-local-access	云端任务的本机访问
+## 平台与网关
+enterprise/self-managed-overview	高级部署
+amazon-bedrock	Amazon Bedrock
+enterprise/connect-to-vertex-ai	Google Cloud Vertex AI
+enterprise/connect-to-a-gateway	连接网关
+enterprise/gateway-compatibility	网关兼容性
+enterprise/roll-out-a-gateway	推广网关
+## 协作管理
+enterprise/teams	团队与团队任务
+enterprise/shared-connections	共享连接
+enterprise/chatgpt-space	Space 管理
+enterprise/dots-admin-guide	dots 管理
+enterprise/sites	Sites 管理
+enterprise/chatgpt-slack-and-teams	Slack 与 Teams
+enterprise/gpts-and-sharing	GPT 与分享
+enterprise/apps-and-connectors	插件管控
+enterprise/plugin-management	从 GitHub 同步插件
+enterprise/skills	技能管控
+## 费用与分析
+enterprise/chatgpt-work-usage-and-cost	用量和费用
+enterprise/usage-limits	用量上限与支出控制
+enterprise/usage-insights	用量洞察
+enterprise/workspace-analytics	工作区分析
+enterprise/analytics-api	分析 API
+
+# 安全与治理
+这里集中收录组织策略、合规和安全工具的参考入口。按你的角色选读即可。
+## 组织安全
+security-administration	安全管理
+enterprise/governance	治理
+enterprise/agent-security	智能体安全
+enterprise/chatgpt-work-cloud-security	云端安全
+enterprise/chatgpt-work-local-security	本地安全
+enterprise/dots-security	dots 安全
+enterprise/security-cookbook	安全实践
+enterprise/compliance-api	合规与审计 API
+enterprise/prisma-airs	Prisma AIRS
+cyber-safety	模型与可信访问
+cyber-safety/recommended-configuration	推荐配置
+## 产品参考
+security	Codex Security 概览
+security/security-review	安全审查
+security/setup	Daybreak 设置
+security/faq	Daybreak 常见问题
+security/notifications	通知
+security/threat-model	威胁模型
+security/scanner-imports	导入已有结果
+security/findings-and-fixes	结果与修复
+security/daybreak-red-team	Daybreak Red Team 产品介绍
+## 插件参考
+security/plugin	插件入门
+security/plugin/workbench	工作台
+security/plugin/scans	扫描任务
+security/plugin/deep-scans	深度扫描
+security/plugin/triage-backlog	待办事项分类
+security/plugin/code-changes	变更审查
+security/plugin/security-hardening	安全加固
+security/plugin/fix-findings	修复与验证
+security/plugin/export-findings	导出与追踪
+security/plugin/vulnerability-reports	报告
+security/plugin/changelog	插件更新日志
+## 开发接口
+security/cli	CLI 入门
+security/cli/reference	CLI 参考
+security/cli/faq	CLI 常见问题
+security/cli/bulk-scans	批量任务
+security/cli/ci	CI/CD 概览
+security/cli/ci/github	GitHub Actions 集成
+security/cli/ci/gitlab	GitLab CI/CD 集成
+security/sdk	TypeScript SDK
+
+# 更新与附录
+只想了解最近的变化，可以直接打开更新日志。发布专题按主题独立保存，不打断正文阅读。
+## 动态
+changelog	完整更新日志
+whats-new	新功能汇总
+whats-new/chat-and-work	Chat 与 Work 整合
+whats-new/devday-2026	DevDay 2026
+whats-new/gpt-63-astra	GPT-6.3 Astra
+whats-new/gpt-62-astra-sol	GPT-6.2
+whats-new/dots-october-28-2026	给 dot 发消息
+whats-new/dots-october-9-2026	在手机创建 dot
+## 2026 年周报
+whats-new/november-2-6-2026	11 月 2 日至 6 日
+whats-new/october-26-30-2026	10 月 26 日至 30 日
+whats-new/october-5-9-2026	10 月 5 日至 9 日
+whats-new/september-28-october-2-2026	9 月 28 日至 10 月 2 日
+## 合订资料
+codex-manual.md	Codex 手册（Markdown）
