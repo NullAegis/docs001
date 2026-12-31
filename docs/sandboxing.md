@@ -63,7 +63,7 @@ Codex 使用各操作系统的原生机制来强制执行沙盒限制。macOS、
 
 <a name="codex-sandboxing-prerequisites-label"></a>
 
- 选择一个选项         
+ Choose an option         
 
 ````
 sudo apt install bubblewrap

@@ -126,7 +126,7 @@ jq -r '
 
 <a name="codex-security-ci-examples-label"></a>
 
- 选择一个选项         
+ Choose an option         
 
 ````
 name: Codex Security review

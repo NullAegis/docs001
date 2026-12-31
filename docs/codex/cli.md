@@ -170,7 +170,7 @@ Tell me about this project
 - [**拆分较大的调查任务**](../agent-configuration/subagents.md) — `subagents`: 让 Codex 将各项子任务分配给擅长相应工作的智能体，再把调查结果汇总到主终端会话中。
 - [**搜索最新背景信息**](../web-search.md) — `codex --search`: 如果任务依赖最新版本、文档或外部系统的当前行为，您可以在本次运行中切换到实时网页搜索。搜索过程会保留在会话记录中，方便随时查看。
 - [**通过 MCP 连接外部工具**](../extend/mcp.md) — `codex mcp`: 添加本地或远程 MCP 服务器，根据需要完成身份验证，并在 Codex 使用工具前查看当前会话有哪些工具可用。
-- [**为每次运行设定权限边界**](../agent-approvals-security.md) — `/permissions`: 指定 Codex 在哪些情况下可以直接编辑文件或运行命令而无需询问您，并在继续之前检查当前生效的沙盒和可写根目录。
+- [**为每次运行设定权限边界**](../agent-approvals-security.md) — `/permissions`: 指定 Codex 在哪些情况下无需询问您即可编辑文件或运行命令，并在继续之前检查当前生效的沙盒和可写根目录。
 - [**按您的终端使用习惯配置 Codex**](../cli-customization.md) — `codex completion`: 为您的 shell 生成补全脚本，选择语法高亮主题，并在 VISUAL 或 EDITOR 指定的编辑器中打开较长的提示词。
 
 <a name="section-15"></a>

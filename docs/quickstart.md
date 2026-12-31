@@ -33,7 +33,7 @@
 
 <a name="codex-quickstart-setup-label"></a>
 
- 选择一个选项         
+ Choose an option         
 
 ChatGPT 桌面应用支持 macOS、Windows 和 Linux。您可以用它处理项目和本地文件、执行耗时较长的任务，也可以随时发起快速对话。要了解支持哪些 Linux 发行版以及如何安装软件包，请参阅 [Linux 桌面应用指南](linux/linux-app.md) 。
 
