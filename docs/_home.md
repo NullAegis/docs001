@@ -44,7 +44,7 @@
 
 想做点什么？
 
-![](images/a582a41280136351be094509.svg)![](images/b3a743cddf84b7dd309c473d.svg)6 Sol 轻度![](images/29f92174c1e7dc9ed61f87db.svg)![](images/2810639c642fcca87c5b4c4a.svg)    CodeyI found a tiny loose thread in settings. Want me to tug it?   
+![](images/a582a41280136351be094509.svg)![](images/b3a743cddf84b7dd309c473d.svg)6 Sol 轻度![](images/29f92174c1e7dc9ed61f87db.svg)![](images/2810639c642fcca87c5b4c4a.svg)    Codey我在设置里发现了一小截松脱的线头。要我拉拉看吗？   
 
 <a name="codex-whats-new-title"></a>
 

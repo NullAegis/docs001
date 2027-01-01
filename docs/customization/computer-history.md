@@ -37,27 +37,27 @@
 
 将您撰写上线进展简报的步骤整理成可复用的技能。
 
-创建上线进展简报技能9:10 AM
+创建上线进展简报技能上午 9:10
 
 <a name="section-19"></a>
 
-### Reviewed project feedback
+### 已查看项目反馈
 
-You compared comments on the project brief and followed up with the team.
+您对比了项目概要中的各条评论，并与团队跟进了相关问题。
 
-![](../images/bf323eb32c20b985e31edce1.png)![](../images/0f4b715b3a236d548585c123.webp)![](../images/2944a7fbf8ae35b70a2c040e.svg)9:00 AM
+![](../images/bf323eb32c20b985e31edce1.png)![](../images/0f4b715b3a236d548585c123.webp)![](../images/2944a7fbf8ae35b70a2c040e.svg)上午 9:00
 
 <a name="section-20"></a>
 
-### Organized your work for the day
+### 已安排当天的工作
 
-You checked your task list, reviewed recent changes, and planned what to tackle next.
+您查看了任务清单，回顾了最近的变更，并规划了接下来要处理的事项。
 
 ![](../images/0f4b715b3a236d548585c123.webp)![](../images/07f95331055bab4bd86a8858.webp)![](../images/8c1354ef00c92260f3d698c4.svg)推荐的自动化
 
-Summarize what I worked on and prepare a short recap each weekday.
+每个工作日汇总我当天的工作内容，写一份简短的工作小结。
 
-Create daily recap automation  
+创建每日工作小结自动化  
 
 <a name="计算机历史记录有哪些用途"></a>
 

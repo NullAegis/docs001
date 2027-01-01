@@ -10,7 +10,7 @@
       ],
       "format": "html",
       "language": "zh",
-      "sha256": "55c6d1eb9a9373d121902ca9ca3bc7aa7a0aa9c6de24c51c08507332a6f2bffb",
+      "sha256": "8389e3c5bbbf0a32de38d62032e3c020e7b6945b3345ce020a633326415018c1",
       "source": "https://learn.chatgpt.com/zh-Hans/docs"
     },
     "administration": {
@@ -352,7 +352,7 @@
       ],
       "format": "html",
       "language": "zh",
-      "sha256": "e82d7e773441449de206c4772c605d2bf715cd5f42efc52b4ba38aaae340e2f9",
+      "sha256": "f3d900e3414284411a2206ddfb5e5f0b55e54b7cd1cd15076b48f58f58f3bbf0",
       "source": "https://learn.chatgpt.com/zh-Hans/docs/customization/computer-history"
     },
     "customization/memories": {
